@@ -39,3 +39,55 @@ const symZeroSelf = (p, s) => fxEntries(s).some(({ e }) => e.trigger === 'STATIC
 /* condition ctrlSoulUnder {match}: such a card on your Field, in your Soul State or under a card of your Field ("including being in Soul State / pre-Advent condition") */
 const FX_COND29 = { ctrlSoulUnder: { ok: hasMatch, is: (o, v) => { const F = fieldList(o); return F.concat(o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], v, f)); } } };
 Object.assign(FX_COND2, FX_COND29); FX_COND_KEYS.add('ctrlSoulUnder');
+/* ---- schema 716 ---- */
+/* conditions: soulInCount = the Soul Core lies in your Count Area */
+const FX_COND30 = { soulInCount: { ok: v => typeof v === 'boolean', is: (o, v) => !!o.soulCount === v } };
+Object.assign(FX_COND2, FX_COND30); FX_COND_KEYS.add('soulInCount');
+/* per {type:'Returned'}: cards the last RETURN_TRASH all / OPP_TRASH_TO_DECKBOTTOM of this effect moved */
+PER_TYPES.push('Returned'); PER_TXT.Returned = 'cards returned';
+{ const base = perCount; perCount = (owner, q, opp, ctx) => q.type === 'Returned' ? (ctx && ctx.returnedN) || 0 : base(owner, q, opp, ctx); }
+{ const X = FX_ACTIONS.RETURN_TRASH, { run } = X; X.run = async (c, a) => { const n = a.all ? X.cands(c, a).length : 0; await run(c, a); if (a.all) c.ctx.returnedN = n; }; }
+/* OPP_TRASH_TO_DECKBOTTOM {n}: "return up to n cards from the opposing Trash to the deckbottom"; MILL_OPP perReturned: "for each card this effect returns, discard a card from the opposing decktop" (one discard) */
+FX_ACTIONS.OPP_TRASH_TO_DECKBOTTOM = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 9, txt: a => `return up to ${a.n} cards from the opposing Trash to the bottom of their Deck`,
+  cands: c => c.opp.trash.filter(t => !trashSafe(t, c)), can: (c, a) => FX_ACTIONS.OPP_TRASH_TO_DECKBOTTOM.cands(c, a).length > 0,
+  run: async (c, a) => { let k = 0; for (; k < a.n; k++) { const L = FX_ACTIONS.OPP_TRASH_TO_DECKBOTTOM.cands(c, a); if (!L.length) break;
+      const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Which card goes to the bottom of the opposing Deck (${k + 1} of up to ${a.n})?`, k > 0); if (!t) break; removeFrom(c.opp.trash, t); c.opp.deck.push(t); }
+    c.ctx.returnedN = k; c.ctx.did = k > 0; log(`${CARDS[c.src.id].name}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.opp)} Trash go to the bottom of their Deck.`); io.view({ type: 'board' }); } };
+{ const X = FX_ACTIONS.MILL_OPP, { chk, txt, run, can } = X; X.chk = a => a.perReturned == null ? chk(a) : a.perReturned === true && kwKeys(a, ['perReturned']); X.txt = a => a.perReturned ? 'discard as many cards from the opposing decktop' : txt(a);
+  X.can = (c, a) => a && a.perReturned ? c.opp.deck.length > 0 : !can || can(c, a); X.run = async (c, a) => { if (!a.perReturned) return run(c, a); if (!c.ctx.returnedN) { c.ctx.did = false; return; } await run(c, { do: 'MILL_OPP', n: c.ctx.returnedN }); }; }
+/* EXHAUST_SAFE_TURN: "during this turn, all your Spirits can't be exhausted by opposing effects": belongs to the player, so a Spirit summoned later has it too */
+FX_ACTIONS.EXHAUST_SAFE_TURN = { chk: a => kwKeys(a, []), txt: () => "during this turn, your Spirits can't be exhausted by opposing effects", can: () => true, run: async c => { c.p.exhSafeT = G.turnNo; c.ctx.did = true; log(`${_pn(c)}: ${poss(c.p)} Spirits can't be exhausted by opposing effects this turn.`); } };
+const exhSafe = (o, t) => !!G && o.exhSafeT === G.turnNo && o.spirits.includes(t) && !isUlt(t) && (KIND_ONLY ? KIND_ONLY === 'exhaust' : !!FX_CUR && !!FX_CUR.act && FROM_KINDS.exhaust.test(FX_CUR.act));
+/* OPP_CORES_TO_RESERVE didStay: the next action's if:{prev:true} asks whether the Spirit that lost a core was not depleted by it; one that "remains on the Field" after a depletion counts as depleted (official Q&A CB23-056) */
+{ const X = FX_ACTIONS.OPP_CORES_TO_RESERVE, { chk, txt, run } = X, rest = a => (({ didStay, ...r }) => r)(a);
+  X.chk = a => (a.didStay == null || (a.didStay === true && a.targets === 1)) && chk(rest(a)); X.txt = a => txt(rest(a));
+  X.run = async (c, a) => { if (!a.didStay) return run(c, a); const on = c.opp.spirits.map(s => [s, totalCores(s), CARDS[s.id].levels[0].cores + lvCostUp(s)]); await run(c, rest(a));
+    c.ctx.did = on.some(([s, n, need]) => totalCores(s) < n && n - a.each >= need && c.opp.spirits.includes(s)); }; }
+/* DESTROY_ANY coresIn: "with 1/3 cores on it" */
+{ const X = FX_ACTIONS.DESTROY_ANY, { chk, cands, txt } = X, ok = a => Array.isArray(a.coresIn) && a.coresIn.length > 0 && a.coresIn.every(n => Number.isInteger(n) && n >= 0 && n <= 20);
+  X.chk = a => { if (a.coresIn == null) return chk(a); const { coresIn, ...r } = a; return ok(a) && a.kind === 'spirit' && chk({ ...r, coresLe: 20 }); };
+  X.txt = a => a.coresIn ? `destroy a Spirit (yours or the opponent's) with ${a.coresIn.join('/')} cores` : txt(a); X.cands = (c, a) => cands(c, a).filter(s => !a.coresIn || a.coresIn.includes(totalCores(s))); }
+/* DESTROY_EACH_CORES {cores}: "destroy opposing Spirits with 0/1/2 cores on them, one of each", at the same time */
+FX_ACTIONS.DESTROY_EACH_CORES = { chk: a => kwKeys(a, ['cores']) && Array.isArray(a.cores) && a.cores.length > 0 && a.cores.every(n => Number.isInteger(n) && n >= 0 && n <= 20), txt: a => `destroy opposing Spirits with ${a.cores.join('/')} cores, one of each`,
+  cands: (c, a) => c.opp.spirits.filter(s => !isUlt(s) && a.cores.includes(totalCores(s))), can: (c, a) => FX_ACTIONS.DESTROY_EACH_CORES.cands(c, a).length > 0,
+  run: async (c, a) => { const T = []; for (const n of a.cores) { const L = FX_ACTIONS.DESTROY_EACH_CORES.cands(c, a).filter(s => totalCores(s) === n); if (!L.length) continue;
+      const t = L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Spirit with ${n} core${n === 1 ? '' : 's'} to destroy (glowing).`); if (t) T.push(t); }
+    for (const t of T) removeSpirit(c.opp, t, 'destroyed', true); c.ctx.destroyedN = T.filter(t => !c.opp.spirits.includes(t)).length; c.ctx.did = c.ctx.destroyedN > 0; checkDepletion(c.opp); io.view({ type: 'board' }); } };
+/* VOID_TO_MATCHING diffName: "to every differently-named <match>": one of each name */
+{ const X = FX_ACTIONS.VOID_TO_MATCHING, { chk, txt, cands, run } = X, rest = a => (({ diffName, ...r }) => r)(a); let only = null;
+  X.chk = a => (a.diffName == null || (a.diffName === true && a.all === true)) && chk(rest(a)); X.txt = a => txt(rest(a)) + (a.diffName ? ' with different names' : ''); X.cands = (c, a) => cands(c, a).filter(t => !only || only.includes(t));
+  X.run = async (c, a) => { if (!a.diffName) return run(c, a); const N = new Map(), P = []; for (const t of X.cands(c, a)) N.set(nameOf(t), (N.get(nameOf(t)) || []).concat(t));
+    for (const L of N.values()) P.push(L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : (await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the ${esc(CARDS[L[0].id].name)} that receives the core (glowing).`)) || L[0]);
+    only = P; try { await run(c, rest(a)); } finally { only = null; } }; }
+/* TREAT_HIGH_WHILE {n, match}: "during this turn, n <match> Spirits are treated as being on their highest levels", only while they match (official Q&A CB24-071: lost after a Change, back when they match again) */
+FX_ACTIONS.TREAT_HIGH_WHILE = { chk: a => kwKeys(a, ['n', 'match']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match), txt: a => `during this turn, ${a.n} of your matching Spirits are treated as being on their highest level`,
+  cands: (c, a) => c.p.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && !highWhile(s)), can: (c, a) => FX_ACTIONS.TREAT_HIGH_WHILE.cands(c, a).length > 0,
+  run: async (c, a) => { let k = 0; for (; k < a.n; k++) { const L = FX_ACTIONS.TREAT_HIGH_WHILE.cands(c, a); if (!L.length) break; const t = L.length <= a.n - k ? L[0] : c.p.cpu ? L.slice().sort((x, y) => (+!!x.exhausted - +!!y.exhausted) || lvNo(x) - lvNo(y))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Spirit for its highest level (${k + 1}/${a.n}).`); if (!t) break;
+      t.lvHiIf = { t: G.turnNo, m: a.match }; log(`${_nm(c)}: ${CARDS[t.id].name} is treated as being on its highest level this turn.`); } c.ctx.did = k > 0; io.view({ type: 'board' }); } };
+const highWhile = i => !!i.lvHiIf && i.lvHiIf.t === G.turnNo && fxMatch(CARDS[i.id], i.lvHiIf.m, i);
+/* DREW_BY {match}: "when you draw via your <match> effect" */
+FX_TRIGGERS.push('DREW_BY'); FX_TRIGGER_TEXT.DREW_BY = 'When you draw via your X effect';
+{ const base = drawnEv; drawnEv = (p, k) => { base(p, k); const s = k && G && !G.over && G.evQ && G.fxBy === p.key ? G.fxSrc : null; if (s && zoneHears(p, 'DREW_BY')) G.evQ.push({ type: 'FX', key: p.key, trig: 'DREW_BY', src: null, ctx: { subject: s } }); }; }
+/* card field removedCost: "this card in the Removed Zone is Cost N" for matches and payments (06c handCostSet, ccost) */
+const inRemoved = h => !!G && (G.p.player.removed.includes(h) || G.p.opponent.removed.includes(h));
+const remInst = h => CARDS[h.id].removedCost != null ? h : undefined, remCost = h => { const k = CARDS[h.id]; return k.removedCost != null && inRemoved(h) ? k.removedCost : k.cost; };

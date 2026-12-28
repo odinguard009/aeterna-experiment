@@ -835,6 +835,71 @@
   ]
  },
  {
+  "id": "CB24-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OPP_TRASH_TO_DECKBOTTOM",
+      "n": 2
+     },
+     {
+      "do": "MILL_OPP",
+      "perReturned": true
+     }
+    ],
+    "raw": "You can return up to two cards from the opposing Trash to the deckbottom. For each card this effect returns, discard a card from the opposing decktop."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OPP_TRASH_TO_DECKBOTTOM",
+      "n": 2
+     },
+     {
+      "do": "MILL_OPP",
+      "perReturned": true
+     }
+    ],
+    "raw": "You can return up to two cards from the opposing Trash to the deckbottom. For each card this effect returns, discard a card from the opposing decktop."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_PER_TRASH",
+      "per": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "side": "opp",
+      "spirit": true
+     }
+    ],
+    "raw": "For every three Spirit cards in the opposing Trash, send a core from a single opposing Spirit to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "CB24-028",
   "fxComplete": false,
   "residual": [
@@ -965,6 +1030,80 @@
      }
     ],
     "raw": "[LV2] (When Attacks) You can destroy an \"Enemy\" family Spirit you control. When you've done so, the opponent destroys a Spirit they control."
+   }
+  ]
+ },
+ {
+  "id": "CB24-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EACH_CORES",
+      "cores": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Destroyed"
+       }
+      }
+     }
+    ],
+    "raw": "Destroy opposing Spirits with 0/1/2 cores on them, one of each, and for each Spirit destroyed, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_OWN_NEXUS",
+       "match": {
+        "type": "Nexus",
+        "color": [
+         "purple"
+        ],
+        "grandwalker": true
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "match": {
+         "name": [
+          "Giff"
+         ],
+         "exact": true
+        },
+        "types": [
+         "Spirit",
+         "Nexus",
+         "Ultimate"
+        ],
+        "from": "handOrTrash"
+       }
+      ]
+     }
+    ],
+    "raw": "By destroying a Purple Grandwalker Nexus you control, summon/set an exactly-named \"Giff\" from your Hand/Trash, without paying the cost."
    }
   ]
  },
@@ -1643,6 +1782,109 @@
   ]
  },
  {
+  "id": "CB24-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "ownCtrlMatch": {
+        "anyOf": [
+         {
+          "name": [
+           "Vice"
+          ],
+          "notName": [
+           "Vice-Captain",
+           "ViceCaptain",
+           "Vicerave",
+           "Digivice",
+           "Peace Service"
+          ]
+         },
+         {
+          "name": [
+           "Henshin!! Kamen Rider Geats"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Your counter +1, and put a core from the Void to this Spirit. If you control any \"Vice\", this effect puts +1 core to this Spirit."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "name": [
+        "Revi",
+        "Golden Noose"
+       ],
+       "notName": [
+        "Revised",
+        "Revived Eleking"
+       ]
+      },
+      {
+       "name": [
+        "Henshin!! Kamen Rider Geats"
+       ]
+      },
+      {
+       "name": [
+        "Vice"
+       ],
+       "notName": [
+        "Vice-Captain",
+        "ViceCaptain",
+        "Vicerave",
+        "Digivice",
+        "Peace Service"
+       ]
+      }
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ],
+    "raw": "When your \"Revi\"/\"Vice\" attacks, for each Spirit attacking, send two cores from any opposing Grandwalker Nexuses to the Void."
+   }
+  ]
+ },
+ {
   "id": "CB24-052",
   "fxComplete": true,
   "effects": [
@@ -2169,6 +2411,60 @@
      }
     ],
     "raw": "[LV2] (Your Attack Step) (Can't Stack) Give all your Spirits +4000 BP. Also, when your Spirit is blocked, draw a card."
+   }
+  ]
+ },
+ {
+  "id": "CB24-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "TREAT_HIGH_WHILE",
+        "n": 2,
+        "match": {
+         "type": "Spirit",
+         "familyAll": [
+          "Kamen",
+          "Beast Head"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By exhausting this Nexus, during this turn, two \"Kamen\" & \"Beast Head\" family Spirits you control are treated as being on their highest levels."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ATK_TAX",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "costLe": 30,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "raw": "When an opposing Spirit/Ultimate would attack, unless the opponent sends a core from their Reserve to the Trash, it can't attack."
    }
   ]
  },

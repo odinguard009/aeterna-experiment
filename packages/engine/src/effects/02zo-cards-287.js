@@ -182,7 +182,7 @@ STATIC_FLAGS.push('SUMMON_FX_MUTE', 'DRAW_FX_MUTE');
 /* STATIC DRAW_FX_MUTE {to:'own', match}: "when you draw via your <match> effect, the opponent can't activate 'when draw / when increase Hand' effects"; a Burst with such a condition still works (official Q&A BS71-RV004) */
 for (const k of ['SUMMON_FX_MUTE', 'DRAW_FX_MUTE']) STATIC_PARSE[k] = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and "match"'; o.match = e.match; return null; };
 /* p has drawn k cards: the event the "when the opponent draws" effects hear */
-function drawnEv(p, k) {
+let drawnEv = function (p, k) {
   if (!k || !G || G.over || !G.evQ) return; const src = G.fxBy === p.key ? G.fxSrc : null, k0 = src && CARDS[src.id];
   const mute = !!k0 && withMirage(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && mirZoneOK(p, f, e) && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
   G.evQ.push({ type: 'DRAWS', key: p.key, n: k, mute });

@@ -55,7 +55,7 @@ FX_ACTIONS.OPP_KEEP = { chk: a => kwKeys(a, ['n', 'upGe', 'handGe']) && Number.i
     while (keep.size < Math.min(a.n, all.length)) { const L = all.filter(x => !keep.has(x)), v = c.p.cpu ? 0 : await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Which card may stay? (${keep.size + 1}/${a.n}) All others go to the deckbottom.`, buttons: L.map((x, i) => ({ label: nm(x), cls: i ? 'blue' : 'primary', value: String(x.uid) })) }, c.p.key);
       keep.add(c.p.cpu ? auto[keep.size] : L.find(x => String(x.uid) === v) || L[0]); }
     for (const x of H) if (!keep.has(x) && removeFrom(o.hand, x)) o.deck.push(x); for (const x of R) if (!keep.has(x) && removeFrom(o.removed, x)) o.deck.push(x);
-    for (const f of F) for (const b of bravesOf(f)) if (keep.has(f) && !keep.has(b)) { dropBrave(f, b); if (!braveHosts(o, b).length) o.deck.push(b); }
+    for (const f of F) for (const b of bravesOf(f)) if (keep.has(f) && !keep.has(b)) { dropBrave(f, b); if (!braveHosts(o, b).length) { o.deck.push(b); allyLeaves(o, b, true, true, true); } }
     for (const f of F) if (!keep.has(f) && fieldList(o).includes(f)) bounceCard(o, f, 'deckBottom'); for (const b of B) if (!keep.has(b) && o.spirits.includes(b)) bounceCard(o, b, 'deckBottom');
     log(`${CARDS[c.src.id].name}: ${poss(o)} ${all.length - keep.size} cards go to the deckbottom.`); c.ctx.did = true; checkDepletion(o); io.view({ type: 'board' }); } };
 /* REVEALED_TO_FIELD: "this card revealed from the deck by the effect of your <match> can be put onto your Field" (Type: Driver Magic; trigger REVEALED with viaFxOf). Its Main / Flash effect does not run. */

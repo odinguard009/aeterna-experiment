@@ -54,7 +54,6 @@ async function tributePay(p, inst, by) {      // v0.182 Tribute: after the cost 
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
 const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed', VoidSent: 'cores sent' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
-const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
   if (typeof c !== 'object' || c === null) return { error: 'effect "if" must be an object' };
   for (const [k, v] of Object.entries(c)) {
@@ -239,6 +238,7 @@ function parseEffects(arr) {
         if (!o.match) return { error: 'SUMMON_TAX needs a "match"' };
         if (e.n != null) o.n = e.n;
         if (e.anyType != null) { if (e.anyType !== true) return { error: 'SUMMON_TAX anyType must be true' }; o.anyType = true; }
+        if (e.hand != null) { if (e.hand !== true) return { error: 'SUMMON_TAX hand must be true' }; o.hand = true; }      // v716 hand: only cards in the opposing Hand
       }
       if (e.flag === 'NO_ATTACK_LIFE') {                          // v0.186 attacks of Cost N or less Spirits can't reduce either Life
         if (e.costIn != null) {                                   // v308 costIn [3,4] + noTribute: "Cost 3/4 Spirits without Tribute"
@@ -348,6 +348,7 @@ function parseEffects(arr) {
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
       if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
+      if (e.alsoBrave === true && e.trigger === 'ALLY_LEAVES') o.alsoBrave = true; if (e.preMatch != null) { if (e.trigger !== 'ALLY_REBORN' || !hasMatch(e.preMatch)) return { error: '"preMatch" is a match on ALLY_REBORN' }; o.preMatch = e.preMatch; }      // v716
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && (e.trigger === 'DESTROYED' || e.trigger === 'OPP_DESTROYED_FX')) o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
       if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220

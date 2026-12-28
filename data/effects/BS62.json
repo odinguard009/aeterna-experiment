@@ -777,6 +777,54 @@
   "fxComplete": true
  },
  {
+  "id": "BS62-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulInCount": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "If (Soul Core) is in your Counter Area, draw two cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+   }
+  ]
+ },
+ {
   "id": "BS62-016",
   "mechanics": [
    "Mirage"

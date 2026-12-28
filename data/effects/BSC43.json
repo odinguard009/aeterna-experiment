@@ -1250,6 +1250,62 @@
   ]
  },
  {
+  "id": "BSC43-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DREW_BY",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, when you draw via your \"10th Diva\" effects, if your Hand is five or less, you can draw a card."
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "byOpp": true,
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Can't Stack) When your Life is reduced by the opponent, you can summon a \"10th Diva\" from your Hand, treating all reduction symbols as fulfilled."
+   }
+  ]
+ },
+ {
   "id": "BSC43-076",
   "fxComplete": true,
   "effects": [],

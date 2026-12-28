@@ -368,6 +368,91 @@
   ]
  },
  {
+  "id": "CB25-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "family": [
+          "Tekkadan",
+          "Teiwaz"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "You can discard three cards from your decktop. At the end of battle, return a \"Tekkadan\"/\"Teiwaz\" family card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "alsoBrave": true,
+    "match": {
+     "family": [
+      "Teiwaz"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Brave",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ],
+    "raw": "When your \"Teiwaz\" family Spirit/Brave/Nexus would leave the Field due to the opponent, you can refresh a Spirit you control."
+   },
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "anyLeave": true,
+    "match": {
+     "family": [
+      "Teiwaz"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ],
+    "raw": "When your \"Teiwaz\" family Spirit/Brave/Nexus would leave the Field due to the opponent, you can refresh a Spirit you control."
+   }
+  ]
+ },
+ {
   "id": "CB25-016",
   "fxComplete": true,
   "effects": [

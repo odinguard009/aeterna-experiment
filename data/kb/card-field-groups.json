@@ -65,7 +65,7 @@
   "trashSymbolsIf",
   "trashSoul",
   "trashOpp",
-  "trashCost",
+  "trashCost", "removedCost",
   "handCost",
   "tribute",
   "revive",

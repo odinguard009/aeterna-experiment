@@ -251,7 +251,7 @@ const STATIC_FLAGS = ['NO_TARGET', 'DECK_LOCK_ON_MILL', 'LV_COST_FIXED', 'OPP_HE
 const fxImmune = (owner, t, c) => fxImmuneWhy(!!t && (ultOutOfReach(owner, t, c || FX_CUR) || (PIERCE && PIERCE.key !== owner.key ? armorStops(owner, t, PIERCE) : fxImmune0(owner, t, c))), t, c);
 const fxImmune0 = (owner, t, c) => !!t && (kageOut(owner, t) || (!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.unaffTurn === G.turnNo) || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
 function unaffectedBy(owner, t, src, only) {
-  const k = CARDS[src.id]; if (!k) return false;
+  const k = CARDS[src.id]; if (!k) return false; if (!only && exhSafe(owner, t)) return true;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : ccolors(k, src).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] ? ccost(CARDS[t.id], t) : undefined) : e.costLe === 'counters' ? owner.count : e.costLe;     
   return flagActive(owner, 'UNAFFECTED', t, (e, h) => (only ? only(e, h) : !(FX_DESTROY && destroyUnpreventable(other(owner.key), h))) && !atPasses(e, src, t) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));

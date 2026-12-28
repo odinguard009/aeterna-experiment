@@ -125,6 +125,7 @@ function csymbols(card, inst) {
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
+  if (inst && card.removedCost != null && inRemoved(inst)) return card.removedCost;
   const own = card.costLife && inst && G && [G.p.player, G.p.opponent].find(q => q && q.spirits.includes(inst)), cost = own ? own.life : card.cost;      // card field costLife: "this card's cost is the same as your Life"
   const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b, inst) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
@@ -307,9 +308,9 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 
 /* v567 trigger ALLY_LEAVES (BSC48-P25-05): "when your <family> Spirits would leave the Field due to an opposing effect" (match on the leaving Spirit). Fires after the leave like LEAVES (the effect is a reaction here, not a replacement). */
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
-function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
-  if (byOppFx && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
-  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES', s)) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
+function allyLeaves(p, s, byOpp, byOppFx, combined) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
+  if (byOppFx && !combined && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
+  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES', s)) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx, combined });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */
 function bedsGeOk(p, n) { return p.nexus.filter(x => !x.noFx && isFungalBed(x)).length >= n; }

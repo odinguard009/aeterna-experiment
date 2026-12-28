@@ -2472,6 +2472,63 @@
   ]
  },
  {
+  "id": "BS60-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "diffName": true,
+      "match": {
+       "name": [
+        "FivePledgeLord"
+       ]
+      }
+     }
+    ],
+    "raw": "(Once per turn: Same Name) Put a core from the Void each to every differently-named \"FivePledgeLord\" Spirit you control."
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "lv": [
+     2
+    ],
+    "preMatch": {
+     "type": "Spirit",
+     "family": [
+      "Lord"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 2,
+      "color": "white",
+      "match": {
+       "name": [
+        "FivePledgeLord"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When your \"Lord\" family pre-Rebirth Spirit is reborn, during this turn, every \"FivePledgeLord\" Spirit you control is fixed as having two White symbols."
+   }
+  ]
+ },
+ {
   "id": "BS60-045",
   "mechanics": [
    "Contract Advent",
@@ -3360,7 +3417,13 @@
      }
     ]
    }
-  ]
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
+  }
  },
  {
   "id": "BS60-064",

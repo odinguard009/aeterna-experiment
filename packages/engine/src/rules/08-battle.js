@@ -239,7 +239,7 @@ function sameMoment(ev) {
   switch (ev.type) {
     case 'DESTROYED': return [f(me, 'DESTROYED', i, { subject: i, byOpp: !!ev.byOpp, byOppFx: !!ev.byOppFx, depl: !!ev.depl })];
     case 'LEAVES': return [f(me, 'LEAVES', i, { subject: i, byOpp: true, byOppFx: !!ev.byOppFx })];
-    case 'ALLY_LEAVES': return [f(me, 'ALLY_LEAVES', i, { wv: ev.wv, subject: i, byOpp: true, byOppFx: ev.byOppFx })];
+    case 'ALLY_LEAVES': return [f(me, 'ALLY_LEAVES', i, { wv: ev.wv, subject: i, byOpp: true, byOppFx: ev.byOppFx, combined: ev.combined })];
     case 'DIED': return [f(me, 'ALLY_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp, byOppFx: fx })].concat([G.p.player, G.p.opponent].map(q => f(q, 'SPIRIT_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle })));
     case 'LOST': return [f(me, 'ALLY_LOST', null, { wv: ev.wv, subject: i, depl: !!ev.depl, byOpp: !!ev.byOpp, byOppFx: fx })];
     case 'OPP_DIED': return [f(foe, 'OPP_DIED', i, { wv: ev.wv, subject: i, bp: ev.bp })];
@@ -312,7 +312,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'BRAVE_STAY') await braveStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'SOUL_STAY') await soulStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'BED_SENT') await fireFx(G.p[ev.key], 'BED_SENT', ev.inst, { subject: ev.inst });
-    else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { wv: ev.wv, subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx });
+    else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { wv: ev.wv, subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx, combined: ev.combined });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVES') await fireFx(G.p[ev.key], 'LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: !!ev.byOppFx });
     else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards

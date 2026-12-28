@@ -347,6 +347,77 @@
   ]
  },
  {
+  "id": "BS61-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "hand",
+    "anySide": true,
+    "alsoDepleted": true,
+    "bySrc": {
+     "family": [
+      "Blood Crystal"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your “Blood Crystal” family effect depletes/destroys Spirits/Ultimates you or the opponent controls, you can summon this card from the Hand/Trash."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "trash",
+    "anySide": true,
+    "alsoDepleted": true,
+    "bySrc": {
+     "family": [
+      "Blood Crystal"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your “Blood Crystal” family effect depletes/destroys Spirits/Ultimates you or the opponent controls, you can summon this card from the Hand/Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TRASH_SAFE",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Blood Crystal"
+     ]
+    },
+    "if": {
+     "trashGe": {
+      "n": 10,
+      "match": {
+       "family": [
+        "Blood Crystal"
+       ]
+      }
+     }
+    },
+    "raw": "While there are ten or more \"Blood Crystal\" family cards in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BS61-011",
   "mechanics": [
    "Mirage"
@@ -434,6 +505,24 @@
   "id": "BS61-014",
   "effects": [
    {
+    "trigger": "ALLY_DIED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "color": [
+      "purple"
+     ],
+     "mono": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "When your Purple-only Spirit is destroyed, you can summon this card from the Hand."
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -443,14 +532,17 @@
     "actions": [
      {
       "do": "DESTROY",
-      "exhaustedOnly": true
+      "exhaustedOnly": true,
+      "match": {
+       "type": "Spirit"
+      }
      },
      {
       "do": "DRAW",
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy a Spirit you or the opponent controls with 1/3 cores on it."
+    "raw": "Destroy an opposing exhausted Spirit, and draw a card."
    },
    {
     "trigger": "DESTROYED",
@@ -462,21 +554,42 @@
     "actions": [
      {
       "do": "DESTROY",
-      "exhaustedOnly": true
+      "exhaustedOnly": true,
+      "match": {
+       "type": "Spirit"
+      }
      },
      {
       "do": "DRAW",
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy a Spirit you or the opponent controls with 1/3 cores on it."
+    "raw": "Destroy an opposing exhausted Spirit, and draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "coresIn": [
+       1,
+       3
+      ]
+     }
+    ],
+    "raw": "Your counters +2. Then, destroy a Spirit you or the opponent controls with 1/3 cores on it."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Purple-only Spirit is destroyed, you can summon this card from the Hand.",
-   "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy a Spirit you or the opponent controls with 1/3 cores on it."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS61-016",
@@ -737,11 +850,59 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects.",
-   "During Set Flash - (Either Attack Step) You can summon this Mirage. When you've done so, return an opposing exhausted Spirit/Ultimate to the Hand."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "zone": "mirage",
+    "mode": "attacking",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Jade Thunder"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "once": false,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon this Mirage. When you've done so, return an opposing exhausted Spirit/Ultimate to the Hand."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "green": 1
+   }
+  }
  },
  {
   "id": "BS61-027",
@@ -792,9 +953,43 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can heavy exhaust an opposing Spirit/Nexus. When you've done so, you can summon one of your Green Contract cards that's in Soul State/pre-advent condition, without paying the cost."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "contract": true,
+       "color": [
+        "green"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Nexus",
+       "Ultimate"
+      ],
+      "may": true,
+      "if": {
+       "prev": true
+      },
+      "from": "soulOrUnder"
+     }
+    ],
+    "raw": "You can heavy exhaust an opposing Spirit/Nexus. When you've done so, you can summon one of your Green Contract cards that's in Soul State/pre-advent condition, without paying the cost."
+   }
   ]
  },
  {
@@ -2003,6 +2198,62 @@
   }
  },
  {
+  "id": "BS61-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "NO_BLOCK_TURN",
+        "match": {
+         "type": "Spirit",
+         "color": [
+          "blue"
+         ],
+         "contract": true
+        },
+        "diffCost": true
+       }
+      ]
+     }
+    ],
+    "raw": "By exhausting this Spirit, during this turn, a Blue Contract Spirit you control can't be blocked by opposing Spirits/Ultimates with a different cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_TAX",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "match": {
+     "costIn": [
+      3,
+      4
+     ]
+    },
+    "anyType": true,
+    "hand": true,
+    "raw": "Increase the cost of every originally Cost 3/4 card in the opposing Hand by +1."
+   }
+  ]
+ },
+ {
   "id": "BS61-056",
   "mechanics": [
    "Spirit Soul"
@@ -2371,6 +2622,123 @@
   ]
  },
  {
+  "id": "BS61-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "hasNameUnder": "The PartnerDragon Glow"
+    },
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "payN": 1,
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 12000,
+        "match": {
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       },
+       {
+        "do": "DESTROY",
+        "nexus": true,
+        "noFx": true,
+        "if": {
+         "counterGe": 4
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "During your Attack Step, including being pre-advent, if you control any \"The PartnerDragon Glow\", you can pay one cost to use this card from the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
+    },
+    {
+     "do": "DESTROY",
+     "nexus": true,
+     "noFx": true,
+     "if": {
+      "counterGe": 4
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS61-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "trash",
+    "bySrc": {
+     "family": [
+      "Blood Crystal"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "onceKey": "b",
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Blood Crystal\" family Spirit effect destroys opposing Spirits/Ultimates, you can return this card from the Trash to your Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "coresIn": [
+      1,
+      3,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ {
   "id": "BS61-071",
   "fxComplete": true,
   "handUnaffected": {
@@ -2440,6 +2808,40 @@
    ],
    "spiritOnly": [
     1
+   ]
+  }
+ },
+ {
+  "id": "BS61-075",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 3,
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 2
+     }
+    },
+    {
+     "do": "NO_BLOCK_TURN",
+     "all": true,
+     "match": {
+      "type": "Spirit",
+      "symbolsGe": 2
+     },
+     "if": {
+      "counterGe": 7
+     },
+     "diffCost": true
+    }
    ]
   }
  },

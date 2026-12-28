@@ -102,9 +102,9 @@ async function placeMany(c, pool, ok, place, ask1) {
 { const X = FX_ACTIONS.SUMMON_HAND, { chk, cands, run, txt } = X, rest = a => (({ many, fullCost, ...r }) => r)(a), zone = (c, t) => [c.p.hand, c.p.removed].find(z => z.includes(t));
   X.chk = a => ((a.many == null && a.fullCost == null) || (a.many === true && a.fullCost === true && a.pay === true && ['hand', 'handOrRemoved'].includes(a.from))) && chk(rest(a));
   X.txt = a => a.many ? `summon any number of matching cards from your Hand${a.from === 'handOrRemoved' ? '/Removed Zone' : ''} by paying their original costs` : txt(a);
-  const pool = (c, a) => c.p.hand.concat(a.from === 'handOrRemoved' && !removedLocked(c.p) ? c.p.removed : []).filter(t => !t.faceDown && fxMatch(CARDS[t.id], a.match)), full = c => t => !!zone(c, t) && canPlaceN(c.p, t, CARDS[t.id].cost);
+  const pool = (c, a) => c.p.hand.concat(a.from === 'handOrRemoved' && !removedLocked(c.p) ? c.p.removed : []).filter(t => !t.faceDown && fxMatch(CARDS[t.id], a.match, remInst(t))), full = c => t => !!zone(c, t) && canPlaceN(c.p, t, remCost(t));
   X.cands = (c, a) => a.many ? pool(c, a).filter(full(c)) : cands(c, a).filter(t => !a.reduceAll || canPlaceN(c.p, t, reducedCost(CARDS[t.id])));
-  X.run = async (c, a) => a.many ? placeMany(c, pool(c, a), full(c), async t => { const z = zone(c, t), out = z !== c.p.hand; if (out) { removeFrom(z, t); t.thru = true; c.p.hand.push(t); } const ok = await summonPaid(c.p, t, { costN: CARDS[t.id].cost }); if (!ok && out) { removeFrom(c.p.hand, t); z.push(t); } return ok; }, 'Choose a card to summon by paying its original cost') : run(c, a); }
+  X.run = async (c, a) => a.many ? placeMany(c, pool(c, a), full(c), async t => { const z = zone(c, t), out = z !== c.p.hand, costN = remCost(t); if (out) { removeFrom(z, t); t.thru = true; c.p.hand.push(t); } const ok = await summonPaid(c.p, t, { costN }); if (!ok && out) { removeFrom(c.p.hand, t); z.push(t); } return ok; }, 'Choose a card to summon by paying its original cost') : run(c, a); }
 /* DEPLOY_TRASH many: "deploy any number of <match> cards from your Hand/Trash" */
 { const X = FX_ACTIONS.DEPLOY_TRASH, { chk, can, run, txt } = X, L = (c, a) => c.p.hand.concat(c.p.trash.filter(t => !trashLocked(t))).filter(t => CARDS[t.id].type === 'Nexus' && fxMatch(CARDS[t.id], a.match));
   X.chk = a => a.many == null ? chk(a) : a.many === true && kwKeys(a, ['match', 'many']) && hasMatch(a.match); X.txt = a => a.many ? 'deploy any number of matching Nexus cards from your Hand/Trash without paying the costs' : txt(a);
@@ -142,7 +142,7 @@ FX_ACTIONS.REVEAL_REMOVE = { chk: a => kwKeys(a, ['n', 'match', 'also', 'all', '
     c.ctx.did = out.length > 0; io.view({ type: 'board' }); } };
 /* SWAP_HAND_REMOVED {match}: "swap a card from your Hand with a <match> card on your Removed Zone" (a swap is no Hand increase) */
 FX_ACTIONS.SWAP_HAND_REMOVED = { chk: a => kwKeys(a, ['match', 'asFamily']) && hasMatch(a.match) && (a.asFamily == null || typeof a.asFamily === 'string'), txt: () => 'swap a card from your Hand with a matching card on your Removed Zone',
-  cands: (c, a) => removedLocked(c.p) ? [] : c.p.removed.filter(x => !x.faceDown && fxMatch(CARDS[x.id], a.match)), can: (c, a) => c.p.hand.some(h => h !== c.src) && FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a).length > 0,
+  cands: (c, a) => removedLocked(c.p) ? [] : c.p.removed.filter(x => !x.faceDown && fxMatch(CARDS[x.id], a.match, remInst(x))), can: (c, a) => c.p.hand.some(h => h !== c.src) && FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const p = c.p, nm = _pn(c), L = FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a), H = p.hand.filter(h => h !== c.src); c.ctx.did = false; if (!L.length || !H.length) return;
     const wants = h => (CARDS[h.id].effects || []).some(e => e.trigger === 'SELF_REMOVED') ? 0 : 1;

@@ -105,9 +105,12 @@ async function doContractAdvent(p, adv, src, where) {
   const nxG = S.grand && !p.cpu && !fxFree && advNexus(p, S) && (src.soul || soulCoreHolder(p, null)) && await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Grand Advent: how do you pay?', buttons: [{ label: 'Soul Core to the Trash', cls: 'purple', value: false }, { label: 'A core from a Grandwalker Nexus', cls: 'primary', value: true }] }, p.key) === true;
   const nxc = nxG ? advNexus(p, S) : alt ? null : !fxFree && !src.soul && !CARDS[adv.id].contractAdvent.soulTo && !cadvFree(p, adv) && soulCoreHolder(p, null) === null ? advNexus(p, CARDS[adv.id].contractAdvent) : null;
   const free = (alt && alt !== 'own') || (nxG && src.soul) || fxFree || (!nxc && !CARDS[adv.id].contractAdvent.soulTo && cadvFree(p, adv)), sh = src.soul ? src : soulCoreHolder(p, null), toTarget = !!CARDS[adv.id].contractAdvent.soulTo;
+  const by0 = G.fxBy, bs0 = G.fxSrc; G.fxBy = p.key; G.fxSrc = adv;      // the Soul Core this Advent moves may deplete a Spirit too: also an own effect of the adventing card (official Q&A BS61-010)
+  try {
   if (nxc || (alt && alt !== 'own')) { /* the Nexus core is paid below; Super / Reverse paid in overPay */ } else if (free) { if (!fxFree && !nxG) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + nameOf(adv)] = G.turnNo; } }      // the Soul Core stays where it is
   else if (toTarget) { if (!src.soul) { if (p.reserve.soul) p.reserve.soul = false; else p.trashCores.soul = false; } }      // v425 the Soul Core ends up on the adventing card
   else if (!p.lifeSoul && (CARDS[adv.id].contractAdvent.seal || await twinkleSeal(p, src))) soulToLife(p, sh); else if (S.final) { if (sh === 'reserve') p.reserve.soul = false; else if (sh === 'life') { p.life--; p.lifeSoul = false; } else sh.soul = false; p.soulGone = true; log(`${poss(p)} Soul Core is removed from the game.`); } else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
+  } finally { G.fxBy = by0; G.fxSrc = bs0; }
   if (!onSoul) await fireFx(p, 'ADVENT_SOURCE', src, { subject: adv }); if (G.over || !(second ? buddyFree(p) : onSoul ? p.soulState : fieldList(p)).includes(src)) return true;      // "when a card is stacked on this Spirit via Advent": while the source is still on the Field (BS42-039)
   const fromSoul = p.soulState.includes(adv);
   removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false; if (p.limbo === adv) p.limbo = null;
@@ -120,7 +123,7 @@ async function doContractAdvent(p, adv, src, where) {
   if (src.brave) { moveBraves(src, adv); braveRecheck(p, adv); }
   log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} ${CARDS[adv.id].contractAdvent.seal ? 'Seal ' : ''}Contract Advent${fromSoul ? ' from Soul State' : ''}: ${CARDS[adv.id].name} on ${CARDS[src.id].name}.`);
   if (fromSoul || onSoul || (nx >= 0 && CARDS[src.id].contract)) await soulStateCores(p, adv);      // a Contract Flag Nexus: any number of cores from the Field / Reserve, also while it is on the Field
-  checkDepletion(p);
+  { const by = G.fxBy, bs = G.fxSrc; G.fxBy = p.key; G.fxSrc = adv; try { checkDepletion(p); } finally { G.fxBy = by; G.fxSrc = bs; } }      // a Spirit depleted by the cores this Advent took: by your own effect of the adventing card (official Q&A BS61-010)
   io.view({ type: 'board' }); await wait(450);
   if (reload) await reloadJoin(p, adv, src);
   if (!G.over && adv.caSrc) await cadvBurst(p, adv);

@@ -243,6 +243,70 @@
   }
  },
  {
+  "id": "CB23-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "ownCtrlMatch": {
+      "type": "Spirit",
+      "family": [
+       "NERV"
+      ],
+      "color": [
+       "purple"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) (Once per Turn: Same Name) If you control any Purple \"NERV\" family Spirit, you can summon this card from the Trash."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "fighting": true
+     }
+    ],
+    "raw": "When this Spirit blocks, or is blocked, send a core from the opposing battling Spirit to the Reserve."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "fighting": true
+     }
+    ],
+    "raw": "When this Spirit blocks, or is blocked, send a core from the opposing battling Spirit to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "CB23-010",
   "fxComplete": true,
   "effects": [
@@ -803,6 +867,71 @@
   ]
  },
  {
+  "id": "CB23-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Unit-01"
+     ]
+    },
+    "raw": "All your \"Unit-01\" can't attack."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DESTROY_SELF_NEXUS"
+      },
+      "then": [
+       {
+        "do": "GRANT_FX",
+        "to": "all",
+        "until": "turn",
+        "match": {
+         "name": [
+          "Unit-01"
+         ],
+         "type": "Spirit"
+        },
+        "fx": {
+         "trigger": "ATTACKS",
+         "actions": [
+          {
+           "do": "OPP_CORES_TO_TRASH",
+           "total": 3,
+           "one": true,
+           "match": {
+            "type": "Spirit"
+           }
+          }
+         ]
+        },
+        "later": true
+       }
+      ]
+     }
+    ],
+    "raw": "(Can't Stack) By destroying this Nexus, during this turn, give every \"Unit-01\" Spirit you control the effect: \"(When Attacks) Send three cores from an opposing Spirit to the Trash.\""
+   }
+  ]
+ },
+ {
   "id": "CB23-041",
   "fxComplete": true,
   "effects": [
@@ -991,6 +1120,45 @@
     "raw": "[LV2] (Your End Step) By sending a core from this Nexus to the Trash, return an “Ikari Shinji”/“Shikinami” from the Trash to your Hand."
    }
   ]
+ },
+ {
+  "id": "CB23-056",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "costLe": 4,
+       "didStay": true
+      },
+      {
+       "do": "MAGIC_TO_HAND",
+       "may": true,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
  },
  {
   "id": "CB23-057",

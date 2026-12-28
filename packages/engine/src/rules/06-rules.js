@@ -64,7 +64,7 @@ const thIds = () => TH_IDS || (TH_IDS = new Set(Object.keys(CARDS).filter(k => (
 let _th = false;  // v322 re-entrancy guard
 function treatHighest(i) {      // STATIC TREAT_HIGHEST: "all your <match> Spirits are treated as being on their highest level"
   if (_th || !G) return false;
-  const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false;
+  const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return false; if (highWhile(i)) return true;
   if (!fieldList(o).some(f => thIds().has(f.id) || bravesOf(f).some(b => thIds().has(b.id)))) return false;      // cheap exit: only a source on the Field with the flag can matter
   _th = true; try { return flagActive(o, 'TREAT_HIGHEST', i); } finally { _th = false; }
 }
@@ -228,10 +228,10 @@ function summonSymbols(p, card) {
    a reduction symbol saves an EX card). EX colour = the card's colour(s) (no two-colour EX card exists in block A). */
 /* v0.205 EX_SYMBOL_TRASH: a Trash card is also an EX-symbol card while its exMark matches the current turn and step */
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
-function summonTaxOf(p, card) {                  // v180 STATIC SUMMON_TAX on the opposing field: extra cost to summon a matching card
+function summonTaxOf(p, card, inst) {                  // v180 STATIC SUMMON_TAX on the opposing field: extra cost to summon a matching card
   if (!G) return 0; const opp = G.p[other(p.key)]; let n = 0;
   for (const src of fieldList(opp)) { const L = lvNo(src);      // v640 anyType: every card type; perCounter
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && !(e.anyType && !hasMatch(e.match) && !p.removed.some(r => CARDS[r.id] === card) && handLocked(p, { p: opp }, null)) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
+    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'SUMMON_TAX' && !(p.canSummon === G.turnNo && cardSays(/can't summon/i, src.id)) && (card.type === 'Spirit' || e.anyType) && !(e.lv && !e.lv.includes(L)) && !(e.anyType && !hasMatch(e.match) && !p.removed.some(r => CARDS[r.id] === card) && handLocked(p, { p: opp }, null)) && !(e.hand && ((inst && (inst.thru || !p.hand.includes(inst))) || handLocked(p, { p: opp }, null))) && fxMatch(card, e.match) && fxIf(opp, p, e.if, { selfInst: src })) n += e.perCounter ? Math.floor(opp.count / e.perCounter) : e.n; }
   return n;
 }
 function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT: "when summoning <match>, cost -N"
@@ -253,7 +253,7 @@ function effCost(p, card, inst) {                       // cost reduction is man
   const redTotal = Object.values(card.reduction || {}).reduce((a, b) => a + b, 0);
   const redIf = card.reduceIf && G && fxIf(p, G.p[other(p.key)], card.reduceIf, {}) ? (card.reducePerOppReserve ? Math.min(redTotal, G.p[other(p.key)].reserve.n + (G.p[other(p.key)].reserve.soul ? 1 : 0)) : redTotal) : 0;      // v208 "When summoning this card, if <cond>, fulfill all / one per opposing Reserve core of its reduction symbols"
   const redAll = card.reduceAllSlotsGe != null && redTotal + extra.length >= card.reduceAllSlotsGe ? redTotal + extra.length : 0;      // v423 "if this card has N or more reduction symbols, fulfill all of them"
-  return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
+  return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card, inst);
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
 function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c, inst) + minCores(c, p) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
@@ -305,7 +305,7 @@ function checkDepletion(p) { coreCap(p); // Depletion is not Destruction
    effect leaves by an opposing effect (destroyed, depleted, returned, removed) or by BP comparison; the card waits in Standby (Trash) or
    resolves from its new zone (Hand / Deck), as (When Destroyed) does (house reading: the effect resolves just after it left). */
 function leaveEvent(p, s, byOpp, byOppFx) {
-  s.hushed = !!s.noFx; s.leftByFx = !!byOppFx; s.leftWv = (G && G.wave) || null; allyLeaves(p, s, byOpp, byOppFx);
+  s.hushed = !!s.noFx; s.leftByFx = !!byOppFx; s.leftOpp = !!byOpp; s.leftWv = (G && G.wave) || null; allyLeaves(p, s, byOpp, byOppFx);
   if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo).map(g => g.e), deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
@@ -335,7 +335,7 @@ function removeSpirit0(p, s, why, byOpponent) {
   if (G) G.leaveWhy = why; if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192
-  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.evQ && G.fxBy === p.key && zoneHears(p, 'OPP_DESTROYED_FX')) evPush({ type: 'FXKILL', own: true, key: p.key, bp: bpAt, src: G.fxSrc || null, inst: s });      // v710 anySide: "destroys Spirits you or the opponent controls"
+  if ((why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && G && G.evQ && G.fxBy === p.key && zoneHears(p, 'OPP_DESTROYED_FX')) evPush({ type: 'FXKILL', own: true, key: p.key, bp: bpAt, src: G.fxSrc || null, depl: why === 'depleted', inst: s });      // v710 anySide: "destroys Spirits you or the opponent controls"
   if (kill) evPush({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
