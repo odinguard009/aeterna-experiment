@@ -305,7 +305,7 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (56 lines, ~1.1k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugNote, bugFile, bugSend, reportDevice, reportId, reportOpen
 
-## apps/web/src/13pz-pixel.js (112 lines, ~3.8k tokens) — PIXEL ART AVATARS (owner 2026-12-28): the Key Spirits of the anime casts (one for each color in each series), the thirteen Zodiac X Rares and the TwelveGodKings, and any other card the player picks.
+## apps/web/src/13pz-pixel.js (112 lines, ~3.9k tokens) — PIXEL ART AVATARS (owner 2026-12-28): the Key Spirits of the anime casts (one for each color in each series), the thirteen Zodiac X Rares and the TwelveGodKings, and any other card the player picks.
 PIXELS, PX_BOX, pxPreset, pxKey, pxRead, pixArt, PX_DONE, pxHold, PX_SEEN, pxDots, pxMake, pxInner, PX_KEY, PX_MINE, PXM, pxEraOf, pxFind, pxPic, pxHits, pxMap, pxMakerHTML, pxKeep, pxDraw, pxAct
 
 ## apps/web/src/13q-progress.js (66 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this

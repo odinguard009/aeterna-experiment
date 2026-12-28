@@ -24,8 +24,8 @@ const PX_BOX = {
   'BS10-X06': [42, 16, 32], 'BS11-X01': [27, 16, 36], 'BS11-X02': [10, 17, 34], 'BS11-X04': [38, 16, 34], 'BS11-X05': [30, 16, 46], 'BS11-X06': [30, 16, 34],
   'BS12-X01': [36, 16, 46], 'BS12-X02': [34, 16, 32], 'BS12-X05': [42, 17, 36], 'BS13-X01': [14, 16, 40], 'BS13-X02': [34, 16, 34], 'BS13-X03': [35, 16, 38],
   'BS13-X04': [14, 16, 34], 'BS14-X02': [32, 18, 28], 'BS14-X03': [48, 16, 32], 'BS14-X04': [34, 18, 34], 'BS15-X05': [24, 16, 30], 'BS15-X06': [26, 16, 30],
-  'BS16-X01': [54, 16, 32], 'BS19-X06': [28, 16, 32], 'BS20-X04': [38, 40, 42], 'BS20-X05': [26, 16, 38], 'BS21-X01': [28, 14, 38], 'BS21-X06': [34, 10, 46],
-  'BS22-X03': [44, 8, 34], 'BS23-X02': [45, 5, 32], 'BS24-X08': [28, 16, 38], 'BS25-X04': [46, 18, 32], 'BS25-X06': [30, 15, 32], 'BS28-X03': [34, 16, 34],
+  'BS16-X01': [54, 16, 32], 'BS19-X06': [28, 16, 32], 'BS20-X04': [34, 14, 60], 'BS20-X05': [26, 16, 38], 'BS21-X01': [28, 14, 38], 'BS21-X06': [34, 10, 46],
+  'BS22-X03': [44, 8, 34], 'BS23-X02': [45, 5, 32], 'BS24-X08': [28, 16, 38], 'BS25-X04': [46, 18, 32], 'BS25-X06': [34, 6, 28], 'BS28-X03': [34, 16, 34],
   'BS31-X01': [36, 14, 32], 'BS32-017': [34, 14, 38], 'BS32-X06': [36, 14, 32], 'BS33-050': [38, 18, 30], 'BS34-037': [35, 12, 34], 'BS35-X03': [22, 24, 36],
   'BS35-X04': [38, 17, 34], 'BS36-X02': [28, 18, 30], 'BS36-X06': [34, 28, 46], 'BS37-X01': [42, 34, 34], 'BS37-X05': [38, 16, 40], 'BS38-X04': [46, 32, 34],
   'BS38-X05': [36, 3, 38], 'BS39-X02': [26, 30, 38], 'BS39-X06': [40, 8, 34], 'SD22-X01': [56, 24, 32], 'SD23-X01': [18, 14, 34], 'SD31-X01': [48, 20, 28],
@@ -59,10 +59,10 @@ const pxDots = u => `background:url('${u}') center/100% 100%;image-rendering:pix
 function pxMake(k, src) {
   if (PX_SEEN.has(k)) return; PX_SEEN.add(k); if (PX_SEEN.size > 400) { PX_SEEN.clear(); PX_SEEN.add(k); }
   PX_LINE = PX_LINE.then(async () => {
+    await new Promise(r => setTimeout(r, 0)); if (!document.querySelector(`[data-px="${k}"]`)) { PX_SEEN.delete(k); return; }      // no longer on the screen (a search went on)
     try { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = src; await im.decode(); PX_DONE[k] = pixArt(im, k.split(',').slice(1).map(Number)).toDataURL(); } catch (e) { return; }      // not readable: the window of the picture stays
     for (const e of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(`[data-px="${k}"]`))) e.style.cssText = pxDots(PX_DONE[k]);
     pxHold();
-    await new Promise(r => setTimeout(r, 0));
   });
 }
 function pxInner(k) {

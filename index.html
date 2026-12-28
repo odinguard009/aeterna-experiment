@@ -2119,6 +2119,7 @@ html.layout-pc #view-playmat .hand-area .tcg-card:hover,html.layout-pc #view-pla
 .cface.ph{position:relative;overflow:hidden;isolation:isolate;}
 .cface.ph .ph-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75;}
 .cface.ph .ph-name,.cface.ph .ph-sub,.cface.ph .ph-bp{text-shadow:0 1px 3px #000c;}
+html[data-mode="light"] .cface.ph .ph-sub{color:#c6cedb;}html[data-mode="light"] .cface.ph .ph-bp{color:#2fd3ae;}
 .cface.ph .ph-txt{background:#0b0e1355;padding:2px 3px;border-radius:2px;text-shadow:0 1px 2px #000;}
 html.layout-pc #view-playmat .field-row .slot-ph{flex:none;height:90%;aspect-ratio:63 / 88;display:flex;align-items:center;justify-content:center;border:1px dashed var(--ae-line2,#ffffff40);color:var(--ae-text2);font-size:calc(11px*var(--t));font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8;}
 html.layout-pc #view-playmat .field-row{justify-content:center;}
@@ -2887,7 +2888,7 @@ html.layout-pc .mk .lorebody>.row:last-child{padding-right:150px}
 .pk-o span{flex:1;min-width:0;overflow-wrap:anywhere}.pk-o[aria-selected="true"]{background:var(--you-soft);border-left-color:var(--you);font-weight:800}.pk-o[aria-selected="true"]::after{content:"";flex:none;width:7px;height:12px;margin-right:4px;border:solid var(--you-text);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
 .pk-o[disabled]{opacity:.45}@media (hover:hover){.pk-o:not([disabled]):hover,.pk-x:hover{background:var(--you-soft)}}.pk-o:focus-visible,.pk-x:focus-visible,.pk-q:focus-visible{outline:2px solid var(--you-text);outline-offset:-2px}
 #back-say{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:99001;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid var(--ae-line2);border-radius:8px;background:var(--ae-panel1);color:var(--ae-text);font-weight:700;font-size:.92rem;box-shadow:0 8px 24px #0008;opacity:0;visibility:hidden;translate:-50% 0;transition:opacity .18s,visibility .18s;pointer-events:none}#back-say.on{opacity:1;visibility:visible}
-#pc-name{display:inline-block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.pf-h2{min-width:0;max-width:100%}.pf-name{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:text}.pf-name span{min-width:0;overflow-wrap:anywhere}.pf-name svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--text2);stroke-width:1.8;stroke-linejoin:round}
+#pc-name{display:inline-block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.pf-h2{min-width:0;max-width:100%}.pf-name{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:36px;padding:5px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:text}.pf-name span{min-width:0;overflow-wrap:anywhere}.pf-name svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--text2);stroke-width:1.8;stroke-linejoin:round}
 .pf-name:focus-visible{outline:2px solid var(--you-text);outline-offset:3px}#pf-namein{width:min(300px,100%);font-size:max(16px,.72em)}
 .mk .kpi>.card{min-width:0}.mk .kpi>.card>b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kp-deck{font:inherit;color:inherit;text-align:left;cursor:pointer}.kp-deck:focus-visible{outline:2px solid var(--you-text)}@media (hover:hover){.kp-deck:hover{border-color:var(--you-text)}}
 #av-dlg .px-g{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:600px){#av-dlg .px-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -22690,8 +22691,8 @@ const PX_BOX = {
   'BS10-X06': [42, 16, 32], 'BS11-X01': [27, 16, 36], 'BS11-X02': [10, 17, 34], 'BS11-X04': [38, 16, 34], 'BS11-X05': [30, 16, 46], 'BS11-X06': [30, 16, 34],
   'BS12-X01': [36, 16, 46], 'BS12-X02': [34, 16, 32], 'BS12-X05': [42, 17, 36], 'BS13-X01': [14, 16, 40], 'BS13-X02': [34, 16, 34], 'BS13-X03': [35, 16, 38],
   'BS13-X04': [14, 16, 34], 'BS14-X02': [32, 18, 28], 'BS14-X03': [48, 16, 32], 'BS14-X04': [34, 18, 34], 'BS15-X05': [24, 16, 30], 'BS15-X06': [26, 16, 30],
-  'BS16-X01': [54, 16, 32], 'BS19-X06': [28, 16, 32], 'BS20-X04': [38, 40, 42], 'BS20-X05': [26, 16, 38], 'BS21-X01': [28, 14, 38], 'BS21-X06': [34, 10, 46],
-  'BS22-X03': [44, 8, 34], 'BS23-X02': [45, 5, 32], 'BS24-X08': [28, 16, 38], 'BS25-X04': [46, 18, 32], 'BS25-X06': [30, 15, 32], 'BS28-X03': [34, 16, 34],
+  'BS16-X01': [54, 16, 32], 'BS19-X06': [28, 16, 32], 'BS20-X04': [34, 14, 60], 'BS20-X05': [26, 16, 38], 'BS21-X01': [28, 14, 38], 'BS21-X06': [34, 10, 46],
+  'BS22-X03': [44, 8, 34], 'BS23-X02': [45, 5, 32], 'BS24-X08': [28, 16, 38], 'BS25-X04': [46, 18, 32], 'BS25-X06': [34, 6, 28], 'BS28-X03': [34, 16, 34],
   'BS31-X01': [36, 14, 32], 'BS32-017': [34, 14, 38], 'BS32-X06': [36, 14, 32], 'BS33-050': [38, 18, 30], 'BS34-037': [35, 12, 34], 'BS35-X03': [22, 24, 36],
   'BS35-X04': [38, 17, 34], 'BS36-X02': [28, 18, 30], 'BS36-X06': [34, 28, 46], 'BS37-X01': [42, 34, 34], 'BS37-X05': [38, 16, 40], 'BS38-X04': [46, 32, 34],
   'BS38-X05': [36, 3, 38], 'BS39-X02': [26, 30, 38], 'BS39-X06': [40, 8, 34], 'SD22-X01': [56, 24, 32], 'SD23-X01': [18, 14, 34], 'SD31-X01': [48, 20, 28],
@@ -22725,10 +22726,10 @@ const pxDots = u => `background:url('${u}') center/100% 100%;image-rendering:pix
 function pxMake(k, src) {
   if (PX_SEEN.has(k)) return; PX_SEEN.add(k); if (PX_SEEN.size > 400) { PX_SEEN.clear(); PX_SEEN.add(k); }
   PX_LINE = PX_LINE.then(async () => {
+    await new Promise(r => setTimeout(r, 0)); if (!document.querySelector(`[data-px="${k}"]`)) { PX_SEEN.delete(k); return; }      // no longer on the screen (a search went on)
     try { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = src; await im.decode(); PX_DONE[k] = pixArt(im, k.split(',').slice(1).map(Number)).toDataURL(); } catch (e) { return; }      // not readable: the window of the picture stays
     for (const e of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(`[data-px="${k}"]`))) e.style.cssText = pxDots(PX_DONE[k]);
     pxHold();
-    await new Promise(r => setTimeout(r, 0));
   });
 }
 function pxInner(k) {
