@@ -21,14 +21,14 @@ function resultData() {
   const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
   const rd = randOf() ? PREBUILT.find(d => d.id === randOf()) : null;      // a watched match keeps no G.meta: the names come from the seats
   return { W, draw: !G.winner, won: G.winner === 'player', why: G.last || '', you: G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '', youKey: pk,
-    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, decks: true, tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
+    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, decks: true, badges: (G.meta && G.meta.badges) || [], tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
 }
 function resultHTML(d = resultData()) {
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${d.W ? 'watch' : d.draw ? 'draw' : d.won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${d.W ? 'MATCH OVER' : d.draw ? 'DRAW' : d.won ? 'VICTORY' : 'DEFEAT'}</div><div class="rs-why">${esc(d.why)}</div>
     <div class="rs-decks">${deckTileHTML(d.W ? 'CPU 1 deck' : 'Your deck', d.you, d.youKey, d.decks && 'dk-you')}<span class="rs-vs">VS</span>${deckTileHTML(d.W ? 'CPU 2 deck' : 'Opp. deck', d.foe, d.foeKey, d.decks && 'dk-foe')}</div>
-    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'CPU 1 Life' : 'Your Life')}${tile(d.tiles[1], d.W ? 'CPU 2 Life' : 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
+    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'CPU 1 Life' : 'Your Life')}${tile(d.tiles[1], d.W ? 'CPU 2 Life' : 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>${d.badges && d.badges.length ? `<div class="rs-badges">${d.badges.slice(0, 3).map(badgeHTML).join('')}${d.badges.length > 3 ? `<span class="rs-badge"><b>+${d.badges.length - 3}</b></span>` : ''}</div>` : ''}
   </div>`;
 }
 const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
@@ -61,7 +61,7 @@ function showGameOver() {
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-      { label: 'View Board', value: 'board' },
+      { label: 'View Board', value: 'board' }, ...(bestOf(G) ? [{ label: 'Best Moment', value: 'best' }] : []),
       ...reviewButtons(), ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : [])])]
   }).then(async v => {
     if (v === 'again') {
@@ -73,6 +73,7 @@ function showGameOver() {
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-foe') { await uiInfo(v === 'dk-you' ? (W ? "CPU 1's deck" : 'Your deck') : W ? "CPU 2's deck" : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
+    else if (v === 'best') { await bestShow(bestOf(g)); if (G === g) showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
 }

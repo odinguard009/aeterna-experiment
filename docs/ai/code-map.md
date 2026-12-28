@@ -239,7 +239,7 @@ fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMu
 ## apps/web/src/13a-deckbuilder.js (590 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
 DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW, filterPipsHTML, filterTypesHTML, DB_BPS, DB_CORES, DB_FAMS, DB_ICONS, DB_VALS, dbVals, dbFamilies, ddMode, ddList, ddSel, ddSortDef, ddButton, ddMenuEl, ddPick, ddReset, DBF, DB_UNDO, DB_IO, dbArr, dbTypeOf, dbSetOf, dbFilterOK, dbPlusOK, dbGroupOK, DBV, DB_GAP, DB_COLL, dbIndex, dbSets, dbActiveCount, DB_RARITY_ORDER, DB_SORT_VAL, DB_SORT_KEYS, dbSortCmp, dbFilter, fxMarked, FX_MARK_LBL, fxMarkHTML, dbCardHTML, dbWindow, dbScroll, dbSearchInput, dbBar, DB_MIN, dbMinApply, dbMinToggle, dbMenu, dbDd, DB_TAB, dbTab, renderDbLook, dbCover, SLEEVE_BLOB, dbSleeveSet, dbSleeveClear, dbLook, dbToggle, dbResetFilters, DB_SAVE_T, dbSaved, dbNameCommit, dbNameInput, dbSave, dbSnap, dbCanAdd, dbChange, dbReplace, dbSetFmt, dbClear, dbUndo, dbRedo, dbTestHand, DB_SIZE_KEY, DB_SIZE, dbSize, dbFlyFrom, dbFlyTo, DB_LP, DB_PEEK, dbPeekHide, dbTap, dbKey, dbDetect, dbCsv, dbDeckPng, dbImport, dbExport, dbShareCode, dbShareResolve, dbShare, DB_COLCH, dbRingHTML, dbChips, DB_ODDS, dbOddsPct, dbOddsHTML, dbOddsRefresh, dbOddsKey, dbOddsRedraw, dbStatsHTML, dbRowsHTML, renderDbDeck, dbPlayNow, dbSheet, renderDeckBuilder
 
-## apps/web/src/13b-nav.js (124 lines, ~3.6k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
+## apps/web/src/13b-nav.js (125 lines, ~3.7k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, homeMoreReady, homeMore, COTD_MS, cotdLeft, cotdShown, cotdTick, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
 ## apps/web/src/13c-play.js (66 lines, ~2.3k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
@@ -248,7 +248,7 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, randomDeck
 ## apps/web/src/13d-pages.js (73 lines, ~1.2k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (85 lines, ~1.5k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+## apps/web/src/13e-host.js (85 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
 ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
@@ -278,10 +278,10 @@ DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, 
 ## apps/web/src/13hb-autobuild.js (150 lines, ~5.4k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
 AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abFind, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
 
-## apps/web/src/13i-online.js (646 lines, ~13.4k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+## apps/web/src/13i-online.js (646 lines, ~13.5k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
 ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFM, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineMoves, onlineMove, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
 
-## apps/web/src/13ib-online-wait.js (54 lines, ~1.2k tokens) — GATE OPEN (owner 2026-12-25): before an offline match the Aeterna gate builds itself once, the call "Gate Open! Release!" appears and a fact stays below it;
+## apps/web/src/13ib-online-wait.js (54 lines, ~1.3k tokens) — GATE OPEN (owner 2026-12-25): before an offline match the Aeterna gate builds itself once, the call "Gate Open! Release!" appears and a fact stays below it;
 ONL_FACT_MS, ONL_FACTS, ONL_FACT_I, onlineFact, gateArt, GATE_MS, gateOpen, renderOnlineStatus
 
 ## apps/web/src/13j-online-lobby.js (218 lines, ~4.4k tokens) — ONLINE LOBBY + ACCOUNT (v0.109.0, roadmap M8 part 2; docs/ai/monorepo-plan.md M8)
@@ -305,7 +305,7 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (56 lines, ~1.1k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugNote, bugFile, bugSend, reportDevice, reportId, reportOpen
 
-## apps/web/src/13q-progress.js (56 lines, ~1.8k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
+## apps/web/src/13q-progress.js (58 lines, ~1.9k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
 RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, historyDialog, renderProfilePage
 
 ## apps/web/src/13qa-avatar.js (69 lines, ~2k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
@@ -332,10 +332,10 @@ SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (86 lines, ~2k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (87 lines, ~2.1k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML, deckListHTML, rsRows, resultFit, showGameOver, resultBtn
 
-## apps/web/src/13xa-result-online.js (50 lines, ~1.3k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
+## apps/web/src/13xa-result-online.js (51 lines, ~1.4k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
 deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
 
 ## apps/web/src/13y-alive.js (54 lines, ~1.1k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -352,6 +352,12 @@ PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter, warmCards
 
 ## apps/web/src/13zc-pages-more.js (78 lines, ~2.3k tokens) — PAGES, SECOND PART (v0.289.0, docs/ai/battle-fx-plan.md section 11): the tapped picture grows into the card page, a tile of the lobby grows into its page, the marker of a tab
 TAP, pageRun, pageGhost, cardGrow, tileGrow, TAB_ON, warnFx, canDismiss, RESULT_SEEN, resultPlay
+
+## apps/web/src/13zd-lobby-life.js (48 lines, ~1.4k tokens) — MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the Key Card of the active deck stands in the lobby and turns to the pointer or the
+LIGHT, foilHTML, lightApply, lightTo, lobKey, lobFit, dayPart, lobbySky, MATS, matStyle
+
+## apps/web/src/13ze-moments.js (59 lines, ~1.8k tokens) — MORE LIFE, MATCH (v0.289.0, docs/ai/battle-fx-plan.md section 12, 3 / 4 / 6 / 7 / 8): both Key Cards on the opening screen, badges that drop in at match end, the CPU's
+gateCards, badgeOn, badgesOf, badgeHTML, goalNote, FEEL, cpuFeel, feelStrike, BEST, bestNote, bestOf, bestShow, COMBO, comboNote
 
 ## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction

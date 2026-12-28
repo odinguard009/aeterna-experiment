@@ -202,7 +202,7 @@ function libTool(a, v) {
 function altBadgeHTML(id) { const n = artAltCount(id); if (!n) return ''; const on = !!(!IMG[id] && artVEff(id)); return `<span class="alt-badge${on ? ' on' : ''}" title="${n} alternative art${n > 1 ? 's' : ''}${on ? ' - used in your decks and in battle' : ''}" aria-hidden="true">ALT${n > 1 ? ' ' + n : ''}</span>`; }
 function libCardHTML(id) {
   const c = CARDS[id];
-  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false, true)}${altBadgeHTML(id)}</div>`;      // owner 2026-11-12: the Library shows the normal picture
+  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false, true)}${foilHTML(c)}${altBadgeHTML(id)}</div>`;      // owner 2026-11-12: the Library shows the normal picture
 }
 function libWindow(force) {
   const el = $('lib-grid'); if (!el) return;
