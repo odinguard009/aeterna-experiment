@@ -5499,20 +5499,71 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost. Then, for each \"Compass\" family Spirit you control, return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
-   "[LV1][LV2][LV3] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpiritOrNexus",
+      "match": {
+       "family": [
+        "Compass"
+       ]
+      },
+      "other": true,
+      "spread": true
+     }
+    ],
+    "raw": "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "any",
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "family": "Compass"
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CBX01-X03",
@@ -92786,8 +92837,8 @@
   "image": "SD67-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
    {
@@ -92827,11 +92878,19 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+    "raw": "Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UT_COST_PLUS",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
    }
-  ],
-  "residual": [
-   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
   ]
  },
  {

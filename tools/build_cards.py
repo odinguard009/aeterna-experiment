@@ -29,10 +29,7 @@ assert not [i for i, n in ids.items() if n > 1], 'duplicate IDs'
 os.makedirs(os.path.join(root, '..', 'build'), exist_ok=True)
 json.dump(allc, open(os.path.join(root, '..', 'build', 'all-cards.json'), 'w', encoding='utf-8', newline=''), indent=1, ensure_ascii=False)
 print(len(allc), 'cards in', len(data), 'Saga files ->', 'build/all-cards.json')
-# A1: tie every effect to its printed clause (`raw`), then rewrite all-cards.json from the Saga files
-import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'effect_raw.py'), '--write'], check=True)
-allc = [c for f in sorted(glob.glob(os.path.join(root, 'saga-[0-9][0-9].json'))) for c in json.load(open(f, encoding='utf-8'))]
-json.dump(allc, open(os.path.join(root, '..', 'build', 'all-cards.json'), 'w', encoding='utf-8', newline=''), indent=1, ensure_ascii=False)
+# `raw` (the printed clause of an effect) is written by hand since the card batches; tools/effect_raw.py only guesses it, so it is not run from here (2026-12-28: it replaced 200 and dropped 274 written ones)
 # S1: refresh the generated effect view (data/effects/<SET>.json) from the Saga files just written
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'effect_view.py')], check=True)

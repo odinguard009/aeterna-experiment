@@ -851,6 +851,69 @@
   }
  },
  {
+  "id": "CB24-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY",
+       "coresLe": 2,
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS"
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By destroying an opposing Spirit with two cores or less on it, summon this card from your Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "from": "trash",
+      "match": {
+       "name": [
+        "Kamen Rider Evol"
+       ],
+       "type": "Spirit",
+       "costGe": 6
+      }
+     }
+    ],
+    "raw": "You can switch a Cost 6 or more \"Kamen Rider Evol\" Spirit card in your Trash with this Spirit in refreshed state."
+   }
+  ]
+ },
+ {
   "id": "CB24-030",
   "fxComplete": true,
   "effects": [
