@@ -257,7 +257,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   for (const x of summonSymbols(p, card)) syms.push(x);
   symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card)); if (redLock(p, card)) syms = [];
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
-  const r = lp ? lp.total : reductionOf(card, syms, extra);
+  const r = lp ? lp.total : reductionOf(reductionAs(p, card), syms, extra);
   const hc = handCostSet(p, card), base = hc == null ? card.cost : hc;
   const per = card.costPer ? Math.min(card.costPer.max, card.costPer.n * costPerCount(p, card.costPer)) : 0;      // v0.196 costPer
   const redTotal = Object.values(card.reduction || {}).reduce((a, b) => a + b, 0);
@@ -574,7 +574,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
     if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, p.key))) {
       if (card.magic.summonOnce) { p.onceUsed = p.onceUsed || {}; p.onceUsed['sumafter:' + plainName(card)] = G.turnNo; }
       await summonFree(p, inst);
-    } else if (inst.toBottom || inst.toField || inst.chg || inst.toBanish) { magicRest(p, inst); if (inst.soulIn) { inst.soulIn = false; await soulStateCores(p, inst); } } else magicToTrash(p, inst);
+    } else if (inst.toMirage) { inst.toMirage = false; await setMirageFree(p, inst, true); } else if (inst.toBottom || inst.toField || inst.chg || inst.toBanish) { magicRest(p, inst); if (inst.soulIn) { inst.soulIn = false; await soulStateCores(p, inst); } } else magicToTrash(p, inst);
   }
   if (G && G.attacker && G.battleMagic) G.battleMagic.push({ key: p.key, inst });      // v0.78 Brilliance: Magic used during this battle
   /* v0.116 "When you use a <family>/<colour> Magic card": the Magic is in the Trash by now; a Burst is not a use of a Magic card */

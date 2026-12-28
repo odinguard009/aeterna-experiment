@@ -872,6 +872,87 @@
   }
  },
  {
+  "id": "CB31-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Kabuto",
+       "Gatack",
+       "Sasword",
+       "Drake"
+      ],
+      "color": "red"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Clock Up"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "all",
+     "until": "turn",
+     "match": {
+      "type": "Spirit",
+      "keyword": "~Clock Up"
+     },
+     "fx": {
+      "trigger": "ALLY_UNBLOCKED",
+      "self": true,
+      "optional": true,
+      "actions": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     },
+     "later": true
+    },
+    {
+     "do": "SET_SELF_MIRAGE",
+     "may": true,
+     "if": {
+      "mirageSet": false
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 1,
+   "reduction": {}
+  }
+ },
+ {
   "id": "CB31-CX01",
   "fxComplete": false,
   "residual": [

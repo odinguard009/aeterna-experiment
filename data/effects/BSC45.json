@@ -1590,6 +1590,60 @@
   ]
  },
  {
+  "id": "BSC45-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     1,
+     2
+    ],
+    "exSide": "own",
+    "cause": "any",
+    "self": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "alsoDepleted": true,
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_SUMMON",
+      "n": 1,
+      "count": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Armed Machine"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV2] (When Depleted/Destroyed by the Opponent) You can reveal a card from the decktop. If that's an \"Armed Machine\" family Spirit card, you can summon it without paying the cost. Discard any remaining card."
+   }
+  ]
+ },
+ {
   "id": "BSC45-052",
   "fxComplete": true,
   "effects": [
@@ -2791,6 +2845,85 @@
      "costLe": 4
     }
    ]
+  }
+ },
+ {
+  "id": "BSC45-102",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "GRANT_FX",
+       "to": "all",
+       "until": "turn",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Soldier"
+        ]
+       },
+       "fx": {
+        "trigger": "ATTACKS",
+        "actions": [
+         {
+          "do": "OPP_NO_HAND"
+         }
+        ]
+       },
+       "later": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_TOTAL",
+       "byCost": true,
+       "total": 3
+      },
+      {
+       "do": "DESTROY",
+       "costRank": "lowest",
+       "match": {
+        "type": "Spirit"
+       },
+       "if": {
+        "ownCtrlMatch": {
+         "type": "Spirit",
+         "name": [
+          "Braver",
+          "BlazeEmperor Arc",
+          "DarknessEmperor Zanba",
+          "JungleEmperor Volza",
+          "BlizzardEmperor Ullr",
+          "ShiningEmperor Ryute",
+          "StormEmperor Coyo",
+          "VeteranWarrior Ultraman Zero"
+         ],
+         "notName": [
+          "HellBraver",
+          "Mibrock"
+         ]
+        }
+       }
+      }
+     ],
+     "spiritOnly": true
+    }
+   }
   }
  },
  {

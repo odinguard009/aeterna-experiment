@@ -104,10 +104,39 @@
   "mechanics": [
    "Spirit Soul"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{SSoul|Red Red}} When you are summoning an Ultimate card, this Spirit gains two extra Red Symbols.",
-   "[LV1][LV2] (Your Main Step) All your Ultimate symbols are also treated as Red/Yellow/Blue."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ULT_SYMBOL_AS",
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
   ]
  },
  {
@@ -1716,6 +1745,49 @@
   ]
  },
  {
+  "id": "BS61-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "Choco"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon one of your Soul State “Choco”, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REDUCTION_ALSO",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Tri-Dragon Deity"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BS61-050",
   "fxComplete": true,
   "effects": [
@@ -1935,10 +2007,48 @@
   "mechanics": [
    "Spirit Soul"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{SSoul|Blue}} When you're summoning an Ultimate card, this Spirit gains an extra Blue symbol.",
-   "[LV2] (Your Attack Step) When your “Incarnate” family Spirit/Ultimate refreshes, this Spirit can refresh."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "blue",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ALLY_REFRESHED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   }
   ]
  },
  {

@@ -1016,12 +1016,123 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Weapon Insect\" family effect, you can pay one cost to summon/set it. When you set it, return your originally set Mirage to the Hand.",
-   "{{Mirage|Cost 5 ()}} During Set (When Set) Heavy exhaust an opposing Spirit/Ultimate.",
-   "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Weapon Insect"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "REVEALED_SUMMON",
+         "payN": 1
+        }
+       ],
+       [
+        {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        {
+         "do": "MIRAGE_SET"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "{{Mirage|Cost 5 ( (Green Core) (Green Core) (Green Core))}} During Set (When Set) Heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit"
+        }
+       ],
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Ra-Harakhti"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit"
+        }
+       ],
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Ra-Harakhti"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "green": 3
+   }
+  }
  },
  {
   "id": "BS71-030",
@@ -2590,6 +2701,87 @@
   ]
  },
  {
+  "id": "BS71-073",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "payN": 1,
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       },
+       {
+        "do": "DESTROY",
+        "bpLe": 5000,
+        "match": {
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        },
+        "may": true,
+        "if": {
+         "ownCtrlMatch": {
+          "type": "Spirit",
+          "keyword": "Mani"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Z\" manis, you can pay one cost to use this card from your Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 5000,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "may": true,
+     "if": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "keyword": "Mani"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "BS71-074",
   "fxComplete": true,
   "trashTrigger": {
@@ -3024,12 +3216,7 @@
  },
  {
   "id": "BS71-CP06",
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash via your Core Charge, you can add it to the Hand.",
-   "During Spirit Brave (When Attacks) The opponent can't activate Burst effects of Spirit cards/Ultimate cards.",
-   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects. Also, (Once per Turn: Same Name) after your Contract Skill resolves, if it is your turn, you can draw two cards. When you've done so, discard two cards from your Hand."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 7000,
    "on": [
@@ -3047,6 +3234,70 @@
      ]
     }
    ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE",
+      "types": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
+    ],
+    "raw": "During Spirit Brave (When Attacks) The opponent can't activate Burst effects of Spirit cards/Ultimate cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "CONTRACT_SKILL",
+    "nexusBrave": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "grandwalker": true
+   },
+   "oracle": true,
+   "add": true
   }
  },
  {
@@ -3528,8 +3779,44 @@
   "mechanics": [
    "Silver Wheel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "SILVER_WHEEL",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "skill",
+    "if": {
+     "counterGe": 6,
+     "controlName": "Contractor Brigit"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "CONTRACT_SKILL",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "skill",
+    "if": {
+     "counterGe": 6,
+     "controlName": "Contractor Brigit"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -3537,13 +3824,28 @@
      2,
      3
     ],
-    "optional": true,
-    "onceKey": "sa",
     "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Brigit",
+      "may": true
+     },
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
@@ -3555,12 +3857,28 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Brigit",
+      "may": true
+     },
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
@@ -3572,32 +3890,34 @@
      "MAIN",
      "FLASH"
     ],
+    "once": false,
     "cost": {
      "exhaustSelf": true
     },
-    "once": true,
     "lv": [
-     1,
      2,
      3
     ],
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "match": {
-       "family": [
-        "Frostling"
-       ]
-      }
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Frostling"
+         ]
+        },
+        "may": true
+       }
+      ]
      }
     ],
     "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    }
-  ],
-  "residual": [
-   "(Once per Turn: Same Name) after your Silver Wheel/Contract Skill resolves with six or more counters, pay one cost to summon this card from the Hand",
-   "When Summoned/Attacks: send two cores from your Contractor Brigit Grandwalker Nexuses to the Void so the return can't be prevented",
-   "Silver Wheel: the whole effect is once per turn in the engine (printed: only the refresh)"
   ]
  },
  {

@@ -151,7 +151,7 @@ FX_ACTIONS.PUT_SELF_ONTO_FIELD = { chk: a => Object.keys(a).every(k => ['do', 'i
 const _csEff = (c, a) => { for (const n of c.p.nexus) if (CARDS[n.id].name.toLowerCase().includes(a.name.toLowerCase())) for (const x of actList(n)) if (x.e.trigger === 'ACTIVATE' && x.e.cost && x.e.cost.nexusToVoid) return { n, e: x.e }; return null; };
 FX_ACTIONS.CONTRACT_SKILL_RUN = { chk: a => typeof a.name === 'string' && a.name.length > 0 && Object.keys(a).every(k => ['do', 'if', 'name'].includes(k)),
   txt: a => `immediately activate a Contract Skill of your "${a.name}" Nexus, ignoring once per turn, treating the cores as sent to the Void`, can: (c, a) => !!_csEff(c, a),
-  run: async (c, a) => { const x = _csEff(c, a); c.ctx.did = !!x; if (!x) return; log(`${CARDS[c.src.id].name}: activates the Contract Skill of ${CARDS[x.n.id].name}.`); await runActions({ p: c.p, opp: c.opp, src: x.n, ctx: {} }, x.e, 'ACTIVATE'); } };
+  run: async (c, a) => { const x = _csEff(c, a); c.ctx.did = !!x; if (!x) return; log(`${CARDS[c.src.id].name}: activates the Contract Skill of ${CARDS[x.n.id].name}.`); await runActions({ p: c.p, opp: c.opp, src: x.n, ctx: {} }, x.e, 'ACTIVATE'); if (!G.over) await fireFx(c.p, 'CONTRACT_SKILL', null, { subject: x.n }); } };
 
 /* v566 BOUNCE_ALL_OTHERS (BS74-AX03): "You can return all other Spirits/Ultimates to the deckbottom": every Spirit/Ultimate on both Fields except the source goes to its owner's deckbottom;
    an opposing one that is unaffected by this effect (or has NO_RETURN) stays. The own side is hit as well, as printed. */

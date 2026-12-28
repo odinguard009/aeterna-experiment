@@ -140,7 +140,7 @@ async function humanFlashChoice(p, attKey, att, blk) {
     const usable = magicSources(p, 'flash').filter(h => magicUsable(p, h, 'flash'));
     const acts = []; for (const f of fieldList(p).concat(p.mirage ? [p.mirage] : [], p.fieldMag || [], zoneActs(p))) for (const x of activatable(p, f, 'FLASH')) acts.push({ f, idx: x.idx, e: x.e });
     const cadv = cadvSources(p).filter(h => contractAdventTargets(p, h, 'flash').length);
-    const mani = p.hand.filter(h => CARDS[h.id].manifest && manifestTargets(p, h, 'flash').length);
+    const mani = p.hand.concat(p.mirage || []).filter(h => CARDS[h.id].manifest && manifestTargets(p, h, 'flash').length);
     const hsp = highSpeedSources(p);                                   // v0.49 High Speed
     const acc = accelSources(p, 'FLASH');                              // v0.50 Accel
     if (!usable.length && !acts.length && !cadv.length && !mani.length && !hsp.length && !acc.length) return null;
@@ -148,7 +148,7 @@ async function humanFlashChoice(p, attKey, att, blk) {
     const v = await ask({ title: '⚡ Flash Timing', peek: true, wide: true, html: `${ctx}<br>Cast a [Flash] Magic card or use a Flash effect?`, cards: cardIds(uniqById(usable.concat(cadv, mani, hsp, acc.map(x => x.inst)))), cardsHead: 'Cards you can use',
       buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid, card: h.id, zone: p.trash.includes(h) ? 'Trash' : magicFromSoul(p, h) ? 'Soul State' : 'Hand', trg: 'Flash', pay: `Pay ${effCostM(p, CARDS[h.id])}` }))
         .concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid, card: h.id, zone: 'Hand' })))
-        .concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid, card: h.id, zone: p.mirage === h ? 'Mirage' : 'Hand' })))
         .concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid, card: h.id, zone: 'Hand' })))
         .concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}`, card: x.inst.id, zone: 'Hand' })))
         .concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}`, card: x.f.id, zone: zoneOfInst(p, x.f) || 'Field', trg: 'Flash', trgN: fxEntries(x.f).slice(0, x.idx).filter(o => o.e && o.e.trigger === 'ACTIVATE' && (o.e.timing || []).includes('FLASH')).length })))

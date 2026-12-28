@@ -1184,6 +1184,75 @@
   ]
  },
  {
+  "id": "BS74-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_TOP"
+     }
+    ],
+    "raw": "(Can't Stack) When your \"Ninja Gale\" family Spirit attacks, you can return this card from your Trash to the decktop."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "GRANT_FX",
+      "to": "all",
+      "until": "turn",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "fx": {
+       "trigger": "ATTACKS",
+       "actions": [
+        {
+         "do": "NO_BURST_BATTLE"
+        }
+       ]
+      },
+      "later": true
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "all": true,
+      "match": {
+       "costIn": [
+        3,
+        6,
+        9
+       ]
+      },
+      "may": true,
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, give all your \"Ninja Gale\" family Spirits: \"(When Attacks) The opponent can't activate Burst effects.\" Then, when summoned from the deck, you can banish every Cost 3/6/9 card from the opposing Trash."
+   }
+  ]
+ },
+ {
   "id": "BS74-031",
   "mechanics": [
    "War Catalyze"
@@ -1735,6 +1804,54 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS74-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "n": 1,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false,
+     "controlName": "Contractor Yamato Takeru"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "n": 1,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false,
+     "controlName": "Contractor Yamato Takeru"
+    }
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Yamato Takeru"
+    ]
+   },
+   "summon": true,
+   "noStack": true
+  }
  },
  {
   "id": "BS74-040",

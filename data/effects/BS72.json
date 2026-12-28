@@ -338,7 +338,8 @@
      {
       "do": "SUMMON_THIS"
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your \"Z\" manis, you can summon this card from the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -501,6 +502,36 @@
       }
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BS72-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Contractor Nyx",
+      "payN": 1,
+      "may": true
+     },
+     {
+      "do": "OPP_LV_COST_UP",
+      "n": 1,
+      "pick": "spirit",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can deploy one of your \"Contractor Nyx\" from Trash/Soul State by paying one cost. When you've done so, during this battle, increase the LV cost of an opposing Spirit by +1."
    }
   ]
  },

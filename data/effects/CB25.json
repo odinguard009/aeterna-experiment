@@ -1355,6 +1355,74 @@
   }
  },
  {
+  "id": "CB25-071",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "DRAW",
+     "value": 2
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "NEXUS_CORES_TO_VOID",
+       "family": "Grandwalker",
+       "n": 5,
+       "if": {
+        "not": {
+         "ctrlOrSoul": {
+          "name": [
+           "Nu Gundam",
+           "Sazabi"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "GW_CORES_EACH",
+          "n": 5,
+          "targets": 2,
+          "costLe": 3
+         }
+        ],
+        [
+         {
+          "do": "NEXUS_CORES_TO_VOID",
+          "family": "Grandwalker",
+          "n": 5
+         }
+        ]
+       ],
+       "if": {
+        "ctrlOrSoul": {
+         "name": [
+          "Nu Gundam",
+          "Sazabi"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "CB25-CX01",
   "fxComplete": false,
   "residual": [

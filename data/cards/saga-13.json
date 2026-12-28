@@ -9506,16 +9506,45 @@
   "mechanics": [
    "Spirit Soul"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{SSoul|Red Red}} When you are summoning an Ultimate card, this Spirit gains two extra Red Symbols.",
-   "[LV1][LV2] (Your Main Step) All your Ultimate symbols are also treated as Red/Yellow/Blue."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ULT_SYMBOL_AS",
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS61-004",
@@ -12668,16 +12697,51 @@
   "image": "BS61 048.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can summon one of your Soul State “Choco”, without paying the cost.",
-   "[LV2] The reduction symbols of every “Tri-Dragon Deity” family Ultimate card in your Hand are also treated as Red/Yellow/Blue."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "match": {
+       "name": [
+        "Choco"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon one of your Soul State “Choco”, without paying the cost."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REDUCTION_ALSO",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "red",
+     "yellow",
+     "blue"
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Tri-Dragon Deity"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS61-049",
@@ -13181,16 +13245,54 @@
   "mechanics": [
    "Spirit Soul"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] {{SSoul|Blue}} When you're summoning an Ultimate card, this Spirit gains an extra Blue symbol.",
-   "[LV2] (Your Attack Step) When your “Incarnate” family Spirit/Ultimate refreshes, this Spirit can refresh."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "blue",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   },
+   {
+    "trigger": "ALLY_REFRESHED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "family": [
+      "Incarnate"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-057",
@@ -18021,14 +18123,48 @@
   "image": "BS62 039.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "When your \"Armored Beast\" family Spirits would leave the Field due to the opponent, by discarding this card from the Removed Zone, one of those Spirits remains on the Field, exhausted.",
-   "[LV1][LV2] (When Attacks)",
-   "You can put this Spirit onto the Removed Zone.",
-   "When you do, return an opposing Spirit to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMOVED_KEEP",
+    "zone": "removed",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Armored Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "self": true,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can put this Spirit onto the Removed Zone. When you do, return an opposing Spirit to the Hand."
+   }
+  ]
  },
  {
   "id": "BS62-040",
@@ -19893,19 +20029,85 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Silver Zero\" family Spirit effect, you can set it without paying the cost.",
-   "When you do, return your originally set Mirage to the Hand.",
-   "{{mirage|Cost 2 ()}}",
-   "During Set (Your Attack Step)",
-   "Every \"The High Priestess\" you control gains an extra White symbol.",
-   "During Set (Opposing Turn)",
-   "When the opposing Hand increases via an opposing effect, you can draw a card.",
-   "Flash",
-   "Refresh a \"Silver Contract\"/\"Astroblazer\" family Spirit you control."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Silver Zero"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "name": [
+      "The High Priestess"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, you can draw a card."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Silver Contract",
+       "Astroblazer"
+      ]
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS62-074",
@@ -31131,14 +31333,72 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit has all teams.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "You can reveal a card from the opposing decktop. If that card's cost is an odd number, you can target and attack an opposing Spirit. If it's an even number, this Spirit refreshes. Return the revealed card to the deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP"
+     },
+     {
+      "do": "ATTACK_SPIRIT",
+      "may": true,
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+       ]
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "pickedCostIn": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from the opposing decktop. If that card's cost is an odd number, you can target and attack an opposing Spirit. If it's an even number, this Spirit refreshes. Return the revealed card to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BSC40-056",
@@ -46708,18 +46968,76 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Draw two cards.",
-   "Flash",
-   "Send five cores from an opposing Grandwalker Nexus to the Void. Or, including being in Soul State, if you control any \"Nu Gundam\"/\"Sazabi\", send five cores each from two opposing Cost 3 or less Grandwalker Nexuses to the Void."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "DRAW",
+     "value": 2
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "NEXUS_CORES_TO_VOID",
+       "family": "Grandwalker",
+       "n": 5,
+       "if": {
+        "not": {
+         "ctrlOrSoul": {
+          "name": [
+           "Nu Gundam",
+           "Sazabi"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "GW_CORES_EACH",
+          "n": 5,
+          "targets": 2,
+          "costLe": 3
+         }
+        ],
+        [
+         {
+          "do": "NEXUS_CORES_TO_VOID",
+          "family": "Grandwalker",
+          "n": 5
+         }
+        ]
+       ],
+       "if": {
+        "ctrlOrSoul": {
+         "name": [
+          "Nu Gundam",
+          "Sazabi"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "CB25-072",

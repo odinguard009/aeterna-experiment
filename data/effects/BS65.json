@@ -1490,6 +1490,58 @@
   }
  },
  {
+  "id": "BS65-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate",
+       "color": "white"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "hand"
+     }
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to any of your White Ultimates. Then, return an opposing Nexus to the Hand."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "raw": "[LV4] (When Blocks) This Ultimate gains +5000 BP."
+   }
+  ],
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  }
+ },
+ {
   "id": "BS65-053",
   "mechanics": [
    "Contract Advent"

@@ -358,7 +358,7 @@ function parseEffects(arr) {
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
  // v432 ACTIVATE from the Trash (BS75-028)
-      if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
+      if ((['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) || (e.zone === 'burst' && e.trigger === 'OPP_VOID_CORE')) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217
       if (e.heavyOnly === true && e.trigger === 'EXHAUSTED_FX') o.heavyOnly = true;      // v155 "heavily exhausted"

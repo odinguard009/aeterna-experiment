@@ -1133,6 +1133,75 @@
   ]
  },
  {
+  "id": "CB34-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "familyAll": [
+       "Kamen",
+       "Imp"
+      ]
+     },
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "color": "white"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true
+    },
+    {
+     "do": "NEXUS_CORES_TO_VOID",
+     "family": "Grandwalker",
+     "n": 5,
+     "if": {
+      "controlName": "DGP"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "CB34-047",
   "fxComplete": true,
   "overCount": {

@@ -3,7 +3,7 @@
 FX_TRIGGERS.push('OPP_VOID_CORE'); FX_TRIGGER_TEXT.OPP_VOID_CORE = 'When the opponent increases cores from the Void';
 function voidCoreHeard() {
   if (!G || !G.fxBy || !G.evQ || G.over) return; const q = G.p[other(G.fxBy)], T = 'OPP_VOID_CORE';
-  if (!fieldList(q).concat(q.mirage && q.mirage.mirage ? [q.mirage] : []).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === T)) || G.evQ.some(x => x.type === 'FX' && x.trig === T && x.key === q.key)) return;
+  if (!fieldList(q).concat(q.mirage && q.mirage.mirage ? [q.mirage] : [], q.burst ? [q.burst] : []).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === T)) || G.evQ.some(x => x.type === 'FX' && x.trig === T && x.key === q.key)) return;
   G.evQ.push({ type: 'FX', key: q.key, trig: T, src: null, ctx: {} });
 }
 /* SELF_REMOVED: "when this card is put onto your Removed Zone via your effect" */

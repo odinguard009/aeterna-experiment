@@ -5073,18 +5073,90 @@
    "timing": [
     "FLASH"
    ],
-   "effect": null,
-   "value": 0
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "n": 2,
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "not": {
+       "counterGe": 6
+      }
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "n": 2,
+        "match": {
+         "symbolsGe": 1,
+         "symbolsLe": 1,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "match": {
+         "symbolsGe": 2,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       }
+      ]
+     ],
+     "if": {
+      "counterGe": 6
+     }
+    }
+   ]
   },
   "saga": 17,
   "bicon": [
    "13"
   ],
   "rcode": "C",
-  "fxComplete": false,
-  "residual": [
-   "While you control only \"Zeus\" as Nexuses, this card in Hand is unaffected by opposing effects, and becomes Cost 3 if it's the Attack Step. (Flash) Destroy two o"
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "handUnaffected": {
+   "if": {
+    "nexusAll": {
+     "name": [
+      "Zeus"
+     ]
+    }
+   }
+  },
+  "handCost": {
+   "n": 3,
+   "if": {
+    "nexusAll": {
+     "name": [
+      "Zeus"
+     ]
+    },
+    "attackStep": true
+   }
+  },
+  "note": " Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON."
  },
  {
   "id": "BS76-081",

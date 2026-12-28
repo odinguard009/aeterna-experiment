@@ -1355,6 +1355,50 @@
   ]
  },
  {
+  "id": "BS62-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMOVED_KEEP",
+    "zone": "removed",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Armored Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "self": true,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can put this Spirit onto the Removed Zone. When you do, return an opposing Spirit to the Hand."
+   }
+  ]
+ },
+ {
   "id": "BS62-040",
   "mechanics": [
    "Contract Advent",
@@ -2139,18 +2183,84 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Silver Zero\" family Spirit effect, you can set it without paying the cost.",
-   "When you do, return your originally set Mirage to the Hand.",
-   "{{mirage|Cost 2 ()}}",
-   "During Set (Your Attack Step)",
-   "Every \"The High Priestess\" you control gains an extra White symbol.",
-   "During Set (Opposing Turn)",
-   "When the opposing Hand increases via an opposing effect, you can draw a card.",
-   "Flash",
-   "Refresh a \"Silver Contract\"/\"Astroblazer\" family Spirit you control."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Silver Zero"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "name": [
+      "The High Priestess"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, you can draw a card."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Silver Contract",
+       "Astroblazer"
+      ]
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS62-075",

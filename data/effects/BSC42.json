@@ -1942,6 +1942,48 @@
   ]
  },
  {
+  "id": "BSC42-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byCrush": true,
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "eachPerMilled": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) For each card discarded via your Crush, send a core from a single opposing Spirit to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BSC42-073",
   "fxComplete": true,
   "effects": [
@@ -2344,6 +2386,58 @@
      ]
     }
    ]
+  }
+ },
+ {
+  "id": "BSC42-088",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "ONCE",
+       "key": "tc",
+       "sameName": true,
+       "then": [
+        {
+         "do": "HAND_SAME_COST_TO_REMOVED",
+         "n": 3,
+         "may": true
+        },
+        {
+         "do": "DRAW",
+         "n": 3,
+         "if": {
+          "prev": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_MINUS",
+       "n": 3000,
+       "zeroDestroy": true
+      }
+     ],
+     "spiritOnly": true
+    }
+   }
   }
  },
  {

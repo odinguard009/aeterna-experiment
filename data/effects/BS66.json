@@ -499,12 +499,24 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Your counter +1, and draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_REMOVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Infernal Contract"
+     ]
+    }
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When this Spirit would leave the Field due to opposing effects, by putting an \"Infernal Contract\" family Spirit card from your Hand onto the Removed Zone, it remains on the Field, exhausted."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS66-017",
@@ -1020,6 +1032,23 @@
   ],
   "effects": [
    {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Jade Thunder"
+      ]
+     },
+     "byBurstFx": false
+    },
+    "actions": [
+     {
+      "do": "REVEALED_BURST"
+     }
+    ]
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -1056,11 +1085,19 @@
     ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck via your \"Jade Thunder\" family effect, besides via Burst effects, you can immediately activate the following Burst.",
-   "{{Burst|After the opposing Hand increase via an opposing effect}} Exhaust three opposing Spirits/Ultimates. After this effect resolves, summon this card without paying the cost."
-  ]
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS66-031",
@@ -1838,12 +1875,7 @@
  },
  {
   "id": "BS66-066",
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your Ultimate Trigger hits, after that effect resolves, you can pay one cost to summon this card from the Hand.",
-   "During Brave",
-   "This Brave's cost becomes 0."
-  ],
+  "fxComplete": true,
   "brave": {
    "bp": 4000,
    "on": [
@@ -1852,7 +1884,28 @@
      "costGe": 4
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "UT_HIT",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your Ultimate Trigger hits, after that effect resolves, you can pay one cost to summon this card from the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_COST_ZERO",
+    "to": "self"
+   }
+  ]
  },
  {
   "id": "BS66-067",
