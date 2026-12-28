@@ -1178,6 +1178,143 @@
   ]
  },
  {
+  "id": "CB28-RV007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Destoroyah",
+       "Oxygen Destroyer"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) You can reveal two cards from your decktop. Return the revealed cards to the deckbottom."
+   }
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "DRAW",
+     "n": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "CB28-RV009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Destoroyah",
+       "Oxygen Destroyer"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "REVEAL_BOTTOM",
+        "n": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "REVEAL_BOTTOM",
+      "n": 3,
+      "match": {
+       "name": [
+        "Destoroyah"
+       ]
+      },
+      "per": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "total": 1
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can reveal three cards from your decktop. For each \"Destoroyah\" among them, send a core from an opposing Spirit to the Reserve. Return the revealed cards to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB28-RV011",
   "fxComplete": true,
   "effects": [

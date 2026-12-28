@@ -409,25 +409,28 @@
    "Counter"
   ],
   "mirage": {
-   "cost": 2
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
   },
   "effects": [
    {
     "trigger": "REVEALED",
     "optional": true,
+    "if": {
+     "mirageSet": false
+    },
     "actions": [
      {
-      "do": "MIRAGE_SET",
-      "if": {
-       "mirageSet": false
-      }
+      "do": "MIRAGE_SET"
      }
     ]
    },
    {
     "trigger": "MIRAGE_OWN_LIFE",
     "if": {
-     "hasName": "Siegwurm"
+     "hasNameAny": "Siegwurm"
     },
     "actions": [
      {
@@ -441,7 +444,14 @@
        "le": 3,
        "n": 10000
       },
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
       "thenDraw": 1,
+      "may": true,
       "if": {
        "prev": true
       }
@@ -449,10 +459,7 @@
     ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "During Set: When your Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), your counter +1. When you've done so, you can destroy an opposing 5000 BP or less Spirit/Ultimate, and when it destroys, draw a card. If your Life is three or less, increase the limit of this \"BP Destruction effect\" by +10000."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS75-008",
@@ -1099,17 +1106,72 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C3 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "{{Mirage|Cost 3 ()}}",
-   "During Set",
-   "(Once per Turn: Same Name) While you have four counters or more, you can Mani this Mirage, treating your  as being sent to Trash.",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "You can heavy exhaust an opposing Spirit.",
-   "Then, you can return an opposing exhausted Spirit to the deckbottom."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "green": 2
+   }
+  },
+  "manifest": {
+   "name": "Contractor Ra-Harakhti",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK",
+   "mirageGe": 4
+  }
  },
  {
   "id": "BS75-027",
@@ -3179,16 +3241,88 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Argent\" effect, you can set it without paying the cost.",
-   "Return your originally set Mirage to the Hand.",
-   "{{Mirage|Cost 3 ()}}",
-   "During Set (Either Attack Step)",
-   "(Once per Turn: Same Name) When your \"Argent\" is exhausted by your effects, if you have five counters or more, you can send the  from your Trash to any \"Knight Contract\" family Spirit.",
-   "Flash",
-   "Return an opposing Spirit/Ultimate/Nexus to the Hand."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Argent",
+       "The Guardian Hlin",
+       "Shirogane Lily"
+      ],
+      "notName": [
+       "Argent-Vixen",
+       "Argentoll",
+       "Vif-Argent"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "zone": "mirage",
+    "exSide": "own",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Argent",
+      "The Guardian Hlin",
+      "Shirogane Lily"
+     ],
+     "notName": [
+      "Argent-Vixen",
+      "Argentoll",
+      "Vif-Argent"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Knight Contract"
+       ]
+      }
+     }
+    ],
+    "cause": "own"
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "any",
+     "to": "hand"
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "white": 2
+   }
+  }
  },
  {
   "id": "BS75-081",
@@ -4110,11 +4244,40 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|S|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, put a core from the Void to any of your Spirits for each exhausted opposing Spirit/Ultimate.",
-   "[LV1][LV2][LV3] (When Summoned) You can heavy exhaust three opposing Spirits/Ultimates."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3
+     }
+    ],
+    "raw": "You can heavy exhaust three opposing Spirits/Ultimates."
+   }
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "VOID_TO_CARD",
+     "n": 1,
+     "to": "anySpirit",
+     "spread": true,
+     "perOppExhausted": true
+    }
+   ]
+  }
  },
  {
   "id": "BS75-X01",
@@ -4233,8 +4396,8 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
-    "onceKey": "sa"
+    "onceKey": "sa",
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
    }
   ],
   "fxComplete": true

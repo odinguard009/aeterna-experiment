@@ -62,7 +62,7 @@ function fxMatch(card, m, inst) {
   if (m.familyAll && !m.familyAll.every(n => cfam(card, inst).includes(n))) return false;
   if (m.keyword && !instKeyword(card, inst, m.keyword)) return false;
   if (m.notKeyword && [].concat(m.notKeyword).some(k => cardHasKeyword(card, k))) return false;
-  if (m.millsOpp && !millsOpp(card)) return false;
+  if (m.millsOpp && !millsOpp(card, m.millsOpp)) return false;
   if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k) && !setOnlyKw(card, inst, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;
@@ -227,7 +227,7 @@ function fxIf(owner, opp, c, ctx) {
    q = { n, type: 'Spirit'|'Ultimate'|'Both', colors: [any of], costGe, family }; counts the owner's Spirit-form cards on the Field */
 const fxNoText = k => { const t = String(k.desc || k.text || '').trim(); return !t || t === 'Vanilla card (no effect text).'; };      // v0.167 ctrl.noText: "a Spirit with no printed effects"
 const ctrlCount = (owner, q, ctx) => owner.spirits.concat(q.nexus ? owner.nexus : []).filter(f => { const k = CARDS[f.id], u = k.type === 'Ultimate';
-  if (q.other && ctx && ctx.selfUid === f.uid) return false;      // v0.150 "another / besides this Spirit"
+  if (q.other && ctx && (ctx.selfUid === f.uid || ctx.selfInst === f)) return false;      // v0.150 "another / besides this Spirit"
   if (q.soul && !f.soul) return false;      // v552 "a Spirit with a Soul Core on it"
   if (q.keyword && !cardHasKeyword(k, q.keyword)) return false;      // v0.150 "a Spirit with Evolution"
   return (q.type === 'Both' || (q.type === 'Ultimate') === u) && (!q.colors || q.colors.some(x => ccolors(k, f).includes(x)))
@@ -251,19 +251,19 @@ const STATIC_FLAGS = ['NO_TARGET', 'DECK_LOCK_ON_MILL', 'LV_COST_FIXED', 'OPP_HE
 const fxImmune = (owner, t, c) => fxImmuneWhy(!!t && (ultOutOfReach(owner, t, c || FX_CUR) || (PIERCE && PIERCE.key !== owner.key ? armorStops(owner, t, PIERCE) : fxImmune0(owner, t, c))), t, c);
 const fxImmune0 = (owner, t, c) => !!t && (kageOut(owner, t) || (!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.unaffTurn === G.turnNo) || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
 function unaffectedBy(owner, t, src, only) {
-  const k = CARDS[src.id]; if (!k) return false;
+  const k = CARDS[src.id]; if (!k) return false; if (!only && exhSafe(owner, t)) return true;
   const cols = k.colorlessIf && G && fxIf(G.p[other(owner.key)], owner, k.colorlessIf, {}) ? [] : ccolors(k, src).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED; v618 colorlessIf
   const lim = e => e.costLe == null ? Infinity : e.costLe === 'self' ? (CARDS[t.id] ? ccost(CARDS[t.id], t) : undefined) : e.costLe === 'counters' ? owner.count : e.costLe;     
   return flagActive(owner, 'UNAFFECTED', t, (e, h) => (only ? only(e, h) : !(FX_DESTROY && destroyUnpreventable(other(owner.key), h))) && !atPasses(e, src, t) && (!e.from || (fromKind(e.from) && fromCols(e.from, cols, owner) && (!e.from.types || e.from.types.includes(k.type)) && ccost(k, src) <= lim(e.from))));
 }
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
-function drawPlusOf(p) {
+function drawPlusOf(p, flag = 'DRAW_PLUS') {
   if (!G) return 0;
   const opp = G.p[other(p.key)], seen = new Set(); let n = 0;
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'DRAW_PLUS' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src)) || !fxIf(p, opp, e.if, { selfInst: src, srcInst: src })) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== flag || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src)) || !fxIf(p, opp, e.if, { selfInst: src, srcInst: src })) continue;
       if (e.noStack) { if (seen.has(nameOf(src))) continue; seen.add(nameOf(src)); }      // v594 (Can't Stack)
       n += e.n;
     }

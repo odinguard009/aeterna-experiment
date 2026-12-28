@@ -75,7 +75,7 @@ let bounceCard = function (owner, t, to) {                   // return a field c
 /* "During Brave (When Destroyed / leaves the Field)": the Brave is taken off before the event is answered, so its effects are remembered on the Spirit (BS21-057, BSC49-058) */
 const deadFx = s => { const L = bravesOf(s).flatMap(b => (CARDS[b.id].effects || []).filter(e => e.braved && (e.trigger === 'DESTROYED' || e.trigger === 'LEAVES') && (!e.braveSide || e.braveSide === s.braveSide)));
   s.deadBrave = L.length ? L : null; return L; };
-function shedBrave(p, s, zone) { for (const b of bravesOf(s)) shedOne(p, s, b, zone); s.brave = null; s.xb = undefined; }
+function shedBrave(p, s, zone) { for (const b of bravesOf(s)) shedOne(p, s, b, zone); s.brave = null; s.xb = undefined; s.leftOpp = false; }
 /* the cores come from the Reserve, else from cards on the Field that can spare them (human only; put back when the Brave is let go) */
 function stayCores(p, b, need) {
   b.from = []; let n = Math.min(need, p.reserve.n); p.reserve.n -= n;
@@ -87,14 +87,14 @@ function shedOne(p, s, b, zone) {
   if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
   const k = CARDS[b.id], need = !braveStuck && k.levels && k.levels.length ? minCores(k, p) : -1, have = p.reserve.n + (p.cpu ? 0 : fieldList(p).reduce((n, f) => n + Math.max(0, Math.min(freeCores(f), spare(f))), 0));
   if (need >= 0 && have >= need && G && !G.over) {
-    stayCores(p, b, need); b.exhausted = !!s.lostEx; b.how = 'apart'; p.spirits.push(b);      // it keeps the state of the combined card
+    stayCores(p, b, need); b.shedBy = s.leftOpp ? { fx: s.leftByFx } : null; b.exhausted = !!s.lostEx; b.how = 'apart'; p.spirits.push(b);      // it keeps the state of the combined card
     if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'}).`);
     const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
     if (!p.cpu && G.cpuRev >= 3 && G.evQ && zn) G.evQ.push({ type: 'BRAVE_STAY', key: p.key, inst: b, zone: zn });
     return;
   }
-  zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
+  zone.push(b); allyLeaves(p, b, s.leftOpp, s.leftByFx, true); log(`${CARDS[b.id].name} leaves the Field with it.`);
 }
 /* BRAVE-LEAVE: the human keeps the Brave that stayed, or lets it go to the Spirit's zone (its cores go back where they came from). Not while it fights. */
 async function braveStayOffer(p, b, zn) {
@@ -106,7 +106,7 @@ async function braveStayOffer(p, b, zn) {
   const back = b.from || []; b.from = undefined;
   if (keep || !p.spirits.includes(b)) return;
   removeFrom(p.spirits, b); for (const f of back) if (b.cores > 0 && fieldList(p).includes(f)) { f.cores++; b.cores--; }
-  p.reserve.n += b.cores; b.cores = 0; b.exhausted = false; p[zn].push(b);
+  p.reserve.n += b.cores; b.cores = 0; b.exhausted = false; p[zn].push(b); if (b.shedBy) allyLeaves(p, b, true, b.shedBy.fx, true);
   log(`${k.name} leaves the Field (${where}).`); io.view({ type: 'board' });
 }
 /* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
@@ -139,7 +139,7 @@ function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusDeathHears(p)) evPush({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
   if (why === 'destroyed' && G.fxBy && G.fxBy !== p.key && !n.token && p.burst && ((CARDS[p.burst.id].burst || {}).types || []).includes('Nexus')) G.burstQ.push({ key: p.key, inst: n });
   releaseCores(p, n);
-  const foe = !!G && !!G.fxBy && G.fxBy !== p.key; n.cores = 0; n.soul = false; underLeave(p, n, p.trash, foe); shedBrave(p, n, p.trash);
+  const foe = !!G && !!G.fxBy && G.fxBy !== p.key; n.cores = 0; n.soul = false; underLeave(p, n, p.trash, foe); n.leftOpp = n.leftByFx = foe; shedBrave(p, n, p.trash);
   if (soulInstead(p, n, p.trash, foe)) return;
   if (n.token) tokenHome(p, n); else p.trash.push(n); log(`${poss(p)} ${CARDS[n.id].name} is ${why}.`);
 }
@@ -166,7 +166,7 @@ function symZeroOn(i) {
   if (!G || symZeroBusy) return false;
   if (i.symZeroTurn === G.turnNo || (i.symZeroB && i.symZeroB === G.battleNo && G.attacker)) return true;
   const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
-  symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
+  symZeroBusy = true; try { return symZeroSelf(o, i) || symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
 }
 function symStrip(i, L) {
   if (!G || !L.length) return L; if (symZeroOn(i)) return [];

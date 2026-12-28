@@ -248,3 +248,7 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 - "The opponent can't apply Burst effects" (about 60 cards, 15 of them through the static NO_OPP_BURST): the official Q&A of CB24-CP02 lets the Burst be activated without effect and sent to the Trash; the engine does not offer it. Older cards that say the Burst can't be activated at all are exact. `SUMMON_FX_MUTE` already does the first form: use its path if a card ever profits from it.
 - REVEAL_SWAP (CB34-034) does not read the "can't add to the Hand" rule of BS41-XX02, because that card is not complete yet.
 - cpu-bench (Regression): Node 22 ran out of its 6 GB heap once on 2026-12-28 (77 s in), the rerun of the same commit passed; the same happened on 2026-11-11. Cause not proven (old vm contexts not collected in time is the guess). If it comes back: run the matches in child processes.
+## Known simplifications found in v0.291.0
+- LOOK_SORT (CB26-056): the CPU looks at the three cards and keeps their order (it does not rate its next draws).
+- LOCK_BRAVED (CB23-052): the CPU never chooses its own Spirit.
+- To check: `match.type: 'Spirit'` compares the printed card type, so it misses a Brave in Spirit form (found on CB23-060, BS57-X09, BSC42-081, fixed there). Other actions and statics with that match were not searched yet.

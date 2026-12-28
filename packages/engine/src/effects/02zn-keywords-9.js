@@ -49,13 +49,13 @@ const redLock = (p, card) => { if (!G || !G.attacker) return false; const o = G.
 FX_ACTIONS.OPP_KEEP = { chk: a => kwKeys(a, ['n', 'upGe', 'handGe']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 9 && Number.isInteger(a.upGe) && Number.isInteger(a.handGe), txt: a => `if the opponent's Hand went up by ${a.upGe}+ cards at once or has ${a.handGe}+ cards, target ${a.n} cards of their Hand, Removed Zone and Field and return all others to the deckbottom`,
   can: (c, a) => (c.ctx.handN || 0) >= a.upGe || c.opp.hand.length >= a.handGe,
   run: async (c, a) => {
-    c.ctx.did = false; if (!FX_ACTIONS.OPP_KEEP.can(c, a)) return; const o = c.opp, F = fieldList(o).filter(f => !isGW(f) && !fxImmune(o, f, c)), B = F.flatMap(bravesOf), H = o.hand.filter(h => !handSafe(h, o, c)), R = o.removed.filter(h => !remSafe(h, o, c));
+    c.ctx.did = false; if (!FX_ACTIONS.OPP_KEEP.can(c, a)) return; const o = c.opp, F = fieldList(o).filter(f => !isGW(f) && !fxImmune(o, f, c)), B = F.flatMap(f => openBraves(o, f, c)), H = o.hand.filter(h => !handSafe(h, o, c)), R = o.removed.filter(h => !remSafe(h, o, c));
     const all = [...H, ...R, ...F, ...B], keep = new Set(), nm = x => H.includes(x) ? `Hand card ${H.indexOf(x) + 1}` : `${CARDS[x.id].name}${R.includes(x) ? ' (Removed Zone)' : B.includes(x) ? ' (Brave)' : ''}`;
     const auto = all.slice().sort((x, y) => (H.includes(x) ? 0 : 1) - (H.includes(y) ? 0 : 1) || CARDS[x.id].cost - CARDS[y.id].cost);      // the CPU leaves unseen Hand cards first, then the cheapest
     while (keep.size < Math.min(a.n, all.length)) { const L = all.filter(x => !keep.has(x)), v = c.p.cpu ? 0 : await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: `Which card may stay? (${keep.size + 1}/${a.n}) All others go to the deckbottom.`, buttons: L.map((x, i) => ({ label: nm(x), cls: i ? 'blue' : 'primary', value: String(x.uid) })) }, c.p.key);
       keep.add(c.p.cpu ? auto[keep.size] : L.find(x => String(x.uid) === v) || L[0]); }
     for (const x of H) if (!keep.has(x) && removeFrom(o.hand, x)) o.deck.push(x); for (const x of R) if (!keep.has(x) && removeFrom(o.removed, x)) o.deck.push(x);
-    for (const f of F) for (const b of bravesOf(f)) if (keep.has(f) && !keep.has(b)) { dropBrave(f, b); if (!braveHosts(o, b).length) o.deck.push(b); }
+    for (const f of F) for (const b of bravesOf(f)) if (keep.has(f) && !keep.has(b)) { dropBrave(f, b); if (!braveHosts(o, b).length) { o.deck.push(b); allyLeaves(o, b, true, true, true); } }
     for (const f of F) if (!keep.has(f) && fieldList(o).includes(f)) bounceCard(o, f, 'deckBottom'); for (const b of B) if (!keep.has(b) && o.spirits.includes(b)) bounceCard(o, b, 'deckBottom');
     log(`${CARDS[c.src.id].name}: ${poss(o)} ${all.length - keep.size} cards go to the deckbottom.`); c.ctx.did = true; checkDepletion(o); io.view({ type: 'board' }); } };
 /* REVEALED_TO_FIELD: "this card revealed from the deck by the effect of your <match> can be put onto your Field" (Type: Driver Magic; trigger REVEALED with viaFxOf). Its Main / Flash effect does not run. */

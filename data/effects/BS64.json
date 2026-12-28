@@ -478,12 +478,59 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When the opponent increases cores from the Void via an effect, you can summon this set card, without paying the cost.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, you can destroy one of your Spirits, and when destroys, the opponent destroys a Spirit they control.",
-   "[LV1][LV2] (When Destroyed) Your counters +2. Then, you can draw two cards."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_VOID_CORE",
+    "zone": "burst",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_SET_SELF"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Your counters +2. Then, you can draw two cards."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY_OWN",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true
+    },
+    {
+     "do": "DESTROY_OPP_OWN",
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS64-020",
@@ -1792,10 +1839,86 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your Spirits are destroyed by your \"Blood Crystal\" family Spirit effect, you can summon this card from the Hand/Trash.",
-   "[LV1] (When Summoned) (Once per Turn: Same Name) You can destroy one of your Spirits, and when destroys, the opponent destroys one of their Spirits."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "not": {
+      "byOpp": true
+     },
+     "killedBy": {
+      "type": "Spirit",
+      "family": [
+       "Blood Crystal"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "s",
+    "match": {
+     "type": "Spirit"
+    },
+    "if": {
+     "not": {
+      "byOpp": true
+     },
+     "killedBy": {
+      "type": "Spirit",
+      "family": [
+       "Blood Crystal"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      },
+      "may": true
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Summoned) (Once per Turn: Same Name) You can destroy one of your Spirits, and when destroys, the opponent destroys one of their Spirits."
+   }
   ]
  },
  {
@@ -1923,10 +2046,61 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Including being in Soul State/pre-advent condition, if you control any \"The Zero Partner, Wiz\", you can reveal two cards from the decktop. Among them, add a \"Zero Contract\" family card to the Hand. Discard any remaining cards.",
-   "During Brave (When Attacks) Put a core from the Void to any \"Silver Zero\" family Spirit/Nexus you control. Also, if you have seven counters or more, return an opposing Spirit to the deckbottom."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "hasNameAny": "The Zero Partner, Wiz"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Zero Contract"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1] (When Summoned) Including being in Soul State/pre-advent condition, if you control any \"The Zero Partner, Wiz\", you can reveal two cards from the decktop. Among them, add a \"Zero Contract\" family Spirit card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "counterGe": 7
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) Put a core from the Void to any \"Silver Zero\" family Spirit/Nexus you control. Also, if you have seven counters or more, return an opposing Spirit to the deckbottom."
+   }
   ]
  },
  {

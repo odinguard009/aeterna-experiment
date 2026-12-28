@@ -70,7 +70,7 @@ function cpuFlashChoice(p, attKey, att, blk) {
     }
   }
   /* Manifest in the Attack Step when the card's When-Manifests effect has something to hit */
-  for (const h of p.hand) {
+  for (const h of p.hand.concat(p.mirage || [])) {
     if (!CARDS[h.id].manifest) continue;
     const T = manifestTargets(p, h, 'flash'); if (!T.length) continue;
     const hits = (CARDS[h.id].effects || []).some(e => e.trigger === 'MANIFEST') ? opp.spirits.length > 0 : true;

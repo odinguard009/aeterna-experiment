@@ -157,10 +157,10 @@ async function lifeFlashDiscard(owner) {
   return true;
 }
 /* v575 per-type lock (BS71-CX03); v661 per-colour lock (NO_BURST_BATTLE color, BS19-060) */
-const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : c.type === k.type) || nexusCostLock(p, c); };
+const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : k.types ? k.types.includes(c.type) : c.type === k.type) || nexusCostLock(p, c); };
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
-  const uh = !!(ctx && ctx.fromHand), b = (ctx && (ctx.fromSoul || ctx.fromHand)) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
+  const uh = !!(ctx && ctx.fromHand), b = (ctx && (ctx.fromSoul || ctx.fromHand || ctx.fromPool)) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (!uh && (G.noBurst === owner.key || G.noBurst === 'both')) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
   if (!uh && (burstLocked(owner) || owner.noBurstTurn === G.turnNo)) return false;      // v340 static NO_OPP_BURST
   if (!uh && burstKindLocked(owner, b)) return false;
@@ -179,14 +179,14 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return actCan(c, a); }) && !(next && magicUsable(owner, b, next) && (!owner.cpu || cpuBurstFlash(owner, b, next)))) return false;
   if (!burstTaxOK(owner)) return false;
   const mute = G.burstMute === owner.key;      // SUMMON_FX_MUTE: it can be activated, but its effect does nothing
-  const use = owner.cpu ? !mute : (await ask({
+  const pool = !!ctx && ctx.fromPool === b, use = pool || (owner.cpu ? !mute : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${mute ? '<b>Its effect does nothing now (an opposing effect stops it); the card goes to the Trash.</b><br>' : ''}${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
-  }, owner.key));
-  if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)) && !(uh && owner.hand.includes(b)))) return false;
+  }, owner.key)));
+  if (!use || (owner.burst !== b && !pool && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)) && !(uh && owner.hand.includes(b)))) return false;
   if (!(await payBurstTax(owner))) return false;
   io.view({ type: 'burst', side: owner.key, id: b.id });   // v0.126.0 U14d3: display only, before the card leaves the Burst Area
-  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else if (uh) removeFrom(owner.hand, b); else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
+  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else if (uh) removeFrom(owner.hand, b); else if (!pool) owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;
@@ -239,7 +239,7 @@ function sameMoment(ev) {
   switch (ev.type) {
     case 'DESTROYED': return [f(me, 'DESTROYED', i, { subject: i, byOpp: !!ev.byOpp, byOppFx: !!ev.byOppFx, depl: !!ev.depl })];
     case 'LEAVES': return [f(me, 'LEAVES', i, { subject: i, byOpp: true, byOppFx: !!ev.byOppFx })];
-    case 'ALLY_LEAVES': return [f(me, 'ALLY_LEAVES', i, { wv: ev.wv, subject: i, byOpp: true, byOppFx: ev.byOppFx })];
+    case 'ALLY_LEAVES': return [f(me, 'ALLY_LEAVES', i, { wv: ev.wv, subject: i, byOpp: true, byOppFx: ev.byOppFx, combined: ev.combined })];
     case 'DIED': return [f(me, 'ALLY_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp, byOppFx: fx })].concat([G.p.player, G.p.opponent].map(q => f(q, 'SPIRIT_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle })));
     case 'LOST': return [f(me, 'ALLY_LOST', null, { wv: ev.wv, subject: i, depl: !!ev.depl, byOpp: !!ev.byOpp, byOppFx: fx })];
     case 'OPP_DIED': return [f(foe, 'OPP_DIED', i, { wv: ev.wv, subject: i, bp: ev.bp })];
@@ -267,6 +267,7 @@ async function flushBursts() {                         // queued Bursts and even
     }
     const ev = G.evQ.shift();
     if (ev.type === 'FX') await fireFx(G.p[ev.key], ev.trig, ev.src, ev.ctx);      // 02zh
+    else if (ev.type === 'NOW') await nowBurst(G.p[ev.key], ev.src);      // 02zq
     else if (ev.type === 'DRAWS') {
       if (!ev.mute) await fireFx(G.p[other(ev.key)], 'OPP_DRAWS', null, { drawN: ev.n, noColor: ev.noColor, noNexus: ev.noNexus });
     } else if (ev.type === 'HAND_UP') {
@@ -306,12 +307,12 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'MIRAGE_SUMMON') await mirageSummonOffer(G.p[ev.key]);
     else if (ev.type === 'SOUL_BURST') await soulBurstCheck(G.p[ev.key]);
     else if (ev.type === 'SOUL_DEPLOY') await soulDeployOffer(G.p[ev.key], ev.inst);
-    else if (ev.type === 'REMAIN_DISCARD') { const p = G.p[ev.key]; p.remainDue = Math.max(0, p.remainDue - 1); await runAct({ p, opp: G.p[other(p.key)], src: ev.inst, ctx: {} }, { do: 'DISCARD_HAND', n: 1 }); }
+    else if (ev.type === 'REMAIN_DISCARD') { const p = G.p[ev.key]; p.remainDue = Math.max(0, p.remainDue - 1); await runAct({ p, opp: G.p[other(p.key)], src: ev.inst, ctx: {} }, ev.act || { do: 'DISCARD_HAND', n: 1 }); }
     else if (ev.type === 'LEAVE_SUMMON') await leaveSummonOffer(G.p[ev.key], ev.inst);
     else if (ev.type === 'BRAVE_STAY') await braveStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'SOUL_STAY') await soulStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'BED_SENT') await fireFx(G.p[ev.key], 'BED_SENT', ev.inst, { subject: ev.inst });
-    else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { wv: ev.wv, subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx });
+    else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { wv: ev.wv, subject: ev.inst, byOpp: true, byOppFx: ev.byOppFx, combined: ev.combined });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVES') await fireFx(G.p[ev.key], 'LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: !!ev.byOppFx });
     else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards

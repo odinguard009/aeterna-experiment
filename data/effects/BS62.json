@@ -776,6 +776,54 @@
   "fxComplete": true
  },
  {
+  "id": "BS62-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "soulInCount": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "If (Soul Core) is in your Counter Area, draw two cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+   }
+  ]
+ },
+ {
   "id": "BS62-016",
   "mechanics": [
    "Mirage"
@@ -837,6 +885,68 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can discard a card from your decktop. Then, if you have four counters or more, you can send three cores from any opposing Grandwalker Nexuses to the Void."
+   }
+  ]
+ },
+ {
+  "id": "BS62-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Kukulkan"
+       ]
+      },
+      "also": {
+       "family": [
+        "Dark Snake"
+       ],
+       "notName": [
+        "Godseeker"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Add a “Grandwalker Kukulkan”, and a non-“Godseeker” “Dark Snake” family card from among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
    }
   ]
  },
@@ -1288,6 +1398,50 @@
   "residual": [
    "{{mirage|Cost 3 ()}} During Set Flash - (Opposing Attack Step) You can summon a Cost 6 or more White Contract Spirit card from your Hand, without paying the cost. When you've done so, during this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits.",
    "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Then, including being pre-advent, if you control any Cost 6 or more White Contract Spirit, discard an opposing Burst."
+  ]
+ },
+ {
+  "id": "BS62-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMOVED_KEEP",
+    "zone": "removed",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Armored Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "self": true,
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can put this Spirit onto the Removed Zone. When you do, return an opposing Spirit to the Hand."
+   }
   ]
  },
  {
@@ -2078,18 +2232,84 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Silver Zero\" family Spirit effect, you can set it without paying the cost.",
-   "When you do, return your originally set Mirage to the Hand.",
-   "{{mirage|Cost 2 ()}}",
-   "During Set (Your Attack Step)",
-   "Every \"The High Priestess\" you control gains an extra White symbol.",
-   "During Set (Opposing Turn)",
-   "When the opposing Hand increases via an opposing effect, you can draw a card.",
-   "Flash",
-   "Refresh a \"Silver Contract\"/\"Astroblazer\" family Spirit you control."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Silver Zero"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "name": [
+      "The High Priestess"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "oppTurn": true,
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, you can draw a card."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Silver Contract",
+       "Astroblazer"
+      ]
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS62-075",

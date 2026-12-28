@@ -3403,13 +3403,8 @@
   "image": "BS71-CP06.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash via your Core Charge, you can add it to the Hand.",
-   "During Spirit Brave (When Attacks) The opponent can't activate Burst effects of Spirit cards/Ultimate cards.",
-   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects. Also, (Once per Turn: Same Name) after your Contract Skill resolves, if it is your turn, you can draw two cards. When you've done so, discard two cards from your Hand."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "CP",
   "brave": {
    "bp": 7000,
@@ -3428,6 +3423,70 @@
      ]
     }
    ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE",
+      "types": [
+       "Spirit",
+       "Ultimate"
+      ]
+     }
+    ],
+    "raw": "During Spirit Brave (When Attacks) The opponent can't activate Burst effects of Spirit cards/Ultimate cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "nexusBrave": true,
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "CONTRACT_SKILL",
+    "nexusBrave": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "grandwalker": true
+   },
+   "oracle": true,
+   "add": true
   }
  },
  {
@@ -5447,20 +5506,72 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost. Then, for each \"Compass\" family Spirit you control, return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
-   "[LV1][LV2][LV3] {{VPSa|Cost 7 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 7 or less effects.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Compass"
+       ],
+       "noUlt": true
+      },
+      "other": true,
+      "spread": true
+     }
+    ],
+    "raw": "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "any",
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "family": "Compass"
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CBX01-X03",
@@ -86927,13 +87038,44 @@
   "image": "SD61-003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Also, if summoned from the deck, you can put a core from the Void to your Trash.",
-   "[LV1][LV2] When this Spirit would leave the Field by opposing effects, by sending a core from this Spirit to the Trash, it remains on the Field, exhausted."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true,
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Also, if summoned from the deck, you can put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_CORE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "SD61-004",
@@ -86964,13 +87106,64 @@
   "image": "SD61-004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If summoned from the deck, instead, return an opposing Spirit to the deckbottom.",
-   "[LV2] (Either Attack Step) When this Spirit is exhausted by your effect, return an opposing Spirit to the Hand."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaDeck": false
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     2
+    ],
+    "exSide": "own",
+    "self": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "cause": "own"
+   }
+  ]
  },
  {
   "id": "SD61-005",
@@ -87043,13 +87236,56 @@
   "image": "SD61-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it, without paying the cost. When you do, return your set Mirage to the Hand.",
-   "{{Mirage|Cost 3 ((White Core)(White Core))}} During Set (Opposing Attack Step) Every \"Armed Machine\"/\"Mounted Warrior\" family Spirit you control gains +3000 BP."
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Proximate",
+       "Astroblazer"
+      ],
+      "familyAll": [
+       "Armed Machine"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ],
+    "raw": "When this card is revealed from deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it, without paying the cost. When you do, return your set Mirage to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Armed Machine",
+      "Mounted Warrior"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
   ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "white": 2
+   }
+  }
  },
  {
   "id": "SD61-007",
@@ -92585,8 +92821,8 @@
   "image": "SD67-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
    {
@@ -92626,11 +92862,19 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+    "raw": "Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UT_COST_PLUS",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
    }
-  ],
-  "residual": [
-   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
   ]
  },
  {

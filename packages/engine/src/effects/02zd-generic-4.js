@@ -53,7 +53,8 @@ const attackLifeOff = att => !!G && ['player', 'opponent'].some(k => { const o =
     if ([...was].some(([t, n]) => !c.opp.spirits.includes(t) || ((t.bpMod || 0) < n && bpOf(t) === 0))) await FX_ACTIONS.REFRESH.run(c, {});
   }; }
 /* a card with two or more Braves: which one the effect takes (the CPU takes the highest cost) */
-async function pickBrave(c, t) { const L = bravesOf(t); return L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose the Brave.'); }
+const openBraves = (o, t, c) => bravesOf(t).filter(b => !fxImmune(o, b, c));      // v717 the combined Braves an opposing effect can reach ("your <match> Braves are unaffected")
+async function pickBrave(c, t) { const L = openBraves(c.opp, t, c); return L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose the Brave.'); }
 STATIC_FLAGS.push('BRAVE_LIMIT');
 STATIC_PARSE.BRAVE_LIMIT = (e, o) => { if (!Number.isInteger(e.n) || e.n < 2 || e.n > 9) return '"n" is 2-9'; o.n = e.n; if (e.match) o.match = e.match; if (e.with) { if (!hasMatch(e.with)) return '"with" is a match of the Braves'; o.with = e.with; } return null; };
 /* (Neo-)Core Charge condition: only Spirits count unless the condition names a Brave, Ultimate or Nexus (official Eternal manual, "Grandwalker Nexuses") */

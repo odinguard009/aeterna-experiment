@@ -3,7 +3,7 @@
 FX_TRIGGERS.push('OPP_VOID_CORE'); FX_TRIGGER_TEXT.OPP_VOID_CORE = 'When the opponent increases cores from the Void';
 function voidCoreHeard() {
   if (!G || !G.fxBy || !G.evQ || G.over) return; const q = G.p[other(G.fxBy)], T = 'OPP_VOID_CORE';
-  if (!fieldList(q).concat(q.mirage && q.mirage.mirage ? [q.mirage] : []).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === T)) || G.evQ.some(x => x.type === 'FX' && x.trig === T && x.key === q.key)) return;
+  if (!fieldList(q).concat(q.mirage && q.mirage.mirage ? [q.mirage] : [], q.burst ? [q.burst] : []).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === T)) || G.evQ.some(x => x.type === 'FX' && x.trig === T && x.key === q.key)) return;
   G.evQ.push({ type: 'FX', key: q.key, trig: T, src: null, ctx: {} });
 }
 /* SELF_REMOVED: "when this card is put onto your Removed Zone via your effect" */
@@ -15,7 +15,7 @@ function selfRemovedEv(owner, card) {
 }
 /* CURSE_USED: "when you activate "Curse"-named effects": Curse at the battle resolution (official Q&A BS71-013), True-Curse when it answers */
 FX_TRIGGERS.push('CURSE_USED'); FX_TRIGGER_TEXT.CURSE_USED = 'When you activate a "Curse"-named effect';
-const curseUsed = (p, src) => { if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'CURSE_USED'))) G.evQ.push({ type: 'FX', key: p.key, trig: 'CURSE_USED', src: null, ctx: { subject: src } }); };
+let curseUsed = (p, src) => { if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'CURSE_USED'))) G.evQ.push({ type: 'FX', key: p.key, trig: 'CURSE_USED', src: null, ctx: { subject: src } }); };
 /* statics of the owner's Field: TRASH_SAFE {match, if} = "your <match> cards in the Trash", REMOVED_SAFE = "the cards in your Removed Zone are unaffected by opposing effects", DECK_SAFE = "cards can't be discarded from your deck via opposing effects" */
 STATIC_FLAGS.push('TRASH_SAFE', 'REMOVED_SAFE', 'DECK_SAFE'); STATIC_PARSE.TRASH_SAFE = (e, o) => { if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; return null; };
 const zoneStatic = (p, flag, card) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === flag && (!e.lv || e.lv.includes(lvNo(f))) && (!e.match || fxMatch(card, e.match)) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: f })));
@@ -102,9 +102,9 @@ async function placeMany(c, pool, ok, place, ask1) {
 { const X = FX_ACTIONS.SUMMON_HAND, { chk, cands, run, txt } = X, rest = a => (({ many, fullCost, ...r }) => r)(a), zone = (c, t) => [c.p.hand, c.p.removed].find(z => z.includes(t));
   X.chk = a => ((a.many == null && a.fullCost == null) || (a.many === true && a.fullCost === true && a.pay === true && ['hand', 'handOrRemoved'].includes(a.from))) && chk(rest(a));
   X.txt = a => a.many ? `summon any number of matching cards from your Hand${a.from === 'handOrRemoved' ? '/Removed Zone' : ''} by paying their original costs` : txt(a);
-  const pool = (c, a) => c.p.hand.concat(a.from === 'handOrRemoved' && !removedLocked(c.p) ? c.p.removed : []).filter(t => !t.faceDown && fxMatch(CARDS[t.id], a.match)), full = c => t => !!zone(c, t) && canPlaceN(c.p, t, CARDS[t.id].cost);
+  const pool = (c, a) => c.p.hand.concat(a.from === 'handOrRemoved' && !removedLocked(c.p) ? c.p.removed : []).filter(t => !t.faceDown && fxMatch(CARDS[t.id], a.match, remInst(t))), full = c => t => !!zone(c, t) && canPlaceN(c.p, t, remCost(t));
   X.cands = (c, a) => a.many ? pool(c, a).filter(full(c)) : cands(c, a).filter(t => !a.reduceAll || canPlaceN(c.p, t, reducedCost(CARDS[t.id])));
-  X.run = async (c, a) => a.many ? placeMany(c, pool(c, a), full(c), async t => { const z = zone(c, t), out = z !== c.p.hand; if (out) { removeFrom(z, t); t.thru = true; c.p.hand.push(t); } const ok = await summonPaid(c.p, t, { costN: CARDS[t.id].cost }); if (!ok && out) { removeFrom(c.p.hand, t); z.push(t); } return ok; }, 'Choose a card to summon by paying its original cost') : run(c, a); }
+  X.run = async (c, a) => a.many ? placeMany(c, pool(c, a), full(c), async t => { const z = zone(c, t), out = z !== c.p.hand, costN = remCost(t); if (out) { removeFrom(z, t); t.thru = true; c.p.hand.push(t); } const ok = await summonPaid(c.p, t, { costN }); if (!ok && out) { removeFrom(c.p.hand, t); z.push(t); } return ok; }, 'Choose a card to summon by paying its original cost') : run(c, a); }
 /* DEPLOY_TRASH many: "deploy any number of <match> cards from your Hand/Trash" */
 { const X = FX_ACTIONS.DEPLOY_TRASH, { chk, can, run, txt } = X, L = (c, a) => c.p.hand.concat(c.p.trash.filter(t => !trashLocked(t))).filter(t => CARDS[t.id].type === 'Nexus' && fxMatch(CARDS[t.id], a.match));
   X.chk = a => a.many == null ? chk(a) : a.many === true && kwKeys(a, ['match', 'many']) && hasMatch(a.match); X.txt = a => a.many ? 'deploy any number of matching Nexus cards from your Hand/Trash without paying the costs' : txt(a);
@@ -142,7 +142,7 @@ FX_ACTIONS.REVEAL_REMOVE = { chk: a => kwKeys(a, ['n', 'match', 'also', 'all', '
     c.ctx.did = out.length > 0; io.view({ type: 'board' }); } };
 /* SWAP_HAND_REMOVED {match}: "swap a card from your Hand with a <match> card on your Removed Zone" (a swap is no Hand increase) */
 FX_ACTIONS.SWAP_HAND_REMOVED = { chk: a => kwKeys(a, ['match', 'asFamily']) && hasMatch(a.match) && (a.asFamily == null || typeof a.asFamily === 'string'), txt: () => 'swap a card from your Hand with a matching card on your Removed Zone',
-  cands: (c, a) => removedLocked(c.p) ? [] : c.p.removed.filter(x => !x.faceDown && fxMatch(CARDS[x.id], a.match)), can: (c, a) => c.p.hand.some(h => h !== c.src) && FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a).length > 0,
+  cands: (c, a) => removedLocked(c.p) ? [] : c.p.removed.filter(x => !x.faceDown && fxMatch(CARDS[x.id], a.match, remInst(x))), can: (c, a) => c.p.hand.some(h => h !== c.src) && FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const p = c.p, nm = _pn(c), L = FX_ACTIONS.SWAP_HAND_REMOVED.cands(c, a), H = p.hand.filter(h => h !== c.src); c.ctx.did = false; if (!L.length || !H.length) return;
     const wants = h => (CARDS[h.id].effects || []).some(e => e.trigger === 'SELF_REMOVED') ? 0 : 1;

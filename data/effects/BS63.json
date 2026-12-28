@@ -213,15 +213,119 @@
   ]
  },
  {
+  "id": "BS63-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppCtrlMatch": {
+      "type": "Nexus"
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) If the opponent controls any Nexus, you can summon this card from the Hand. When you've done so, destroy an opposing Nexus."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_CORE_TO_TRASH",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "raw": "The core from Life that would be sent to the opposing Reserve by this Spirit is sent to the Trash instead."
+   }
+  ]
+ },
+ {
   "id": "BS63-006",
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ()}} During Set Flash - (Either Attack Step) Once per turn, by banishing a “Scarlet Flame” family card from your Trash, summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand.",
-   "[LV1][LV2] (When Summoned) Return a \"Blade Contract\" family Spirit card from your Trash to the Hand."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "once": true,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BANISH_OWN_TRASH",
+       "n": 1,
+       "match": {
+        "family": [
+         "Scarlet Flame"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Scarlet Flame"
+         ]
+        },
+        "costLe": 3,
+        "pay": true
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, by banishing a “Scarlet Flame” family card from your Trash, summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Blade Contract"
+       ]
+      }
+     }
+    ],
+    "raw": "Return a \"Blade Contract\" family Spirit card from your Trash to the Hand."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  }
  },
  {
   "id": "BS63-007",
@@ -358,6 +462,72 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+   }
+  ]
+ },
+ {
+  "id": "BS63-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "GIVE_FX",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "fx": {
+     "trigger": "ATTACKS",
+     "actions": [
+      {
+       "do": "ATTACK_SPIRIT"
+      }
+     ],
+     "optional": true
+    },
+    "raw": "Give all your “Scarlet Flame” family Spirits the effect: \"(When Attacks) You can target and attack an opposing Spirit.\""
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Flying Fang"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "OPP_NO_END_ATTACK_TURN",
+        "battle": true
+       }
+      ]
+     }
+    ],
+    "raw": "When your \"Flying Fang\" family Spirit attacks, by paying one cost, during this battle, the opponent can't end the battle/Attack Step via effects."
    }
   ]
  },
@@ -841,11 +1011,98 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 4 ()}} During Set (Your Main Step) Once per turn, by discarding a \"Glow\" from your Hand, draw two cards.",
-   "[LV1][LV2][LV3] (When Summoned) You can return every \"Glow\" Spirit card from your Trash to the Hand. For each card returned by this effect, destroy an opposing 20000 BP or less Spirit/Ultimate."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Glow",
+         "Grawing Sword",
+         "Grow Up",
+         "Growth Booster",
+         "Massive Grow",
+         "Grow Celebration"
+        ],
+        "notName": [
+         "The GlowInsectFlagbearer"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, by discarding a \"Glow\" from your Hand, draw two cards."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "all": true,
+      "match": {
+       "name": [
+        "Glow",
+        "Grawing Sword",
+        "Grow Up",
+        "Growth Booster",
+        "Massive Grow",
+        "Grow Celebration"
+       ],
+       "notName": [
+        "The GlowInsectFlagbearer"
+       ],
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "timesPer": {
+       "n": 1,
+       "per": {
+        "type": "Returned"
+       }
+      }
+     }
+    ],
+    "raw": "You can return every \"Glow\" Spirit card from your Trash to the Hand. For each card returned by this effect, destroy an opposing 20000 BP or less Spirit/Ultimate."
+   }
+  ],
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "red": 2
+   }
+  }
  },
  {
   "id": "BS63-019",
@@ -952,7 +1209,8 @@
         "The PartnerMusha Oboro"
        ]
       },
-      "may": true
+      "may": true,
+      "anyType": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) Your counters +2. Then, you can return a \"The PartnerMusha Oboro\" from your Trash to the Hand.",
@@ -960,6 +1218,57 @@
    }
   ],
   "fxComplete": true
+ },
+ {
+  "id": "BS63-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TRASH_SAFE",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "costGe": 0
+    },
+    "if": {
+     "trashLe": {
+      "n": 20,
+      "match": {
+       "costGe": 0
+      }
+     }
+    },
+    "raw": "While there are 20 or less cards in your Trash, cards in your Trash are unaffected by opposing effects."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_SAFE_TURN",
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Blood Crystal"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, during this turn, all your Spirits can't be exhausted by opposing effects."
+   }
+  ]
  },
  {
   "id": "BS63-024",
@@ -1474,15 +1783,67 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}}",
-   "During Set",
-   "While you control only \"Tezcatlipoca\" as Nexuses, all your \"Grandwalker Tezcatlipoca\" are unaffected by opposing Cost 4 or less effects.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone.",
-   "When you've done so, put a core from the Void to this Spirit."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Grandwalker Tezcatlipoca"
+     ],
+     "type": "Nexus"
+    },
+    "from": {
+     "costLe": 4
+    },
+    "if": {
+     "nexusAll": {
+      "name": [
+       "Tezcatlipoca"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Armored Beast"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "white": 1
+   }
+  }
  },
  {
   "id": "BS63-045",
@@ -1712,6 +2073,89 @@
    "Flash - {{Fast Draw|1}} (Opposing Attack Step) By discarding a facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, summon this card from the Hand, without paying the cost.",
    "[LV1][LV2][LV3] {{Fast Draw|2}} (When Summoned/Attacks) Return an opposing Spirit to the Hand. By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, instead, return an opposing Spirit/Ultimate to the deckbottom."
   ]
+ },
+ {
+  "id": "BS63-054",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "s",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Armored Beast"
+       ],
+       "notName": [
+        "The WaterRockArmoredSacredBeast Tlaloc"
+       ]
+      },
+      "from": "removed"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, besides \"The WaterRockArmoredSacredBeast Tlaloc\", you can summon an \"Armored Beast\" family Spirit card from your Removed Zone, without paying the cost. When you've done so, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "s",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Armored Beast"
+       ],
+       "notName": [
+        "The WaterRockArmoredSacredBeast Tlaloc"
+       ]
+      },
+      "from": "removed"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Once per turn, besides \"The WaterRockArmoredSacredBeast Tlaloc\", you can summon an \"Armored Beast\" family Spirit card from your Removed Zone, without paying the cost. When you've done so, return an opposing Spirit to the deckbottom."
+   }
+  ],
+  "removedCost": 4
  },
  {
   "id": "BS63-055",

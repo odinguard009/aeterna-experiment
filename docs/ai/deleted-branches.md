@@ -16,3 +16,4 @@ Before a new branch goes over the limit, delete one whose commits are in `main` 
 
 Deleted after their merge (all commits in `main`): 2026-12-26 `wip/cards-280`, `wip/ui-280-1`, `wip/auto-deck`, `wip/cards-281`.
 2026-12-27 `wip/cards-283`.
+2026-12-28 `feat/review-290` (34a221e1).

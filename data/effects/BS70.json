@@ -1648,16 +1648,52 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Brigit\" & C3 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Manifests)",
-   "Your counter +1, and return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
-   "Then, if you have five counters or more, and it's the opposing Attack Step, immediately end the battle.",
-   "[LV2] (When Attacks)",
-   "Discard an opposing Burst."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom"
+     },
+     {
+      "do": "END_BATTLE_NOW",
+      "if": {
+       "counterGe": 5,
+       "attackStep": true,
+       "oppTurn": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Discard an opposing Burst."
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Brigit",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  }
  },
  {
   "id": "BS70-044",
@@ -2599,6 +2635,82 @@
      "all": true,
      "if": {
       "counterGe": 8
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS70-082",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Hera"
+     },
+     "then": [
+      {
+       "do": "TREAT_COLORLESS"
+      }
+     ]
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 4
+    }
+   ]
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "trashGe": {
+     "n": 6,
+     "match": {
+      "family": [
+       "Ogre Wizard"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "BS70-083",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Blade Beast"
+      ]
+     }
+    },
+    {
+     "do": "OPP_HAND_TAX",
+     "if": {
+      "controlName": "Contractor Hermes"
      }
     }
    ]

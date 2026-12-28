@@ -152,6 +152,82 @@
   ]
  },
  {
+  "id": "BSC46-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Flamme Sandria"
+       ],
+       "contract": true
+      },
+      "may": true,
+      "types": [
+       "Spirit",
+       "Nexus",
+       "Ultimate"
+      ],
+      "from": "handSoulUnder"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Yellow Core) (Yellow Core))}} You can summon one of your \"Flamme Sandria\" Contract Cards that is in Hand/Soul State/pre-Advent condition, without paying the cost. When you've done so, your counter +1."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "ctrlSoulUnder": {
+      "name": [
+       "Flamme Sandria"
+      ],
+      "contract": true,
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "spread": true,
+      "match": {
+       "name": [
+        "Witch Quartet"
+       ]
+      }
+     }
+    ],
+    "raw": "Including being in Soul State/pre-advent condition, if you control any \"Flamme Sandria\" Contract Spirit, your counter +1, and put two cores from the Void to any of your \"Witch Quartet\"."
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "yellow": 2
+   }
+  }
+ },
+ {
   "id": "BSC46-016",
   "fxComplete": true,
   "overCount": {

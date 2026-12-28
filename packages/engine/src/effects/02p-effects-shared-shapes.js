@@ -38,7 +38,7 @@
    A team is printed as the card's head line "[Team: X]" / "[Teams: X/Y]"; cardTeams reads it from the card text. */
 function cardTeams(k) {
   const tx = (k && (k.desc || k.text)) || '', m = /\[Teams?:\s*([^\]]+)\]/.exec(tx), L = m ? m[1].split('/').map(x => x.trim()).filter(Boolean) : [];
-  if (/This card has every team/.test(tx)) L.includes = () => true;      // v0.205 "This card has every team" (Diva On Stage): matches any team query
+  if (/This card(\/Spirit)? has (every team|all teams)/i.test(tx)) L.includes = () => true;      // v0.205 "This card has every team" (Diva On Stage): matches any team query
   return L;
 }
 function allHaveShapeOK(q) { return !!q && typeof q === 'object' && (q.family != null || q.familyAny != null || q.team != null || q.costIn != null || q.color != null)
@@ -485,7 +485,7 @@ async function payAtkTax(A, D, att) {
     if (!cost) { A.reserve.n -= need; A.trashCores.n += need; }
     log(`${who(A)} ${A.cpu ? 'pays' : 'pay'} ${need} core${need === 1 ? '' : 's'} to attack.`); io.view({ type: 'board' });
   } }
-  return true;
+  return payHandTax(A, att, 'attack');      // v713
 }
 const blockedInferior = (D, att, s) => flagActive(D, 'NO_BLOCK_INFERIOR', s, (e, h) => !(h && isUlt(att) && clauseNoUlt(h.id, /can.t block [^.\n]*Spirits/i))) && bpOf(att) < bpOf(s);
 /* v213 STATIC UNBLOCKABLE_LOW {bpLe} ("all your Spirits can't be blocked by opposing N BP or less Spirits"): the blocker filter

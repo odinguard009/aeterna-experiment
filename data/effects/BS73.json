@@ -2973,6 +2973,79 @@
   }
  },
  {
+  "id": "BS73-078",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LEAVES",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "trash": true,
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "from": "hand",
+        "match": {
+         "family": [
+          "Machine Beast",
+          "Imagine"
+         ],
+         "typeAny": [
+          "Spirit",
+          "Ultimate",
+          "Brave"
+         ]
+        },
+        "pay": true,
+        "may": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "match": {
+      "family": [
+       "Machine Beast",
+       "Imagine"
+      ],
+      "typeAny": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ]
+     },
+     "pay": true,
+     "may": true
+    }
+   ]
+  }
+ },
+ {
   "id": "BS73-080",
   "mechanics": [
    "Type: Field"

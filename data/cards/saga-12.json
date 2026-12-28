@@ -9546,7 +9546,10 @@
       "opposing": true,
       "costLe": 30,
       "match": {
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
       },
       "if": {
        "utHitsGe": 4
@@ -9564,7 +9567,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "Quadruple Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Spirit. Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus. Triple Hit When it hits thrice or more, send an opposing Life to the Void. Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus. qutb"
    }
   ]
  },

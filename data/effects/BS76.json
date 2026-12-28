@@ -2388,13 +2388,84 @@
    "timing": [
     "FLASH"
    ],
-   "effect": null,
-   "value": 0
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "n": 2,
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "if": {
+      "not": {
+       "counterGe": 6
+      }
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "n": 2,
+        "match": {
+         "symbolsGe": 1,
+         "symbolsLe": 1,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       }
+      ],
+      [
+       {
+        "do": "DESTROY",
+        "match": {
+         "symbolsGe": 2,
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        }
+       }
+      ]
+     ],
+     "if": {
+      "counterGe": 6
+     }
+    }
+   ]
   },
-  "fxComplete": false,
-  "residual": [
-   "While you control only \"Zeus\" as Nexuses, this card in Hand is unaffected by opposing effects, and becomes Cost 3 if it's the Attack Step. (Flash) Destroy two o"
-  ]
+  "fxComplete": true,
+  "effects": [],
+  "handUnaffected": {
+   "if": {
+    "nexusAll": {
+     "name": [
+      "Zeus"
+     ]
+    }
+   }
+  },
+  "handCost": {
+   "n": 3,
+   "if": {
+    "nexusAll": {
+     "name": [
+      "Zeus"
+     ]
+    },
+    "attackStep": true
+   }
+  }
  },
  {
   "id": "BS76-082",
@@ -2645,7 +2716,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "RETURN_TRASH",
@@ -2654,7 +2726,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "SEND_TOKEN",
@@ -2682,7 +2755,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "RETURN_TRASH",
@@ -2691,7 +2765,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "SEND_TOKEN",
@@ -3385,7 +3460,7 @@
       "may": true
      }
     ],
-    "raw": "When summoning this card, if there are no opposing Spirits that can attack/block, this card becomes Cost 4."
+    "raw": "[LV1-2-3] (When Summoned/Attacks) If you control any \"Contractor Indra\", during this game, an opposing Spirit/Ultimate can't attack/block. Then, if there are no opposing Spirits that can attack/block, you can draw a card from the deckbottom."
    },
    {
     "trigger": "STATIC",

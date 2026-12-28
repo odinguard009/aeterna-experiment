@@ -272,7 +272,7 @@
  },
  {
   "id": "SD67-RV005",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -311,11 +311,19 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+    "raw": "Your counter +1. Then, draw two cards, then discard two cards from your Hand. If you control an Ultimate, draw one more card with this effect."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UT_COST_PLUS",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
    }
-  ],
-  "residual": [
-   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
   ]
  },
  {

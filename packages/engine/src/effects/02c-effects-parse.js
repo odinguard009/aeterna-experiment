@@ -31,7 +31,7 @@ const canPlacePaid = (p, inst, noTribute) => { const k = CARDS[inst.id]; return 
 const canPlaceBy = (p, inst, pay, noTribute) => pay ? canPlacePaid(p, inst, noTribute) : canPlaceFree(p, inst);
 async function summonPaid(p, inst, opts) {                  // official: "summon/deploy" without "without paying the cost" pays the cost (with cost reduction)
   if (opts && opts.costN != null ? !canPlaceN(p, inst, opts.costN) : !canPlacePaid(p, inst, opts && opts.noTribute)) return false;      // v0.183 noTribute: "summon without using Tribute" (the cost is still paid)
-  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card); const L = minCores(card, p);
+  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card, inst); const L = minCores(card, p);
   if (opts && opts.viaShaman) { inst.viaShamanTurn = G.turnNo; if (card.shamanReduction) c = Math.max(0, c - (Object.values(card.reduction || {}).reduce((a, b) => a + b, 0))); }      // v201 Shamanism: fulfill all reduction symbols
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
@@ -54,7 +54,6 @@ async function tributePay(p, inst, by) {      // v0.182 Tribute: after the cost 
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
 const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)', SpiritNexus: 'Spirits/Nexuses', Milled: 'cards discarded from the deck', EventN: 'cards drawn', Destroyed: 'destroyed', VoidSent: 'cores sent' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
-const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
   if (typeof c !== 'object' || c === null) return { error: 'effect "if" must be an object' };
   for (const [k, v] of Object.entries(c)) {
@@ -120,7 +119,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP', 'CURSE_USED', 'OPP_GRAND_SKILL'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }
@@ -239,6 +238,7 @@ function parseEffects(arr) {
         if (!o.match) return { error: 'SUMMON_TAX needs a "match"' };
         if (e.n != null) o.n = e.n;
         if (e.anyType != null) { if (e.anyType !== true) return { error: 'SUMMON_TAX anyType must be true' }; o.anyType = true; }
+        if (e.hand != null) { if (e.hand !== true) return { error: 'SUMMON_TAX hand must be true' }; o.hand = true; }      // v716 hand: only cards in the opposing Hand
       }
       if (e.flag === 'NO_ATTACK_LIFE') {                          // v0.186 attacks of Cost N or less Spirits can't reduce either Life
         if (e.costIn != null) {                                   // v308 costIn [3,4] + noTribute: "Cost 3/4 Spirits without Tribute"
@@ -250,8 +250,8 @@ function parseEffects(arr) {
         }
       }
       if (e.flag === 'CAMOU') { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 5) return { error: 'CAMOU needs a whole-number "n" (1-5)' }; o.n = e.n; }      // v158
-      if (e.flag === 'DRAW_PLUS') {                               // v0.181 extra cards in your Draw Step
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'DRAW_PLUS needs a whole-number "n" (1-3)' };
+      if (e.flag === 'DRAW_PLUS' || e.flag === 'CORE_PLUS') {                               // v0.181 extra cards in your Draw Step
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: e.flag + ' needs a whole-number "n" (1-3)' };
         o.n = e.n; if (e.noStack === true) o.noStack = true;      // v594 (Can't Stack)
       }
       if (e.flag === 'RUMBLE_PLUS') {                             // v210 "the number of cards specified by your Rumble gets +n"
@@ -348,6 +348,7 @@ function parseEffects(arr) {
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
       if (e.lifeFx != null) { if (e.trigger !== 'ALLY_LIFE_HIT' || !['any', 'by'].includes(e.lifeFx)) return { error: '"lifeFx" (ALLY_LIFE_HIT only) must be "any" or "by"' }; o.lifeFx = e.lifeFx; } if (e.byAttack === true && e.trigger === 'OWN_LIFE_HIT') o.byAttack = true;      // v670
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
+      if (e.alsoBrave === true && e.trigger === 'ALLY_LEAVES') o.alsoBrave = true; if (e.preMatch != null) { if (e.trigger !== 'ALLY_REBORN' || !hasMatch(e.preMatch)) return { error: '"preMatch" is a match on ALLY_REBORN' }; o.preMatch = e.preMatch; }      // v716
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && (e.trigger === 'DESTROYED' || e.trigger === 'OPP_DESTROYED_FX')) o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
       if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
@@ -358,7 +359,7 @@ function parseEffects(arr) {
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';
       if (e.zone === 'trash' && (e.trigger === 'LIFE_GUARD' || e.trigger === 'ACTIVATE')) o.zone = 'trash'; if (e.zone === 'field') o.zone = 'field'; if (e.zone === 'mirage') o.zone = 'mirage';      // v449 Mirage Flash (BS60-014)
  // v432 ACTIVATE from the Trash (BS75-028)
-      if (['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
+      if ((['trash', 'soul'].includes(e.zone) && zoneHas(e.zone, e.trigger)) || (e.zone === 'burst' && e.trigger === 'OPP_VOID_CORE')) o.zone = e.zone;      // v155 the effect works from the Trash ("you can return this card from the Trash")
       if (e.zone && !o.zone) return { error: `"zone": "${e.zone}" is not read for ${e.trigger}` };
       if (e.trigger === 'BP_REACHED') { if (e.rise === true && e.bpGe == null) o.rise = true; else if (e.rise != null || !(Number.isInteger(e.bpGe) && e.bpGe >= 1000 && e.bpGe <= 100000)) return { error: 'BP_REACHED needs bpGe (1000-100000) or rise: true' }; else o.bpGe = e.bpGe; if (e.self === true) o.self = true; if (e.match != null) { if (!hasMatch(e.match)) return { error: 'BP_REACHED "match" must look like {"team":"GAIM"}' }; o.match = e.match; } }      // v217
       if (e.heavyOnly === true && e.trigger === 'EXHAUSTED_FX') o.heavyOnly = true;      // v155 "heavily exhausted"

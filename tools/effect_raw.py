@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A1/A2 (next-update plan): ties every effect of a card to the printed clause it came from.
   python3 tools/effect_raw.py            -> summary of the mapping (no write)
-  python3 tools/effect_raw.py --write    -> writes `raw` (the printed paragraph) on each mapped effect in data/cards/saga-*.json
+  python3 tools/effect_raw.py --write    -> fills `raw` (the printed paragraph) where a mapped effect has none, in data/cards/saga-*.json
   python3 tools/effect_raw.py --report   -> writes docs/reports/effect-clauses.md (cards whose printed clauses no effect covers)
 How: the card text is cut into paragraphs (tools/compile_effects.paragraphs). Each effect is scored against each paragraph by
 (1) the trigger the paragraph's head normally maps to (learned from cards that have exactly one effect and one head), (2) the
@@ -124,8 +124,7 @@ def main(a):
             tot += len(c['effects']); mapped += len(pairs)
             if '--write' in a:
                 for i, e in enumerate(c['effects']):
-                    if i in pairs: e['raw'] = ps[pairs[i]]['raw']
-                    else: e.pop('raw', None)
+                    if i in pairs and not e.get('raw'): e['raw'] = ps[pairs[i]]['raw']      # a clause that is there was read by a person: never replaced, never dropped
             if c.get('fxComplete') is not False:
                 miss = [p['raw'] for j, p in enumerate(ps) if j not in taken and game_text(p)]
                 if miss: unmatched[c['id']] = miss

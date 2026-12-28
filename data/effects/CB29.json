@@ -652,6 +652,73 @@
   ]
  },
  {
+  "id": "CB29-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Gundam"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "OWN_LIFE_TO_ALLY",
+       "match": {
+        "name": [
+         "Gundam"
+        ],
+        "color": "yellow"
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Once per turn, by sending one of your Lives to any of your Yellow \"Gundam\", this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "CB29-028",
   "fxComplete": false,
   "residual": [
@@ -1129,13 +1196,115 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave in Spirit condition can't attack/block.",
-   "[LV1] (When Summoned)",
-   "You can reveal three cards from the decktop. Among them, add \"Ericht\"/\"Suletta\"/\"Quiet Zero\"/\"If You Run, You Gain One\", one of each, to the Hand. Discard any remaining cards.",
-   "During Brave (When Attacks)",
-   "Once per turn, you can refresh a \"Aerial\"/\"Lfrith\"/\"Gundnode\" for every three counters you have."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "raw": "This Brave in Spirit condition can't attack/block."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "raw": "This Brave in Spirit condition can't attack/block."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Ericht"
+         ],
+         "notName": [
+          "Erichthonios"
+         ]
+        },
+        {
+         "name": [
+          "Suletta"
+         ]
+        },
+        {
+         "name": [
+          "Quiet Zero"
+         ]
+        },
+        {
+         "name": [
+          "If You Run, You Gain One"
+         ]
+        }
+       ]
+      },
+      "each": [
+       {
+        "name": [
+         "Ericht"
+        ],
+        "notName": [
+         "Erichthonios"
+        ]
+       },
+       {
+        "name": [
+         "Suletta"
+        ]
+       },
+       {
+        "name": [
+         "Quiet Zero"
+        ]
+       },
+       {
+        "name": [
+         "If You Run, You Gain One"
+        ]
+       }
+      ],
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from the decktop. Among them, add \"Ericht\"/\"Suletta\"/\"Quiet Zero\"/\"If You Run, You Gain One\", one of each, to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "name": [
+        "Aerial",
+        "Lfrith",
+        "Gundnode"
+       ],
+       "notName": [
+        "AerialSoldier"
+       ]
+      },
+      "timesPer": {
+       "n": 3,
+       "per": {
+        "type": "Counter"
+       }
+      }
+     }
+    ],
+    "raw": "Once per turn, you can refresh a \"Aerial\"/\"Lfrith\"/\"Gundnode\" for every three counters you have."
+   }
   ]
  },
  {

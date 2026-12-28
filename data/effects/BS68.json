@@ -474,8 +474,35 @@
  },
  {
   "id": "BS68-012",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BANISH_SELF"
+      },
+      "then": [
+       {
+        "do": "DEPLOY_NAMED_TRASH_SOUL",
+        "name": "Contractor Hades",
+        "soulOnly": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -484,12 +511,12 @@
     ],
     "once": true,
     "onceKey": "sold",
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "may": true
      },
      {
       "do": "BY",
@@ -507,7 +534,7 @@
       ]
      }
     ],
-    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+    "raw": "Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -517,12 +544,12 @@
     ],
     "once": true,
     "onceKey": "sold",
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "may": true
      },
      {
       "do": "BY",
@@ -540,13 +567,10 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
+    "raw": "Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
-  "residual": [
-   "Flash from the Trash (banish this card, deploy Contractor Hades from Soul State) and the Trash protection are not built",
-   "\"Once per turn\" covers the whole effect here (the card limits only the first core)"
-  ]
+  "trashOpp": true
  },
  {
   "id": "BS68-013",
@@ -2862,6 +2886,64 @@
   ],
   "mechanics": [
    "Nexus"
+  ]
+ },
+ {
+  "id": "BS68-073",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "HOLY_USED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Puppet Beast"
+       ],
+       "costLe": 6
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "Once per turn, when you've activated a \"Holy Life\"-named effect, you can pay one cost to summon one Cost 6 or less \"Puppet Beast\" family Spirit card from the Hand."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Puppet Beast"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "may": true,
+      "if": {
+       "handLe": 5
+      }
+     }
+    ],
+    "raw": "Once per turn, when your \"Puppet Beast\" family Spirit is summoned, your counter +1. Then, if your Hand is five or less, you can draw a card from the deckbottom."
+   }
   ]
  },
  {

@@ -226,6 +226,86 @@
   ]
  },
  {
+  "id": "BSC43-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_GRAND_SKILL"
+   },
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC43-023",
   "fxComplete": true,
   "overCount": {
@@ -846,7 +926,8 @@
        "name": [
         "10th Diva"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."
@@ -1246,6 +1327,62 @@
    "Draw a card. Also, while braved to an originally Cost 3 or less Spirit, this Spirit's symbol is fixed as one Yellow symbol.",
    "During Left Brave (Your Attack Step)",
    "This Spirit becomes Cost 3."
+  ]
+ },
+ {
+  "id": "BSC43-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DREW_BY",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, when you draw via your \"10th Diva\" effects, if your Hand is five or less, you can draw a card."
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "byOpp": true,
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Can't Stack) When your Life is reduced by the opponent, you can summon a \"10th Diva\" from your Hand, treating all reduction symbols as fulfilled."
+   }
   ]
  },
  {

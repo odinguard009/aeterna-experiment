@@ -1,5 +1,154 @@
 [
  {
+  "id": "SD61-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "may": true,
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. Also, if summoned from the deck, you can put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_CORE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD61-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaDeck": false
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     2
+    ],
+    "exSide": "own",
+    "self": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "cause": "own"
+   }
+  ]
+ },
+ {
+  "id": "SD61-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "type": "Spirit",
+      "family": [
+       "Proximate",
+       "Astroblazer"
+      ],
+      "familyAll": [
+       "Armed Machine"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ],
+    "raw": "When this card is revealed from deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it, without paying the cost. When you do, return your set Mirage to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Armed Machine",
+      "Mounted Warrior"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "white": 2
+   }
+  }
+ },
+ {
   "id": "SD61-TX01",
   "fxComplete": false,
   "residual": [

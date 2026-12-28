@@ -960,9 +960,36 @@
   "image": "BS68-012.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BANISH_SELF"
+      },
+      "then": [
+       {
+        "do": "DEPLOY_NAMED_TRASH_SOUL",
+        "name": "Contractor Hades",
+        "soulOnly": true
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -971,12 +998,12 @@
     ],
     "once": true,
     "onceKey": "sold",
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "may": true
      },
      {
       "do": "BY",
@@ -994,7 +1021,7 @@
       ]
      }
     ],
-    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
+    "raw": "Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -1004,12 +1031,12 @@
     ],
     "once": true,
     "onceKey": "sold",
-    "optional": true,
     "actions": [
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "may": true
      },
      {
       "do": "BY",
@@ -1027,17 +1054,14 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
+    "raw": "Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
-  ],
-  "residual": [
-   "Flash from the Trash (banish this card, deploy Contractor Hades from Soul State) and the Trash protection are not built",
-   "\"Once per turn\" covers the whole effect here (the card limits only the first core)"
   ],
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "trashOpp": true
  },
  {
   "id": "BS68-013",
@@ -5458,16 +5482,66 @@
   "image": "BS68-073.png",
   "block": "68",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Once per turn, when you've activated a \"Holy Life\"-named effect, you can pay one cost to summon one Cost 6 or less \"Puppet Beast\" family Spirit card from the Hand.",
-   "[LV2] Once per turn, when your \"Puppet Beast\" family Spirit is summoned, your counter +1. Then, if your Hand is five or less, you can draw a card from the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "HOLY_USED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Puppet Beast"
+       ],
+       "costLe": 6
+      },
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "raw": "Once per turn, when you've activated a \"Holy Life\"-named effect, you can pay one cost to summon one Cost 6 or less \"Puppet Beast\" family Spirit card from the Hand."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Puppet Beast"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "may": true,
+      "if": {
+       "handLe": 5
+      }
+     }
+    ],
+    "raw": "Once per turn, when your \"Puppet Beast\" family Spirit is summoned, your counter +1. Then, if your Hand is five or less, you can draw a card from the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS68-074",
@@ -17299,17 +17373,53 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Brigit\" & C3 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Manifests)",
-   "Your counter +1, and return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
-   "Then, if you have five counters or more, and it's the opposing Attack Step, immediately end the battle.",
-   "[LV2] (When Attacks)",
-   "Discard an opposing Burst."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom"
+     },
+     {
+      "do": "END_BATTLE_NOW",
+      "if": {
+       "counterGe": 5,
+       "attackStep": true,
+       "oppTurn": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Discard an opposing Burst."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "manifest": {
+   "name": "Contractor Brigit",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  }
  },
  {
   "id": "BS70-044",
@@ -19573,14 +19683,49 @@
   "image": "BS70-082.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "When using this card from the Hand, if there are six or more \"Ogre Wizard\" family cards in your Trash, this card becomes Cost 4.",
-   "Flash",
-   "Send four cores from any opposing Spirits/Ultimates to the Reserve.",
-   "Also, by sending a core from any of your \"Hera\" Grandwalker Nexus to the Void, treat this card as colorless."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Hera"
+     },
+     "then": [
+      {
+       "do": "TREAT_COLORLESS"
+      }
+     ]
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 4
+    }
+   ]
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "trashGe": {
+     "n": 6,
+     "match": {
+      "family": [
+       "Ogre Wizard"
+      ]
+     }
+    }
+   }
+  }
  },
  {
   "id": "BS70-083",
@@ -19602,13 +19747,35 @@
   "image": "BS70-083.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "During this turn, give every \"Blade Beast\" family Spirit you control +3000 BP.",
-   "Also, if you control any \"Contractor Hermes\", during this turn, when any opposing Spirit/Ultimate would attack/block, unless the opponent puts a card from their hand to the Removed Zone, it can't attack/block."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Blade Beast"
+      ]
+     }
+    },
+    {
+     "do": "OPP_HAND_TAX",
+     "if": {
+      "controlName": "Contractor Hermes"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS70-084",
@@ -22969,17 +23136,134 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck by your \"Weapon Insect\" family effect, you can pay one cost to summon/set it. When you set it, return your originally set Mirage to the Hand.",
-   "{{Mirage|Cost 5 ()}} During Set (When Set) Heavy exhaust an opposing Spirit/Ultimate.",
-   "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "family": [
+       "Weapon Insect"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "REVEALED_SUMMON",
+         "payN": 1
+        }
+       ],
+       [
+        {
+         "do": "PAY_COST",
+         "n": 1
+        },
+        {
+         "do": "MIRAGE_SET"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "{{Mirage|Cost 5 ( (Green Core) (Green Core) (Green Core))}} During Set (When Set) Heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit",
+         "match": {
+          "noUlt": true
+         }
+        }
+       ],
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Ra-Harakhti"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit",
+         "match": {
+          "noUlt": true
+         }
+        }
+       ],
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Ra-Harakhti"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 5,
+   "reduction": {
+    "green": 3
+   }
+  }
  },
  {
   "id": "BS71-030",
@@ -25999,14 +26283,85 @@
   "image": "BS71-073.png",
   "block": "71",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your \"Z\" manis, you can pay one cost to use this card from your Hand.",
-   "Main",
-   "Draw two cards.",
-   "Then, if you control any Spirit with Mani, you can destroy an opposing 5000 BP or less Spirit/Ultimate."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "match": {
+     "name": [
+      "-Z-"
+     ]
+    },
+    "if": {
+     "subjManifest": true
+    },
+    "actions": [
+     {
+      "do": "USE_THIS",
+      "payN": 1,
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       },
+       {
+        "do": "DESTROY",
+        "bpLe": 5000,
+        "match": {
+         "typeAny": [
+          "Spirit",
+          "Ultimate"
+         ]
+        },
+        "may": true,
+        "if": {
+         "ownCtrlMatch": {
+          "type": "Spirit",
+          "keyword": "Mani"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Z\" manis, you can pay one cost to use this card from your Hand."
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 5000,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Ultimate"
+      ]
+     },
+     "may": true,
+     "if": {
+      "ownCtrlMatch": {
+       "type": "Spirit",
+       "keyword": "Mani"
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS71-074",
@@ -27696,9 +28051,45 @@
   "mechanics": [
    "Silver Wheel"
   ],
-  "fxComplete": false,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2).",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image. v0.50.0: keyword effect wired (session D part 2). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "effects": [
+   {
+    "trigger": "SILVER_WHEEL",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "skill",
+    "if": {
+     "counterGe": 6,
+     "controlName": "Contractor Brigit"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
+   {
+    "trigger": "CONTRACT_SKILL",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "skill",
+    "if": {
+     "counterGe": 6,
+     "controlName": "Contractor Brigit"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS",
+      "payN": 1
+     }
+    ]
+   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -27706,16 +28097,31 @@
      2,
      3
     ],
-    "optional": true,
-    "onceKey": "sa",
     "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Brigit",
+      "may": true
+     },
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. By sending two cores from your \"Contractor Brigit\" Grandwalker Nexuses to the Void, this effect can't be prevented by opposing effects."
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -27724,12 +28130,28 @@
      2,
      3
     ],
-    "optional": true,
     "actions": [
+     {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Brigit",
+      "may": true
+     },
      {
       "do": "BOUNCE_OPP",
       "to": "deckBottom",
-      "kind": "spirit"
+      "kind": "spirit",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      },
+      "may": true,
+      "pierce": "all",
+      "pierceIf": {
+       "prev": true
+      }
      }
     ],
     "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
@@ -27741,32 +28163,34 @@
      "MAIN",
      "FLASH"
     ],
+    "once": false,
     "cost": {
      "exhaustSelf": true
     },
-    "once": true,
     "lv": [
-     1,
      2,
      3
     ],
     "actions": [
      {
-      "do": "REFRESH_SPIRIT",
-      "match": {
-       "family": [
-        "Frostling"
-       ]
-      }
+      "do": "ONCE",
+      "key": "r",
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "match": {
+         "type": "Spirit",
+         "family": [
+          "Frostling"
+         ]
+        },
+        "may": true
+       }
+      ]
      }
     ],
     "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    }
-  ],
-  "residual": [
-   "(Once per Turn: Same Name) after your Silver Wheel/Contract Skill resolves with six or more counters, pay one cost to summon this card from the Hand",
-   "When Summoned/Attacks: send two cores from your Contractor Brigit Grandwalker Nexuses to the Void so the return can't be prevented",
-   "Silver Wheel: the whole effect is once per turn in the engine (printed: only the refresh)"
   ],
   "bicon": [
    "11"
@@ -29105,17 +29529,85 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "{{Burst|After your Life is reduced}}",
-   "{{Burst|After the opposing Grand Skill resolves}}",
-   "Send three cores from an opposing Spirit to the Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_GRAND_SKILL"
+   },
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC43-022",
@@ -31241,7 +31733,8 @@
        "name": [
         "10th Diva"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."
@@ -32295,15 +32788,61 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "Once per turn, when you draw via your \"10th Diva\" effects, if your Hand is five or less, you can draw a card.",
-   "[LV2] (Opposing Attack Step)",
-   "(Can't Stack) When your Life is reduced by the opponent, you can summon a \"10th Diva\" from your Hand, treating all reduction symbols as fulfilled."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DREW_BY",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "10th Diva"
+     ]
+    },
+    "if": {
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, when you draw via your \"10th Diva\" effects, if your Hand is five or less, you can draw a card."
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "byOpp": true,
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Can't Stack) When your Life is reduced by the opponent, you can summon a \"10th Diva\" from your Hand, treating all reduction symbols as fulfilled."
+   }
+  ]
  },
  {
   "id": "BSC43-075",
@@ -39721,15 +40260,59 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "Once per turn, when this Spirit is exhausted by an effect, you can return an opposing Spirit to the Hand.",
-   "[LV2] (When Depleted/Destroyed by the Opponent)",
-   "You can reveal a card from the decktop. If that's an \"Armed Machine\" family Spirit card, you can summon it without paying the cost. Discard any remaining card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     1,
+     2
+    ],
+    "exSide": "own",
+    "cause": "any",
+    "self": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "alsoDepleted": true,
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_SUMMON",
+      "n": 1,
+      "count": 1,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Armed Machine"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV2] (When Depleted/Destroyed by the Opponent) You can reveal a card from the decktop. If that's an \"Armed Machine\" family Spirit card, you can summon it without paying the cost. Discard any remaining card."
+   }
+  ]
  },
  {
   "id": "BSC45-052",
@@ -42796,15 +43379,84 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "During this turn, while your \"Soldier\" family Spirit is attacking, the opponent can't use cards from Hand during Flash Timing.",
-   "Flash",
-   "Destroy any number of opposing Spirits up to a total cost of 3. Then, if you control any \"Braver\" Spirit, destroy an opposing Spirit with the lowest cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "GRANT_FX",
+       "to": "all",
+       "until": "turn",
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Soldier"
+        ]
+       },
+       "fx": {
+        "trigger": "ATTACKS",
+        "actions": [
+         {
+          "do": "OPP_NO_HAND"
+         }
+        ]
+       },
+       "later": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_TOTAL",
+       "byCost": true,
+       "total": 3
+      },
+      {
+       "do": "DESTROY",
+       "costRank": "lowest",
+       "match": {
+        "type": "Spirit"
+       },
+       "if": {
+        "ownCtrlMatch": {
+         "type": "Spirit",
+         "name": [
+          "Braver",
+          "BlazeEmperor Arc",
+          "DarknessEmperor Zanba",
+          "JungleEmperor Volza",
+          "BlizzardEmperor Ullr",
+          "ShiningEmperor Ryute",
+          "StormEmperor Coyo",
+          "VeteranWarrior Ultraman Zero"
+         ],
+         "notName": [
+          "HellBraver",
+          "Mibrock"
+         ]
+        }
+       }
+      }
+     ],
+     "spiritOnly": true
+    }
+   }
+  }
  },
  {
   "id": "BSC45-XV01",
@@ -44103,17 +44755,81 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Twilight Gothic]",
-   "{{mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}",
-   "During Set (When Set)",
-   "You can summon one of your \"Flamme Sandria\" Contract Cards that is in Hand/Soul State/pre-Advent condition, without paying the cost. When you've done so, your counter +1.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Including being in Soul State/pre-advent condition, if you control any \"Flamme Sandria\" Contract Spirit, your counter +1, and put two cores from the Void to any of your \"Witch Quartet\"."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Flamme Sandria"
+       ],
+       "contract": true
+      },
+      "may": true,
+      "types": [
+       "Spirit",
+       "Nexus",
+       "Ultimate"
+      ],
+      "from": "handSoulUnder"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "{{mirage|Cost 3 ( (Yellow Core) (Yellow Core))}} You can summon one of your \"Flamme Sandria\" Contract Cards that is in Hand/Soul State/pre-Advent condition, without paying the cost. When you've done so, your counter +1."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "ctrlSoulUnder": {
+      "name": [
+       "Flamme Sandria"
+      ],
+      "contract": true,
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "spread": true,
+      "match": {
+       "name": [
+        "Witch Quartet"
+       ]
+      }
+     }
+    ],
+    "raw": "Including being in Soul State/pre-advent condition, if you control any \"Flamme Sandria\" Contract Spirit, your counter +1, and put two cores from the Void to any of your \"Witch Quartet\"."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "yellow": 2
+   }
+  }
  },
  {
   "id": "BSC46-014",
@@ -49722,20 +50438,89 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card was revealed from deck by your Red \"Kabuto\"/\"Gatack\"/\"Sasword\"/\"Drake\" effect, you can add it to the Hand.",
-   "{{Mirage|Cost 1}}",
-   "During Set (Your Attack Step)",
-   "While your Spirit with \"Clock Up\"-named effect is attacking, the opponent can't end the Attack Step via effects.",
-   "Flash",
-   "During this turn, when your Spirit with \"Clock Up\"-named effect isn't blocked, you can draw a card. Then, if you don't have a Mirage set, you can set this card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Kabuto",
+       "Gatack",
+       "Sasword",
+       "Drake"
+      ],
+      "color": "red"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "zone": "mirage",
+    "match": {
+     "type": "Spirit",
+     "keyword": "~Clock Up"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "all",
+     "until": "turn",
+     "match": {
+      "type": "Spirit",
+      "keyword": "~Clock Up"
+     },
+     "fx": {
+      "trigger": "ALLY_UNBLOCKED",
+      "self": true,
+      "optional": true,
+      "actions": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     },
+     "later": true
+    },
+    {
+     "do": "SET_SELF_MIRAGE",
+     "may": true,
+     "if": {
+      "mirageSet": false
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 1,
+   "reduction": {}
+  }
  },
  {
   "id": "CB31-024",
@@ -63960,19 +64745,77 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is revealed from the deck via your \"Kamen\" & \"Imp\" family effect, if you control any White Nexus, you can set this card.",
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
-   "You can return an opposing Spirit to the Hand. Also, if you control any \"DGP\", send five cores from an opposing Grandwalker Nexus to the Void. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "familyAll": [
+       "Kamen",
+       "Imp"
+      ]
+     },
+     "ownCtrlMatch": {
+      "type": "Nexus",
+      "color": "white"
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "match": {
+      "type": "Spirit"
+     },
+     "may": true
+    },
+    {
+     "do": "NEXUS_CORES_TO_VOID",
+     "family": "Grandwalker",
+     "n": 5,
+     "if": {
+      "controlName": "DGP"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB34-046",

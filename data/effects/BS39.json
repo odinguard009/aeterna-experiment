@@ -2248,7 +2248,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -2264,7 +2265,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost."
    },
    {
     "trigger": "BLOCKS",

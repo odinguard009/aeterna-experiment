@@ -132,6 +132,58 @@
   }
  },
  {
+  "id": "BS67-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "color": "red"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_DISCARDED",
+      "match": {
+       "family": [
+        "Scarlet Flame"
+       ]
+      },
+      "pay": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] When your Hand is discarded via your Red effect, after that effect resolves, you can summon one of the discarded \"Scarlet Flame\" family cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Scarlet Flame"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) (Once per Turn: Same Name) You can return a \"Scarlet Flame\" family Spirit card from your Trash to the Hand."
+   }
+  ]
+ },
+ {
   "id": "BS67-005",
   "effects": [
    {
@@ -624,12 +676,48 @@
    "Burst",
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your \"Curse\"-named effect activates, you can immediately activate this set card.",
-   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, send three cores from the opposing Field to the Reserve.",
-   "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "CURSE_USED"
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 3,
+     "nexus": true
+    }
+   ]
+  }
  },
  {
   "id": "BS67-019",

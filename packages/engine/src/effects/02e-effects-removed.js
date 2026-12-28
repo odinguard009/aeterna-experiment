@@ -115,11 +115,11 @@ Object.assign(FX_ACTIONS, {
       if (a.counterIfCostLe && c.ctx.removedCards.some(t => CARDS[t.id].cost <= a.counterIfCostLe.cost)) await FX_ACTIONS.COUNTER.run(c, { n: a.counterIfCostLe.n });
     } },
   /* "put a card (or every card) from the opposing Trash onto their Removed Zone" */
-  REMOVE_OPP_TRASH: { chk: a => (a.all === true || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),
+  REMOVE_OPP_TRASH: { chk: a => (a.match == null || hasMatch(a.match)) && (a.all === true || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),
     txt: a => a.all ? 'banish every card in the opposing Trash' : `banish ${a.n > 1 ? 'up to ' + a.n + ' cards' : 'a card'} from the opposing Trash`,
-    can: c => c.opp.trash.some(t => !trashSafe(t, c)),
+    can: (c, a) => c.opp.trash.some(t => !trashSafe(t, c) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t))),
     run: async (c, a) => {
-      const T = c.opp.trash.filter(t => !trashSafe(t, c));   // v0.58: "this card in Trash is unaffected by any effects" stays
+      const T = c.opp.trash.filter(t => !trashSafe(t, c) && (!a.match || fxMatch(CARDS[t.id], a.match, t)));   // v0.58: "this card in Trash is unaffected by any effects" stays
       if (!T.length) { c.ctx.did = false; return; }
       let list = a.all ? T : [];
       if (!a.all) for (let j = 0; j < (a.n || 1); j++) { const L = T.filter(t => !list.includes(t)); if (!L.length) break; const t = await chooseCard(c, L, `✨ ${_nm(c)}`, `Choose a card from the opposing Trash to banish.${a.n > 1 ? ' (' + (j + 1) + '/' + a.n + ')' : ''}`, j > 0); if (!t) break; list.push(t); }   // v406: n up to 5 ("banish up to five cards")
@@ -168,9 +168,9 @@ Object.assign(FX_ACTIONS, {
       if (bonus) await FX_ACTIONS.COUNTER.run(c, { n: 1 });
     } },
   /* "during this battle, the opponent can't activate Burst effects" (cleared when the battle ends) */
-  NO_BURST_BATTLE: { chk: a => a.color == null || COLORS.includes(a.color), txt: a => `during this battle, the opponent can't activate ${a.color ? cap(a.color) + ' ' : ''}Burst effects`,
+  NO_BURST_BATTLE: { chk: a => (a.color == null || COLORS.includes(a.color)) && (a.types == null || (a.color == null && Array.isArray(a.types) && a.types.length > 0 && a.types.every(t => ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'].includes(t)))), txt: a => `during this battle, the opponent can't activate ${a.color ? cap(a.color) + ' ' : a.types ? a.types.join('/') + ' ' : ''}Burst effects`,
     can: () => !!G && !!G.attacker,
-    run: async (c, a) => { if (a && a.color) G.noBurstType = { key: c.opp.key, color: a.color }; else G.noBurst = c.opp.key; log(`${_nm(c)}: ${poss(c.opp)} ${a && a.color ? cap(a.color) + ' ' : ''}Burst effects cannot be activated during this battle.`); } }
+    run: async (c, a) => { if (a && (a.color || a.types)) G.noBurstType = { key: c.opp.key, color: a.color, types: a.types }; else G.noBurst = c.opp.key; log(`${_nm(c)}: ${poss(c.opp)} ${a && a.color ? cap(a.color) + ' ' : ''}Burst effects cannot be activated during this battle.`); } }
 });
 /* "During this turn, <do X> to all (your / opposing) Spirits" also reaches Spirits that come onto that side's Field later in the turn
    (Eternal manual p. 67, FAQ "About Targeting Effects" Q4; p. 68, FAQ "About 'BP+' and 'BP-' effects" Q3); a "Then, if 0 BP, destroy" part

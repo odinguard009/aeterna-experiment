@@ -40,7 +40,8 @@ const FX_COND13 = {
 Object.assign(FX_COND2, FX_COND13); for (const k of Object.keys(FX_COND13)) FX_COND_KEYS.add(k);
 /* match millsOpp: a card with "opposing Deck discarding / banishing effects" (BS66-044): its data has such an action, or a partial card prints it */
 const MILLS = new Map();
-function millsOpp(card) {
+function millsOpp(card, how) {
+  if (how === 'banish') return /"do":"BANISH_OPP_DECK"/.test(JSON.stringify([card.effects, card.magic, card.burst])) || /banish[^.\n]{0,70}(opposing deck(?!.?discard)|both player)/i.test(card.text || card.desc || '');      // "Opposing Deck Banishing effects" only
   if (!MILLS.has(card)) MILLS.set(card, /"do":"(MILL_OPP\w*|CRUSH|\w*RUMBLE\w*|BANISH_OPP_DECK)"/.test(JSON.stringify([card.effects, card.magic, card.burst])) || /(discard|banish)[^.\n]{0,70}(opposing deck(?!.?discard)|both player)/i.test(card.text || card.desc || ''));
   return MILLS.get(card);
 }
@@ -162,7 +163,7 @@ const FX_COND16 = {
   selfRemoved: { ok: v => v === true, is: (o, v, x) => !!x && !!x.selfInst && o.removed.includes(x.selfInst) } };
 Object.assign(FX_COND2, FX_COND16); for (const k of Object.keys(FX_COND16)) FX_COND_KEYS.add(k);
 /* SET_THIS_MIRAGE: "you can set this card from the Trash": the ordinary once-per-turn action of the Main Step with its Mirage cost; the Mirage set before goes to the Trash (official Q&A BS68-017) */
-FX_ACTIONS.SET_THIS_MIRAGE = { chk: a => kwKeys(a, []), txt: () => 'set this card as your Mirage by paying its Mirage cost', can: c => c.p.trash.includes(c.src) && mirageUsable(c.p, c.src),
+FX_ACTIONS.SET_THIS_MIRAGE = { chk: a => kwKeys(a, []), txt: () => 'set this card as your Mirage by paying its Mirage cost', can: c => (c.p.trash.includes(c.src) || c.p.hand.includes(c.src)) && mirageUsable(c.p, c.src),
   run: async c => { const p = c.p, x = c.src, k = CARDS[x.id]; c.ctx.did = false; if (!FX_ACTIONS.SET_THIS_MIRAGE.can(c)) return; const n = mirageCost(p, k); let plan = null;
     if (!p.cpu && wantPayChoice(p, n, 0)) { plan = await askPayment(p, k, n, 0); if (!plan) return; }
     payCost(p, n, plan); checkDepletion(p); await setMirageFree(p, x, true); p.mirageSetThisTurn = true; c.ctx.did = true; } };
@@ -181,9 +182,9 @@ STATIC_FLAGS.push('SUMMON_FX_MUTE', 'DRAW_FX_MUTE');
 /* STATIC DRAW_FX_MUTE {to:'own', match}: "when you draw via your <match> effect, the opponent can't activate 'when draw / when increase Hand' effects"; a Burst with such a condition still works (official Q&A BS71-RV004) */
 for (const k of ['SUMMON_FX_MUTE', 'DRAW_FX_MUTE']) STATIC_PARSE[k] = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and "match"'; o.match = e.match; return null; };
 /* p has drawn k cards: the event the "when the opponent draws" effects hear */
-function drawnEv(p, k) {
+let drawnEv = function (p, k) {
   if (!k || !G || G.over || !G.evQ) return; const src = G.fxBy === p.key ? G.fxSrc : null, k0 = src && CARDS[src.id];
-  const mute = !!k0 && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
+  const mute = !!k0 && withMirage(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && mirZoneOK(p, f, e) && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
   G.evQ.push({ type: 'DRAWS', key: p.key, n: k, mute });
 }
 /* the Hand went up by the draw just before it */

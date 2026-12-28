@@ -73734,8 +73734,15 @@
   "M_OPTIONAL"
  ],
  "CB28-RV007": [
-  "T_SUMMONED",
-  "C_LEVEL"
+  "T_REVEALED",
+  "A_DESTROY_BP",
+  "A_SUMMON_FREE",
+  "C_ONCE",
+  "C_LEVEL",
+  "K_BURST",
+  "T_DESTROYED",
+  "M_OPTIONAL",
+  "M_THEN"
  ],
  "CB28-RV008": [
   "T_ATTACKS",
@@ -73746,12 +73753,13 @@
  ],
  "CB28-RV009": [
   "T_ATTACKS",
-  "A_DESTROY_BP",
-  "A_TRASH_TO_RESERVE",
-  "A_RETURN_TRASH",
+  "T_REVEALED",
+  "A_REVEAL_DECK",
+  "C_ONCE",
   "C_LEVEL",
   "M_OPTIONAL",
-  "M_UP_TO"
+  "M_BY_DOING",
+  "A_REVEAL_ADD"
  ],
  "CB28-RV010": [
   "T_ATTACKS",

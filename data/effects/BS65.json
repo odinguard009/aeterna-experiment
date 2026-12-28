@@ -59,6 +59,63 @@
   ]
  },
  {
+  "id": "BS65-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_KILLED",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "killedBy": {
+      "color": "red"
+     },
+     "hasNameAny": "The Eagle Partner, Gut"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Scarlet Flame"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, by discarding a \"Scarlet Flame\" family card from your Hand, your counters +2."
+   }
+  ]
+ },
+ {
   "id": "BS65-003",
   "mechanics": [
    "Mirage"
@@ -1437,6 +1494,58 @@
   "overCount": {
    "count": 4,
    "bp": 4000
+  }
+ },
+ {
+  "id": "BS65-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Ultimate",
+       "color": "white"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "nexus",
+      "to": "hand"
+     }
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to any of your White Ultimates. Then, return an opposing Nexus to the Hand."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "raw": "[LV4] (When Blocks) This Ultimate gains +5000 BP."
+   }
+  ],
+  "summonIf": {
+   "spiritsLe": 0,
+   "trashLe": {
+    "n": 0,
+    "match": {
+     "type": "Spirit"
+    }
+   }
   }
  },
  {

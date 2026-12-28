@@ -342,6 +342,83 @@
   }
  },
  {
+  "id": "CB30-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By discarding an \"Enemy\" family card from your Hand, draw a card."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By discarding an \"Enemy\" family card from your Hand, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Spirit with one core or less on it."
+   }
+  ],
+  "trashCost": 2
+ },
+ {
   "id": "CB30-013",
   "fxComplete": true,
   "effects": [
@@ -2108,6 +2185,165 @@
     "raw": "[LV2] (Your Attack Step) Once per turn, when your \"Kamen\" & \"Creator\" family Spirit attacks, you can return a \"Chemy\" from your Trash to the Hand."
    }
   ]
+ },
+ {
+  "id": "CB30-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "name": [
+       "Agito",
+       "G3"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "alsoAdvent": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Agito"
+     ]
+    },
+    "if": {
+     "viaAdvent": "contract",
+     "counterGe": 6,
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_ATTACKER_ONCE"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "handSoulUnder",
+     "match": {
+      "contract": true,
+      "name": [
+       "Agito"
+      ]
+     },
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Ultimate"
+     ],
+     "may": true
+    },
+    {
+     "do": "SET_SELF_MIRAGE",
+     "may": true,
+     "if": {
+      "mirageSet": false
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  }
+ },
+ {
+  "id": "CB30-072",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "if": {
+     "viaFxOf": {
+      "familyAll": [
+       "Kamen",
+       "Imp"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEALED_TO_HAND"
+     }
+    ],
+    "raw": "{{Mirage|Cost 1}} During Set (Your Attack Step) While you control any \"DGP\", all your \"Kamen\" & \"Imp\" family Spirits can't be blocked by opposing Spirits with the highest BP."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BLOCK_BY",
+    "to": "own",
+    "zone": "mirage",
+    "bpTop": true,
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Imp"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "controlName": "DGP",
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "ONCE",
+     "key": "rf",
+     "sameName": true,
+     "then": [
+      {
+       "do": "REFRESH_SPIRIT",
+       "match": {
+        "type": "Spirit",
+        "color": "white"
+       }
+      }
+     ]
+    },
+    {
+     "do": "SET_SELF_MIRAGE",
+     "may": true,
+     "if": {
+      "mirageSet": false
+     }
+    }
+   ]
+  },
+  "mirage": {
+   "cost": 1,
+   "reduction": {}
+  }
  },
  {
   "id": "CB30-073",

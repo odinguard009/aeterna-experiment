@@ -2472,6 +2472,63 @@
   ]
  },
  {
+  "id": "BS60-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "all": true,
+      "diffName": true,
+      "match": {
+       "name": [
+        "FivePledgeLord"
+       ]
+      }
+     }
+    ],
+    "raw": "(Once per turn: Same Name) Put a core from the Void each to every differently-named \"FivePledgeLord\" Spirit you control."
+   },
+   {
+    "trigger": "ALLY_REBORN",
+    "lv": [
+     2
+    ],
+    "preMatch": {
+     "type": "Spirit",
+     "family": [
+      "Lord"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_FIX_ALL",
+      "n": 2,
+      "color": "white",
+      "match": {
+       "name": [
+        "FivePledgeLord"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "When your \"Lord\" family pre-Rebirth Spirit is reborn, during this turn, every \"FivePledgeLord\" Spirit you control is fixed as having two White symbols."
+   }
+  ]
+ },
+ {
   "id": "BS60-045",
   "mechanics": [
    "Contract Advent",
@@ -3285,11 +3342,88 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you draw via your \"Azure Wave\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, draw two cards, then discard two cards from your Hand. If this effect discards any \"Azure Wave\" family cards, your counters +2."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "blue": 1
+   }
+  }
  },
  {
   "id": "BS60-064",

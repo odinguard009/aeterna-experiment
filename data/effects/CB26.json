@@ -264,6 +264,63 @@
   ]
  },
  {
+  "id": "CB26-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "if": {
+       "hasContract": {
+        "family": [
+         "NEXT"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, put a core from the Void to any of your Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
+   }
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "CB26-021",
   "fxComplete": true,
   "effects": [
@@ -304,6 +361,56 @@
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ]
+ },
+ {
+  "id": "CB26-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2,
+     "if": {
+      "hasContract": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB26-026",
@@ -464,7 +571,7 @@
       ]
      }
     ],
-    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, exhaust an opposing Spirit."
    }
   ]
  },
@@ -1086,6 +1193,67 @@
       "Nexus"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "CB26-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "other": true,
+    "alsoAdvent": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "NEXT"
+     ]
+    },
+    "if": {
+     "viaAdvent": "any"
+    },
+    "actions": [
+     {
+      "do": "LOOK_SORT",
+      "n": 3
+     }
+    ],
+    "raw": "(Can't Stack) Besides onto this Spirit, when you Advent a \"NEXT\" family Spirit, you can look at the contents of three cards from your decktop. Return those cards to the decktop or deckbottom one by one."
    }
   ]
  },

@@ -1030,7 +1030,8 @@
      1,
      2
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -1045,7 +1046,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "{{Seal|When Sealed}} [LV1][LV2] Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. When the blocking Spirit is destroyed, target the next opposing Spirit with lowest cost and make it block."
    },
    {
     "trigger": "OPP_BLOCKER_LOST",

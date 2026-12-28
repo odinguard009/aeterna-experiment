@@ -1,5 +1,73 @@
 [
  {
+  "id": "BSC50-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "oncePer": "step",
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "sameName": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "grandwalker": true
+   },
+   "oracle": true,
+   "orSet": true,
+   "gwCore": 2,
+   "gwName": "Bashin Dan",
+   "noStack": true
+  }
+ },
+ {
   "id": "BSC50-002",
   "fxComplete": true,
   "effects": [

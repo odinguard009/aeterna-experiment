@@ -94,9 +94,9 @@ function lifeEachLeft0(D, s, fx) {
   for (const f of fieldList(D)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH' && (!e.lv || e.lv.includes(lvNo(f))) && (!fx || e.fx) && (e.symbolsGe == null || csymbols(CARDS[s.id], s) >= e.symbolsGe)) left = Math.min(left, Math.max(0, 1 - d.atk - (e.fx ? d.fx : 0)));
   return left;
 }
-/* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). */
+/* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). NO_DESTROY_OPP that names Nexuses does the same and knows "if" (BSC49-081). */
 STATIC_FLAGS.push('NEXUS_SAFE_OPP');
-const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && (!!mirageStatic(p, 'NEXUS_SAFE_OPP', n) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && !e.zone && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match))));
+const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && (!!mirageStatic(p, 'NEXUS_SAFE_OPP', n) || flagActive(p, 'NO_DESTROY_OPP', n) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && !e.zone && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match))));
 /* v528 STATIC MAGIC_COST_EXHAUST {n, match}: "(Your Turn) when you would use a <match> Magic card, by exhausting this Nexus, treat as up to n costs being paid" (BS74-074 LV2). House reading: while the Nexus is refreshed on your turn the matching Magic costs n less (read by summonDiscountOf, 06); MAGIC_RELIEF_EXHAUST on MAGIC_USED then exhausts it. */
 STATIC_FLAGS.push('MAGIC_COST_EXHAUST');
 function magicDiscount(p, card) {
@@ -125,6 +125,7 @@ function csymbols(card, inst) {
   _csym = true; try { return attackSymbols(inst); } finally { _csym = false; }
 }
 function ccost(card, inst, noBrave) {      // noBrave: "ignoring the cost of Braves"
+  if (inst && card.removedCost != null && inRemoved(inst)) return card.removedCost;
   const own = card.costLife && inst && G && [G.p.player, G.p.opponent].find(q => q && q.spirits.includes(inst)), cost = own ? own.life : card.cost;      // card field costLife: "this card's cost is the same as your Life"
   const bc = noBrave ? 0 : bravesOf(inst).reduce((n, b) => n + (braveCost0(b, inst) ? 0 : CARDS[b.id].cost || 0), 0);      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
   if (inst && G && inst.costB && G.attacker && inst.costB.b === G.battleNo) return inst.costB.n + bc;      // SUBJECT_COST_BATTLE
@@ -151,7 +152,7 @@ FX_ACTIONS.PUT_SELF_ONTO_FIELD = { chk: a => Object.keys(a).every(k => ['do', 'i
 const _csEff = (c, a) => { for (const n of c.p.nexus) if (CARDS[n.id].name.toLowerCase().includes(a.name.toLowerCase())) for (const x of actList(n)) if (x.e.trigger === 'ACTIVATE' && x.e.cost && x.e.cost.nexusToVoid) return { n, e: x.e }; return null; };
 FX_ACTIONS.CONTRACT_SKILL_RUN = { chk: a => typeof a.name === 'string' && a.name.length > 0 && Object.keys(a).every(k => ['do', 'if', 'name'].includes(k)),
   txt: a => `immediately activate a Contract Skill of your "${a.name}" Nexus, ignoring once per turn, treating the cores as sent to the Void`, can: (c, a) => !!_csEff(c, a),
-  run: async (c, a) => { const x = _csEff(c, a); c.ctx.did = !!x; if (!x) return; log(`${CARDS[c.src.id].name}: activates the Contract Skill of ${CARDS[x.n.id].name}.`); await runActions({ p: c.p, opp: c.opp, src: x.n, ctx: {} }, x.e, 'ACTIVATE'); } };
+  run: async (c, a) => { const x = _csEff(c, a); c.ctx.did = !!x; if (!x) return; log(`${CARDS[c.src.id].name}: activates the Contract Skill of ${CARDS[x.n.id].name}.`); await runActions({ p: c.p, opp: c.opp, src: x.n, ctx: {} }, x.e, 'ACTIVATE'); if (!G.over) await fireFx(c.p, 'CONTRACT_SKILL', null, { subject: x.n }); } };
 
 /* v566 BOUNCE_ALL_OTHERS (BS74-AX03): "You can return all other Spirits/Ultimates to the deckbottom": every Spirit/Ultimate on both Fields except the source goes to its owner's deckbottom;
    an opposing one that is unaffected by this effect (or has NO_RETURN) stays. The own side is hit as well, as printed. */
@@ -307,9 +308,9 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 
 /* v567 trigger ALLY_LEAVES (BSC48-P25-05): "when your <family> Spirits would leave the Field due to an opposing effect" (match on the leaving Spirit). Fires after the leave like LEAVES (the effect is a reaction here, not a replacement). */
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
-function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
-  if (byOppFx && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
-  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES', s)) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
+function allyLeaves(p, s, byOpp, byOppFx, combined) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
+  if (byOppFx && !combined && G && G.burstQ && p.burst && (((CARDS[p.burst.id].burst || {}).also || {}).when === 'ALLY_LEAVES')) G.burstQ.push({ key: p.key, when: 'ALLY_LEAVES', inst: s });
+  if (byOpp && G && G.evQ && zoneHears(p, 'ALLY_LEAVES', s)) evPush({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx, combined });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */
 function bedsGeOk(p, n) { return p.nexus.filter(x => !x.noFx && isFungalBed(x)).length >= n; }
