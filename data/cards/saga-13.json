@@ -34402,17 +34402,70 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can summon/deploy an “Ikari Shinji”/“Aida Kensuke” from your Hand, without paying the cost. When you've done so, draw a card.",
-   "[LV2] Flash - (Either Attack Step)",
-   "Once per turn, you can summon an \"Ikari Shinji\" Brave card from your Hand to directly brave it to your Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Ikari Shinji",
+        "Aida Kensuke"
+       ]
+      },
+      "from": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon/deploy an “Ikari Shinji”/“Aida Kensuke” from your Hand, without paying the cost. When you've done so, draw a card."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BRAVE_HAND",
+      "match": {
+       "name": [
+        "Ikari Shinji"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can summon an \"Ikari Shinji\" Brave card from your Hand to directly brave it to your Spirit."
+   }
   ]
  },
  {
@@ -41505,7 +41558,8 @@
   ],
   "families": [
    "Kamen",
-   "Enemy"
+   "Enemy",
+   "Showa"
   ],
   "text": "This card/Spirit gains the “Showa” family.\n\n[LV1][LV2][LV3] (When Summoned)\nSend two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit.\n\n[LV2][LV3] (Your Attack Step)\nWhile your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects.",
   "image": "CB24-CP02.png",
@@ -41518,18 +41572,52 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit gains the “Showa” family.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit.",
-   "[LV2][LV3] (Your Attack Step)",
-   "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "CP",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 2,
+      "voidPerDepleted": true
+     }
+    ],
+    "raw": "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "match": {
+     "family": [
+      "Kamen",
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "mode": "attacking",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
+   }
   ]
  },
  {
@@ -42470,18 +42558,88 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost. Then, destroy an opposing 10000 BP or less Spirit.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Nu Gundam"
+       ]
+      },
+      "pay": true,
+      "may": true,
+      "from": "soulOrUnder"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "attackStep": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "match": {
+       "family": [
+        "LB"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "other": true
+     }
+    ],
+    "raw": "Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB25-006",

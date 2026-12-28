@@ -31915,21 +31915,81 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
-   "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "Contract X",
   "overCount": {
    "count": 2,
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "soul",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "family": [
+        "Song Bird"
+       ]
+      },
+      "costLeCounters": true,
+      "allowBrave": true,
+      "rest": "hand",
+      "may": true
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
+   }
+  ]
  },
  {
   "id": "PB39-RV001",
@@ -90092,12 +90152,12 @@
    "Ancient Dragon",
    "Winged Beast"
   ],
-  "text": "{{sumcon|Your Life is at two or more}}\n\n[LV3][LV4] (When Summoned)\nDestroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate.",
+  "text": "{{sumcon|Your Life is at two or more}}\n\n[LV3][LV4] (When Summoned)\nPut a core from the Void to this Ultimate, or destroy an opposing 7000 BP or less Spirit.\n\n[LV4] (When Attacks)\nBy sending two cores from this Ultimate to the Trash, put a core from the Void to one of your Ultimates.",
   "image": "SD65-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
    {
@@ -90112,28 +90172,55 @@
       "options": [
        [
         {
-         "do": "DESTROY",
-         "bpLe": 5000
+         "do": "VOID_TO_SELF",
+         "n": 1
         }
        ],
        [
         {
-         "do": "VOID_TO_SELF",
-         "n": 1
+         "do": "DESTROY",
+         "bpLe": 7000,
+         "match": {
+          "type": "Spirit"
+         }
         }
        ]
       ]
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate."
+    "raw": "Put a core from the Void to this Ultimate, or destroy an opposing 7000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "anySpirit",
+        "match": {
+         "type": "Ultimate"
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By sending two cores from this Ultimate to the Trash, put a core from the Void to one of your Ultimates."
    }
   ],
   "summonIf": {
    "lifeGe": 2
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "SD65-RV002",

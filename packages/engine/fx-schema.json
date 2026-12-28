@@ -519,6 +519,7 @@
  ],
  "effectFields": [
   "actions",
+  "all",
   "also",
   "alsoAdvent",
   "alsoBlocks",

@@ -427,7 +427,7 @@ function summon(p, inst, plan, opts) {
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
-  inst.how = opts && opts.hs ? 'highSpeed' : cameFrom(p, inst);
+  inst.how = opts && opts.hs ? 'highSpeed' : cameFrom(p, inst); inst.noCharge = p.noChargeNow === true;
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, minCores(card, p)) ? plan.place : null;      // Manual placement, checked against the state before the payment
   if (card.costAlt && card.costAlt.once && !(opts && opts.costN != null) && costAltActive(p, card)) (p.onceUsed = p.onceUsed || {})['costalt:' + plainName(card)] = G.turnNo;      // (Once per Turn: Same Name)

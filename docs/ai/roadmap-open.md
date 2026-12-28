@@ -243,3 +243,7 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 - Card shapes not built: a Life limit from cards (BS38-073, BS41-091, BS47-100, BS47-101, BS49-004, BS49-017, BS52-RV008), one Imagine Brave on each side (BS72-X06), redirected effects (BS31-048, BS37-047), CB26-CX02, CB28-CX03, BS73-066 with every cause, BS40-049.
 - 16 Contract cards have no `rcode`; the swap is refused with the Hand limit of BS41-XX02.
 - PB42-014: name and English text belong to another card (the Japanese card is Revi & Vice); partial, correct both with the card input.
+
+## Known simplifications found in v0.288.0
+- "The opponent can't apply Burst effects" (about 60 cards, 15 of them through the static NO_OPP_BURST): the official Q&A of CB24-CP02 lets the Burst be activated without effect and sent to the Trash; the engine does not offer it. Older cards that say the Burst can't be activated at all are exact. `SUMMON_FX_MUTE` already does the first form: use its path if a card ever profits from it.
+- REVEAL_SWAP (CB34-034) does not read the "can't add to the Hand" rule of BS41-XX02, because that card is not complete yet.

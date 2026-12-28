@@ -54572,18 +54572,83 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ( (Red Core) (Purple Core))}}",
-   "During Set Flash - (Your Attack Step)",
-   "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge.",
-   "[LV1]",
-   "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Ultraman"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 1,
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ],
+      "match": {
+       "name": [
+        "Kaiju",
+        "S-class Species",
+        "Seijin",
+        "Genegarg",
+        "Mefilas ［Alien］",
+        "DemonStar Stein-Goyle",
+        "Zetton"
+       ],
+       "color": [
+        "red",
+        "purple"
+       ]
+      },
+      "pay": true,
+      "noCharge": true,
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kaiju",
+      "S-class Species",
+      "Seijin",
+      "Genegarg",
+      "Mefilas ［Alien］",
+      "DemonStar Stein-Goyle",
+      "Belial",
+      "Zetton"
+     ],
+     "type": "Spirit"
+    },
+    "lv": [
+     1
+    ],
+    "raw": "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
   ]
  },
  {
@@ -54797,17 +54862,43 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While you control any \"Ultraman Arc\", this card in Hand becomes Cost 5.",
-   "Flash",
-   "Destroy any number of opposing Spirits/Ultimates up to 20000 BP. Also, if you control any braved \"Ultraman Arc\", during this turn, unless the opponent sends one of their Lives to the Reserve, they can't use Magic cards/Accel."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "handCost": {
+   "n": 5,
+   "if": {
+    "controlName": "Ultraman Arc"
+   }
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 20000
+    },
+    {
+     "do": "OPP_MAGIC_LIFE_TAX_TURN",
+     "if": {
+      "ownCtrlMatch": {
+       "name": [
+        "Ultraman Arc"
+       ],
+       "hasBrave": true
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB32-055",
@@ -63101,16 +63192,8 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Zero-One\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, Then, you can put a core from the Void to any of your Spirits.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
@@ -63118,7 +63201,60 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero-One"
+   ],
+   "counterGe": 0,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1, Then, you can put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_SWAP",
+      "match": {
+       "family": [
+        "Kamen"
+       ]
+      }
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
+   }
+  ]
  },
  {
   "id": "CB34-035",
@@ -66101,24 +66237,52 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2]\nWhen your \"Kuuga\"-named Spirits are destroyed by opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.\n\n[LV2] (Your Draw Step)\nIncrease the number of cards you draw by +1.",
+  "text": "[LV1][LV2]\nOnce per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.\n\n[LV2] (Your Draw Step)\nIncrease the number of cards you draw by +1.",
   "image": "CB34-RV010.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When your \"Kuuga\"-named Spirits are destroyed by opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.",
-   "[LV2] (Your Draw Step)",
-   "Increase the number of cards you draw by +1."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kuuga"
+     ],
+     "type": "Spirit"
+    },
+    "all": true,
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "Once per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "Increase the number of cards you draw by +1."
+   }
   ]
  },
  {

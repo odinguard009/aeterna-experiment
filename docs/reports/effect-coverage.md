@@ -5,7 +5,7 @@
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4525 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5369 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5370 |
 | T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 159 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 441 |
@@ -22,7 +22,7 @@
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
 | A_DRAW | action | Draw N cards | DRAW | wired | 496 |
 | A_COUNTER | action | Your counter +N | COUNTER | wired | 531 |
-| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 489 |
+| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 490 |
 | A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 122 |
 | A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
 | A_BANISH | action | Banish | MAGIC_FX BANISH_BP_LE / BANISH_DESTROYED | partial | 257 |
@@ -80,7 +80,7 @@
 | T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 253 |
 | T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 656 |
 | M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6684 |
-| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2010 |
+| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2011 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1300 |
 | M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2059 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 911 |

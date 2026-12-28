@@ -45182,17 +45182,68 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards.",
-   "[LV2]",
-   "When your \"Kamen\" & \"Creator\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of those Spirits remains on the Field, exhausted."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Chemy"
+         ]
+        },
+        {
+         "familyAll": [
+          "Kamen",
+          "Creator"
+         ],
+         "type": "Spirit",
+         "notName": [
+          "Kamen Rider Majade"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Kamen",
+      "Creator"
+     ],
+     "type": "Spirit"
+    },
+    "lv": [
+     2
+    ],
+    "raw": "When your \"Kamen\" & \"Creator\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of those Spirits remains on the Field, exhausted."
+   }
   ]
  },
  {

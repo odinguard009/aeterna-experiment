@@ -269,9 +269,9 @@ FX_ACTIONS.REVEAL_SWAP = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), 
     const up = p.cpu ? canPlayCard(p, r) : (await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: 'Return the revealed card to the top or the bottom of your Deck?', cards: cardIds([r]), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, p.key)) === true;
     removeFrom(p.revealed, r); if (up) p.deck.unshift(r); else p.deck.push(r); log(`${nm}: the revealed card returns to the ${up ? 'top' : 'bottom'} of the Deck.`); c.ctx.did = true; io.view({ type: 'board' }); } };
 /* SUMMON_HAND noCharge: "this effect doesn't trigger Core Charge" (Neo-Core Charge included, official Q&A of CB32-049): the summon is not heard by the Core Charge of a Grandwalker Nexus */
-{ const X = FX_ACTIONS.SUMMON_HAND, { chk, txt, run, cands } = X, rest = a => (({ noCharge, ...r }) => r)(a);
+{ const X = FX_ACTIONS.SUMMON_HAND, { chk, txt, run } = X, rest = a => (({ noCharge, ...r }) => r)(a);
   X.chk = a => (a.noCharge == null || a.noCharge === true) && chk(rest(a)); X.txt = a => txt(a) + (a.noCharge ? "; this doesn't trigger Core Charge" : '');
-  X.run = async (c, a) => { if (!a.noCharge) return run(c, a); const L = cands(c, a); for (const x of L) x.noCharge = true; try { return await run(c, a); } finally { for (const x of L) delete x.noCharge; } }; }
+  X.run = async (c, a) => { c.p.noChargeNow = a.noCharge === true; try { return await run(c, a); } finally { c.p.noChargeNow = false; } }; }
 /* SOUL_TRASH_TO other: "another <match> Spirit/Nexus you control" */
 { const X = FX_ACTIONS.SOUL_TRASH_TO, { chk, cands } = X; X.chk = a => (a.other == null || (a.other === true && a.self == null)) && chk((({ other, ...r }) => r)(a)); X.cands = (c, a) => cands(c, a).filter(x => !a.other || x !== c.src); }
 /* OPP_CORES_TO_RESERVE voidPerDepleted: "for each Spirit depleted, put a core from the Void to this Spirit" */

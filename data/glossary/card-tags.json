@@ -114784,9 +114784,12 @@
  ],
  "SD65-RV001": [
   "T_SUMMONED",
+  "T_ATTACKS",
+  "A_DESTROY_BP",
   "A_VOID",
   "C_LEVEL",
-  "K_ULTIMATE"
+  "K_ULTIMATE",
+  "M_BY_DOING"
  ],
  "SD65-RV002": [
   "A_DESTROY_BP",
