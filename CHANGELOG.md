@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.288.0
+- **100 more complete cards from BS60 on: 4,441 in all.** Among them the "Armored Beast" cards that swap between the Hand and the Removed Zone, cards that answer a core from the Void or a Curse, the Awaken cards of SD66 and more collaboration cards (Kamen Rider, Ultraman, Evangelion, Gundam, Godzilla, TIGER & BUNNY). Every printed sentence of a new card is tested both ways.
+- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: the Accel of BSC45-021 could destroy an Ultimate, its text names a Spirit. The same check over all complete cards found BSC42-081 (Flash).
+- **A random sample of 100 older complete cards** found one mistake: BS69-063 accepted any "Primordial" Nexus where its text asks for a "Primordial" Grandwalker Nexus. BS69-049 had the same gap. Both are fixed.
+- **Rules corrected on older cards:**
+  - a revealed card that matches must be added to the Hand; it may only be declined where the text says "can add", "up to" or names a price (official Q&A);
+  - cards that one effect discards leave the Hand together, so a Hand protection with a Hand limit is judged on the Hand before the discard;
+  - "when your Spirit destroys an opposing Spirit" no longer counts an Ultimate (BS73-006, 26RSD01-010);
+  - effects that raise a BP destruction limit also raise it for "destroy every", "destroy any" and total-BP destruction;
+  - Awaken and Toppa Awaken can move the Soul Core;
+  - an effect that changes the level of several Spirits at once is noticed for each of them;
+  - while BSC49-045 discards a card from the opposing Hand, the other cards of that Hand stay counted (found by the weekly random-play check, issue #95).
+- **Page parts:** none changed its place, size or look (guard of v0.287.1).
+- Known simplifications of the new cards are listed in `docs/ai/roadmap-open.md`.
+
 ## v0.287.1
 - **The attack arrow is the old one again:** a row of separate chevrons from the attacker to its target, in your own colour.
 - **Animations play in their order, once, and none is lost.** Measured in recorded matches on a phone-size board, also with a processor slowed down four times: no cue lost, no step on top of another. Four causes are fixed:
