@@ -941,10 +941,8 @@ html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}htm
 html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
 html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
 html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
-/* ONE PANEL SHAPE (owner 2026-12-28): a panel is as tall as its text, so a cut from edge to edge leaned 3 to 45 degrees. Now every panel has the same two cut corners, top left and
-   bottom right: --cx wide and as long as 15 degrees asks for. The Deck Builder keeps its own (frozen look). Revert: delete this block. */
-html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .band,html .mk .opt,html .mk .sbox,html body .ae-phead,html body .pl-deck,html body .set-card{--cy:min(100%,calc(var(--cx,16px)*3.732));clip-path:polygon(var(--cx,16px) 0,100% 0,100% calc(100% - var(--cy)),calc(100% - var(--cx,16px)) 100%,0 100%,0 var(--cy))}
-html .mk .card.flat,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .toast{--cx:10px}html .mk .opt{--cx:14px}html .mk .sbox{--cx:12px}html.layout-pc .mk .setgrid .opt{--cx:10px}
+/* ONE PANEL SHAPE (owner 2026-12-28, second review): every panel is a rectangle with the same small corner; short panels with two cut corners read as parallelograms. The Deck Builder keeps its own (frozen look). */
+html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .band,html body .ae-phead,html body .pl-deck,html body .set-card,html body .set-menu{clip-path:none;border-radius:6px}
 /* a long name breaks inside its panel; nothing makes a page wider than the screen */
 html .mk h2.hd,html .mk .dtile b,html .mk .dbox b,.modal-btn,.pay-row .l{overflow-wrap:break-word;min-width:0}html.layout-pc .mk .dtile .row>b.grow{flex-basis:100%}html.layout-pc .mk .dtile>.row{flex-wrap:wrap}html.layout-pc .mk #dk-list.dgrid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 48px)/4)),1fr))}
 html.layout-pc .mk .hdcard:not(.ab-hd)>.grow{flex:1 1 240px}
@@ -1067,3 +1065,23 @@ html #action-modal:has(.fxo-list) #modal-actions{grid-template-columns:repeat(3,
 .cd-split .cd-scroll .cd-info>div,.cd-split .cd-scroll>div:not(.cd-info){font-size:calc(13px*var(--t))!important}
 html.layout-mobile .cd-split{gap:10px}html.layout-mobile .cd-split .cd-scroll{display:contents}html.layout-mobile .cd-split .cd-info{grid-column:1;grid-row:1;margin:0!important}html.layout-mobile .cd-split .art-thumb{grid-column:2;grid-row:1;position:static;width:clamp(96px,31vw,150px)}html.layout-mobile .cd-split .cd-scroll>div:not(.cd-info){grid-column:1/-1;line-height:1.45}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions,html #action-modal #modal-actions.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}html #action-modal #modal-actions .modal-btn:not(.cardbtn){min-height:38px;grid-column:auto;font-size:calc(12px*var(--t))}html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* PAGES (owner 2026-12-28): the same rule as in the dialogs: only main buttons (.pri, .yes) and the page tabs lean; every other button, field, tag, option and inner box is a rectangle with
+   a thin outline. The Deck Builder keeps its own look (frozen), the battle board its slanted counters. Revert: delete this block. */
+html .mk :is(.btn:not(.pri,.yes),.tag,.chip,.cbtn,.vc,.pm,.ibtn.sq,.kbd,.seg,.seg button,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.dtabs button,.bar,.split,.pbar,.ddi,.toast,.bugfab,.drow,.kbd-row kbd,.pcol):not(#view-deckbuilder *){clip-path:none;border-radius:4px}
+html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}html .mk .seg:not(#view-deckbuilder *) button{margin:0;border-radius:0}html .mk .seg:not(#view-deckbuilder *){overflow:hidden}
+html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
+html body .ae-ghost{letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
+/* the same side space in every panel (it was 6 to 40 px, room for the cut corners that are gone) */
+html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
+html .mk .card .set-card{padding-inline:0}.empty-note{opacity:1!important;color:var(--ae-text2);font-size:calc(13px*var(--t))}
+.mk .dk-add{text-align:center}.mk .dk-add .sub{width:100%}
+html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap:4px;min-height:120px!important}html:not(.layout-pc) .mk #dk-list .dk-add>*{margin:0;flex:none}
+/* light mode: dark amber where the text was yellow on a pale ground (contrast below 2 : 1) */
+:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl{border-color:#7a4a00}
+#onl-deck{font-size:calc(13px*var(--t));color:var(--ae-text2)}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* a two-line label with an icon stands in the middle as one text; avatar names fit their box in larger text */
+#modal-actions .modal-btn:not(.cardbtn){display:block;align-content:center;text-align:center}#modal-actions .modal-btn:not(.cardbtn)>svg{display:inline-block;vertical-align:-.18em;margin-right:.45em}
+#av-dlg .av-g{grid-template-columns:repeat(auto-fill,minmax(calc(84px*var(--t)),1fr))}#av-dlg .av-o{min-width:0;padding-inline:6px}#av-dlg .av-o>span:last-child{max-width:100%;overflow-wrap:anywhere}

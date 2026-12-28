@@ -786,7 +786,7 @@ html.layout-mobile{--btn-h:46px;--btn-h-s:42px;}
 html,body{font-family:var(--f-text);}
 button,.modal-title,.turn-title,.ba-title,.step-chip,.ae-step,.ae-turn,.set-menu button,.db-chip,.zone-label{font-family:var(--f-display);}
 .tcg-card .cost,.tcg-card .bp,.stat-pill,.db-topcount,.opp-hand-pill,.ae-a-bp,.qty-badge,.stack-badge{font-family:var(--f-num);font-variant-numeric:tabular-nums;}
-.modal-btn.primary,.btn-nav-small,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
+.modal-btn.primary:not(.tall),.btn-nav-small,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
 border-radius:0;clip-path:var(--par);padding-inline:calc(var(--sk) + 4px);}
 .modal-btn{min-height:var(--btn-h);}.btn-nav-small,.db-chip,.sel,.db-search{min-height:var(--btn-h-s);}
 .inline-next-btn{width:64px;height:44px;border:0;}
@@ -2719,7 +2719,7 @@ html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
 #av-dlg .sec{margin:14px 0 8px;text-align:left}#av-say:not(:empty){margin-top:8px}#av-dlg .db-io-hint{margin-top:10px}
 .av-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .av-o{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 4px;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:inherit;font-size:calc(11px*var(--t));line-height:1.2;text-align:center;cursor:pointer}
-.av-o span{text-align:center!important;text-align-last:center!important}.modal-box:has(#av-dlg) .modal-desc{max-height:min(64dvh,620px);overflow-y:auto;overscroll-behavior:contain;margin-bottom:12px}
+.av-o span{text-align:center!important;text-align-last:center!important}
 .av-o.on{box-shadow:inset 0 0 0 2px var(--you)}.av-o:disabled{opacity:.45;cursor:not-allowed}.av-o:focus-visible,.av-btn:focus-visible{outline:2px solid var(--you);outline-offset:2px}
 .mh{list-style:none;margin:0;padding:0}
 .mh li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}.mh li:last-child{border-bottom:0}
@@ -2752,8 +2752,7 @@ html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}htm
 html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
 html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
 html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
-html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .band,html .mk .opt,html .mk .sbox,html body .ae-phead,html body .pl-deck,html body .set-card{--cy:min(100%,calc(var(--cx,16px)*3.732));clip-path:polygon(var(--cx,16px) 0,100% 0,100% calc(100% - var(--cy)),calc(100% - var(--cx,16px)) 100%,0 100%,0 var(--cy))}
-html .mk .card.flat,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .toast{--cx:10px}html .mk .opt{--cx:14px}html .mk .sbox{--cx:12px}html.layout-pc .mk .setgrid .opt{--cx:10px}
+html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .band,html body .ae-phead,html body .pl-deck,html body .set-card,html body .set-menu{clip-path:none;border-radius:6px}
 html .mk h2.hd,html .mk .dtile b,html .mk .dbox b,.modal-btn,.pay-row .l{overflow-wrap:break-word;min-width:0}html.layout-pc .mk .dtile .row>b.grow{flex-basis:100%}html.layout-pc .mk .dtile>.row{flex-wrap:wrap}html.layout-pc .mk #dk-list.dgrid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 48px)/4)),1fr))}
 html.layout-pc .mk .hdcard:not(.ab-hd)>.grow{flex:1 1 240px}
 html .mk .dgrid .dtile>.row{min-width:0;max-width:100%}html .mk .dgrid .dtile .row>b.grow{min-width:0}
@@ -2838,10 +2837,10 @@ html[data-mat]:not(.has-mat) #ae-idle::before{content:"";position:absolute;left:
 html #action-modal #modal-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}html #action-modal #modal-actions.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #modal-actions .modal-btn{width:100%;min-width:0;min-height:44px;margin:0;padding:8px 12px;border-radius:var(--rad);white-space:normal;line-height:1.25;letter-spacing:.03em;font-size:calc(13px*var(--t))}
 #modal-actions .modal-btn.primary:not(.tall){border-radius:0}#modal-actions.many .modal-btn.primary{clip-path:none;border-radius:var(--rad)}#modal-actions:not(.many) .modal-btn.primary:not(.cardbtn){order:-1;grid-column:1/-1;font-size:calc(14px*var(--t))}
-#modal-actions.two.odd .modal-btn:not(.primary):last-child{grid-column:1/-1}#modal-actions .modal-btn>span,.modal-btn{text-wrap:balance}
+#modal-actions.two.odd .modal-btn:not(.primary):last-child{grid-column:1/-1}#modal-actions .modal-btn:not(.cardbtn){text-wrap:balance}
 html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{position:static;margin:0;padding:0;background:none}
 .modal-box .modal-btn:not(.primary),#pick-btns .modal-btn:not(.primary),#peek-btns .modal-btn:not(.primary),.pay-btn,.fxo-yn button{border-radius:4px}.pay-btn{width:44px;height:40px;flex:none;padding:0;display:grid;place-items:center;font-size:calc(16px*var(--t))}.pay-row b{min-width:1.6em;text-align:center}
-#pick-bar,#peek-bar{clip-path:none;border-radius:0 0 6px 6px;font-size:calc(13px*var(--t))}#pick-btns{flex-wrap:wrap}#pick-btns .modal-btn,#peek-btns .modal-btn{--h:38;height:auto;min-height:38px}
+#pick-bar,#peek-bar{clip-path:none;border-radius:0 0 6px 6px;font-size:calc(13px*var(--t))}#pick-btns{flex-wrap:wrap}#peek-btns:has(.primary:not(:last-child)) .primary:last-child{clip-path:none;border-radius:4px;background:var(--ae-chip);color:var(--ae-text)}html.layout-mobile :is(.fx-line,.fx-pay){text-align:left;hyphens:manual;-webkit-hyphens:manual}#pick-btns .modal-btn,#peek-btns .modal-btn{--h:38;height:auto;min-height:38px}
 #modal-actions .modal-btn.cardbtn,.fxp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:12px;align-items:start;padding:12px;text-align:left;background:var(--ae-panel2,#151a22);border:1px solid var(--ae-line2,#ffffff22);border-radius:var(--rad);box-shadow:none;font-weight:400;letter-spacing:0;text-transform:none;text-wrap:wrap}
 #modal-actions .modal-btn.cardbtn *{text-transform:none}.cb-tx,.fxp-l{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:calc(13px*var(--t));line-height:1.4}
 .cb-hd,.fxp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%}.cb-nm,.fxp-h b{font-weight:700;font-size:calc(14px*var(--t));line-height:1.3;overflow-wrap:anywhere;min-width:0}
@@ -2853,11 +2852,26 @@ html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{
 .fxp-n{position:absolute;right:55px;top:4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 calc(13px*var(--t))/1 var(--f-num,inherit);background:#ff9f1a;color:#1a1000;box-shadow:0 2px 6px #0008;z-index:2}.fxp-n:empty{display:none}
 .fxo-yn{display:grid;grid-template-columns:repeat(2,minmax(0,88px));gap:8px;margin-top:4px}.fxo-yn button{height:40px;padding:0;display:grid;place-items:center;font:700 calc(13px*var(--t))/1 var(--f-display,inherit);background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc);border:1px solid var(--ae-line2,#ffffff22);cursor:pointer}.fxo-yn button.on{background:var(--you);color:var(--you-ink,#04140f);border-color:var(--you)}.fxo-yn button[data-fno].on{background:#5b2a30;color:#ffd5d8;border-color:#ff6b74}
 html #action-modal:has(.fxo-list) #modal-actions{grid-template-columns:repeat(3,minmax(0,1fr))}#action-modal:has(.fxo-list) #modal-actions .modal-btn:not(.primary){grid-column:auto;font-size:calc(12px*var(--t));padding:6px 4px;letter-spacing:0}
-.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}.cd-split .cd-scroll{min-width:0;max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;font-size:calc(13px*var(--t));line-height:1.45}
+.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}.cd-split .cd-scroll{min-width:0;max-height:min(44vh,520px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;font-size:calc(13px*var(--t));line-height:1.45}
 .cd-split .art-thumb{width:clamp(150px,22vw,240px);margin:0;position:sticky;top:0}.cd-info{min-width:0;overflow-wrap:break-word}.cd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.cd-top b{min-width:0;overflow-wrap:anywhere;font-size:calc(15px*var(--t));line-height:1.3}.cd-cost{flex:none;white-space:nowrap}.cd-fam{color:var(--ae-text2,inherit)}
 .cd-split .cd-scroll .cd-info>div,.cd-split .cd-scroll>div:not(.cd-info){font-size:calc(13px*var(--t))!important}
 html.layout-mobile .cd-split{gap:10px}html.layout-mobile .cd-split .cd-scroll{display:contents}html.layout-mobile .cd-split .cd-info{grid-column:1;grid-row:1;margin:0!important}html.layout-mobile .cd-split .art-thumb{grid-column:2;grid-row:1;position:static;width:clamp(96px,31vw,150px)}html.layout-mobile .cd-split .cd-scroll>div:not(.cd-info){grid-column:1/-1;line-height:1.45}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions,html #action-modal #modal-actions.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}html #action-modal #modal-actions .modal-btn:not(.cardbtn){min-height:38px;grid-column:auto;font-size:calc(12px*var(--t))}html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html .mk :is(.btn:not(.pri,.yes),.tag,.chip,.cbtn,.vc,.pm,.ibtn.sq,.kbd,.seg,.seg button,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.dtabs button,.bar,.split,.pbar,.ddi,.toast,.bugfab,.drow,.kbd-row kbd,.pcol):not(#view-deckbuilder *){clip-path:none;border-radius:4px}
+html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}html .mk .seg:not(#view-deckbuilder *) button{margin:0;border-radius:0}html .mk .seg:not(#view-deckbuilder *){overflow:hidden}
+html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
+html body .ae-ghost{letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
+html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
+html .mk .card .set-card{padding-inline:0}.empty-note{opacity:1!important;color:var(--ae-text2);font-size:calc(13px*var(--t))}
+.mk .dk-add{text-align:center}.mk .dk-add .sub{width:100%}
+html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap:4px;min-height:120px!important}html:not(.layout-pc) .mk #dk-list .dk-add>*{margin:0;flex:none}
+:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl{border-color:#7a4a00}
+#onl-deck{font-size:calc(13px*var(--t));color:var(--ae-text2)}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+#modal-actions .modal-btn:not(.cardbtn){display:block;align-content:center;text-align:center}#modal-actions .modal-btn:not(.cardbtn)>svg{display:inline-block;vertical-align:-.18em;margin-right:.45em}
+#av-dlg .av-g{grid-template-columns:repeat(auto-fill,minmax(calc(84px*var(--t)),1fr))}#av-dlg .av-o{min-width:0;padding-inline:6px}#av-dlg .av-o>span:last-child{max-width:100%;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -19501,7 +19515,7 @@ async function dbTestHand() {
   if (all.length < 4) { await uiInfo('Test hand', 'Add at least 4 cards to this deck first.'); return; }
   for (;;) {
     const a = all.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    const v = await modal({ uiOnly: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
+    const v = await modal({ uiOnly: true, wide: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
     if (!v) return;
   }
 }
@@ -19915,7 +19929,7 @@ function renderPlay() {
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
   $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Online: a friend or the bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${nameHTML(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');

@@ -21,20 +21,19 @@ after(async () => { for (const c of ctxs) await c.close(); await closeBrowser();
 const ribbons = page => page.evaluate(() => [...document.querySelectorAll('#ae-fx .ae-rib')].map(r => r.textContent.replace(/\s+/g, ' ').trim()));
 
 for (const screen of ['pc', 'phone']) {
-  test(`U91-1 ${screen}: a yes/no effect prompt has the kind chip, the cut-corner panel and a yellow yes; values unchanged`, async () => {
+  test(`U91-1 ${screen}: a yes/no effect prompt has the kind chip, the cut-corner panel and one main button in your colour (owner 2026-12-28); values unchanged`, async () => {
     const { page, errors } = await open(screen);
     await page.evaluate(() => { BS.testSetup(); window.__v = 'open'; BS.modal({ title: '✨ Sample Spirit', html: 'Draw 1 card?', buttons: [{ label: 'Do it', cls: 'primary', value: 7 }, { label: 'Skip', cls: 'cancel', value: null }] }).then(v => { window.__v = v; }); return 1; });
     const r = await page.evaluate(() => {
       const box = document.querySelector('#action-modal .modal-box'), s = getComputedStyle(box), yes = document.querySelector('#modal-actions [data-mi="0"]');
       return { kind: box.dataset.kind, title: document.getElementById('modal-card-title').textContent, clip: s.clipPath, radius: s.borderTopLeftRadius,
-        yes: yes.className, yesBg: getComputedStyle(yes).backgroundColor, skip: document.querySelector('#modal-actions [data-mi="1"]').className,
+        yes: yes.className, yesBg: getComputedStyle(yes).backgroundColor, skip: document.querySelector('#modal-actions [data-mi="1"]').className, skipBg: getComputedStyle(document.querySelector('#modal-actions [data-mi="1"]')).backgroundColor, skipClip: getComputedStyle(document.querySelector('#modal-actions [data-mi="1"]')).clipPath,
         btnClip: getComputedStyle(yes).clipPath, wide: document.documentElement.scrollWidth > innerWidth + 1 };
     });
     assert.equal(r.kind, 'EFFECT');
     assert.equal(r.title.trim(), 'Sample Spirit');  // Stage 2d: the emoji is an SVG icon now
     assert.notEqual(r.clip, 'none'); assert.equal(r.radius, '0px');
-    assert.match(r.yes, /\bprimary\b/); assert.match(r.yes, /\byes\b/);
-    assert.equal(r.yesBg, 'rgb(255, 212, 71)');
+    assert.match(r.yes, /\bprimary\b/); assert.notEqual(r.yesBg, r.skipBg); assert.equal(r.skipClip, 'none');
     assert.doesNotMatch(r.skip, /\byes\b/);
     assert.notEqual(r.btnClip, 'none');
     assert.equal(r.wide, false);
