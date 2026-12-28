@@ -678,28 +678,16 @@ html.layout-pc .home{max-width:1280px;}
 .pl-deck .ic{width:44px;height:44px;flex:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--you);color:var(--you-ink);display:flex;align-items:center;justify-content:center;}
 #view-play .sel,.ae-view .sel{width:100%;min-height:40px;padding:6px 10px;font-size:calc(14px*var(--t));font-weight:700;color:var(--ae-text);background:var(--ae-chip);border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--ae-line2);}
 #view-play .sel option,.ae-view .sel option{background:var(--ae-panel1);color:var(--ae-text);}
-#view-play .sel:focus-visible,.ae-ghost:focus-visible,.ae-mode:focus-visible{outline:2px solid var(--you);outline-offset:2px;}
+#view-play .sel:focus-visible,.ae-ghost:focus-visible{outline:2px solid var(--you);outline-offset:2px;}
 #view-play .lobby-deck{order:3;flex-basis:100%;font-size:calc(13px*var(--t));color:var(--ae-text2);}
 #view-play .lobby-deck::before{content:"✓ ";color:var(--you-text);font-weight:900;}
 #view-play .lobby-deck.bad{color:var(--ae-text);}
 #view-play .lobby-deck.bad::before{content:"! ";color:var(--cpu);}
 .pl-modes{display:grid;grid-template-columns:1fr;gap:10px;}
-#view-play .ae-mode{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 14px;border:0;border-radius:0;text-align:left;font:inherit;cursor:pointer;color:var(--ae-text);background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2));clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:inset 0 0 0 1px var(--ae-line);transform:none;transition:box-shadow .15s,filter .15s;touch-action:manipulation;}
-#view-play .ae-mode:hover{box-shadow:inset 0 0 0 1px var(--you);}
-#view-play .ae-mode:active{filter:brightness(.94);background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2));color:var(--ae-text);}
-#view-play .ae-mode.primary{background:linear-gradient(100deg,var(--you-soft),var(--ae-panel2) 70%);box-shadow:inset 0 0 0 1px var(--you),0 0 22px var(--you-soft);font-size:inherit;}
-#view-play .ae-mode .ic{width:52px;height:52px;flex:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--ae-chip);color:var(--you-text);display:flex;align-items:center;justify-content:center;}
-#view-play .ae-mode.primary .ic{background:var(--you);color:var(--you-ink);}
-#view-play .ae-mode .tx{flex:1;min-width:0;}
-#view-play .ae-mode b{display:block;font-size:calc(16px*var(--t));font-weight:900;letter-spacing:.08em;}
-#view-play .ae-mode .tx span{display:block;margin-top:2px;font-size:calc(13px*var(--t));font-weight:400;color:var(--ae-text2);}
-#view-play .ae-mode .chev{font-size:24px;color:var(--ae-text2);}
-#view-play .ae-mode.blocked .tx span::after{content:" · deck not ready";color:var(--cpu);font-weight:700;}
 html.layout-pc .ae-page{padding:32px 48px 32px;gap:16px;}
 html.layout-pc .ae-phead{padding:20px 24px;align-items:center;}
 html.layout-pc .ae-phead h1{font-size:40px;}
 html.layout-pc .pl-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-html.layout-pc #view-play .ae-mode{min-height:96px;padding:16px 20px;}
 .pl-stats{align-self:center;font-size:calc(12px*var(--t));color:var(--ae-text2);letter-spacing:.08em;}
 .pl-stats b{color:var(--you-text);font-size:calc(18px*var(--t));margin-right:4px;}
 .pl-sum{flex:1 1 280px;display:flex;flex-wrap:wrap;gap:8px 22px;}
@@ -709,8 +697,7 @@ html.layout-pc #view-play .ae-mode{min-height:96px;padding:16px 20px;}
 .pl-start.blocked::after{content:" · deck not ready";font-size:calc(11px*var(--t));opacity:.8;}
 html.layout-mobile .pl-sum{gap:6px 14px;}
 html.layout-mobile .pl-start{flex:1 1 100%;}
-#view-play .ae-mode,.ae-ghost{-webkit-tap-highlight-color:transparent;}
-@media (prefers-reduced-motion:reduce){#view-play .ae-mode{transition:none;}}
+.ae-ghost{-webkit-tap-highlight-color:transparent;}
 .ae-view .ae-page{flex:none;}
 .set-card,.set-menu{position:relative;background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2));box-shadow:inset 0 0 0 1px var(--ae-line);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
 .set-menu{position:sticky;top:0;z-index:2;display:flex;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none;clip-path:none;}
@@ -787,7 +774,7 @@ html.layout-mobile{--btn-h:46px;--btn-h-s:42px;}
 html,body{font-family:var(--f-text);}
 button,.modal-title,.turn-title,.ba-title,.step-chip,.ae-step,.ae-turn,.set-menu button,.db-chip,.zone-label{font-family:var(--f-display);}
 .tcg-card .cost,.tcg-card .bp,.stat-pill,.db-topcount,.opp-hand-pill,.ae-a-bp,.qty-badge,.stack-badge{font-family:var(--f-num);font-variant-numeric:tabular-nums;}
-.modal-btn.primary:not(.tall),.btn-nav-small,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
+.btn-nav-small,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
 border-radius:0;clip-path:var(--par);padding-inline:calc(var(--sk) + 4px);}
 .modal-btn{min-height:var(--btn-h);}.btn-nav-small,.db-chip,.sel,.db-search{min-height:var(--btn-h-s);}
 .inline-next-btn{width:64px;height:44px;border:0;}
@@ -2818,7 +2805,7 @@ html.anim-full #view-playmat .side-you[data-v="player:deck"] .deckv:has(.sleeve)
 .modal-box{--rad:4px}.modal-title{overflow-wrap:break-word;line-height:1.25}.modal-title.long{font-size:1.12em}.modal-box.same::before{display:none!important}.modal-desc{text-align:left;overflow-wrap:break-word;font-size:calc(13.5px*var(--t))}.modal-desc p{margin:0 0 8px}
 html #action-modal #modal-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}html #action-modal #modal-actions.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #modal-actions .modal-btn{width:100%;min-width:0;min-height:44px;margin:0;padding:8px 12px;border-radius:var(--rad);white-space:normal;line-height:1.25;letter-spacing:.03em;font-size:calc(13px*var(--t))}
-#modal-actions .modal-btn.primary:not(.tall){border-radius:0}#modal-actions.many .modal-btn.primary{clip-path:none;border-radius:var(--rad)}#modal-actions:not(.many) .modal-btn.primary:not(.cardbtn){order:-1;grid-column:1/-1;font-size:calc(14px*var(--t))}
+#modal-actions:not(.many) .modal-btn.primary:not(.cardbtn){order:-1;grid-column:1/-1;font-size:calc(14px*var(--t))}
 #modal-actions.two.odd .modal-btn:not(.primary):last-child{grid-column:1/-1}#modal-actions .modal-btn:not(.cardbtn){text-wrap:balance}
 html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{position:static;margin:0;padding:0;background:none}
 .modal-box .modal-btn:not(.primary),#pick-btns .modal-btn:not(.primary),#peek-btns .modal-btn:not(.primary),.pay-btn,.fxo-yn button{border-radius:4px}.pay-btn{width:44px;height:40px;flex:none;padding:0;display:grid;place-items:center;font-size:calc(16px*var(--t))}.pay-row b{min-width:1.6em;text-align:center}
@@ -2893,13 +2880,15 @@ html .mk .pgrid .tile .ov button:active{filter:brightness(.85)}
 @container fr (max-width:700px){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{display:flex;opacity:1;transform:none;pointer-events:auto}}
 @media (hover:none){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{opacity:1;transform:none;pointer-events:auto}}
 :root{--slant:.105}
-html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.inline-next-btn):not(#_#_#_){
+html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.inline-next-btn,.ae-mode):not(#_#_#_){
 --ct:calc(var(--h,40)*var(--slant)*1px);--ln:var(--bl,var(--line2,var(--ae-line2)));clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%);border-radius:0!important;border-width:0;outline-offset:-4px;
 box-shadow:inset 0 1px 0 var(--ln),inset 0 -1px 0 var(--ln);background-repeat:no-repeat;background-size:calc(2*var(--ct)) 200%;background-position:calc(-.5*var(--ct)) 50%,right calc(-.5*var(--ct)) top 50%;
 background-image:linear-gradient(to bottom right,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px)),linear-gradient(to top left,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px))}
-html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.colb,.nv,.tabbar button,.step-chip.active,.inline-next-btn,.btn-nav-small.dng,.fxo-yn button.on){--bl:#0000}
+html body :is(.ae-btn,.cp-min,.inline-next-btn):focus-visible:not(#_#_#_){outline:2px solid var(--ae-text)}
+html.layout-mobile #view-playmat .ae-head{--t:1}
+html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.colb,.nv,.tabbar button,.step-chip.active,.inline-next-btn,.btn-nav-small.dng,.fxo-yn button.on,.ae-mode.primary){--bl:#0000}
 html body :is(.chip.on,.chip[aria-pressed="true"],.cbtn.on,.cp-chip.on,#set-menu .opt.on,.btn:not(.pri,.yes,.dng):hover,.chip:hover,.modal-btn:not(.primary,.danger,.cardbtn):hover,.ae-ghost:hover,.dk-menu .opt:hover,.pay-btn:hover){--bl:var(--you)}
-html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body .ibtn{--h:38}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .inline-next-btn{--h:56}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
+html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body .ibtn{--h:38}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .inline-next-btn{--h:56}html body .ae-mode{--h:62}html[data-ts="larger"] .ae-mode{--h:80}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
 html .mk .seg:not(#_#_){background:none;border:0;box-shadow:none;clip-path:none;overflow:visible;gap:2px;border-radius:0}html .mk .seg button:not(#_#_){margin:0;padding-inline:14px;text-align:center;justify-content:center}html .mk .seg button:not([aria-pressed="true"]):not(#_#_){background-color:var(--chip)}
 html .mk .pgrid .tile .ov{background:#0b0f16e6}
 #view-playmat .step-chip.step-chip{transform:none;font-style:normal}#view-playmat .step-chip.step-chip.active{transform:scale(1.12)}

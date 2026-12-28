@@ -46,7 +46,7 @@ export const SCREENS = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, 
 export const KNOWN = [/^SPILL builder .*\.ov > /, /^SPILL builder .*\.drow > \.st/, /^LAP builder #db-costs/,
   /* an open menu lies over the page */ /^(LAP|SPILL) decks-menu \.dk-menu > /];
 /** runs inside the page: no window of the screen before is left open */
-export function reset() { const g = /** @type {any} */ (globalThis); g.clearPick(); g.BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); }
+export function reset() { const g = /** @type {any} */ (globalThis); g.clearPick(); g.BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); const b = document.getElementById('bug-overlay'); if (b) b.hidden = true; }
 /** runs inside the page: the rules */
 export function measure() {
   const out = [], W = innerWidth, H = innerHeight, add = (rule, el, n) => out.push({ rule, what: nameOf(el), n });
@@ -74,11 +74,11 @@ export function measure() {
       const y0 = r.top + r.height * .25, y1 = r.bottom - r.height * .25; if (![[r.left + 1, y0], [r.left + 1, y1], [r.right - 1, y0], [r.right - 1, y1]].every(z => inside(...z))) add('SPILL', e, 'over the slanted edge of ' + nameOf(p).slice(0, 40)); break; }
   }
   /* one button shape (owner 2026-12-28, docs/DESIGN.md "Shape rule"): every button of the page, its bars and its dialog leans 6 degrees; nothing else leans. Rows, cards, tiles, switches, colour dots and the round magnifier are pressed too, but they are no buttons in this sense. */
-  const PLAIN = '.cardbtn,.card,.dbox,.opt,.pchip,.sw,.sw2,.pip,.pcol,.mag-btn,.drow *,.cfw,.ab-tile,.ab-th,.av-o,.av-btn,.rc-row,.cp-rel,.rs-deck,.ae-mode,.pk-o,.fxp,.arto,#lib-lore-nav *,#db-deckbar,#pf-name,.ask-deck,.cface *';
+  const PLAIN = '.cardbtn,.card,.dbox,.opt,.pchip,.sw,.sw2,.pip,.pcol,.mag-btn,.drow *,.cfw,.ab-tile,.ab-th,.av-o,.av-btn,.rc-row,.cp-rel,.rs-deck,.pk-o,.fxp,.arto,#lib-lore-nav *,#db-deckbar,#pf-name,.ask-deck,.cface *';
   const isBtn = e => e.matches('button,.btn,[role=button]') && (e.matches('#set-menu .opt,.dk-menu .opt,.drow .pm') || !e.matches(PLAIN));
   for (const e of document.querySelectorAll('body *')) { if (e.closest('svg,.cface,.cf,.sleeve,.ae-cv,#ae-fx,.coin-d,[hidden]')) continue; const r = vis(e); if (!r || r.height < 12 || r.width < 12) continue; const s = getComputedStyle(e), b = isBtn(e), P = s.clipPath.startsWith('polygon') ? points(s.clipPath, r) : [];
     const f = P[0], l = P[P.length - 1], para = P.length === 4 && !P.some(z => z.some(Number.isNaN)) && Math.abs(f[1]) < 1 && l[0] < 1 && Math.abs(P[1][1]) < 1 && f[0] > 1 && f[0] < r.width * .45, skew = /^matrix\(/.test(s.transform) && Math.abs(Number(s.transform.slice(7).split(',')[2])) > .05 && Math.abs(Number(s.transform.slice(7).split(',')[1])) < .02;
-    if (!b && (para || skew)) add('LEAN', e, 'only buttons lean'); if (!b) continue; if (!para || skew) { add('SLANT', e, 'a button without the button shape'); continue; }
+    if (!b && (para || skew)) add('LEAN', e, 'only buttons lean'); if (!b) continue; if (e.closest('.ae-head') && r.right > innerWidth + 1) add('OUT', e, `${Math.round(r.right)} of ${innerWidth}`); if (!para || skew) { add('SLANT', e, 'a button without the button shape'); continue; }
     const deg = Math.atan2(f[0], l[1]) * 180 / Math.PI; if (Math.abs(deg - 6) > 1.6) add('SLANT', e, `${deg.toFixed(1)} degrees, ${Math.round(r.height)} px high`); }
   /* Cancel, None, Pass and View Field stay in sight under a long list */
   if (modal) for (const e of modal.querySelectorAll('#modal-actions .modal-btn:not(.cardbtn)')) { const r = vis(e); if (r && (r.bottom > H + 1 || r.top < 0)) add('REACH', e, `a button of the dialog lies ${Math.round(r.bottom - H)} px below the screen`); }
