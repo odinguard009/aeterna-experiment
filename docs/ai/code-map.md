@@ -152,7 +152,7 @@ rebirthJoin, magAccOut, turnCut, redLock
 ## packages/engine/src/effects/02zo-cards-287.js (214 lines, ~7.1k tokens)
 lifeBack, REM_IDS, removedGuard, setOnlyKw, FX_COND13, MILLS, millsOpp, FX_COND14, fxOffNow, counterBurst, useTaxed, useTaxed0, mayAll, wantsAll, givenName, condName, trashSummonLock, killMark, millN, bombardN, FX_COND15, remSafe, FX_COND16, braveFx, kindDrawLocked, drawnEv, drawnUp, addOrSet, mirageStatic, mirageFloor, missHeard
 
-## packages/engine/src/effects/02zp-cards-288.js (300 lines, ~11k tokens)
+## packages/engine/src/effects/02zp-cards-288.js (301 lines, ~11k tokens)
 voidCoreHeard, selfRemovedEv, curseUsed, zoneStatic, lifeCostLeft, lifeCostUse, FX_COND17, cantBeBlocked, placeMany, selfReduction, viaRemoved, FX_COND18, lifeFxOneLeft, stageName, revealTrash, immortalFree, FX_COND19, awakenSoulAt, awakenSoul, fxNoRemain, bravesFall, utPlus, soulEndLock, braveHandTo, lifeTaxOn, lifeTaxHit, lifeTaxPay
 
 ## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.5k tokens) — IMPORTED CARD DATA

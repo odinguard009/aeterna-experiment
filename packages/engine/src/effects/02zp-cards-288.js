@@ -182,6 +182,7 @@ async function revealTrash(c, a, nm) {
   for (let j = 0; j < a.toTrash.n; j++) { const u = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.toTrash.match)), `✨ ${nm}`, `Choose a revealed card to put into your Trash (${j + 1}/${a.toTrash.n}). Skip to stop.`, true); if (!u) return; removeFrom(c.p.revealed, u); c.p.trash.push(u); log(`${nm}: ${CARDS[u.id].name} goes to the Trash.`); } }
 /* STATIC IMMORTAL_FREE (once per turn, same name): "when you summon a card via your "Immortality"-named effect, you can summon it without paying the cost" (read by immortalOffer, 02j) */
 STATIC_FLAGS.push('IMMORTAL_FREE');
+STATIC_PARSE.IMMORTAL_FREE = (e, o) => { if (e.once === true) o.once = true; if (e.sameName === true) o.sameName = true; return null; };
 function immortalFree(p) { for (const f of fieldList(p)) if (flagActive(p, 'IMMORTAL_FREE', f) && !(p.onceUsed && p.onceUsed['immortalfree:' + plainName(CARDS[f.id])] === G.turnNo)) return f; return null; }
 /* SWAP_HAND_DECK: "swap a card from your Hand with a card from your decktop or deckbottom": the Deck card is not seen before, and the Hand does not increase (official Q&A BSC50-010) */
 FX_ACTIONS.SWAP_HAND_DECK = { chk: a => kwKeys(a, []), txt: () => 'swap a card from your Hand with the card on the top or the bottom of your Deck', can: c => c.p.hand.length > 0 && c.p.deck.length > 0,

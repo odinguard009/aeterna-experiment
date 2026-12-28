@@ -10559,10 +10559,11 @@
      3
     ],
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial",
-      "soul": true
+     "ctrlOrSoul": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "optional": true,
@@ -11606,9 +11607,11 @@
     "trigger": "STATIC",
     "flag": "SET_NO_DISCARD",
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     }
    },
@@ -11619,9 +11622,11 @@
     ],
     "once": true,
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "actions": [

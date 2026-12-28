@@ -664,13 +664,13 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| BRAVE_HAND | 284 | match |  |
-| CHARGE_TURN | 213 | match, n |  |
-| OPP_MAGIC_LIFE_TAX_TURN | 299 |  |  |
+| BRAVE_HAND | 285 | match |  |
+| CHARGE_TURN | 214 | match, n |  |
+| OPP_MAGIC_LIFE_TAX_TURN | 300 |  |  |
 | OWN_FIELD_TO_REMOVED | 155 | match |  |
 | REMOVED_BURST | 162 |  |  |
 | REVEAL_REMOVE | 134 | all, also, match, n, rest |  |
-| REVEAL_SWAP | 261 | match |  |
+| REVEAL_SWAP | 262 | match |  |
 | SOUL_TO_COUNT | 169 |  |  |
-| SWAP_HAND_DECK | 187 |  |  |
+| SWAP_HAND_DECK | 188 |  |  |
 | SWAP_HAND_REMOVED | 144 | asFamily, match |  |
