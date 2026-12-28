@@ -230,7 +230,7 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (161 lines, ~4.2k tokens) — ZONES, LOG, RULES COVERAGE
 sideWord, openZoneModal, fxPrinted, fxNotNow, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (475 lines, ~12.9k tokens) — RENDERING
+## apps/web/src/13-render.js (475 lines, ~13k tokens) — RENDERING
 fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fdBadge, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, scrollKeep, scrollBack, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (590 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
@@ -251,8 +251,8 @@ ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTM
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (259 lines, ~6.4k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, ancLast, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
+## apps/web/src/13g-anim.js (273 lines, ~6.7k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, AE_JOBS, aeIn, OWN_IDS, aeSkip, anc, ancLast, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
 
 ## apps/web/src/13ga-fxart.js (4 lines, ~26.1k tokens)
 FX_AT, FX_SHAPES, FX_BOOM
@@ -260,8 +260,8 @@ FX_AT, FX_SHAPES, FX_BOOM
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 
-## apps/web/src/13gc-strike.js (213 lines, ~11.7k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
-FXC, fxCol, TAU, fxRnd, CV, cvSize, cvFrame, cvPlay, FXS, fxLoad, fxHex, fxMasks, fxTint, fxWarm, spr, fxBoom, glow, ring, fxPath, fxLine, ribbon, poly, star, crescent, fxRim, fxFocus, fxAt, fxOut, fxImpact, fxPuff, HITS, jag, comet, STRIKE_DRAW, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, BLOW, blow, fxMove, strikeView, fallShow, lifeShow, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+## apps/web/src/13gc-strike.js (209 lines, ~11.5k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
+FXC, fxCol, TAU, fxRnd, CV, cvSize, cvFrame, cvPlay, FXS, fxLoad, fxHex, fxMasks, fxTint, fxWarm, spr, fxBoom, glow, ring, fxPath, fxLine, ribbon, poly, star, crescent, fxRim, fxFocus, fxAt, fxOut, fxImpact, fxPuff, HITS, jag, comet, STRIKE_DRAW, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, BLOW, blow, fxMove, strikeView, fallShow, lifeShow, WAY_TO, exitShow, STRIKE_ALT, strikeSnd
 
 ## apps/web/src/13gd-enter.js (166 lines, ~8.1k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
 TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay, gemCrack
@@ -335,8 +335,8 @@ sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML
 ## apps/web/src/13xa-result-online.js (50 lines, ~1.3k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
 deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
 
-## apps/web/src/13y-alive.js (60 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
-ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, weather, aliveIdle
+## apps/web/src/13y-alive.js (54 lines, ~1.1k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, enterNew, animAlive, weather, aliveIdle
 
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
 LOG_WHY, whyFor, logRowsHTML, whyToggle

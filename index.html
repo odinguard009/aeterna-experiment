@@ -18738,7 +18738,7 @@ function render() { aeKeep(); if (G) aeShowGone(fieldList(G.p.player).concat(fie
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
 let CUE = { g: null, turn: 0, step: -1, act: '' };
-function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); }
+function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); for (const t of AE_JOBS.keys()) clearTimeout(t); AE_JOBS.clear(); CV.low = CV.slow = 0; }      // a new match: nothing of the last one still waits, and the phone gets a new chance to show the long pictures
 function aeRibbon(text, opt) {
   const L = $('ae-fx'); if (!L) return;
   const clear = () => { L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t); };
@@ -18746,12 +18746,12 @@ function aeRibbon(text, opt) {
   const r = document.createElement('div'); opt = opt || {};
   r.className = 'ae-rib' + (opt.cpu ? ' cpu' : '') + (opt.banner ? ' banner' : '');
   r.innerHTML = (opt.eyebrow ? `<span class="ae-rib-e">${esc(opt.eyebrow)}</span>` : '') + `<b>${esc(text)}</b>`;
-  const f = spdF(), ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
+  const f = spdF() * (opt.step ? .65 : 1), ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
   /* PF9 item 1 (owner 2026-11-15): the ribbon waits for its turn in the cue queue (it used to show at once, over the cues still playing). Revert: show at once, no aeGroup/aeSlot */
   const go = () => { if (aeRibbon.cut !== cut) return; clear(); L.appendChild(r); aeRibbon.t = setTimeout(() => r.remove(), ms);
     if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); }); };
   aeGroup('rib' + (++AE_SEQ)); const q = aeSlot(ms);
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 aeRibbon.t = 0; aeRibbon.cut = 0;   // the timer id lives on the function; initialized so the checker accepts the property
 function aeStrip(text) {
@@ -18769,7 +18769,7 @@ function fxCues() {
   if (CUE.ban) { if (turn >= 1 && !MODAL) { CUE.ban = false; aeRibbon('GATE OPEN, RELEASE!', { banner: true, eyebrow: 'MATCH START' }); } return; }   // turn 1 starts: coin toss and starting hand are done
   if (fresh) return;
   if (turn !== prev.turn || act !== prev.act) return aeRibbon(`${sideWord(act, 'PLAYER', 'OPPONENT')} TURN ${turn}`, { cpu: act !== 'player' });
-  if (step !== prev.step && /^(MAIN|ATTACK)/.test(G.steps[step] || '')) aeRibbon(`${G.steps[step]} STEP`, { cpu: act !== 'player' });
+  if (step !== prev.step && /^(MAIN|ATTACK)/.test(G.steps[step] || '')) aeRibbon(`${G.steps[step]} STEP`, { cpu: act !== 'player', step: true });
 }
 /* ---- game log drawer ---- */
 let LOG_OPEN = false;
@@ -19864,11 +19864,11 @@ document.addEventListener('change', e => { const t = /** @type {HTMLInputElement
    --------------------------------------------------------------------- */
 const spdF = () => (SPEEDS[SETTINGS.speed] || 1) * aeTickPace();     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
 /* 2026-12-23 catch-up: when the queue is behind the board (measured up to 5.8 s), new cues play faster so the picture does not trail the game */
-function aePace() { const lag = AE_END - performance.now(); return lag > 2500 ? 0.4 : lag > 1500 ? 0.6 : 1; }
+function aePace() { const lag = AE_END - performance.now(); return lag > 5000 ? 0.4 : lag > 3200 ? 0.6 : 1; }      // 2026-12-28: was 2500 / 1500, less than one played-card window (2.5 s), so every entrance after a window ran at 40 % of its length
 let AE_PACE = null;                                 // one factor for one update: delays, durations and slots of its cues must agree
 function aeTickPace() { if (AE_PACE === null) { AE_PACE = aePace(); Promise.resolve().then(() => { AE_PACE = null; }); } return AE_PACE; }
 /** run fn when the cues already queued have played (now when nothing is queued): sound belongs to the picture, not to the engine */
-function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') setTimeout(fn, lag); else fn(); }
+function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') aeIn(fn, lag, fn); else fn(); }
 function animMode() {                              // v0.99 U8a: an explicit choice wins; only Auto (no choice) follows the device's reduced motion
   if (SETTINGS.speed === 'instant') return 'off';  // Instant plays no cue: the board just changes
   const m = SETTINGS.anim;
@@ -19911,6 +19911,20 @@ function animIdle() {                               // a promise that resolves w
 /** the running picture was skipped: the queue is free and whoever waits for it goes on */
 const AE_WAIT = new Set();
 function aeCut() { AE_END = 0; AE_GRP = null; AE_TICK = null; for (const r of AE_WAIT) r(); AE_WAIT.clear(); }
+/* owner 2026-12-28 (cues came late, twice or not at all): every cue that waits in the queue has its timer here. A skip used to free the queue but leave these timers
+   running, so old cues played over the new ones. aeIn(fn, ms, onSkip): onSkip runs at once when the queue is skipped (information, not decoration). */
+const AE_JOBS = new Map();
+function aeIn(fn, ms, onSkip = null) { const t = setTimeout(() => { AE_JOBS.delete(t); fn(); }, ms); AE_JOBS.set(t, onSkip); return t; }
+const OWN_IDS = new Set(['in', 'fx', 'turn', 'slide']);
+/** a tap: the board shows the result at once. Nothing that was booked before plays after it. */
+function aeSkip() {
+  if (SIM || animMode() === 'off') return; const now = []; for (const [t, f] of AE_JOBS) { clearTimeout(t); if (f) now.push(f); } AE_JOBS.clear();
+  CV.L = []; PLAYED_Q = [];
+  for (const a of new Set([...ALIVE_ANIMS, ...(document.getAnimations ? document.getAnimations().filter(a => OWN_IDS.has(a.id)) : [])])) { try { a.finish(); } catch (e) { /* already gone */ } }
+  ALIVE_ANIMS.clear(); const L = $('ae-fx'); if (L) L.querySelectorAll('[class*="ae-a-"],.ae-rib,.ae-magic').forEach(x => x.remove());
+  aeCut(); for (const f of now) f();
+}
+document.addEventListener('click', aeSkip, true);      // a click, not a touch: a finger that scrolls skips nothing
 /* owner 2026-11-15: a cue is anchored to its card. `r` may be a function (see anc) that reads the card's rect when the cue really starts
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
@@ -19934,7 +19948,7 @@ function aeFx(cls, r, html, ms, place) {
     if (place) { const t = () => { if (!d.isConnected) return; if (place(d) === false) d.remove(); else requestAnimationFrame(t); }; requestAnimationFrame(t); }   // the card left: its cue goes with it
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });   // the CSS cues keep their look, only their pace follows the speed
   };
-  if (delay > 4) setTimeout(go, delay); else go();
+  if (delay > 4) aeIn(go, delay); else go();
   return d;
 }
 function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (anc); v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
@@ -19960,7 +19974,7 @@ function flyGem(a, b, side, soul, nth, torn = false) {            // a, b: rects
     if (live) { const t0 = performance.now() + lag, to = b, t = () => { if (!d.isConnected) return; const q = live(), k = Math.min(1, Math.max(0, (performance.now() - t0) / (480 * f))); if (q) { d.style.translate = `${(q.x + q.w / 2 - to.x - to.w / 2) * k}px ${(q.y + q.h / 2 - to.y - to.h / 2) * k}px`; if (k === 1) b = q; } requestAnimationFrame(t); }; requestAnimationFrame(t); }      // the target may still slide
     setTimeout(() => d.remove(), 900 * f + lag);
   };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a$="zone"][data-v="${side}:${x}"]`)) : anc(x, null)();
 /* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
@@ -20010,7 +20024,7 @@ function drawFly(ev) {
   const go = () => { const [a, b] = ends(); if (!a || !b) return;      // PF9 item 2: read when the card starts to fly
     d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`; L.appendChild(d); const run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, fill: 'backwards', easing: 'ease-in-out' });
     run.onfinish = () => d.remove(); setTimeout(() => d.remove(), 900 * f); };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 const burstRect = side => [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).find(r => r && (side === 'opponent') === (r.y + r.h / 2 < innerHeight / 2));
 function burstFlip(ev, r = burstRect(ev.side)) {
@@ -20031,7 +20045,7 @@ function keyCut(uid, k) {
   G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
   keyCutShow(uid, f.id, k, sideWord(k, '', 'CPU'));
 }
-function turnSlot(ms) { const q = aeSlot(ms); setTimeout(() => snd('turncard'), q); return q; }
+function turnSlot(ms) { const q = aeSlot(ms); aeIn(() => snd('turncard'), q); return q; }
 function keyCutShow(uid, id, k, who) {
   const c = CARDS[id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
   aeGroup('key' + uid);
@@ -20073,7 +20087,7 @@ function animPlay(prev, now, full, net) {
     }
   }
   for (const [uid, c] of cards) if (!prev.cards.has(uid)) { const kc = CARDS[c.id], isKey = net ? !!(now.key && now.key[c.k] === c.id) : !!G && G.p[c.k].keySpirit === c.id; if (full && kc && bigEnter(kc, isKey) && !PLAYED_Q.some(q => q.ev.id === c.id)) playedReveal({ id: c.id, side: c.k, who: net && ON.look ? onlineWho(c.k) : net ? (c.k === 'player' ? 'You' : 'Opponent') : undefined }, 'SUMMON');
-    aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
+    aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full) enterNew(uid, c, isKey);      /* its whole entrance is booked here, before the next group fixes its start */ if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   const fallen = [...prev.cards.keys()].filter(u => !cards.has(u) && (now.way ? now.way(u) : 'destroyed') === 'destroyed').length > 1;
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     const kg = kept && kept.get(uid), way = now.way ? now.way(uid) : 'destroyed'; if (kg && kg.r) o.r = kg.r;
@@ -20160,27 +20174,26 @@ const TAU = Math.PI * 2, clamp01 = t => (t < 0 ? 0 : t > 1 ? 1 : t), seg = (ms, 
 const fxRnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };      // the same picture every time, and the game's own rng stays untouched
 
 /* ---- the canvas ---- */
-/** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], P: Set<any>, T: Set<any>, raf: number, slow: number, last: number, low: number }} */
-const CV = { c: null, x: null, L: [], P: new Set(), T: new Set(), raf: 0, slow: 0, last: 0, low: 0 };
+/** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], err: any, raf: number, slow: number, last: number, low: number }} */
+const CV = { c: null, x: null, L: [], err: null, raf: 0, slow: 0, last: 0, low: 0 };
 /** the canvas has exactly the size of the page area the cards are measured in (100vh is taller than that while a phone shows its address bar: every picture stood too low) */
 function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.1 : isPC() ? 2 : 1.4); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
 addEventListener('resize', cvSize);
 function cvFrame(t) {
   const x = CV.x, c = CV.c; if (!x || !c) { CV.raf = 0; return; }
-  if (CV.last) { const d = t - CV.last; CV.slow = d > 45 ? CV.slow + d : Math.max(0, CV.slow - d / 2); if (CV.slow > 700 && !CV.low) { CV.low = 1; CV.slow = 0; cvSize(); } else if (CV.slow > 3000) CV.low = 2; }      // a phone that cannot keep up: first fewer pixels, then the short pictures, until the page is opened again (Settings > Battle Effects = Full keeps the long ones)
+  if (CV.last) { const d = t - CV.last; CV.slow = d > 250 ? CV.slow : d > 45 ? CV.slow + d : Math.max(0, CV.slow - d / 2); if (CV.slow > 700 && !CV.low) { CV.low = 1; CV.slow = 0; cvSize(); } else if (CV.slow > 3000) CV.low = 2; }      // a phone that cannot keep up: first fewer pixels, then the short pictures, until the page is opened again (Settings > Battle Effects = Full keeps the long ones)
   CV.last = t; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); const k = c.width / innerWidth;
   for (const it of CV.L.slice()) {
     const p = (t - it.t0) / it.dur; if (p >= 1) { CV.L.splice(CV.L.indexOf(it), 1); continue; } if (p < 0) continue;
-    x.setTransform(k, 0, 0, k, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.lineCap = 'round'; x.lineJoin = 'round'; x.save(); try { it.draw(x, p * it.ms); } catch (e) { CV.L.splice(CV.L.indexOf(it), 1); } x.restore();
+    x.setTransform(k, 0, 0, k, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.lineCap = 'round'; x.lineJoin = 'round'; x.save(); try { it.draw(x, p * it.ms); } catch (e) { CV.err = e; CV.L.splice(CV.L.indexOf(it), 1); } x.restore();
   }
   if (CV.L.length) CV.raf = requestAnimationFrame(cvFrame); else { CV.raf = 0; CV.last = 0; c.remove(); CV.c = CV.x = null; }
 }
 /** draw(x, ms) for `ms` units starting `lag` units into the current group; real time = units * pace * f. start: runs once when it begins */
 function cvPlay(ms, draw, o = {}) {
   const f = spdF() * (o.f || 1), dur = ms * f, lag = (o.lag || 0) * f, wait = aeSlot(lag + dur) + lag, L = $('ae-fx'); if (!L) return;
-  const it = { ms, dur, draw, t0: 0, skip: !!o.skip, dead: false }; CV.P.add(it);
-  setTimeout(() => {
-    CV.P.delete(it); if (it.dead) return;
+  const it = { ms, dur, draw, t0: 0 };
+  aeIn(() => {
     if (!CV.c) { const c = document.createElement('canvas'); c.className = 'ae-cv'; CV.c = c; cvSize(); CV.x = c.getContext('2d'); L.appendChild(c); }
     if (o.start) o.start(); CV.L.push(it); it.t0 = performance.now(); if (!CV.raf) CV.raf = requestAnimationFrame(cvFrame);
   }, wait);
@@ -20310,7 +20323,7 @@ function blow(ca, cb, A, B, o) {
     if (o.shield) { x.save(); shieldAct(x, g, ms, o.shield === 'break'); x.restore(); } g.s *= big; x.save(); drawn(x, g, ms); x.restore();
     if (ms > 400 && !o.miss) { x.save(); HITS[hit](x, g, seg(ms, 400, BLOW)); x.restore(); if (!o.shield && !o.life) { x.save(); x.globalCompositeOperation = 'lighter'; fxRim(x, g.B, 2, 2.5, '#ffffff', 1 - seg(ms, 400, 620)); x.restore(); } }
     if (o.over) o.over(x, g, ms);
-  }, { f, lag: o.lag, skip: true, start: () => strikeSnd(st, 'go') });
+  }, { f, lag: o.lag, start: () => strikeSnd(st, 'go') });
   const lag = (o.lag || 0) * f * spdF(), D = BLOW * f, g = g0;      // owner 2026-12-27: the attacking card keeps its place, only the effect travels
   const k = 400 / BLOW, X = Math.cos(g.an), Y = Math.sin(g.an), sh = n => `${X * n}px ${Y * n}px`; if (o.hitEl) fxMove(o.hitEl, [{ translate: '0px 0px' }, { translate: '0px 0px', offset: k }, { translate: sh(10), offset: k + .05, easing: 'ease-out' }, { translate: sh(8), offset: k + .1 }, { translate: sh(-3), offset: k + .24, easing: 'ease-in-out' }, { translate: '0px 0px', offset: k + .38 }, { translate: '0px 0px' }], D, lag);
   strikeSnd(o.miss ? 'guard' : o.shield === 'hold' ? 'shield' : hit, 'hit', aeSlot(1) + lag + 400 * f * spdF()); if (o.shield === 'break') strikeSnd('break', 'hit', aeSlot(1) + lag + 455 * f * spdF());
@@ -20323,9 +20336,9 @@ function strikeView(ev, at0, card, turn) {
   const def = ev.side === 'player' ? 'opponent' : 'player', ca = card(ev.uid), a0 = at0(ev.uid), foe = ev.foes[0], b0 = foe ? at0(foe) : rectOf(lifeEl(def)); if (!ca || !a0 || !b0) return;
   let lr = b0; const A = ancLast(ev.uid, a0), B = foe ? ancLast(foe, b0) : () => (lr = rectOf(lifeEl(def)) || lr);
   aeGroup('strike' + (++AE_SEQ)); FIGHT.life = ev.life > 0 ? def : null;
-  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 1500, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2 || (ev.bp || 0) >= 20000);
+  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 3200, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2 || (ev.bp || 0) >= 20000);
   if (mode !== 'full') { cvPlay(350, (x, ms) => { const t = ms / 350, g = strikeGeo(A(), B(), ca, cb); if (ev.guard) guardDraw(x, g, t); else { glow(x, g.bx, g.by, g.s, g.c1, 1 - t); ring(x, g.bx, g.by, g.s * .7, 4, '#ffffff', 1 - t); } }, { start: () => strikeSnd(strikeHit(strikeStyle(ca)), 'hit') }); return; }
-  if (big || ev.last) setTimeout(() => fxShake(ev.last ? 6 : 4), aeSlot(1) + 400 * (ev.last ? 1.4 : 1) * spdF());
+  if (big || ev.last) aeIn(() => fxShake(ev.last ? 6 : 4), aeSlot(1) + 400 * (ev.last ? 1.4 : 1) * spdF());
   const f = short ? .5 : ev.last ? 1.4 : 1, focus = !short, el = fieldEl(ev.uid), fell = foe && ev.down.includes(foe);
   if (!foe) { const n = Math.min(6, ev.life); blow(ca, null, A, B, { f, focus, hitEl: lifeEl(def), life: true, big: big || ev.last, miss: ev.guard, over: (x, q, ms) => { if (ms < 400) return; const t = seg(ms, 400, BLOW); if (ev.guard) return guardDraw(x, q, t);
     x.globalCompositeOperation = 'lighter'; for (let i = 0; i < n * 2; i++) { const an = i / (n * 2) * TAU + .5, P = [[q.bx, q.by]]; for (let j = 1; j < 5; j++) P.push([q.bx + Math.cos(an + (fxRnd(i * 4 + j) - .5) * .8) * q.B.w * .14 * j * easeO(Math.min(1, t * 4)), q.by + Math.sin(an + (fxRnd(i * 7 + j) - .5) * .8) * q.B.h * .14 * j * easeO(Math.min(1, t * 4))]); fxLine(x, P, 1.8, '#ffffff', 1 - t); }
@@ -20352,14 +20365,11 @@ function exitShow(o, k, way) {
   d.innerHTML = cardFaceHTML(c, true); L.appendChild(d); const ms = to ? 460 : 520, dx = to ? to.x + to.w / 2 - k.x : 0, dy = to ? to.y + to.h / 2 - k.y : 0, wait = aeSlot(ms * f);
   const F = to ? [{ opacity: 1, translate: '0px 0px', scale: '1' }, { opacity: 1, translate: `${dx * .15}px ${dy * .15 - 14}px`, scale: '1.06', offset: .25 }, { opacity: .5, translate: `${dx}px ${dy}px`, scale: '.35' }] : way === 'removed' ? [{ opacity: 1, scale: '1' }, { opacity: 1, scale: '.12 1.1', offset: .55 }, { opacity: 0, scale: '.02 1.3' }] : [{ opacity: 1, translate: '0px 0px', scale: '1' }, { opacity: 0, translate: '0px 16px', scale: '.94' }];
   d.animate(F, { duration: ms * f, delay: wait, fill: k.r ? 'forwards' : 'both', easing: 'ease-in' }).onfinish = () => d.remove();
-  setTimeout(() => strikeSnd('out-' + way, 'go'), wait);
+  aeIn(() => strikeSnd('out-' + way, 'go'), wait);
 }
 /* the sound of each part; a file that is not there yet is replaced by one of the older effects */
 const STRIKE_ALT = { metal: 'block', shield: 'block', guard: 'block', break: 'hit', burning: 'destroy', stone: 'destroy' };
-function strikeSnd(n, phase, wait = 0) { const go = () => { const k = (phase === 'go' ? 'go-' : 'hit-') + n; if (SND.buf[k]) snd(k); else if (phase === 'hit') snd(STRIKE_ALT[n] || 'hit'); }; if (wait > 4) CV.T.add(setTimeout(go, wait)); else go(); }
-/** a tap shows the result of the running strike at once */
-function strikeSkip() { if (!CV.L.some(i => i.skip)) return; for (const i of CV.P) i.dead = true; CV.P.clear(); CV.L = []; for (const t of CV.T) clearTimeout(t); CV.T.clear(); aeCut(); }
-document.addEventListener('pointerdown', strikeSkip, true);
+function strikeSnd(n, phase, wait = 0) { const go = () => { const k = (phase === 'go' ? 'go-' : 'hit-') + n; if (SND.buf[k]) snd(k); else if (phase === 'hit') snd(STRIKE_ALT[n] || 'hit'); }; if (wait > 4) aeIn(go, wait); else go(); }
 /* ---------------------------------------------------------------------
    ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
    the engine, rules/08c-pictures.js: Advent, Rebirth, Burst, from the Trash ...), then its rarity (six tiers, `rcode`). The large picture of an X-Rare and above is the
@@ -20434,7 +20444,7 @@ const cardGeo = (r, c, src) => () => { const q = typeof r === 'function' ? r() :
 const cardDraw = (ms, geo, draw, o) => cvPlay(ms, (x, t) => { const g = geo(); if (g) draw(x, g, t / ms); }, o);
 /** a card that comes from far away travels in the overlay: a row of the Field cuts off what is outside it */
 function flyIn(c, rg, frames, ms, lag) {
-  const L = $('ae-fx'), at = aeSlot(1) + lag; if (!L) return; setTimeout(() => {
+  const L = $('ae-fx'), at = aeSlot(1) + lag; if (!L) return; aeIn(() => {
     const r = typeof rg === 'function' ? rg() : rg; if (!r) return; if (typeof frames === 'function') frames = frames(r); const e = document.createElement('div'); e.className = 'ae-a-ghost'; e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; e.innerHTML = cardFaceHTML(c, true); L.appendChild(e);
     const a = e.animate(frames, { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)' }); ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => { ALIVE_ANIMS.delete(a); e.remove(); };
     const t = () => { if (!e.isConnected) return; const q = typeof rg === 'function' ? rg() : null; if (q) { e.style.left = q.x + 'px'; e.style.top = q.y + 'px'; } requestAnimationFrame(t); }; requestAnimationFrame(t); }, at);      // the row may still slide: it lands where the card is now
@@ -20453,7 +20463,7 @@ function enterShow(uid, c, how, by, key) {
   const land = lag + ms * .72 * f; if (ult) cardDraw(600, geo, ENTER.ultimate[1], { lag: land, start: () => fxSnd('in-ultimate') });
   fxWarm(geo0() ? fxCol(card)[0] : '#ffffff', fxCol(card)[1], '#ffffff', '#ffd76a'); cardDraw(TIER_MS[t] * .85, geo, (x, g, p) => tierDraw(t, x, g, p), { f, lag: land / f });
   if (nexus) cardDraw(420, geo, (x, g, p) => { for (let i = 0; i < 8; i++) glow(x, g.x + (i - 3.5) * g.w * .17, g.y + g.h * .45 - fxRnd(i) * 14 * p, g.s * .16 * (1 + p), '#c9b08c', .6 * (1 - p)); });
-  if (dive) setTimeout(() => fxShake(t === 6 ? 5 : 4), aeSlot(1) + land * spdF());
+  if (dive) aeIn(() => fxShake(t === 6 ? 5 : 4), aeSlot(1) + land * spdF());
   if (!short) fxSnd('tier' + t, null, aeSlot(1) + (how ? land * spdF() * .6 : 0));
 }
 /** the board moves a little: only the battle screen, never a dialog */
@@ -20493,12 +20503,12 @@ function refreshWave(uids) { uids.forEach((u, i) => { const el = fieldEl(u), r =
 function dropShow(k, ids, zone) {
   const a = zone === 'hand' ? WAY_TO.hand(k) : zoneOf(k, 'deck'), b = zoneOf(k, 'trash'), L = $('ae-fx'); if (!a || !b || !L || !ids.length) return; aeGroup('drop' + k); const f = spdF(), show = ids.slice(-5), n = show.length, ms = 620, step = 70, mx = innerWidth / 2, my = (a.y + b.y + a.h) / 2, w = isPC() ? 74 : 54, all = aeSlot((ms + step * n) * f);
   show.forEach((id, i) => { const c = CARDS[id]; if (!c) return; const d = document.createElement('div'); d.className = 'ae-a-drop'; d.style.cssText = `left:${a.x + a.w / 2 - w / 2}px;top:${a.y + a.h / 2 - w * .7}px;width:${w}px;height:${w * 1.4}px`; d.innerHTML = cardFaceHTML(c, true) + (i === n - 1 && ids.length > n ? `<b>+${ids.length - n}</b>` : ''); const dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2), fx = (mx - a.x - a.w / 2) * .5 + (i - (n - 1) / 2) * w * .7, fy = (my - a.y - a.h / 2) * .5;
-    setTimeout(() => { L.appendChild(d); fxSnd('drop', 'card'); d.animate([{ transform: 'translate(0,0) scale(.5)', opacity: .3 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .3 }], { duration: ms * f, easing: 'ease-in-out' }).onfinish = () => d.remove(); }, all + i * step * f); });
+    aeIn(() => { L.appendChild(d); fxSnd('drop', 'card'); d.animate([{ transform: 'translate(0,0) scale(.5)', opacity: .3 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .3 }], { duration: ms * f, easing: 'ease-in-out' }).onfinish = () => d.remove(); }, all + i * step * f); });
 }
 /** Ultimate Trigger: the back of the card glows, it turns over, then the word */
 function triggerView(ev) {
   const c = CARDS[ev.id], L = $('ae-fx'); if (SIM || !c || !L || animMode() === 'off') return; const f = (fxShort() || animMode() !== 'full' ? .6 : 1) * spdF(), ms = 1500 * f; aeGroup('trg' + (++AE_SEQ));
-  setTimeout(() => {
+  aeIn(() => {
     const d = document.createElement('div'); d.className = 'ae-trg' + (ev.side === 'opponent' ? ' cpu' : ''); d.innerHTML = `<div class="tg-card"><i></i>${cardFaceHTML(c, true)}</div><b class="${ev.hit ? 'hit' : ''}">${ev.guard ? 'Guarded' : ev.hit ? 'Hit' : 'No hit'}</b><span>Cost ${ev.cost}${ev.guard ? '' : ev.hit ? `, below ${ev.need}` : `, not below ${ev.need}`}</span>`; L.appendChild(d);
     const [card, word, note] = /** @type {any} */ (d.children), back = card.firstElementChild, full = animMode() === 'full', skip = { finish: () => end() }, end = () => { ALIVE_ANIMS.delete(skip); d.remove(); }; ALIVE_ANIMS.add(skip);
     if (full) card.animate([{ transform: 'perspective(700px) rotateY(0)' }, { transform: 'perspective(700px) rotateY(0) scale(1.04)', offset: .7 }, { transform: 'perspective(700px) rotateY(90deg)', offset: .85 }, { transform: 'perspective(700px) rotateY(0)' }], { duration: ms * .5, easing: 'ease-in-out' });
@@ -20511,7 +20521,7 @@ document.addEventListener('click', e => { const el = e.target instanceof Element
 /** the counter of a side went up or down */
 function countShow(k, d) { const r = () => zoneRect(k, 'count'); if (!r()) return; aeGroup('count' + k); aeFx('ae-a-bp cnt' + (d < 0 ? ' down' : ''), r, `${d > 0 ? '+' : '−'}${Math.abs(d)}`, 600); if (d > 0) cardDraw(500, cardGeo(r, null), (x, g, p) => box(x, g, 1 + 5 * p, 3 * (1 - p) + 1, '#ffd447', 1 - p)); }
 /** @param {string} n @param {string|null} [alt] */
-const fxSnd = (n, alt = null, wait = 0) => { const go = () => { if (SND.buf[n]) snd(n); else if (alt) snd(alt); }; if (wait > 4) setTimeout(go, wait); else go(); };
+const fxSnd = (n, alt = null, wait = 0) => { const go = () => { if (SND.buf[n]) snd(n); else if (alt) snd(alt); }; if (wait > 4) aeIn(go, wait); else go(); };
 /** what a board adds for these signs (offline: p = a side of G; the online board fills the same fields from its frame) */
 const pileOf = p => ({ tr: p.trash.map(x => x.id), deck: p.deck.length, hand: p.hand.length });
 function pilesPlay(prev, now) {
@@ -21974,7 +21984,7 @@ function playedReveal(ev, kind) {
     L.appendChild(d); setTimeout(() => d.remove(), ms); windowFx(d, c, kind, ms, big);
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
   };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');
@@ -23311,15 +23321,15 @@ const fieldEl = uid => document.querySelector(`[data-a$="field"][data-v$=":${uid
 function aliveBurst(r, color, big, ms) {
   const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', ms || 650); if (d && color) d.style.setProperty('--c', color);
 }
+/** summon / deploy (animPlay calls it in the step of the card): drop in + light in the card's colour */
+function enterNew(uid, c, isKey) {
+  enterShow(uid, c, c.how, c.by, isKey); const k = CARDS[c.id];      // 13gd-enter.js
+  aliveBurst(anc(uid, c.r), k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '', false, 500);
+}
 function animAlive(prev, now) {
   if (SIM || animMode() !== 'full') return;
   for (const [uid, c] of now.cards) {
-    const o = prev.cards.get(uid), el = fieldEl(uid); aeGroup('c' + uid);
-    if (!o) {                                            // summon / deploy: drop in + light in the card's colour
-      enterShow(uid, c, c.how, c.by, now.net ? !!now.key && now.key[c.k] === c.id : !!G && G.p[c.k].keySpirit === c.id);      // 13gd-enter.js
-      const k = CARDS[c.id], col = k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '';
-      aliveBurst(anc(uid, c.r), col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
-    }
+    const o = prev.cards.get(uid), el = fieldEl(uid); if (!o) continue; aeGroup('c' + uid);
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el && bodyOf(el), [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
@@ -23345,12 +23355,6 @@ function aliveIdle() {
   d.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 83) % 100}%;--d:${9 + (i * 7) % 8}s;--w:${(i * 37) % 7 - 3}s;--s:${i % 2 ? 'var(--you)' : 'var(--cpu)'};--y:${i % 2 ? 1 : -1}"></i>`).join('');
   host.appendChild(d);
 }
-/* a tap finishes the running cues (they are decoration only) */
-document.addEventListener('pointerdown', () => {
-  for (const a of [...ALIVE_ANIMS]) { try { a.finish(); } catch (e) { /* already gone */ } }
-  ALIVE_ANIMS.clear();
-  const L = $('ae-fx'); if (L) L.querySelectorAll('.ae-a-burst,.ae-a-sum,.ae-a-lv,.ae-a-bp,.ae-a-flash,.ae-a-card-shard,.ae-a-shard').forEach(x => x.remove());
-}, true);
 /* ---------------------------------------------------------------------
    v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
    Each log line that matches a known pattern gets a "?" mark; tapping the line opens a short explanation in our own words. The table is

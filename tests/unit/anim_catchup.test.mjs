@@ -11,11 +11,11 @@ test('pace is normal on an empty queue and faster when behind; aeLater waits onl
   const r = await g.page.evaluate(async () => {
     SETTINGS.speed = 'normal'; SETTINGS.anim = 'full';
     aeQueueReset(); const idle = [aePace()]; let now = false; aeLater(() => { now = true; }); idle.push(now);
-    aeGroup('x'); aeSlot(900); aeGroup('y'); aeSlot(900); const mid = aePace();
-    await null; const latched = [aeTickPace()]; aeGroup('w'); aeSlot(900); latched.push(aeTickPace()); aeQueueReset(); aeGroup('x2'); aeSlot(900); aeGroup('y2'); aeSlot(900);
-    aeGroup('z'); aeSlot(900); const far = aePace();
+    aeGroup('x'); aeSlot(1700); aeGroup('y'); aeSlot(1700); const mid = aePace();
+    await null; const latched = [aeTickPace()]; aeGroup('w'); aeSlot(900); latched.push(aeTickPace()); aeQueueReset(); aeGroup('x2'); aeSlot(1700); aeGroup('y2'); aeSlot(1700);
+    aeGroup('z'); aeSlot(1700); const far = aePace();
     let late = false; aeLater(() => { late = true; }); const early = late;
-    await new Promise(z => setTimeout(z, 3000)); aeQueueReset();
+    await new Promise(z => setTimeout(z, 5300)); aeQueueReset();
     return { idle, mid, far, early, late, latched };
   });
   assert.deepEqual(r.idle, [1, true]);

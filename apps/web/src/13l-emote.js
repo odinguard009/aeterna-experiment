@@ -47,7 +47,7 @@ function playedReveal(ev, kind) {
     L.appendChild(d); setTimeout(() => d.remove(), ms); windowFx(d, c, kind, ms, big);
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
   };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');
