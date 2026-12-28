@@ -35,19 +35,19 @@ function onlineFact(step = 1) {
 const gateArt = () => { const s = LOADER_TPL && LOADER_TPL.querySelector('.lg-art'); return s ? s.outerHTML : ''; };
 const GATE_MS = 4600;      // the logo stands after 2.4 s, the call after 3.6 s
 function gateOpen() {
-  const m = animMode(); if (SIM || m === 'off' || navigator.webdriver) return null;
+  const m = animMode(); if (SIM || m === 'off' || (navigator.webdriver && !PAGE_FX.test)) return null;
   const old = $('gate'); if (old) old.remove();
   const g = document.createElement('div'); g.id = 'gate'; g.className = 'mk' + (m === 'full' ? '' : ' still'); g.setAttribute('role', 'status');
   ONL_FACT_I = (ONL_FACT_I + 1) % ONL_FACTS.length;
-  g.innerHTML = `<div class="ld-art">${gateArt()}</div><div class="gate-call" translate="no"><span>Gate Open!</span> <span>Release!</span></div><section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p>${esc(ONL_FACTS[ONL_FACT_I])}</p></section>`;
+  g.innerHTML = `<div class="ld-art">${gateArt()}</div><div class="gate-call" translate="no"><span>Gate Open!</span> <span>Release!</span></div>${gateCards()}<section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p>${esc(ONL_FACTS[ONL_FACT_I])}</p></section>`;
   document.body.appendChild(g); if (m === 'full') { snd('gate'); } musicTick();
-  return new Promise(res => setTimeout(() => { g.classList.add('done'); res(); setTimeout(() => g.remove(), 450); }, m === 'full' ? GATE_MS : 2200));
+  return new Promise(res => { let over = false; const end = () => { if (over) return; over = true; g.classList.add('done'); res(); setTimeout(() => g.remove(), 450); }; setTimeout(end, m === 'full' ? GATE_MS : 2200); setTimeout(() => g.addEventListener('click', end), 500); });      // a tap ends it (the first half second: the tap on Start itself)
 }
 function renderOnlineStatus(text, more = '') {
   const app = $('app'); if (!app) return;
   if (!app.querySelector('.os-wait')) {
     app.innerHTML = `<div class="online-status"><div class="os-box os-wait"><div class="ld-art">${gateArt()}<div class="bar indet"><i></i></div></div><div id="os-text" role="status"></div><div id="os-more"></div>
-      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">NEXT FACT</button></section></div></div>`;
+      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">Next Fact</button></section></div></div>`;
     onlineFact(0);
   }
   const t = $('os-text'), m = $('os-more'); if (t.textContent !== text) t.textContent = text; if (m.innerHTML !== more) m.innerHTML = more;

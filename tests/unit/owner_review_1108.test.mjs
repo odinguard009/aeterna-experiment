@@ -20,12 +20,12 @@ test('OR-01 a dialog option that names a card is one button with the text left a
     const ids = Object.keys(BS.CARDS).filter(id => !BS.CARDS[id].token && BS.CARDS[id].type === 'Spirit').slice(0, 2);
     BS.modal({ title: 't', html: 'x' + cardStripHTML(ids), cards: ids, buttons: [{ label: BS.CARDS[ids[0]].name + ' (Pay 2) — draw', value: 'a' }, { label: BS.CARDS[ids[1]].name, value: ids[1] }, { label: 'Pass', cls: 'cancel', value: null }] });
     const bs = [...document.querySelectorAll('#modal-actions .modal-btn')];
-    const out = { n: bs.length, card: bs.filter(b => b.classList.contains('cardbtn')).length, h: bs.slice(0, 2).map(b => Math.round(b.getBoundingClientRect().height)),
+    const out = { n: bs.length, card: bs.filter(b => b.classList.contains('cardbtn')).length, h: bs.slice(0, 2).every(b => { const x = b.querySelector('.cb-tx').getBoundingClientRect(), r = b.getBoundingClientRect(); return x.bottom <= r.bottom && b.scrollHeight <= b.clientHeight + 1; }), clip: getComputedStyle(bs[0]).clipPath,      // owner 2026-12-28: as tall as its text, upright
       artRight: bs.slice(0, 2).every(b => b.querySelector('.cb-art').getBoundingClientRect().left > b.querySelector('.cb-tx').getBoundingClientRect().left),
       weight: getComputedStyle(bs[0].querySelector('.cb-tx')).fontWeight, strip: document.querySelectorAll('#modal-card-desc .card-strip .mull-card').length };
     BS.closeModal(null); return out;
   });
-  assert.deepEqual(r, { n: 3, card: 2, h: [96, 96], artRight: true, weight: '400', strip: 0 });
+  assert.deepEqual(r, { n: 3, card: 2, h: true, clip: 'none', artRight: true, weight: '400', strip: 0 });
   assert.deepEqual(errors, []); await ctx.close();
 });
 

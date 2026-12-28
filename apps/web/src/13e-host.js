@@ -32,20 +32,20 @@ function sendIntent(it) {
 }
 function webView(ev) {
   switch (ev && ev.type) {
-    case 'board': reviewNote(); render(); break;
+    case 'board': reviewNote(); goalNote(); render(); break;
     case 'decks': renderLobby(); renderDeckBuilder(); break;
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
     case 'matchEnd': actFlush(); if (!SIM) { if (!G.puzzle) resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
-    case 'effect': if (ev.uid != null && !SIM && focusNew(ev.uid)) aeLater(() => effectPanel(ev)); else effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
+    case 'effect': comboNote(ev); if (ev.uid != null && !SIM && focusNew(ev.uid)) aeLater(() => effectPanel(ev)); else effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
     case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
-    case 'burst': burstFlip(ev); break;
+    case 'burst': burstFlip(ev); if (ev.side === 'opponent') cpuFeel('burst', G.turnNo); break;
     case 'reveal': revealView(ev); break;
     case 'trigger': triggerView(ev); break;
     case 'guard': guardShow(ev.uid); break;
-    case 'strike': strikeView(ev, u => rectOf(fieldEl(u)), u => { const f = fieldList(G.p.player).concat(fieldList(G.p.opponent)).find(x => x.uid === u); return f && CARDS[f.id]; }, G.turnNo); break;
+    case 'strike': { const card = u => { const f = fieldList(G.p.player).concat(fieldList(G.p.opponent)).find(x => x.uid === u); return f && CARDS[f.id]; }; bestNote(ev, card, G.turnNo, G); strikeView(ev, u => rectOf(fieldEl(u)), card, G.turnNo); feelStrike(ev); break; }
     case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); if (!ev.ok && ev.why && ev.why !== 'NOT_ALLOWED' && !SIM && humanCan()) stepWarn(REFUSALS[ev.why] || '', G.step); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }

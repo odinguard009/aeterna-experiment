@@ -27,16 +27,17 @@ async function onlineOver(summary) {
   if (!d.W) ON.report = d.port || { online: true, decks: d.decks };      // the bug icon and the game log send it along
   const list = (title, cards) => uiInfo(title, deckListHTML(Object.keys(cards).flatMap(id => Array(cards[id]).fill(id))));
   for (;;) {
-    setTimeout(resultFit, 0);
+    setTimeout(() => { resultFit(); resultPlay(o); }, 0);
     const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(d),
       buttons: [again ? { label: 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-        { label: 'View Board', value: 'board' }, ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
+        { label: 'View Board', value: 'board' }, ...(bestOf(o) ? [{ label: 'Best Moment', value: 'best' }] : []), ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
         ...(!d.W && !d.won && !d.draw && notes.length ? [{ label: 'Review', value: 'review' }] : []), ...(again ? [{ label: 'Online Lobby', value: 'online' }] : [])])] });
     if (ON !== o) return;
     if (v === 'again') { onlineLeft('view-online'); onlineStart(pvp ? onlineNextRoom(room) : undefined, pvp ? { pvp: true, seat } : undefined); return; }
     if (v === 'online' || v === 'deck' || v === 'lobby') { onlineLeft({ online: 'view-online', deck: 'view-decks', lobby: 'view-lobby' }[v]); return; }
     if (v === 'dk-you') await list('Your deck', d.decks[0]);
     else if (v === 'dk-foe') await list("Opponent's deck", d.decks[1]);
+    else if (v === 'best') await bestShow(bestOf(o));
     else if (v === 'replay') downloadText(`aeterna-online-${d.port.seed}.json`, JSON.stringify(Object.assign({ seat }, d.port)));
     else if (v === 'review') { const w = await reviewDialog(notes, d.port, false, ON.pvp ? 'Opp.' : 'Bot'); if (w === 'watch') { onlineLeft('view-online'); await replayFromRecord(d.port, reviewFacts(notes).worst.t, seat); return; } }
     else { resultBtn(true, () => { if (ON === o) onlineOver(summary); }); return; }      // View Board or the close button: the last board stays

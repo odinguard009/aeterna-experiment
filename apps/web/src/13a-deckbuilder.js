@@ -333,7 +333,7 @@ async function dbTestHand() {
   if (all.length < 4) { await uiInfo('Test hand', 'Add at least 4 cards to this deck first.'); return; }
   for (;;) {
     const a = all.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    const v = await modal({ uiOnly: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
+    const v = await modal({ uiOnly: true, wide: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
     if (!v) return;
   }
 }

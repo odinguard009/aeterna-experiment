@@ -249,20 +249,16 @@ header h1{font-size:calc(11px*var(--t));}
 .modal-box[data-kind="RESULT"] .modal-title{font-size:26px;font-style:italic;letter-spacing:.08em;}
 .modal-desc{font-size:calc(12px*var(--t));color:var(--ae-text2);margin-bottom:14px;line-height:1.45;}
 .modal-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
-.modal-btn{flex:1 1 140px;min-height:40px;background:var(--ae-chip);color:var(--ae-text);border:0;box-shadow:inset 0 0 0 1px var(--ae-line2);padding:6px 18px;border-radius:0;font-size:calc(12.5px*var(--t));font-weight:900;letter-spacing:.06em;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);touch-action:manipulation;}
+.modal-btn{flex:1 1 140px;min-height:40px;background:var(--ae-chip);color:var(--ae-text);border:0;box-shadow:inset 0 0 0 1px var(--ae-line2);padding:6px 18px;border-radius:0;font-size:calc(12.5px*var(--t));font-weight:900;letter-spacing:.06em;cursor:pointer;touch-action:manipulation;}
 .modal-btn:not(:disabled):hover{filter:brightness(1.15);}.modal-btn:focus-visible{outline:2px solid var(--ae-text);outline-offset:-4px;}
-.modal-btn.primary{background:var(--you);color:var(--you-ink);box-shadow:0 0 18px var(--you-soft);}.modal-btn.yes{background:#ffd447;color:#1b1600;}
-.modal-btn.blue{box-shadow:inset 0 -3px 0 #3aa0ff,inset 0 0 0 1px var(--ae-line2);}
+.modal-btn.primary{background:var(--you);color:var(--you-ink);box-shadow:0 0 18px var(--you-soft);}
 .modal-btn.purple{box-shadow:inset 0 -3px 0 var(--ae-soulstate),inset 0 0 0 1px var(--ae-line2);}
 .modal-btn:disabled{opacity:0.4;cursor:not-allowed;}
-html #action-modal #modal-actions.vlist{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:6px;}
-html #action-modal #modal-actions.vlist .modal-btn{flex:none;width:100%;text-align:left;justify-content:flex-start;white-space:normal;}
-html #action-modal #modal-actions.vlist .modal-btn.cancel{margin-top:6px;text-align:center;}
 .glossary-pill{display:inline-block;background:rgba(229,169,60,0.2);color:var(--accent-text,var(--accent));border:1px solid var(--accent);border-radius:3px;padding:1px 4px;font-size:calc(8px*var(--t));font-weight:bold;margin:1px;cursor:pointer;}
-.pay-row{display:flex;align-items:center;gap:6px;font-size:calc(10px*var(--t));margin:4px 0;text-align:left;color:var(--text-main);}
+.pay-row{display:flex;align-items:center;gap:8px;font-size:calc(12.5px*var(--t));margin:8px 0;text-align:left;color:var(--text-main);}
 .pay-row .l{flex:1;}
 .pay-btn{width:40px;height:36px;padding:3px;background:var(--ae-chip);color:var(--ae-text);border:1px solid var(--border-line);border-radius:4px;font-weight:bold;cursor:pointer;}
-.warn-note{font-size:calc(8.5px*var(--t));color:#f2994a;margin-top:4px;}
+.warn-note{font-size:calc(12px*var(--t));color:#f2994a;margin-top:4px;}
 #log-drawer{position:fixed;z-index:8000;right:0;top:40px;bottom:0;width:300px;max-width:92vw;background:rgba(8,14,20,.97);border-left:1px solid var(--accent);display:none;flex-direction:column;}
 #log-drawer.open{display:flex;}
 #log-drawer .ld-head{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid var(--border-line);color:var(--accent-text,var(--accent));font-weight:bold;font-size:calc(11px*var(--t));}
@@ -557,8 +553,6 @@ html.layout-mobile #action-modal .modal-btns{justify-content:stretch;}html.layou
 @media (prefers-reduced-motion:reduce){.modal-box{animation:none !important;}}
 @media (max-height:560px) and (orientation:landscape){
 html #action-modal .modal-box{max-height:96vh;padding-top:10px;}
-html #action-modal #modal-actions{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:stretch;gap:4px;padding-block:6px;max-height:46vh;overflow-y:auto;}
-html #action-modal #modal-actions .modal-btn{flex:1 1 130px;width:auto;min-height:34px;margin-top:0;text-align:center;justify-content:center;}
 html #action-modal .modal-desc{margin-bottom:8px;}
 html #action-modal .modal-box[data-kind="RESULT"] #modal-actions{position:static;max-height:none;overflow:visible;}
 html #view-playmat .mobile-stats-bar{grid-template-columns:repeat(8,minmax(max-content,1fr));}
@@ -792,7 +786,7 @@ html.layout-mobile{--btn-h:46px;--btn-h-s:42px;}
 html,body{font-family:var(--f-text);}
 button,.modal-title,.turn-title,.ba-title,.step-chip,.ae-step,.ae-turn,.set-menu button,.db-chip,.zone-label{font-family:var(--f-display);}
 .tcg-card .cost,.tcg-card .bp,.stat-pill,.db-topcount,.opp-hand-pill,.ae-a-bp,.qty-badge,.stack-badge{font-family:var(--f-num);font-variant-numeric:tabular-nums;}
-.modal-btn,.btn-nav-small,.pay-btn,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
+.modal-btn.primary:not(.tall),.btn-nav-small,.db-chip,.db-row-btn,.opp-hand-pill,.db-topcount,.sel-badge,.stat-pill,#err-notice button,.sel,.db-search,.inline-next-btn{
 border-radius:0;clip-path:var(--par);padding-inline:calc(var(--sk) + 4px);}
 .modal-btn{min-height:var(--btn-h);}.btn-nav-small,.db-chip,.sel,.db-search{min-height:var(--btn-h-s);}
 .inline-next-btn{width:64px;height:44px;border:0;}
@@ -887,7 +881,7 @@ span.cp-chip{cursor:default;}.cp-chip.on{box-shadow:inset 0 0 0 2px var(--you);}
 html.layout-mobile .bug-ov{align-items:flex-end;padding:0;}html.layout-mobile .bug-box{width:100%;}
 .pf-h,#set-s-profile h3{margin:12px 0 6px;font-family:var(--f-display);font-size:calc(12px*var(--t));color:var(--ae-text2);}
 @media (max-width:420px){.ae-tools{gap:4px;}}
-.bug-box,.bug-box label{text-align:left;}.bug-box .modal-title,.bug-box .bug-note{text-align:center;}
+.bug-box,.bug-box label{text-align:left;}
 .step-hint{align-self:center;max-width:min(100%,860px);box-sizing:border-box;padding:3px 14px;font-size:calc(12px*var(--t));color:var(--text-main);background:var(--you-soft,rgba(80,160,255,.16));border-left:3px solid var(--you,#4aa3ff);border-radius:3px;text-align:center}
 #loader{--bg:#0d1015;--teal:var(--lg1);--mint:var(--lg2);--ink:#eef1f5;z-index:9999;position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:28px;background:radial-gradient(ellipse at 50% 42%,#14221f 0,var(--bg) 62%);transition:opacity .6s ease,visibility .6s}
 #loader.now{transition:none}
@@ -2069,8 +2063,6 @@ html:not(.layout-pc) .mk .dgrid .dtile .stack .cf:not(.key){display:none}
 html:not(.layout-pc) .mk .dgrid .dtile>*:nth-child(5){grid-column:1 / -1}
 html:not(.layout-pc) .mk .dgrid .dtile .row .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding-inline:8px;overflow:visible}
 html:not(.layout-pc) .mk .dgrid .dtile .row b.grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#modal-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
-#modal-actions .modal-btn{min-width:0;width:100%;margin:0;white-space:normal;line-height:1.2;padding:8px 10px}
 .modal-box,.bug-box,#modal-card-desc{font-weight:600}
 .modal-box .modal-btn,.bug-box button{font-weight:800}
 .bug-box label,.modal-box label{font-weight:700}
@@ -2276,7 +2268,7 @@ html:not(.layout-pc) #ae-eff-stack{top:38px;}
 html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) #db-tbar .r1>#db-min{display:none}
 .ae-pop .pmode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-size:.82em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text2)}
 .cface.ph .ph-txt{text-align:left!important;text-align-last:left!important;hyphens:manual!important}
-.howsteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.84em}
+.mk .card.hdcard .howsteps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.84em}
 .howsteps>span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border:1px solid var(--line2);border-radius:999px;color:var(--text);white-space:nowrap}
 .howsteps>span b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--you);color:var(--you-ink);font-size:.82em}
 .howsteps>.go{border:0;padding:3px 2px;color:var(--text2)}
@@ -2309,32 +2301,7 @@ html.layout-mobile #fe-btn{width:36px;height:32px;min-height:32px;padding:0}
 .mag-btn{display:inline-flex;align-items:center;justify-content:center}
 .mag-btn svg.ic{width:60%;height:60%;margin:0}
 .zoom-ic{display:inline-flex}.zoom-ic svg.ic{margin:0}
-#modal-actions .modal-btn{flex:0 0 auto;min-height:40px}
 html.layout-mobile{--btn-h:40px;--btn-h-s:36px}
-html.layout-mobile #modal-actions .modal-btn{min-height:38px;padding:6px 10px;font-size:calc(12.5px*var(--t))}
-#modal-actions.cards .modal-btn{height:auto;min-height:40px}
-#modal-actions .modal-btn.cardbtn{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:10px;height:96px;min-height:96px;max-height:96px;padding:8px 18px 8px 16px;text-align:left;font-weight:400;letter-spacing:0;text-transform:none;white-space:normal;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-#modal-actions .modal-btn.cardbtn .cb-tx{align-self:center;max-height:80px;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.3;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin}
-#modal-actions .modal-btn.cardbtn .cb-fx{display:block;margin-top:2px;opacity:.82;font-size:calc(11.5px*var(--t))}
-#modal-actions .modal-btn.cardbtn .cb-art{width:57px;height:80px;flex:none;align-self:center;cursor:zoom-in;overflow:hidden;border-radius:3px;position:relative}
-#modal-actions .modal-btn.cardbtn .cb-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
-#modal-actions .modal-btn.cardbtn .cb-art .cface.ph .ph-txt{display:none}
-html.layout-mobile #modal-actions .modal-btn.cardbtn{height:84px;min-height:84px;max-height:84px}
-html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-tx{max-height:68px;font-size:calc(12px*var(--t))}
-html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-art{width:49px;height:68px}
-.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}
-.cd-split .cd-scroll{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
-.cd-split .art-thumb{width:clamp(110px,18vw,220px);margin:0;position:sticky;top:0}
-html.layout-mobile .cd-split{gap:10px}
-html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
-html.layout-mobile .cd-split .cd-scroll{max-height:min(48vh,420px)}
-.cd-fam{color:var(--ae-text2,inherit)}
-.cd-split .cd-scroll{font-size:calc(12.5px*var(--t));line-height:1.4}
-.cd-split .cd-scroll .cd-info > div,.cd-split .cd-scroll > div:not(.cd-info){font-size:calc(12.5px*var(--t))!important}
-.cd-split .cd-scroll .cd-info b{font-size:calc(15px*var(--t))}
-.cd-split .art-thumb{width:clamp(150px,22vw,240px)}
-html.layout-mobile .cd-split .cd-scroll .cd-info > div,html.layout-mobile .cd-split .cd-scroll > div:not(.cd-info){font-size:calc(11.5px*var(--t))!important}
-html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
 :root{--coin-hd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23111' d='M200.947 18.686c-6.98.087-14.64.774-22.85 1.9 27.57 20.468 51.098 45.25 67.594 70.527 1.66 0 3.312.012 4.958.047 18.066.39 35.487 2.906 53.217 7.2-15.695-28.457-29.935-50.19-47.45-63.22-13.817-10.278-30.063-16.168-52.52-16.454-.967-.013-1.95-.013-2.948 0zm-91.66 22.96c-.73-.002-1.46.006-2.195.022-14.045.31-29.36 3.92-46.86 11.13 56.18 18.807 106.985 50.468 133.907 83.585 18.377-5.13 29.44-14.72 36.454-28.817C195.84 78.18 168.118 56.19 140.65 46.96c-10.168-3.418-20.433-5.306-31.363-5.315zm-.203 52.786c-39.42 6.758-74.73 31.854-87.822 74.19v322.345h212.73C100.352 442.58 61.19 206.49 187.115 230.104c5.838-14.164 9.92-28.027 11.018-41.465l18.627 1.522c-1.684 20.592-8.828 40.49-18.033 59.943-.732 2.035-1.472 4.12-2.186 6.063 32.842 85.24 113.77 160.69 169.495 168.197.915.033 1.905-.002 2.953-.09 17.016 1.035 35.86-4.222 52.21-22.304l7.984-8.83-10.473-5.658c-6.507-3.515-14.29-7.094-18.167-10.925-1.938-1.916-2.793-3.47-3.074-5.194-.282-1.725-.13-4.227 2.23-8.578l10.673-19.656-21.484 6.222c-6.304 1.825-17.305-3.032-23.224-10.71-2.96-3.84-4.408-7.907-4.387-10.843.02-2.938.72-5.125 4.747-8.05l19.453-14.125-23.884-2.72c-9.974-1.137-16.37-6.658-19.17-12.294-2.802-5.634-2.312-10.084 1.375-13.31l12.204-10.677-15.358-5.205c-6.717-2.276-10.296-7.555-10.357-10.633-.028-1.373.238-2.666 1.843-4.476 10.93-2.39 21.258-.45 28.088 6.374 6.154 6.146 8.35 15.128 6.977 24.832 8.55-2.254 16.985-1.616 24.112 2.494 9.34 5.387 14.647 15.692 15.67 27.965 15.212-10.132 32.152-12.725 45.262-5.164 15.467 8.92 21.36 29.513 16.805 51.75 23.992-33.355 34.588-75.717 5.617-120.43-46.726-4.442-81.693-30.676-93.293-67.64-5.026-16.016-21.284-28.67-42-37.904l-.08.217c-29.74-10.823-55.575-17.35-82.604-18.733l.08.155c-2.294-.093-4.56-.16-6.762-.172-9.537 22.874-28.662 39.9-57.436 46.054l-5.906 1.262-3.576-4.864c-14.216-19.33-41.23-40.452-74.002-58.074zm156.215 65.26c27.927-.073 44.874 11.617 42.09 44.45-35.844 3.39-51.933-16.683-63.074-42.632 7.507-1.155 14.538-1.8 20.983-1.817zm48.407 66.363c3.708.07 7.14.994 10.014 2.812-1.51 1.102-2.898 2.28-4.16 3.543-5.246 5.24-8.087 12.122-7.956 18.742.183 9.322 5.27 17.184 12.68 22.56-3.14 8.103-2.452 17.455 1.407 25.22 3.813 7.668 10.54 14.273 19.302 18.398-1.445 3.366-2.375 6.862-2.4 10.33-.062 8.407 3.38 16.042 8.273 22.39 6.792 8.81 16.862 15.936 28.026 17.91-.183 2.18-.204 4.333.133 6.407 1.05 6.444 4.515 11.66 8.38 15.48 3.41 3.37 7.19 5.892 10.798 7.993-6.345 4.792-12.414 7.056-18.618 7.79-6.515-7.937-9.71-19.084-9.41-31.454-11.767 6.177-24.21 7.156-34.12 1.44-14.668-8.46-19.393-29.036-13.187-50.33-11.336 2.77-22.13.92-29.187-6.132-8.875-8.865-9.535-23.626-3.094-37.95-3.676-.615-6.963-2.166-9.525-4.725-8.808-8.798-5.773-26.09 6.776-38.626 7.843-7.835 17.546-11.957 25.87-11.8z'/%3E%3C/svg%3E");--coin-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23f2f2f2' d='M19.297 16.27v113.06L266.15 263.12 132.357 16.27H19.297zm134.318 0l158.947 293.263L19.298 150.586v35.9l39.24 24.815 25.9 162.188 18.735-133.963 82.383 52.094 21.43 134.204 15.503-110.85 75.72 47.88 17.263 108.095 12.49-89.282 61.923 39.158 12.6 78.914 9.117-65.18 70.68 44.694-45.186-71.46 66.656-9.32-80.7-12.888-38.847-61.434 90.758-12.693-109.88-17.548-47.57-75.228 112.326-15.71-135.992-21.716-51.783-81.89 135.432-18.94-163.965-26.184-24.013-37.974h-35.9zm223.877 64.158l.006.002v-.002h-.006z'/%3E%3C/svg%3E")}
 .coin-wrap{perspective:700px}
 .coin-d,.coin-d.coin-h,.coin-d.coin-t,.coin-d.coin-q{position:relative;background:none;box-shadow:none;color:transparent;font-size:0;transform-style:preserve-3d;animation:none}
@@ -2475,46 +2442,8 @@ html.layout-mobile .ls-turn{display:none}
 .ls-side.l{grid-area:cl}.ls-row.cpu{grid-area:cf}.ls-side.r{grid-area:cr}.ls-band{grid-area:bd}
 .ls-side.l.b{grid-area:yl}.ls-row.you{grid-area:yf}.ls-side.r.b{grid-area:yr}.ls-hand{grid-area:hd}
 html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:30%;bottom:auto;left:4px;width:22px;height:22px}
-.fx-tag{display:inline-block;font:800 calc(9.5px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-left:6px;vertical-align:1px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc)}
-.fx-tag.fxt-opt{background:color-mix(in srgb,var(--you) 22%,transparent);color:var(--you-text,var(--you))}
 .fx-tag.fxt-mand{background:#ffb84733;color:#ffc35c}
 .fx-tag.cpu{background:color-mix(in srgb,var(--cpu) 28%,transparent);color:#ffb3b8}
-.fxo-lead{margin:0 0 8px}
-.fxo-count{font:800 calc(11px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--ae-text3,#8a93a3);margin-bottom:8px}
-.fxo-list{display:grid;gap:8px;max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;scrollbar-width:thin}
-.fxp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:104px;padding:8px 10px 8px 14px;text-align:left;background:var(--ae-panel2,#151a22);border:1px solid var(--ae-line2,#ffffff22);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-.fxo-row{cursor:pointer;transition:border-color .15s,background .15s}
-.fxo-row:hover{border-color:var(--you)}
-.fxo-row.set{border-color:var(--you);background:color-mix(in srgb,var(--you) 9%,var(--ae-panel2,#151a22))}
-.fxo-row.skip .fxp-t{opacity:.55;text-decoration:line-through}
-.fxp-n{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 calc(13px*var(--t))/1 var(--f-num,inherit);background:#ff9f1a;color:#1a1000;box-shadow:0 2px 6px #0008;z-index:2}
-.fxp-n:empty{display:none}
-.fxo-row.set,html.layout-mobile .fxo-row.set{padding-left:34px}
-.fxp-l{min-width:0;padding-left:14px}
-.fxp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-bottom:4px}
-.fxp-h b{font-size:calc(13px*var(--t));margin-right:2px}
-.fxp-t{max-height:4.1em;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.35;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(180deg,#000 80%,#0000);-webkit-mask-image:linear-gradient(180deg,#000 80%,#0000)}
-.fxp-t:hover,.fxp-t:focus{mask-image:none;-webkit-mask-image:none}
-.fxp-art{width:62px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;cursor:zoom-in;flex:none}
-.fxp-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
-.fxp-art .cface.ph .ph-txt{display:none}
-.fxo-yn{display:inline-flex;gap:4px;margin-top:6px}
-.fxo-yn button{min-width:52px;height:28px;padding:0 10px;font:800 calc(11px*var(--t))/1 var(--f-display,inherit);text-transform:uppercase;background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc);border:1px solid var(--ae-line2,#ffffff22);cursor:pointer}
-.fxo-yn button.on{background:var(--you);color:var(--you-ink,#04140f);border-color:var(--you)}
-.fxo-yn button[data-fno].on{background:#5b2a30;color:#ffd5d8;border-color:#ff6b74}
-.fxc{margin-top:2px}
-html.layout-mobile .fxp{min-height:92px;padding:8px 8px 8px 12px}
-html.layout-mobile .fxp-art{width:52px}
-html.layout-mobile .fxo-list{max-height:46vh}
-#action-modal:has(.fxo-list) #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:36px;font-size:calc(11.5px*var(--t));padding:6px 8px}
-#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{grid-column:1/-1;min-height:44px;font-size:calc(14px*var(--t))}
-#modal-actions .modal-btn.cardbtn .cb-nm{font-weight:700;margin-right:2px}
-#modal-actions .modal-btn.cardbtn .fx-tag{margin-left:6px}
-#modal-actions .modal-btn.cardbtn .cb-tx.more{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar{width:4px}
-#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar-thumb{background:var(--you,#2dd4bf);border-radius:2px}
-#modal-actions .modal-btn.cardbtn:not(:disabled):hover{border-color:var(--you)}
 .field-row .fslot.has-marks,.field-row .fslot.has-brave{position:relative}
 .st-marks{position:absolute;right:calc(85.8% + 1px);top:16%;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:auto}
 .st-marks .stm{min-width:18px;height:18px;padding:0 3px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:1px;background:#0b0f16ee;border:1px solid #ffffff40;color:#e8eef7;box-shadow:0 1px 4px #000a;font:800 9px/1 var(--f-num,inherit)}
@@ -2602,7 +2531,7 @@ html.layout-mobile .ae-reveal .rv-card{width:clamp(64px,calc(92vw / var(--n) - 1
 .rs-dk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.rs-dk-tx small{font-size:calc(10px*var(--t,1));opacity:.65;text-transform:uppercase;letter-spacing:.08em}.rs-dk-tx b{font-size:calc(13px*var(--t,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs-vs{font:900 italic 14px/1 var(--f-display,inherit);opacity:.6}
 .rs-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
-.rs-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.rs-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f}
 .rs-tile b{font:900 calc(22px*var(--t,1))/1 var(--f-num,inherit)}.rs-tile small{font-size:calc(9.5px*var(--t,1));opacity:.7;text-transform:uppercase;letter-spacing:.06em}
 html.layout-mobile .rs-tiles{gap:4px}html.layout-mobile .rs-tile{padding:6px 2px}html.layout-mobile .rs-tile b{font-size:calc(18px*var(--t,1))}html.layout-mobile .rs-tile small{font-size:calc(8px*var(--t,1));letter-spacing:0}
 .modal-box[data-kind="RESULT"]:has(.rs) .modal-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -2643,13 +2572,6 @@ html.anim-off #view-playmat .step-chip.active,html.anim-off #ae-idle i{animation
 .rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
 .rs-big{text-wrap:balance}
 .ae-reveal,.fxo-list{overscroll-behavior:contain}
-html.layout-mobile #modal-actions .modal-btn{min-height:40px}
-#modal-actions.vlist .modal-btn:not(.cardbtn){justify-content:center;text-align:center}
-#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:40px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{height:44px}
-.fxo-row{min-height:124px}.fxo-row .fxp-l{display:flex;flex-direction:column;height:100%;justify-content:center}.fxo-row .fxp-t{flex:0 1 auto;min-height:0}
-html.layout-mobile .fxo-row{min-height:132px}html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn{font-size:calc(11px*var(--t));padding:6px 4px}
-.fxo-yn button{height:40px;min-width:64px}
 html.layout-pc #view-playmat .step-hint{display:none}
 html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:56%}
 html.layout-mobile #view-playmat .stat-pill{padding-left:12px;padding-right:12px}
@@ -2658,7 +2580,6 @@ html.layout-mobile .mag-btn::after,html.layout-mobile #view-playmat .step-chip::
 html.layout-mobile .mag-btn::after{inset:-9px}
 html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
 html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
-html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}
 html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .name{position:absolute;top:28px;bottom:auto;left:4px;right:4px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .bp{position:absolute;top:50px;bottom:auto;left:30px;right:auto}
 html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .mag-btn{top:48px}
@@ -2671,7 +2592,7 @@ html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var
 .fx-core{display:inline-flex;align-items:center;vertical-align:-1px;margin:0 1px}.fx-core .g-core,.fx-core .g-soul{width:.95em;height:.95em}
 .fx-core[data-c="red"] .g-core{--ae-core1:#ff9a9a;--ae-core2:#e0383f;--ae-core3:#6e1015}.fx-core[data-c="purple"] .g-core{--ae-core1:#d6a5ff;--ae-core2:#9a4fe0;--ae-core3:#3d1466}.fx-core[data-c="green"] .g-core{--ae-core1:#a6f0b8;--ae-core2:#2fb35a;--ae-core3:#0f4a22}.fx-core[data-c="white"] .g-core{--ae-core1:#ffffff;--ae-core2:#d9dde6;--ae-core3:#7d8594}.fx-core[data-c="yellow"] .g-core{--ae-core1:#fff3a0;--ae-core2:#f0c419;--ae-core3:#7a5c00}.fx-core[data-c="blue"] .g-core{--ae-core1:#a8d8ff;--ae-core2:#3b8eea;--ae-core3:#123a73}.fx-core[data-c="gold"] .g-core{--ae-core1:#ffe9a0;--ae-core2:#d9a42b;--ae-core3:#6b4a08}.fx-core[data-c="silver"] .g-core{--ae-core1:#f4f6fa;--ae-core2:#b9c0cc;--ae-core3:#5b6270}
 .fx-core[data-c] .g-core{filter:drop-shadow(0 0 1px #000)}
-.fx-line,.fx-pay,.modal-desc,#howto-gloss .sub{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.fx-line,.fx-pay,#howto-gloss .sub{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 #view-playmat .fc-body.side-hidden>.burst-area,#view-playmat .fc-body.side-hidden>.soul-area{display:none}
 #view-playmat .fc-body.side-hidden{grid-template-columns:minmax(0,1fr)!important}#view-playmat .fc-body.side-hidden>.fc-main{grid-column:1/-1!important;width:100%}
 #view-playmat .side-tog{position:absolute;right:6px;top:2px;z-index:5;min-height:24px;padding:3px 10px;white-space:nowrap;font:700 calc(10px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--you-text);background:#0b0f16d9;border:1px solid color-mix(in srgb,var(--you) 50%,transparent);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
@@ -2798,7 +2719,7 @@ html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
 #av-dlg .sec{margin:14px 0 8px;text-align:left}#av-say:not(:empty){margin-top:8px}#av-dlg .db-io-hint{margin-top:10px}
 .av-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 .av-o{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 4px;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:inherit;font-size:calc(11px*var(--t));line-height:1.2;text-align:center;cursor:pointer}
-.av-o span{text-align:center!important;text-align-last:center!important}.modal-box:has(#av-dlg) .modal-desc{max-height:min(64dvh,620px);overflow-y:auto;overscroll-behavior:contain;margin-bottom:12px}
+.av-o span{text-align:center!important;text-align-last:center!important}
 .av-o.on{box-shadow:inset 0 0 0 2px var(--you)}.av-o:disabled{opacity:.45;cursor:not-allowed}.av-o:focus-visible,.av-btn:focus-visible{outline:2px solid var(--you);outline-offset:2px}
 .mh{list-style:none;margin:0;padding:0}
 .mh li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}.mh li:last-child{border-bottom:0}
@@ -2826,16 +2747,14 @@ button.rs-deck{color:inherit;font:inherit;cursor:pointer}button.rs-deck:hover,bu
 .fx-list .fxtx .fx-line+.fx-line{margin-top:3px}
 :root{--slant:.268}
 html .mk .btn,html .mk .tag,html .mk .chip,html .mk .cbtn,html .mk .vc,html .mk .pm,html .mk .ibtn.sq,html .mk .kbd,html .mk .ov button,html .mk .seg,html .mk .in,html .mk select.in,html .mk .sw2,html .mk .opt,html .mk .sbox,html .mk .pchip,html .mk .drow,html .mk .dtabs button,html .mk .tabbar button,html .mk .nv[aria-current="page"],html .mk .bar,html .mk .split,html .mk .bugfab,html .mk .ddi,html .mk .pbar,
-html body .ae-ghost,html body .modal-btn,html body #modal-actions .modal-btn.cardbtn,html body .btn-nav-small,html body .pay-btn,html body .db-chip,html body .db-row-btn,html body .opp-hand-pill,html body .db-topcount,html body .sel-badge,html body .stat-pill,html body #err-notice button,html body .sel,html body .db-search,html body #view-playmat .side-tog,html body #view-playmat .nx-tag,html body .ae-step{--ct:calc(var(--h,34)*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
+html body .ae-ghost,html body .modal-btn.primary:not(.tall),html body .btn-nav-small,html body .db-chip,html body .db-row-btn,html body .opp-hand-pill,html body .db-topcount,html body .sel-badge,html body .stat-pill,html body #err-notice button,html body .sel,html body .db-search,html body #view-playmat .side-tog,html body #view-playmat .nx-tag,html body .ae-step{--ct:calc(var(--h,34)*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
 html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}html .mk .btn.sm{--h:34}html .mk .btn.lg{--h:52}html:not(.layout-pc) .mk .lob-ctl .ae-upl{--h:40}
 html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
 html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
 html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
-html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .band,html .mk .opt,html .mk .sbox,html body .ae-phead,html body .pl-deck,html body .set-card,html body .rs-tile{--cy:min(100%,calc(var(--cx,16px)*3.732));clip-path:polygon(var(--cx,16px) 0,100% 0,100% calc(100% - var(--cy)),calc(100% - var(--cx,16px)) 100%,0 100%,0 var(--cy))}
-html .mk .card.flat,html .mk .dbox,html .mk .arto,html .mk .flv,html .mk .toast{--cx:10px}html body .rs-tile{--cx:8px}html .mk .opt{--cx:14px}html .mk .sbox{--cx:12px}html.layout-pc .mk .setgrid .opt{--cx:10px}
+html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .band,html body .ae-phead,html body .pl-deck,html body .set-card,html body .set-menu{clip-path:none;border-radius:6px}
 html .mk h2.hd,html .mk .dtile b,html .mk .dbox b,.modal-btn,.pay-row .l{overflow-wrap:break-word;min-width:0}html.layout-pc .mk .dtile .row>b.grow{flex-basis:100%}html.layout-pc .mk .dtile>.row{flex-wrap:wrap}html.layout-pc .mk #dk-list.dgrid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 48px)/4)),1fr))}
 html.layout-pc .mk .hdcard:not(.ab-hd)>.grow{flex:1 1 240px}
-html #action-modal #modal-actions .modal-btn.tall:not(.cardbtn){padding-inline:calc(var(--h)*var(--slant)*1px + 6px)}
 html .mk .dgrid .dtile>.row{min-width:0;max-width:100%}html .mk .dgrid .dtile .row>b.grow{min-width:0}
 html .mk .card .set-card{background:none;box-shadow:none;clip-path:none}
 html body .ae-phead{box-shadow:inset 0 0 0 1px var(--ae-line)}
@@ -2882,6 +2801,88 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
 .lob-bg{overflow:hidden}.lob-bg::after{content:"";position:absolute;left:-30%;top:-30%;width:90%;height:120%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--you) 20%,transparent),transparent);animation:lob-light 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes lob-light{to{transform:translate(90%,22%) scale(1.25)}}
 html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduce){.lob-bg::after{animation:none}}
+.pg-ghost{position:fixed;z-index:70;pointer-events:none;transform-origin:0 0;background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2))}#cp-tilt{z-index:1}
+.step-warn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.rs-dk-art{position:relative}.rs-light{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%)}
+#lobkey{position:absolute;z-index:2;right:calc(clamp(300px,44cqw,620px) + clamp(14px,3cqw,48px) + 28px);top:50%;width:clamp(116px,10.4cqw,190px);translate:0 -50%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 12px 18px #000a)}
+#lobkey:focus-visible{outline:2px solid var(--you-text);outline-offset:4px}#lobkey .lk-in,#lobkey .lk-t{display:block;position:relative}#lobkey .lk-t{transition:transform .25s ease-out}#lobkey .cf.foil::before{display:none}
+.lk-in{animation:lk-breath 4.6s ease-in-out infinite alternate}@keyframes lk-breath{from{transform:scale(1)}to{transform:scale(1.03) translateY(-2px)}}
+@container fr (max-width:1239px){#lobkey{display:none}}
+@container fr (max-width:700px){#lobkey{display:block;right:16px;top:30px;translate:none;rotate:4deg;width:clamp(0px,calc(100cqw - 312px),96px)}}
+.fo{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:7px;pointer-events:none}.fo i{position:absolute;inset:-20% -60%;translate:-38% 0;transition:translate .45s ease-out;background:linear-gradient(112deg,transparent 40%,#ffffff1f 46%,#ffffff47 50%,#ffffff1f 54%,transparent 60%)}
+.fo[data-t="4"] i{background:linear-gradient(112deg,transparent 36%,#ffe7a81f 43%,#fff3d05c 50%,#ffe7a81f 57%,transparent 64%)}
+.fo[data-t="5"] i{background:linear-gradient(112deg,transparent 30%,#ff8fb42e 38%,#ffe08a3d 44%,#ffffff5e 50%,#8affc93d 56%,#8ac6ff2e 62%,transparent 70%)}
+.fo[data-t="6"] i{background:linear-gradient(112deg,transparent 22%,#ff8fb438 32%,#ffe08a4a 41%,#ffffff70 50%,#8affc94a 59%,#8ac6ff38 68%,#c79bff33 74%,transparent 82%)}
+@media (hover:hover){.mk .tile:hover .fo i{translate:38% 0}}.tilt .cibig{position:relative}
+.lob-bg::before{content:"";position:absolute;inset:0;opacity:.5}.lob-bg[data-day="morning"]::before{background:linear-gradient(200deg,#ffd9a024,transparent 55%)}.lob-bg[data-day="day"]::before{background:linear-gradient(200deg,#e6f6ff1f,transparent 50%)}.lob-bg[data-day="evening"]::before{background:linear-gradient(200deg,#ff9a6233,transparent 58%)}.lob-bg[data-day="night"]::before{background:linear-gradient(180deg,#0a14304d,transparent 70%)}
+.lob-se{position:absolute;inset:0;overflow:hidden}.lob-se i{position:absolute;left:var(--x);top:0;width:var(--z);height:var(--z);background:#eaf4ff;border-radius:50%;opacity:0;animation:aeWx var(--d) linear var(--w) infinite}.lob-se[data-s="petal"] i{background:#ffc3d8;border-radius:0 90%}.lob-se[data-s="spark"] i{background:#ffe08a;animation-direction:reverse}.lob-se[data-s="leaf"] i{background:#e0914a;border-radius:0 90%}
+html.anim-off :is(.lk-in,.lob-se i){animation:none}@media (prefers-reduced-motion:reduce){.lk-in,.lob-se i{animation:none}.fo i{transition:none}}
+html[data-mat]:not(.has-mat) #view-playmat{background:var(--mat-bg)}html[data-mat]:not(.has-mat) #view-playmat::before{background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2));opacity:.35}html[data-mat]:not(.has-mat){--ae-rowbg:#0f121880}html[data-mat][data-mode="light"]:not(.has-mat){--ae-rowbg:#e7eaee8c}
+html[data-mat="nebula"]{--mat-c:#8f6bff;--mat-bg:radial-gradient(ellipse at 22% 18%,#4b2f86 0,transparent 52%),radial-gradient(ellipse at 80% 82%,#1d4a7d 0,transparent 55%),#0d0b1c}html[data-mat="depths"]{--mat-c:#39b6d8;--mat-bg:radial-gradient(ellipse at 50% 0,#14607a 0,transparent 60%),linear-gradient(180deg,#0c3346,#06141f)}
+html[data-mat="embers"]{--mat-c:#ff7a3d;--mat-bg:radial-gradient(ellipse at 50% 104%,#8a2f16 0,transparent 58%),linear-gradient(180deg,#1a0f10,#2a1210)}html[data-mat="grove"]{--mat-c:#63cf86;--mat-bg:radial-gradient(ellipse at 74% 14%,#2c6b45 0,transparent 56%),linear-gradient(180deg,#0f2a1f,#091712)}
+html[data-mat]:not(.has-mat) #ae-idle::before{content:"";position:absolute;left:-30%;top:-10%;width:70%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--mat-c) 22%,transparent),transparent);animation:lob-light 34s ease-in-out infinite alternate}
+#view-playmat .side-you .deckv .sleeve{animation:slv 11s ease-in-out infinite}@keyframes slv{0%,93%,100%{transform:none}96%{transform:translate(1px,-2px)}}html.anim-off #view-playmat .side-you .deckv .sleeve{animation:none}@media (prefers-reduced-motion:reduce){#view-playmat .side-you .deckv .sleeve,html[data-mat] #ae-idle::before{animation:none}}
+.gate-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:min(100%,420px)}.gk{margin:0;display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}.gk-c{display:block;position:relative;width:min(30vw,16vh,132px)}.gk .cf.foil::before{display:none}.gk.me .cf{border-color:var(--you)}.gk.foe .cf{border-color:var(--cpu)}
+.gk figcaption{display:grid;gap:2px;min-width:0;font-size:calc(13px*var(--t));line-height:1.25}.gk figcaption span{font-size:.86em;color:#aeb7c4;overflow-wrap:anywhere}.gk-vs{font:900 italic 26px/1 var(--f-display,inherit)}
+.gk.me{animation:gk-in .55s cubic-bezier(.16,.84,.24,1) .9s both;--gx:-60vw}.gk.foe{animation:gk-in .55s cubic-bezier(.16,.84,.24,1) 1.15s both;--gx:60vw}.gk-vs{animation:gk-vs .3s ease-out 1.6s both}@keyframes gk-in{from{opacity:0;transform:translateX(var(--gx))}}@keyframes gk-vs{from{opacity:0;transform:scale(1.8)}}
+@media (min-width:900px) and (min-height:500px){.gate-vs{display:block;width:auto}.gate-vs .gk{position:absolute;top:50%;translate:0 -50%;width:min(24vw,320px)}.gk.me{left:max(3vw,calc(50% - 620px))}.gk.foe{right:max(3vw,calc(50% - 620px))}.gk-c{width:min(17vw,34vh,230px)}.gk figcaption{font-size:calc(16px*var(--t))}}
+@media (max-height:420px){.gate-vs{width:auto;gap:10px}.gk-c{width:min(12vw,34vh)}}@media (prefers-reduced-motion:reduce){.gk.me,.gk.foe,.gk-vs{animation:none}}
+.rs-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}.rs-badge{--bc:#ffd56b;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 12px;background:color-mix(in srgb,var(--bc) 14%,var(--ae-panel2));border-left:3px solid var(--bc);text-align:left;animation:rs-drop .42s cubic-bezier(.2,.9,.3,1.2) calc(.9s + var(--i,0)*.14s) both}.rs-badge i{font-style:normal;font-size:20px;color:var(--bc)}.rs-badge>span{display:grid}.rs-badge small{font-size:calc(9.5px*var(--t,1));opacity:.75}.rs-badge b{font-size:calc(13px*var(--t,1))}
+@keyframes rs-drop{from{opacity:0;transform:translateY(-26px)}}html.anim-off .rs-badge{animation:none}@media (prefers-reduced-motion:reduce){.rs-badge{animation:none}}
+.ae-feel{position:absolute;font-size:26px;line-height:1;padding:6px 9px;background:var(--ae-panel1);border:1px solid var(--cpu);translate:0 -50%;animation:feel 2.2s ease-out both}.ae-feel.l{translate:-100% -50%}@keyframes feel{0%{opacity:0;transform:scale(.6)}10%{opacity:1;transform:scale(1.08)}16%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+#ae-combo{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:5;padding:4px 16px;background:var(--ae-panel1);color:var(--ae-text);border-bottom:2px solid var(--you);font-size:calc(12px*var(--t));white-space:nowrap}#ae-combo.cpu{border-color:var(--cpu)}#ae-combo b{font-family:var(--f-num);font-size:1.3em}
+#moment{position:absolute;inset:0;z-index:0;background:#080a0ed9;animation:fade .25s ease-out both}#moment.life{background:#080a0e99}.mo-c{position:absolute;top:44%;width:min(26vw,30vh,210px);translate:-50% -50%}.mo-c .cf.foil::before{display:none}#moment.me .a,#moment.foe .b{left:26%}#moment.me .b,#moment.foe .a{left:74%}.mo-c.b{margin-top:calc(var(--i)*26px);margin-left:calc(var(--i)*22px)}#moment.life .a{left:50%;top:52%}
+.mo-t{position:absolute;left:0;right:0;bottom:9%;display:grid;gap:3px;justify-items:center;text-align:center;padding:0 16px;color:#eef1f5}.mo-t small{font-size:calc(12px*var(--t));color:#aeb7c4}.mo-t b{font:800 calc(22px*var(--t))/1.2 var(--f-display,inherit)}.mo-t span{font-size:calc(14px*var(--t))}
+.modal-box{--rad:4px}.modal-title{overflow-wrap:break-word;line-height:1.25}.modal-title.long{font-size:1.12em}.modal-box.same::before{display:none!important}.modal-desc{text-align:left;overflow-wrap:break-word;font-size:calc(13.5px*var(--t))}.modal-desc p{margin:0 0 8px}
+html #action-modal #modal-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}html #action-modal #modal-actions.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal-actions .modal-btn{width:100%;min-width:0;min-height:44px;margin:0;padding:8px 12px;border-radius:var(--rad);white-space:normal;line-height:1.25;letter-spacing:.03em;font-size:calc(13px*var(--t))}
+#modal-actions .modal-btn.primary:not(.tall){border-radius:0}#modal-actions.many .modal-btn.primary{clip-path:none;border-radius:var(--rad)}#modal-actions:not(.many) .modal-btn.primary:not(.cardbtn){order:-1;grid-column:1/-1;font-size:calc(14px*var(--t))}
+#modal-actions.two.odd .modal-btn:not(.primary):last-child{grid-column:1/-1}#modal-actions .modal-btn:not(.cardbtn){text-wrap:balance}
+html #action-modal #modal-actions.cards,html #action-modal #modal-actions.vlist{position:static;margin:0;padding:0;background:none}
+.modal-box .modal-btn:not(.primary),#pick-btns .modal-btn:not(.primary),#peek-btns .modal-btn:not(.primary),.pay-btn,.fxo-yn button{border-radius:4px}.pay-btn{width:44px;height:40px;flex:none;padding:0;display:grid;place-items:center;font-size:calc(16px*var(--t))}.pay-row b{min-width:1.6em;text-align:center}
+#pick-bar,#peek-bar{clip-path:none;border-radius:0 0 6px 6px;font-size:calc(13px*var(--t))}#pick-btns{flex-wrap:wrap}#peek-btns:has(.primary:not(:last-child)) .primary:last-child{clip-path:none;border-radius:4px;background:var(--ae-chip);color:var(--ae-text)}html.layout-mobile :is(.fx-line,.fx-pay){text-align:left;hyphens:manual;-webkit-hyphens:manual}#pick-btns .modal-btn,#peek-btns .modal-btn{--h:38;height:auto;min-height:38px}
+#modal-actions .modal-btn.cardbtn,.fxp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:12px;align-items:start;padding:12px;text-align:left;background:var(--ae-panel2,#151a22);border:1px solid var(--ae-line2,#ffffff22);border-radius:var(--rad);box-shadow:none;font-weight:400;letter-spacing:0;text-transform:none;text-wrap:wrap}
+#modal-actions .modal-btn.cardbtn *{text-transform:none}.cb-tx,.fxp-l{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:calc(13px*var(--t));line-height:1.4}
+.cb-hd,.fxp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%}.cb-nm,.fxp-h b{font-weight:700;font-size:calc(14px*var(--t));line-height:1.3;overflow-wrap:anywhere;min-width:0}
+.cb-fx,.fxp-t{font-weight:400;line-height:1.45;color:var(--ae-text2);overflow-wrap:break-word}.cb-fx.lite{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.cb-art,.fxp-art{display:block;width:56px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}.cb-art .cface,.fxp-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}.cb-art .cface.ph .ph-txt,.fxp-art .cface.ph .ph-txt{display:none}
+#modal-actions .modal-btn.cardbtn:not(:disabled):hover,.fxo-row:hover,.fxo-row.set{border-color:var(--you)}
+.fx-tag{display:inline-block;font:700 calc(11px*var(--t))/1 var(--f-display,inherit);letter-spacing:.03em;padding:4px 8px;border-radius:3px;background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc)}.fx-tag.fxt-opt{background:color-mix(in srgb,var(--you) 22%,transparent);color:var(--you-text,var(--you))}
+.fxo-lead{margin:0 0 8px}.fxo-count{font:700 calc(12px*var(--t))/1.2 var(--f-display,inherit);color:var(--ae-text2);margin:0 0 8px}.fxo-list{display:grid;gap:8px}.fxo-row{cursor:pointer;transition:border-color .15s,background-color .15s}.fxo-row.set{background:color-mix(in srgb,var(--you) 9%,var(--ae-panel2,#151a22))}.fxo-row.skip .fxp-t{opacity:.55;text-decoration:line-through}
+.fxp-n{position:absolute;right:55px;top:4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 calc(13px*var(--t))/1 var(--f-num,inherit);background:#ff9f1a;color:#1a1000;box-shadow:0 2px 6px #0008;z-index:2}.fxp-n:empty{display:none}
+.fxo-yn{display:grid;grid-template-columns:repeat(2,minmax(0,88px));gap:8px;margin-top:4px}.fxo-yn button{height:40px;padding:0;display:grid;place-items:center;font:700 calc(13px*var(--t))/1 var(--f-display,inherit);background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc);border:1px solid var(--ae-line2,#ffffff22);cursor:pointer}.fxo-yn button.on{background:var(--you);color:var(--you-ink,#04140f);border-color:var(--you)}.fxo-yn button[data-fno].on{background:#5b2a30;color:#ffd5d8;border-color:#ff6b74}
+html #action-modal:has(.fxo-list) #modal-actions{grid-template-columns:repeat(3,minmax(0,1fr))}#action-modal:has(.fxo-list) #modal-actions .modal-btn:not(.primary){grid-column:auto;font-size:calc(12px*var(--t));padding:6px 4px;letter-spacing:0}
+.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}.cd-split .cd-scroll{min-width:0;max-height:clamp(200px,calc(100vh - 240px),620px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;font-size:calc(13px*var(--t));line-height:1.45}
+.cd-split .art-thumb{width:clamp(150px,22vw,240px);margin:0;position:sticky;top:0}.cd-info{min-width:0;overflow-wrap:break-word}.cd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.cd-top b{min-width:0;overflow-wrap:anywhere;font-size:calc(15px*var(--t));line-height:1.3}.cd-cost{flex:none;white-space:nowrap}.cd-fam{color:var(--ae-text2,inherit)}
+.cd-split .cd-scroll .cd-info>div,.cd-split .cd-scroll>div:not(.cd-info){font-size:calc(13px*var(--t))!important}
+html.layout-mobile .cd-split{gap:10px}html.layout-mobile .cd-split .cd-scroll{display:contents}html.layout-mobile .cd-split .cd-info{grid-column:1;grid-row:1;margin:0!important}html.layout-mobile .cd-split .art-thumb{grid-column:2;grid-row:1;position:static;width:clamp(96px,31vw,150px)}html.layout-mobile .cd-split .cd-scroll>div:not(.cd-info){grid-column:1/-1;line-height:1.45}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions,html #action-modal #modal-actions.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}html #action-modal #modal-actions .modal-btn:not(.cardbtn){min-height:38px;grid-column:auto;font-size:calc(12px*var(--t))}}
+html .mk :is(.btn:not(.pri,.yes),.tag,.chip,.cbtn,.vc,.pm,.ibtn.sq,.kbd,.seg,.seg button,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.dtabs button,.bar,.split,.pbar,.ddi,.toast,.bugfab,.drow,.kbd-row kbd,.pcol):not(#view-deckbuilder *){clip-path:none;border-radius:4px}
+html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}html .mk .seg:not(#view-deckbuilder *) button{margin:0;border-radius:0}html .mk .seg:not(#view-deckbuilder *){overflow:hidden}
+html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
+html body .ae-ghost:not(#view-deckbuilder *){letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
+html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
+html .mk .card .set-card{padding-inline:0}.empty-note:not(#view-deckbuilder *,#view-playmat *){opacity:1;color:var(--ae-text2);font-size:calc(13px*var(--t))}
+.mk .dk-add{text-align:center}.mk .dk-add .sub{width:100%}
+html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap:4px;min-height:120px!important}html:not(.layout-pc) .mk #dk-list .dk-add>*{margin:0;flex:none}
+:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note):not(#zoom-overlay *){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl:not(#zoom-overlay *){border-color:#7a4a00}
+#onl-deck{font-size:calc(13px*var(--t));color:var(--ae-text2)}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.card-strip:has(>.mull-card:only-child) .nm{display:none}
+#modal-actions .modal-btn:not(.cardbtn){display:block;align-content:center;text-align:center}#modal-actions .modal-btn:not(.cardbtn)>svg{display:inline-block;vertical-align:-.18em;margin-right:.45em}
+#av-dlg .av-g{grid-template-columns:repeat(auto-fill,minmax(calc(84px*var(--t)),1fr))}#av-dlg .av-o{min-width:0;padding-inline:6px}#av-dlg .av-o>span:last-child{max-width:100%;overflow-wrap:anywhere}
+.mk .lorenav .loreser button:not(.on){background:var(--chip);color:var(--text)}.mk .lorenav .loreser button{border:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2)}
+#view-playmat .fc-main>.opp-hand-pill{--h:19}
+html:not(.layout-pc) .mk .howsteps .go{flex:0 0 100%}input[type=range]{color:inherit}
+html #action-modal #modal-actions:is(.cards,.vlist){display:flex;flex-wrap:wrap;gap:8px}
+html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex:1 1 100%;min-width:0}
+html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){flex:1 1 40%;min-width:0;position:sticky;bottom:0;z-index:2;background-color:var(--ae-panel2);box-shadow:inset 0 0 0 1px var(--ae-line2),0 0 0 8px var(--ae-panel2),0 16px 0 8px var(--ae-panel2)}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex-basis:calc(50% - 4px)}html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn:nth-child(odd):has(+.modal-btn:not(.cardbtn)){flex-basis:100%}}
+.modal-box:has(#modal-actions>.modal-btn:nth-child(3)) .cd-scroll{max-height:clamp(200px,calc(100vh - 300px),620px)}html.layout-pc #action-modal .modal-box.wide{max-height:92vh}
+html.layout-pc .mk .lorebody>.row:last-child{padding-right:150px}
+:root[data-mode="light"] .ph-txt{color:#eef1f5}
 </style>
 </head>
 <body>
@@ -2962,8 +2963,8 @@ html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduc
     <div class="setgrid" style="display:grid;grid-template-columns:220px 1fr;gap:20px">
       <div class="col" id="set-menu" role="group" aria-label="Settings sections" style="gap:4px;position:sticky;top:0;align-self:start"><button class="opt on" data-a="set-sec" data-v="appearance" style="padding:10px 12px" aria-current="true"><b>Appearance</b></button><button class="opt" data-a="set-sec" data-v="game" style="padding:10px 12px"><b>Game</b></button><button class="opt" data-a="set-sec" data-v="sound" style="padding:10px 12px"><b>Animation And Sound</b></button><button class="opt" data-a="set-sec" data-v="access" style="padding:10px 12px"><b>Accessibility</b></button><button class="opt" data-a="set-sec" data-v="data" style="padding:10px 12px"><b>Cards And Saved Data</b></button><button class="opt" data-a="set-sec" data-v="history" style="padding:10px 12px"><b>Match history</b></button></div>
       <div class="card set-body" style="padding:6px 20px 14px">
-        <section class="set-card" id="set-s-appearance" aria-label="Appearance"><div class="setrow"><div class="grow"><b id="set-l-mode">Mode</b><span class="sub" style="font-size:.84em">Dark or light board and menus.</span></div><div class="ctl"><span class="seg" id="set-mode" role="group" aria-labelledby="set-l-mode" style="border-color:var(--line2)"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></span></div></div><div class="setrow"><div class="grow"><b id="set-l-color">Your colour</b><span class="sub" style="font-size:.84em">Marks your side: turn banner, zone tags, Life, card glow, buttons. Teal by default, or one of the eight card symbol colours.</span></div><div class="ctl"><div class="sws" id="set-color" role="group" aria-labelledby="set-l-color"></div></div></div><div class="setrow"><div class="grow"><b>Playmat image</b><span class="sub" style="font-size:.84em">Your own picture behind the battle board. It fills the board; edges are trimmed when the shape differs, the centre stays.</span></div><div class="ctl"><label class="btn sm ae-upl"><span>Upload</span><input id="set-mat" type="file" accept="image/*" aria-label="Upload playmat image" hidden></label><button class="btn sm" data-a="set-mat-clear" id="set-mat-clear">Remove</button></div></div><div class="setrow"><div class="grow"><b>CPU colour</b><span class="sub" style="font-size:.84em">Crimson; blue when your colour is red, so the two sides never match.</span></div><div class="ctl"><span class="set-val" id="set-cpucol">Crimson</span></div></div></section>
-        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Alternative art</b><span class="sub" style="font-size:.84em">Prefer: cards that have an alternative picture (wiki gallery) show it everywhere, in the Library, the Deck Builder and in matches. A card page can keep one card on its original art. Needs card images on this device.</span></div><div class="ctl"><select id="set-altart" class="in" aria-label="Alternative art"><option value="off">Original art</option><option value="on">Prefer alternative art</option></select></div></div><div class="setrow"><div class="grow"><b>Turn timer</b><span class="sub" style="font-size:.84em">A countdown for each of your turns. When it ends, the turn is passed for you (the same moves you would make by pressing Next). It pauses while a question is open.</span></div><div class="ctl"><select id="set-timer" class="in" aria-label="Turn timer"><option value="0">Off</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div></div><div class="setrow"><div class="grow"><b>Match clock</b><span class="sub" style="font-size:.84em">A time bank for your whole side of the match, +10 seconds each time you end a turn. It runs only on your turn while nothing is open. At zero the match is lost on time. Off by default.</span></div><div class="ctl"><select id="set-mclock" class="in" aria-label="Match clock"><option value="0">Off</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div></div><div class="setrow"><div class="grow"><b>Drag to play</b><span class="sub" style="font-size:.84em">Drag a card from your hand upward to play it when there is only one way to play it (summon, place a Nexus or cast a Magic card). Cards with a choice open the usual menu. Tapping still works.</span></div><div class="ctl"><select id="set-dragplay" class="in" aria-label="Drag to play"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Skip empty steps</b><span class="sub" style="font-size:.84em">When your Attack Step starts and none of your Spirits can attack, the step is ended for you (the same as pressing Next). Off by default.</span></div><div class="ctl"><select id="set-autoskip" class="in" aria-label="Skip empty steps"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Haptics</b><span class="sub" style="font-size:.84em">A short vibration on a hit, a destroyed Spirit, the end of the match and the low-time warning. Works on phones whose browser can vibrate (Android). Off by default.</span></div><div class="ctl"><select id="set-haptics" class="in" aria-label="Haptics"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Field order</b><span class="sub" style="font-size:.84em">Sorts the cards on your and the CPU's Field on screen only (the game order is unchanged). As played keeps each card in the slot it took.</span></div><div class="ctl"><select id="set-fieldsort" class="in" aria-label="Field order"><option value="off">As played</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Brave cards</b><span class="sub" style="font-size:.84em">On the card: the Brave lies on its Spirit like on a real table. Strip: one line below the Spirit, so its picture stays visible.</span></div><div class="ctl"><select id="set-bravelook" class="in" aria-label="Brave cards"><option value="cards">On the card</option><option value="strip">Strip below</option></select></div></div><div class="setrow"><div class="grow"><b>Battle effects</b><span class="sub" style="font-size:.84em">Short: quicker strikes, no large entrances. A tap on the board skips the strike that is running.</span></div><div class="ctl"><select id="set-battlefx" class="in" aria-label="Battle effects"><option value="full">Full</option><option value="short">Short</option></select></div></div><div class="setrow"><div class="grow"><b>Weather</b><span class="sub" style="font-size:.84em">Faint particles over the board in the colour of the active Nexus. Uses more battery.</span></div><div class="ctl"><select id="set-weather" class="in" aria-label="Weather"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
+        <section class="set-card" id="set-s-appearance" aria-label="Appearance"><div class="setrow"><div class="grow"><b id="set-l-mode">Mode</b><span class="sub" style="font-size:.84em">Dark or light board and menus.</span></div><div class="ctl"><span class="seg" id="set-mode" role="group" aria-labelledby="set-l-mode" style="border-color:var(--line2)"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></span></div></div><div class="setrow"><div class="grow"><b id="set-l-color">Your colour</b><span class="sub" style="font-size:.84em">Marks your side: turn banner, zone tags, Life, card glow, buttons. Teal by default, or one of the eight card symbol colours.</span></div><div class="ctl"><div class="sws" id="set-color" role="group" aria-labelledby="set-l-color"></div></div></div><div class="setrow"><div class="grow"><b>Playmat</b><span class="sub" style="font-size:.84em">A built-in board with one slow light. Your own picture below wins.</span></div><div class="ctl"><select id="set-matbg" class="in" aria-label="Playmat"><option value="">Plain</option><option value="nebula">Nebula</option><option value="depths">Depths</option><option value="embers">Embers</option><option value="grove">Grove</option></select></div></div><div class="setrow"><div class="grow"><b>Playmat image</b><span class="sub" style="font-size:.84em">Your own picture behind the battle board. It fills the board; edges are trimmed when the shape differs, the centre stays.</span></div><div class="ctl"><label class="btn sm ae-upl"><span>Upload</span><input id="set-mat" type="file" accept="image/*" aria-label="Upload playmat image" hidden></label><button class="btn sm" data-a="set-mat-clear" id="set-mat-clear">Remove</button></div></div><div class="setrow"><div class="grow"><b>CPU colour</b><span class="sub" style="font-size:.84em">Crimson; blue when your colour is red, so the two sides never match.</span></div><div class="ctl"><span class="set-val" id="set-cpucol">Crimson</span></div></div></section>
+        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Alternative art</b><span class="sub" style="font-size:.84em">Prefer: cards that have an alternative picture (wiki gallery) show it everywhere, in the Library, the Deck Builder and in matches. A card page can keep one card on its original art. Needs card images on this device.</span></div><div class="ctl"><select id="set-altart" class="in" aria-label="Alternative art"><option value="off">Original art</option><option value="on">Prefer alternative art</option></select></div></div><div class="setrow"><div class="grow"><b>Turn timer</b><span class="sub" style="font-size:.84em">A countdown for each of your turns. When it ends, the turn is passed for you (the same moves you would make by pressing Next). It pauses while a question is open.</span></div><div class="ctl"><select id="set-timer" class="in" aria-label="Turn timer"><option value="0">Off</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div></div><div class="setrow"><div class="grow"><b>Match clock</b><span class="sub" style="font-size:.84em">A time bank for your whole side of the match, +10 seconds each time you end a turn. It runs only on your turn while nothing is open. At zero the match is lost on time. Off by default.</span></div><div class="ctl"><select id="set-mclock" class="in" aria-label="Match clock"><option value="0">Off</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div></div><div class="setrow"><div class="grow"><b>Drag to play</b><span class="sub" style="font-size:.84em">Drag a card from your hand upward to play it when there is only one way to play it (summon, place a Nexus or cast a Magic card). Cards with a choice open the usual menu. Tapping still works.</span></div><div class="ctl"><select id="set-dragplay" class="in" aria-label="Drag to play"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Skip empty steps</b><span class="sub" style="font-size:.84em">When your Attack Step starts and none of your Spirits can attack, the step is ended for you (the same as pressing Next). Off by default.</span></div><div class="ctl"><select id="set-autoskip" class="in" aria-label="Skip empty steps"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Haptics</b><span class="sub" style="font-size:.84em">A short vibration on a hit, a destroyed Spirit, the end of the match and the low-time warning. Works on phones whose browser can vibrate (Android). Off by default.</span></div><div class="ctl"><select id="set-haptics" class="in" aria-label="Haptics"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Field order</b><span class="sub" style="font-size:.84em">Sorts the cards on your and the CPU's Field on screen only (the game order is unchanged). As played keeps each card in the slot it took.</span></div><div class="ctl"><select id="set-fieldsort" class="in" aria-label="Field order"><option value="off">As played</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Brave cards</b><span class="sub" style="font-size:.84em">On the card: the Brave lies on its Spirit like on a real table. Strip: one line below the Spirit, so its picture stays visible.</span></div><div class="ctl"><select id="set-bravelook" class="in" aria-label="Brave cards"><option value="cards">On the card</option><option value="strip">Strip below</option></select></div></div><div class="setrow"><div class="grow"><b>Battle effects</b><span class="sub" style="font-size:.84em">Short: quicker strikes, no large entrances. A tap on the board skips the strike that is running.</span></div><div class="ctl"><select id="set-battlefx" class="in" aria-label="Battle effects"><option value="full">Full</option><option value="short">Short</option></select></div></div><div class="setrow"><div class="grow"><b>CPU reactions</b><span class="sub" style="font-size:.84em">The CPU answers a big hit, a Burst or its last Life with an emoticon.</span></div><div class="ctl"><select id="set-emote" class="in" aria-label="CPU reactions"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Weather</b><span class="sub" style="font-size:.84em">Faint particles over the board in the colour of the active Nexus, and over Home by the season. Uses more battery.</span></div><div class="ctl"><select id="set-weather" class="in" aria-label="Weather"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
         <section class="set-card" id="set-s-sound" aria-label="Animation And Sound" hidden><div class="setrow"><div class="grow"><b>Animations</b><span class="sub" style="font-size:.84em">Attack beam, Life shatter and other short battle cues. Reduced keeps only fades. Auto follows the device's reduced-motion setting.</span></div><div class="ctl"><select id="set-anim" class="in" aria-label="Animations"><option value="auto">Auto (device)</option><option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Music</b><span class="sub" style="font-size:.84em">Lobby and battle music. A Key Card on the Field changes the battle to its climax.</span></div><div class="ctl"><select id="set-music" class="in" aria-label="Music"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Music volume</b><span class="sub" style="font-size:.84em"></span></div><div class="ctl"><input type="range" id="set-musicvol" class="vol" min="0" max="100" step="5" aria-label="Music volume"></div></div><div class="setrow"><div class="grow"><b>Sound effects</b><span class="sub" style="font-size:.84em">A sound for every battle animation.</span></div><div class="ctl"><select id="set-sound" class="in" aria-label="Sound effects"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Page sounds</b><span class="sub" style="font-size:.84em">A soft sound when a page or a window opens or closes.</span></div><div class="ctl"><select id="set-pagesnd" class="in" aria-label="Page sounds"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effects volume</b><span class="sub" style="font-size:.84em"></span></div><div class="ctl"><input type="range" id="set-sfxvol" class="vol" min="0" max="100" step="5" aria-label="Effects volume"></div></div><div class="setrow"><div class="grow"><b>Your own music</b><span class="sub" style="font-size:.84em">Files stay on this device.</span><div id="set-own"></div></div></div></section>
         <section class="set-card" id="set-s-access" aria-label="Accessibility" hidden><div class="setrow"><div class="grow"><b>Long-press for card info</b><span class="sub" style="font-size:.84em">Deck builder on a touch screen: hold a card to read it instead of adding it.</span></div><div class="ctl"><select id="set-lp" class="in" aria-label="Long-press for card info"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Text size</b><span class="sub" style="font-size:.84em">Bigger text on the menu screens (Home, Decks, Library, Settings).</span></div><div class="ctl"><select id="set-ts" class="in" aria-label="Text size"><option value="small">Small</option><option value="normal">Medium</option><option value="large">Large</option><option value="larger">Extra large</option></select></div></div><div class="setrow"><div class="grow"><b>Colour-blind markers</b><span class="sub" style="font-size:.84em">Adds a shape to each card colour so colours are never the only signal.</span></div><div class="ctl"><select id="set-cb" class="in" aria-label="Colour-blind markers"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>High contrast edges</b><span class="sub" style="font-size:.84em">Thicker card borders and focus rings.</span></div><div class="ctl"><select id="set-hc" class="in" aria-label="High contrast edges"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Keyboard shortcuts</b><span class="sub" style="font-size:.84em">Also opens with the ? key.</span></div><div class="ctl"><button class="btn sm" data-a="shortcuts">Show list</button></div></div></section>
         <section class="set-card" id="set-s-data" aria-label="Cards And Saved Data" hidden><div class="setrow"><div class="grow"><b>Download all card pictures</b><span class="sub" style="font-size:.84em" id="set-dl-st" role="status">Saves every card's picture on this device so the art also works offline. Needs the picture server and some storage space (several hundred MB); you can stop and continue later.</span><progress id="set-dl-bar" value="0" max="1" hidden style="width:100%;height:8px;margin-top:6px"></progress></div><div class="ctl"><button class="btn sm" id="set-dl" data-a="set-dlimgs">Download</button></div></div><div class="set-imp" id="set-import"><h3 class="pf-h">Import and export</h3><section class="setrow col"><b>Card data (JSON)</b>
@@ -3051,36 +3052,36 @@ html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduc
 
 <div id="view-online" class="app-view ae-view">
   <main class="ae-page play">
-    <header class="ae-phead"><div class="tx"><span class="ae-eyebrow">ONLINE</span><h1>ONLINE LOBBY</h1><p>Play through the Aeterna server. Online rooms play Standard.</p></div>
-      <button class="ae-ghost" data-a="go-play">◄ PLAY</button></header>
+    <header class="ae-phead"><div class="tx"><span class="ae-eyebrow">Online</span><h1>Online Lobby</h1><p>Play through the Aeterna server. Online rooms play Standard.</p></div>
+      <button class="ae-ghost" data-a="go-play">‹ Play</button></header>
     <section class="pl-deck" aria-label="Your deck">
       <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="3" width="10" height="15" rx="1.5" transform="rotate(12 14 10.5)"/><rect x="5" y="5" width="10" height="15" rx="1.5"/></svg></span>
       <span id="onl-deck" class="lobby-deck" role="status">Your deck: …</span>
-      <button class="ae-ghost" id="onl-rand" data-a="play-rand" aria-pressed="false">RANDOM LEGAL DECK</button>
-      <button class="ae-ghost" data-a="go-deck">EDIT DECK</button>
+      <button class="ae-ghost" id="onl-rand" data-a="play-rand" aria-pressed="false">Random Legal Deck</button>
+      <button class="ae-ghost" data-a="go-deck">Edit Deck</button>
     </section>
-    <section class="set-card" id="onl-account-card" aria-labelledby="onl-account-h"><h2 id="onl-account-h">ACCOUNT</h2><div id="onl-account" class="onl-account"></div></section>
-    <h2 class="ae-sec"><span>MATCH</span></h2>
-    <section class="set-card" id="onl-rejoin" aria-label="Match in progress" hidden><div class="srow"><div class="tx"><b>Match in progress</b><span>You left the page during an online match. Come back before the seat is given up.</span></div><button class="ae-ghost" data-a="onl-rejoin">REJOIN</button></div></section>
+    <section class="set-card" id="onl-account-card" aria-labelledby="onl-account-h"><h2 id="onl-account-h">Account</h2><div id="onl-account" class="onl-account"></div></section>
+    <h2 class="ae-sec"><span>Match</span></h2>
+    <section class="set-card" id="onl-rejoin" aria-label="Match in progress" hidden><div class="srow"><div class="tx"><b>Match in progress</b><span>You left the page during an online match. Come back before the seat is given up.</span></div><button class="ae-ghost" data-a="onl-rejoin">Rejoin</button></div></section>
     <div class="pl-modes">
-      <button class="menu-btn primary ae-mode" data-a="onl-find"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>FIND AN OPPONENT</b><span>Meet another player, or wait in an open room</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="menu-btn ae-mode" data-a="onl-quick"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>PLAY THE BOT</b><span>A match against the server at any time</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="menu-btn primary ae-mode" data-a="onl-find"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>Find an Opponent</b><span>Meet another player, or wait in an open room</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="menu-btn ae-mode" data-a="onl-quick"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>Play the Bot</b><span>A match against the server at any time</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
-    <section class="set-card" aria-labelledby="onl-rooms-h"><h2 id="onl-rooms-h">OPEN ROOMS</h2><div id="onl-rooms"><div class="empty-note">Loading…</div></div></section>
+    <section class="set-card" aria-labelledby="onl-rooms-h"><h2 id="onl-rooms-h">Open Rooms</h2><div id="onl-rooms"><div class="empty-note">Loading…</div></div></section>
     <section class="set-card" aria-labelledby="onl-friend-h">
-      <h2 id="onl-friend-h">PLAY A FRIEND</h2>
-      <div class="srow"><div class="tx"><b>Create a room</b><span>You get a room code to send to your friend. The match starts when they join.</span></div><span class="set-acts"><label class="onl-opt"><input type="checkbox" id="onl-open"> Show in Open Rooms</label><select id="onl-time" class="sel" aria-label="Time per decision"><option value="60">1 min per decision</option><option value="120" selected>2 min per decision</option><option value="300">5 min per decision</option></select><button class="ae-ghost" data-a="onl-friend-new">CREATE</button></span></div>
+      <h2 id="onl-friend-h">Play a Friend</h2>
+      <div class="srow"><div class="tx"><b>Create a room</b><span>You get a room code to send to your friend. The match starts when they join.</span></div><span class="set-acts"><label class="onl-opt"><input type="checkbox" id="onl-open"> Show in Open Rooms</label><select id="onl-time" class="sel" aria-label="Time per decision"><option value="60">1 min per decision</option><option value="120" selected>2 min per decision</option><option value="300">5 min per decision</option></select><button class="ae-ghost" data-a="onl-friend-new">Create</button></span></div>
       <div class="srow"><div class="tx"><b>Join a friend's room</b><span>Enter the code your friend sent you.</span></div>
-        <span class="set-acts"><input id="onl-friend-code" aria-label="Friend's room code" class="sel" maxlength="24" placeholder="e.g. LOCAL-AB12CD" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-friend-join">JOIN</button></span></div>
+        <span class="set-acts"><input id="onl-friend-code" aria-label="Friend's room code" class="sel" maxlength="24" placeholder="e.g. LOCAL-AB12CD" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-friend-join">Join</button></span></div>
     </section>
     <section class="set-card" aria-labelledby="onl-room-h">
-      <h2 id="onl-room-h">PRIVATE ROOM</h2>
+      <h2 id="onl-room-h">Private Room</h2>
       <div class="srow"><div class="tx"><b>Room code</b><span>Enter a code to join (or create) that room. Today every seat plays vs the server bot; the code keeps the room addressable and shareable.</span></div>
-        <span class="set-acts"><input id="onl-code" aria-label="Room code" class="sel" maxlength="16" placeholder="e.g. ABC123" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-join">JOIN</button></span></div>
-      <div class="srow"><div class="tx"><b>Server</b><span id="onl-server">Checking the server…</span></div><button class="ae-ghost" data-a="onl-reload">REFRESH</button></div>
+        <span class="set-acts"><input id="onl-code" aria-label="Room code" class="sel" maxlength="16" placeholder="e.g. ABC123" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-join">Join</button></span></div>
+      <div class="srow"><div class="tx"><b>Server</b><span id="onl-server">Checking the server…</span></div><button class="ae-ghost" data-a="onl-reload">Refresh</button></div>
     </section>
-    <section class="set-card" id="onl-decks-card" aria-labelledby="onl-decks-h" hidden><h2 id="onl-decks-h">DECKS IN YOUR ACCOUNT</h2><div id="onl-decks"></div></section>
-    <section class="set-card" id="onl-hist-card" aria-labelledby="onl-hist-h" hidden><h2 id="onl-hist-h">YOUR ONLINE MATCHES</h2><div id="onl-hist"></div></section>
+    <section class="set-card" id="onl-decks-card" aria-labelledby="onl-decks-h" hidden><h2 id="onl-decks-h">Decks in Your Account</h2><div id="onl-decks"></div></section>
+    <section class="set-card" id="onl-hist-card" aria-labelledby="onl-hist-h" hidden><h2 id="onl-hist-h">Your Online Matches</h2><div id="onl-hist"></div></section>
   </main>
 </div>
 
@@ -3613,8 +3614,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.288.0';
-const ENGINE_FP = '12e5f7664912';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.289.0';
+const ENGINE_FP = 'c4ff9abd9d7d';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -17912,11 +17913,13 @@ async function cpuLookAttack(p) {
    --------------------------------------------------------------------- */
 /* v0.91.0 U5 (docs/DESIGN.md U5 checklist): every modal names its kind in a chip (CSS draws it from data-kind) and a yes/no prompt
    (one primary button, the rest cancel) paints its primary yellow, the only yellow of the UI; titles, values and data-mi stay as they were */
+/** a joined card name ("HeavenlyThunder") inside HTML breaks between its words; fields keep their text */
+const camelBreak = html => (/<(textarea|select|style)/i.test(html) ? html : String(html).replace(/(<[^>]*>)|([a-z])(?=[A-Z])/g, (x, tag, ch) => tag || ch + '<wbr>'));
 function modalKind(c) {
   const t = c.title || '', vis = (c.buttons || []).filter(b => !b.hidden);
   return /Flash Timing/.test(t) ? 'FLASH TIMING' : /^Pay for /.test(t) ? 'PAYMENT' : /VICTORY|DEFEAT|MATCH OVER/.test(t) ? 'RESULT'
     : /Burst/.test(t) ? 'BURST' : /Order of triggered/.test(t) ? 'EFFECT ORDER' : /^(✨|🛡|⚡)/.test(t) ? 'EFFECT'
-    : /^Chapter \d+ of 16/.test(t) ? 'LEARN' : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
+    : /^Chapter \d+ of /.test(t) ? 'LEARN' : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
     : /AREA|ZONE|SOUL STATE|TRASH|DECK|HAND|LIFE|RESERVE|COUNT|VOID|BANISHED/.test(t) ? 'ZONE'
     : vis.length <= 1 ? 'INFO' : 'CHOICE';
 }
@@ -17958,12 +17961,12 @@ const IC_RE = new RegExp('(' + Object.keys(IC_D).filter(k => !'?▦▣＋－'.in
 const iconize = t => esc(t).replace(IC_RE, (m, k) => icoSVG(k));
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
-  const yes = kind !== 'RESULT' && kind !== 'MATCH SETUP' && vis.length >= 2 && vis.filter(b => /\bprimary\b/.test(b.cls || '')).length === 1 && vis.every(b => /\b(primary|cancel)\b/.test(b.cls || ''));
-  $('modal-card-title').innerHTML = iconize(c.title || '');
-  $('modal-card-desc').innerHTML = c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '';
+  const title = String(c.title || ''), plain = title.replace(IC_RE, '').trim();
+  $('modal-card-title').innerHTML = camelBreak(iconize(title)); $('modal-card-title').classList.toggle('long', plain.length > 34);
+  $('modal-card-desc').innerHTML = camelBreak(c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '');
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
-  if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
+  if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('same', plain.toUpperCase().includes(kind) || kind === 'CHOICE' || kind === 'INFO'); mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
   /* 2026-11-08 owner review: an option that is a card becomes one fixed-size button - its text on the left (scrolls past three lines),
      the card picture on the right (tap = card info); the separate card strip above the buttons then drops the cards it repeats */
   const cid = cardOfBtn(c);
@@ -17975,21 +17978,22 @@ function paintModal() {
     let head = '', rest = lab;
     const at = cbNorm(lab).indexOf(cbNorm(card.name));
     if (cbNorm(lab) === cbNorm(card.name)) rest = plainFx(card), head = card.name;
-    else if (at >= 0 && lab.toLowerCase().includes(card.name.toLowerCase())) {
+    else if (at >= 0 && lab.toLowerCase().includes(card.name.toLowerCase())) {      // "Manifest: NAME" names no effect: the card text follows
       const k = lab.toLowerCase().indexOf(card.name.toLowerCase()), pre = lab.slice(0, k).replace(/[:\s]+$/, '');
-      head = card.name; rest = (pre ? pre + ' · ' : '') + lab.slice(k + card.name.length).replace(/^\s*(\[from [^\]]*\]|\[from Soul State\])?\s*[:—-]?\s*/, '');
+      head = card.name; rest = [pre, lab.slice(k + card.name.length).replace(/^\s*(\[from [^\]]*\]|\[from Soul State\])?\s*[:—-]?\s*/, '') || (pre ? plainFx(card) : '')].filter(Boolean).join(' · ');
     }
     if (b.trg && typeof fxParagraph === 'function') { const para = fxParagraph(card, b.trg, b.trgN); if (para && para.replace(/[^a-z]/gi, '').length > String(b.trg).replace(/[^a-z]/gi, '').length + 4) rest = (b.pay ? b.pay + ' · ' : '') + para; }
     const zone = b.zone ? `<span class="fx-tag zone">${esc(b.zone)}</span>` : '';
-    const tx = head ? `<b class="cb-nm">${esc(head)}</b>${zone}<span class="cb-fx">${esc(rest)}</span>` : `${zone}${esc(lab)}`;
+    const tx = head ? `<span class="cb-hd"><b class="cb-nm">${nameHTML(head)}</b>${zone}</span>${rest ? `<span class="cb-fx${rest.includes(plainFx(card)) ? ' lite' : ''}">${esc(rest)}</span>` : ''}` : `${zone}${esc(lab)}`;
     return `<button class="modal-btn cardbtn${/\bcancel\b/.test(b.cls || '') ? ' cancel' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
   };
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
-    `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
+    `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
-  $('modal-actions').classList.toggle('cards', used.size > 0);
-  requestAnimationFrame(() => document.querySelectorAll('#modal-actions .modal-btn').forEach(b => { const h = /** @type {HTMLElement} */ (b); for (let i = 0; i < 2 && h.offsetHeight; i++) { h.style.setProperty('--h', String(h.offsetHeight)); h.classList.toggle('tall', h.offsetHeight > 52); } }));      // one slant for every height (mk-glue.css)
-  if (used.size) requestAnimationFrame(() => document.querySelectorAll('#modal-actions .cardbtn .cb-tx').forEach(t => cbMore(t)));
+  /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first and slanted; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
+  const A = $('modal-actions'), pri = vis.filter(b => /\bprimary\b/.test(b.cls || '') && !cid(b)).length, sec = vis.filter(b => !/\bprimary\b/.test(b.cls || '')).map(b => String(b.label || '').replace(IC_RE, '').trim().length).concat(c.peek && G ? [10] : []);
+  A.classList.toggle('cards', used.size > 0); A.classList.toggle('many', pri > 1); A.classList.toggle('two', !used.size && pri < 2 && sec.length > 1 && Math.max(...sec) <= 19); A.classList.toggle('odd', sec.length % 2 === 1);
+  requestAnimationFrame(() => dqa('#modal-actions .modal-btn.primary').forEach(b => { const h = /** @type {HTMLElement} */ (b); h.classList.remove('tall'); h.style.setProperty('--h', String(h.offsetHeight)); h.classList.toggle('tall', h.offsetHeight > 52); }));      // the lean of the main button follows its height; one of several lines stays upright
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
     dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
@@ -17999,9 +18003,6 @@ const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** effect text of a card as one plain line (for the card buttons) */
 const plainFx = card => descText(card.desc || card.text || '').replace(/⟦([^⟧]*)⟧/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
-/** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
-function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
-document.addEventListener('scroll', e => { const t = /** @type {HTMLElement} */ (e.target); if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
 function cardOfBtn(c) {
   const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
   const own = b => (b && !b.hidden && b.value != null && b.card && CARDS[b.card] ? b.card : null);   // the engine names the source card (b.card): no name matching needed
@@ -18040,7 +18041,7 @@ function endPeek(silent) {
 function paintPeek() {
   if (!PEEK) return;
   const c = PEEK.cfg; PEEK.btns = (c.peekButtons ? c.peekButtons() : []);
-  $('peek-text').innerHTML = `<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`;
+  $('peek-text').innerHTML = camelBreak(`<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`);
   $('peek-btns').innerHTML = PEEK.btns.map((b, i) => `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-peekfn="${i}">${esc(titleCase(b.label))}</button>`).join('') + '<button class="modal-btn primary" data-peekfn="back">↩ Back to Dialog</button>';
 }
 function startPeek() {
@@ -18073,7 +18074,7 @@ function webPick(cfg) {
   clearPick(); matchOverlaysOff(false);
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
+    $('pick-text').innerHTML = camelBreak(pickIcon(String(cfg.text || '')));
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();
@@ -18235,7 +18236,7 @@ function descText(raw) {
   return t.replace(/\{\{([^{}|]+)((?:\|[^{}]*)?)\}\}/g, (m, n, a) => {
     n = n.trim(); if (n === '!') return '';
     const nm = TPL_NAMES[n.toLowerCase()] || n.charAt(0).toUpperCase() + n.slice(1);
-    const args = a.split('|').slice(1).map(x => x.trim().replace(/^\((.*)\)$/, '$1').replace(/\s*\(\)$/, '').trim()).filter(x => x && x !== '!');
+    const args = a.split('|').slice(1).map(x => x.trim().replace(/^\((.*)\)$/, '$1').replace(/\s*\(\)$/, '').trim()).filter((x, i) => x && x !== '!' && !(i === 0 && /^burst$/i.test(n) && /^(s|con)$/i.test(x)));      // {{Burst|s|...}}: s / con only picks the picture of the wiki
     if (/^(advent2|rb)$/i.test(n) && args.length) return '⟦' + args[0] + (args.length > 1 ? ': ' + args.slice(1).join(' · ') : '') + '⟧';   // the keyword name is the first argument
     if (n.toLowerCase() === 'tk' && args.length === 1) return '⟦' + (TPL_NAMES[args[0].toLowerCase()] || args[0]) + '⟧';   // {{tk|Mani}} reads Manifest
     if (n.toLowerCase() === 'tk' && args.length > 1) return '⟦' + args[0] + '⟧ ' + args.slice(1).join(' ');     // {{tk|Ultimate Trigger|[LV4][LV5] (When Attacks)}}: the name is the marker, the level tag stays plain text (a level tag inside a marker split the line)
@@ -18330,7 +18331,7 @@ function cardDetailHTML(card, noArt) {
   const art = noArt ? '' : `<div class="art-thumb" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<span class="zoom-ic">${icoSVG('🔍')}</span></div>`;
   const fam = `<div class="cd-fam" style="font-size:calc(8.5px*var(--t));margin-top:3px;"><b>Family:</b> ${(card.families || []).length ? card.families.map(f => esc(f)).join(', ') : 'None'}</div>`;
   return `${noArt ? '' : '<div class="cd-split"><div class="cd-scroll">'}<div class="cd-info" style="border:2px solid ${col};border-radius:6px;padding:8px;text-align:left;margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><b>${esc(card.name)}</b>
+      <div class="cd-top"><b>${nameHTML(card.name)}</b>
         <span class="cd-cost" style="background:${col};color:${['yellow', 'white'].includes(card.symbol) ? '#141922' : '#fff'};">Cost ${card.cost}</span></div>
       <div style="font-size:calc(8.5px*var(--t));color:var(--text-muted);margin-top:3px;">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))} · ${card.symbols} symbol${card.symbols === 1 ? '' : 's'} · Reduction: ${esc(red)}</div>
       ${fam}
@@ -18916,7 +18917,7 @@ function stepTargets() {                      // [index NEXT goes to, End index]
 }
 function stepWarn(text, i) {
   STEP_WARN = { text, i, at: Date.now() };
-  const w = dq('.step-warn'); if (w) { elq(w, '.sw-t').textContent = text; w.hidden = false; }
+  const w = dq('.step-warn'); if (w) { elq(w, '.sw-t').textContent = text; w.hidden = false; warnFx(w); }
   const b = dq(`.step-chip[data-v="${i}"]`); if (b) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
   clearTimeout(stepWarn.t); stepWarn.t = setTimeout(() => { STEP_WARN = null; const x = dq('.step-warn'); if (x) x.hidden = true; }, 2200);
 }
@@ -19140,8 +19141,8 @@ const HIST_KEY = 'bse.history.v1';
 let HISTORY = (() => { try { const a = JSON.parse(localStorage.getItem(HIST_KEY)); return Array.isArray(a) ? a.slice(-100) : []; } catch (e) { return []; } })();
 function recordMatch(winnerKey) {
   if (!G || !G.meta || G.meta.done) return; G.meta.done = true;
-  try { statsBump(winnerKey === 'player'); } catch (e) { /* counters are optional */ }
-  HISTORY.push({ t: Date.now(), fmt: G.meta.fmt, you: G.meta.you, cpu: G.meta.cpu, won: winnerKey === 'player', turns: G.turnNo, replay: G.rec ? replayOf(G) : undefined, port: portRecord() || undefined });
+  const add = () => HISTORY.push({ t: Date.now(), fmt: G.meta.fmt, you: G.meta.you, cpu: G.meta.cpu, won: winnerKey === 'player', turns: G.turnNo, replay: G.rec ? replayOf(G) : undefined, port: portRecord() || undefined });
+  G.meta.badges = badgesOf(() => { try { statsBump(winnerKey === 'player'); if (G.meta.c10) statsFlag('cores10'); } catch (e) { /* counters are optional */ } add(); });      // 13ze-moments.js
   if (HISTORY.length > 100) HISTORY.shift();
   for (let i = 0; i < HISTORY.length - 3; i++) { delete HISTORY[i].replay; delete HISTORY[i].port; }   // only the last 3 matches keep their replays (storage size)
   try { localStorage.setItem(HIST_KEY, JSON.stringify(HISTORY)); } catch (e) { /* blocked */ }
@@ -19177,9 +19178,9 @@ function switchView(id) {
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
   if (id === 'view-autobuild') renderAutoBuild();
-  if (was && was.id !== id) pageEnter(id, was.id);      // 13zb-pages.js
+  if (was && was.id !== id) { pageEnter(id, was.id); tileGrow(); }      // 13zb-pages.js, 13zc-pages-more.js
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-bravelook').value = SETTINGS.braveLook || 'cards'; $('set-battlefx').value = fxShort() ? 'short' : 'full'; $('set-weather').value = SETTINGS.weather === 'on' ? 'on' : 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-bravelook').value = SETTINGS.braveLook || 'cards'; $('set-battlefx').value = fxShort() ? 'short' : 'full'; $('set-weather').value = SETTINGS.weather === 'on' ? 'on' : 'off'; matStyle(); $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();
@@ -19527,7 +19528,7 @@ async function dbTestHand() {
   if (all.length < 4) { await uiInfo('Test hand', 'Add at least 4 cards to this deck first.'); return; }
   for (;;) {
     const a = all.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    const v = await modal({ uiOnly: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
+    const v = await modal({ uiOnly: true, wide: true, title: 'Test hand', html: `Starting Hand: 4 of ${all.length} cards` + cardStripHTML(a.slice(0, 4).map(id => ({ id, uid: 0 }))), buttons: [{ label: 'Draw again', cls: 'primary', value: 1 }, { label: 'Close', cls: 'cancel', value: null }] });
     if (!v) return;
   }
 }
@@ -19896,6 +19897,7 @@ function renderHomeMore() {
   const h = HISTORY && HISTORY[HISTORY.length - 1];
   $('home-last').innerHTML = (typeof resumeHomeHTML === 'function' ? resumeHomeHTML() : '') + (h ? `<div class="row"><span class="tag">${esc(h.won ? 'Win' : 'Loss')}</span><b>vs ${esc(h.cpu || 'CPU')}</b></div><span class="sub" style="font-size:.84em">Turn ${h.turns || '?'} · ${esc(h.you || '')}</span><button class="btn sm" style="align-self:flex-start" data-a="go-history">History</button>`
     : '<span class="sub" style="font-size:.84em">No match played yet.</span><button class="btn sm" style="align-self:flex-start" data-a="go-play">Play one</button>');
+  lobKey(); lobbySky();      // 13zd-lobby-life.js
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('input', e => { if (evC(e, '#gl-q')) renderGlossary(); });
@@ -19940,7 +19942,7 @@ function renderPlay() {
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
   $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Online: a friend or the bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${t && !ok ? ' off' : ''}${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${nameHTML(x.name)}</b><small>${t}/40 · ${t ? cap(deckFmt(i)) + (validateDeck(x.cards, deckFmt(i)).ok ? '' : ' · not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');
@@ -20027,7 +20029,8 @@ function setMsg(t, bad) { const m = $('set-msg'); if (!m) return; m.textContent 
 function setSection(id) {
   const s = $('set-s-' + id); if (!s) return;
   dqa('.set-body > section').forEach(x => { x.hidden = x !== s; });   // v0.137.0: one section at a time, like the mockup
-  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; if (on && b.parentElement) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - 24;      // phone: the chosen tab is in sight
+    b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 function renderSetPage() {
   const g = $('set-color');
@@ -20072,20 +20075,20 @@ function sendIntent(it) {
 }
 function webView(ev) {
   switch (ev && ev.type) {
-    case 'board': reviewNote(); render(); break;
+    case 'board': reviewNote(); goalNote(); render(); break;
     case 'decks': renderLobby(); renderDeckBuilder(); break;
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
     case 'matchEnd': actFlush(); if (!SIM) { if (!G.puzzle) resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
-    case 'effect': if (ev.uid != null && !SIM && focusNew(ev.uid)) aeLater(() => effectPanel(ev)); else effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
+    case 'effect': comboNote(ev); if (ev.uid != null && !SIM && focusNew(ev.uid)) aeLater(() => effectPanel(ev)); else effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
     case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
-    case 'burst': burstFlip(ev); break;
+    case 'burst': burstFlip(ev); if (ev.side === 'opponent') cpuFeel('burst', G.turnNo); break;
     case 'reveal': revealView(ev); break;
     case 'trigger': triggerView(ev); break;
     case 'guard': guardShow(ev.uid); break;
-    case 'strike': strikeView(ev, u => rectOf(fieldEl(u)), u => { const f = fieldList(G.p.player).concat(fieldList(G.p.opponent)).find(x => x.uid === u); return f && CARDS[f.id]; }, G.turnNo); break;
+    case 'strike': { const card = u => { const f = fieldList(G.p.player).concat(fieldList(G.p.opponent)).find(x => x.uid === u); return f && CARDS[f.id]; }; bestNote(ev, card, G.turnNo, G); strikeView(ev, u => rectOf(fieldEl(u)), card, G.turnNo); feelStrike(ev); break; }
     case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); if (!ev.ok && ev.why && ev.why !== 'NOT_ALLOWED' && !SIM && humanCan()) stepWarn(REFUSALS[ev.why] || '', G.step); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
@@ -21384,13 +21387,13 @@ function onlineShow(m) {
   if (first) aeSettle();      // the row slides to the card first (owner 2026-12-26)
   for (const c of m.cues || []) {
     const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
-    if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
+    if (c.type === 'effect') { comboNote(ev); effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
     else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
     else if (!on) continue;
     else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); if (c.blk && animMode() === 'full') { const b = now.cards.get(c.blk) || prev.cards.get(c.blk); if (b) shieldOpen(CARDS[b.id], at(c.blk)); } }
     else if (c.type === 'trigger') { if (!late()) triggerView({ ...c, side }); }
     else if (c.type === 'guard') { if (!late()) guardShow(c.uid); }
-    else if (c.type === 'strike') { if (!late()) strikeView(ev, u => at(u)(), u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }, f.turn); }
+    else if (c.type === 'strike') { const card = u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }; bestNote(ev, card, f.t, ON); if (!late()) strikeView(ev, u => at(u)(), card, f.turn); }
     else if (c.type === 'burst') burstFlip(ev, set[side]);
     else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
   }
@@ -21473,7 +21476,7 @@ function renderOnline(showing) {
   if (!ON.frame) {
     const wait = ON.pvp && !ON.connecting && !ON.lostAt;
     renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. ${ON.open ? 'Your room is in the list of open rooms.' : ''} Room code: ${ON.room}` : 'Waiting for the match…',
-      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">PLAY THE BOT INSTEAD</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">Copy Invite Link</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">Play the Bot Instead</button>' : ''}<button class="ae-ghost" data-a="oleave">Cancel</button></div>`);
     return;
   }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
@@ -21578,7 +21581,7 @@ function onlinePick(d) {
   clearOnlinePick();
   return new Promise(res => {
     ON.pick = { uids: new Set(d.uids || []), mark: d.mark, buttons: d.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(safePickHtml(d.text));
+    $('pick-text').innerHTML = camelBreak(pickIcon(safePickHtml(d.text)));
     $('pick-btns').innerHTML = (d.buttons || []).map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-a="opk" data-v="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     renderOnline();
@@ -22000,19 +22003,19 @@ function onlineFact(step = 1) {
 const gateArt = () => { const s = LOADER_TPL && LOADER_TPL.querySelector('.lg-art'); return s ? s.outerHTML : ''; };
 const GATE_MS = 4600;      // the logo stands after 2.4 s, the call after 3.6 s
 function gateOpen() {
-  const m = animMode(); if (SIM || m === 'off' || navigator.webdriver) return null;
+  const m = animMode(); if (SIM || m === 'off' || (navigator.webdriver && !PAGE_FX.test)) return null;
   const old = $('gate'); if (old) old.remove();
   const g = document.createElement('div'); g.id = 'gate'; g.className = 'mk' + (m === 'full' ? '' : ' still'); g.setAttribute('role', 'status');
   ONL_FACT_I = (ONL_FACT_I + 1) % ONL_FACTS.length;
-  g.innerHTML = `<div class="ld-art">${gateArt()}</div><div class="gate-call" translate="no"><span>Gate Open!</span> <span>Release!</span></div><section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p>${esc(ONL_FACTS[ONL_FACT_I])}</p></section>`;
+  g.innerHTML = `<div class="ld-art">${gateArt()}</div><div class="gate-call" translate="no"><span>Gate Open!</span> <span>Release!</span></div>${gateCards()}<section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p>${esc(ONL_FACTS[ONL_FACT_I])}</p></section>`;
   document.body.appendChild(g); if (m === 'full') { snd('gate'); } musicTick();
-  return new Promise(res => setTimeout(() => { g.classList.add('done'); res(); setTimeout(() => g.remove(), 450); }, m === 'full' ? GATE_MS : 2200));
+  return new Promise(res => { let over = false; const end = () => { if (over) return; over = true; g.classList.add('done'); res(); setTimeout(() => g.remove(), 450); }; setTimeout(end, m === 'full' ? GATE_MS : 2200); setTimeout(() => g.addEventListener('click', end), 500); });      // a tap ends it (the first half second: the tap on Start itself)
 }
 function renderOnlineStatus(text, more = '') {
   const app = $('app'); if (!app) return;
   if (!app.querySelector('.os-wait')) {
     app.innerHTML = `<div class="online-status"><div class="os-box os-wait"><div class="ld-art">${gateArt()}<div class="bar indet"><i></i></div></div><div id="os-text" role="status"></div><div id="os-more"></div>
-      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">NEXT FACT</button></section></div></div>`;
+      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">Next Fact</button></section></div></div>`;
     onlineFact(0);
   }
   const t = $('os-text'), m = $('os-more'); if (t.textContent !== text) t.textContent = text; if (m.innerHTML !== more) m.innerHTML = more;
@@ -22061,11 +22064,11 @@ function onlAccountHTML() {
   }
   const msg = '<div id="onl-account-msg" class="lib-msg" role="status"></div>', privacy = '<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
   if (ONL_ACCOUNT) {
-    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>
+    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">Sign Out</button></div>
     <div class="srow"><div class="tx"><b>Player name</b><span>The name other players see. 1 to 24 characters.</span></div><span class="set-acts"><input id="onl-name" aria-label="Player name" class="sel" maxlength="24" value="${esc(ONL_ACCOUNT.displayName || '')}" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-rename">SAVE</button></span></div>
-    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account, your sign-ins and the decks saved in the account. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
+    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account, your sign-ins and the decks saved in the account. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">Delete</button></div>${msg}`;
   }
-  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">CONTINUE WITH GOOGLE</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>' : '');
+  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">Continue with Google</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">Continue with Discord</button>' : '');
   return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
     ${ONL_CFG.email ? '<div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button></div>' : ''}${msg}`;
 }
@@ -22161,13 +22164,13 @@ async function onlMine(msg) {
   try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(msg); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
   try {
     const list = (await onlGet('/api/matches')).matches;
-    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}:${esc(m.seat)}">REPLAY</button>` : ''}</div>`; }).join('')
+    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}:${esc(m.seat)}">Replay</button>` : ''}</div>`; }).join('')
       || '<div class="empty-note">No online match yet.</div>';
   } catch (e) { $('onl-hist').innerHTML = '<div class="empty-note">Your matches could not be loaded.</div>'; }
 }
 function onlDecksDraw(msg) {
-  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">SAVE TO ACCOUNT</button></div>`
-    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">COPY TO MY DECKS</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">DELETE</button></span></div>`).join('')
+  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">Save to Account</button></div>`
+    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">Copy to My Decks</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">Delete</button></span></div>`).join('')
     + `<div id="onl-decks-msg" class="lib-msg" role="status">${esc(msg || '')}</div>`;
 }
 const onlAsk = async (title, html, label) => (await modal({ uiOnly: true, title, html, buttons: [{ label: 'Cancel', cls: 'primary', value: null }, { label, cls: 'cancel', value: 'yes' }] })) === 'yes';
@@ -22222,7 +22225,7 @@ async function onlDelete() {
   ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.'; onlMine();
 }
 async function onlInvite(b) {
-  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
+  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'Link Copied'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
 }
 /* An invite link (#room=CODE) opens the lobby with the friend's code filled in; the player still presses JOIN. */
 setTimeout(() => {
@@ -22503,7 +22506,7 @@ function artChoicesHTML(id, act, cur) {
 /** apply a choice of artChoicesHTML as the card's deck / battle art */
 function artPick(id, v) { if (v.startsWith('v:')) setArtV(id, v.slice(2)); else if (v.slice(2) === id) setArtOrig(id); else setArt(id, v.slice(2)); }
 const cpIds = id => { const l = typeof LIBV !== 'undefined' && LIBV.list.includes(id) ? LIBV.list : Object.keys(CARDS).filter(x => !CARDS[x].token && !x.startsWith('TRAIN-')).sort(DB_COLL.compare); return l; };
-function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = '', CP_VIEW = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); }
+function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = '', CP_VIEW = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); cardGrow(id); }
 function renderCardPage() {
   const el = $('cp-page'), front = CARDS[CP_ID]; if (!el || !front) return;
   const sideCard = rebirthSideOf(CP_ID), showB = !!sideCard && CP_SIDE === CP_ID, c = showB ? sideCard : front;      // Rebirth: the Side B button swaps the face, name, text and levels
@@ -22525,7 +22528,7 @@ function renderCardPage() {
   const usedBlock = `<div class="sec">Used in your decks</div>${used.length ? `<div class="cp-row">${used.map(([n, k]) => `<span class="cp-chip">${esc(n)} ×${k}</span>`).join('')}</div>` : '<span class="sub">Not in any deck yet.</span>'}`;
   const rows = lv ? lv.map((L, i) => `<tr><td><b>LV${i + 1}</b></td><td>${c.countLv ? 'Count ' : ''}${L.cores} ${L.cores === 1 ? 'Core' : 'Cores'}</td><td>${L.bp == null ? '-' : L.bp}</td></tr>`).join('') + (c.overCount ? `<tr><td><b>OC</b></td><td>Count ${c.overCount.count}</td><td>+${c.overCount.bp}</td></tr>` : '') : '';
   el.innerHTML = `<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn sm" data-a="go-lib">‹ Library</button><span class="grow"></span><button class="ibtn sq" data-a="cp-nav" data-v="-1" aria-label="Previous card">‹</button><span class="mut" style="font-size:.8em">${at + 1} / ${ids.length}</span><button class="ibtn sq" data-a="cp-nav" data-v="1" aria-label="Next card">›</button></div>
-  <div class="ciw" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start"><div class="tilt" id="cp-tilt"><div class="cibig" style="width:300px;margin:0 auto">${!showB && CP_VIEW.startsWith('v:') ? `<img class="cface" alt="${esc(c.name)}" src="${esc(variantUrl(CP_VIEW.slice(2)))}" onerror="this.style.visibility='hidden'">` : cardFaceHTML(!showB && CP_VIEW ? CARDS[CP_VIEW.slice(2)] || art : art, true, true)}</div><span class="mut hidem" style="display:block;text-align:center;font-size:.74em;margin-top:10px">Move the pointer over the card - it tilts and shines.</span></div>
+  <div class="ciw" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start"><div class="tilt" id="cp-tilt"><div class="cibig" style="width:300px;margin:0 auto">${!showB && CP_VIEW.startsWith('v:') ? `<img class="cface" alt="${esc(c.name)}" src="${esc(variantUrl(CP_VIEW.slice(2)))}" onerror="this.style.visibility='hidden'">` : cardFaceHTML(!showB && CP_VIEW ? CARDS[CP_VIEW.slice(2)] || art : art, true, true)}${foilHTML(front)}</div><span class="mut hidem" style="display:block;text-align:center;font-size:.74em;margin-top:10px">Move the pointer over the card - it tilts and shines.</span></div>
   <div class="col" style="gap:12px;min-width:0"><div><span class="eyebrow">${esc(c.token ? 'Token Spirit' : c.type)} · ${esc(cap(c.symbol))}${sideCard ? ' · Rebirth ' + (showB ? 'Side B' : 'Side A') : ''}</span><h2 class="hd cp-name" style="font-size:1.9em">${nameHTML(c.name, true)}</h2><span class="mut">${esc(c.id)}${(c.families || []).length ? ' · ' + esc(c.families.join(', ')) : ''}</span></div>
    <div class="row" style="gap:6px;flex-wrap:wrap">${tags}${sideCard ? `<button class="btn sm pri" data-a="cp-flip">↻ ${showB ? 'Side A' : 'Side B'}</button>` : ''}</div>
    ${familyRowHTML(c)}
@@ -22621,12 +22624,14 @@ const MISSIONS = [
   { id: 'fast', txt: 'Win a match in 8 turns or fewer', goal: 1, val: t => t.filter(x => x.won && x.turns <= 8).length },
   { id: 'eternal', txt: 'Play an Eternal match', goal: 1, val: t => t.filter(x => x.fmt === 'eternal').length },
 ];
+/** @type {{n: string, f: (s: any) => boolean, c?: string}[]} */
 const ACHIEVEMENTS = [
   { n: 'First win', f: s => s.won >= 1 }, { n: '10 wins', f: s => s.won >= 10 }, { n: '50 wins', f: s => s.won >= 50 }, { n: '25 matches', f: s => s.n >= 25 },
   { n: '3 wins in a row', f: s => s.best >= 3 }, { n: '5 wins in a row', f: s => s.best >= 5 }, { n: 'Played both formats', f: s => !!(s.byFmt.eternal && s.byFmt.standard) },
   { n: '100 wins', f: s => Math.max(s.won, s.life.won) >= 100 }, { n: '200 wins', f: s => Math.max(s.won, s.life.won) >= 200 }, { n: 'Won in 6 turns', f: s => s.fast >= 1 },
   { n: '10 wins with one colour', f: s => Object.values(s.life.col).some(n => n >= 10) }, { n: 'Won with all six colours', f: s => STAT_COLORS.every(c => s.life.col[c] >= 1) },
   { n: 'Tag Battle won', f: s => s.life.tag >= 1 }, { n: 'Guided match done', f: s => !!s.life.flags.guided }, { n: 'Perfect quiz round', f: s => !!s.life.flags.quiz },
+  { n: '10 cores on one Spirit', f: s => !!s.life.flags.cores10 }, ...['red', 'purple', 'green', 'white', 'yellow', 'blue'].map(c => ({ n: `First ${c} win`, c, f: s => s.life.col[c] >= 1 })),
 ];
 function rankOf(wins) {
   let i = 0; RANKS.forEach((r, k) => { if (wins >= r.w) i = k; });
@@ -22658,7 +22663,7 @@ function renderProfilePage() {
   el.innerHTML = `<div class="card hdcard"><button class="av-btn" data-a="pf-avatars" aria-label="Change avatar">${avatarHTML(76)}</button><div class="grow"><span class="eyebrow">Profile · offline</span><h2 class="hd">Player</h2><span class="sub">Rank ${esc(r.name)} · ${r.next ? r.left + ' more win' + (r.left === 1 ? '' : 's') + ' to ' + esc(r.next) : 'top rank reached'}</span><div class="bar" style="margin-top:8px;max-width:340px"><i style="width:${r.pct}%"></i></div><span class="mut" style="font-size:.74em">${s.won} wins</span></div><button class="btn" data-a="pf-avatars">Change avatar</button><button class="btn pri" data-a="online">Sign in · online</button></div>
   <div class="kpi">${kpi.map(k => `<div class="card"><span class="mut" style="font-size:.7em;letter-spacing:.14em;text-transform:uppercase;font-weight:800">${k[0]}</span><b ${String(k[1]).length > 6 ? 'style="font-size:1.1em;line-height:1.6"' : ''}>${esc(String(k[1]))}</b></div>`).join('')}</div>
   <div class="steps3" style="grid-template-columns:1.4fr 1fr"><div class="card" style="padding:14px 16px"><div class="sec" style="margin:0 0 8px">Win rate · last 20 matches</div>${pts.length > 1 ? `<svg viewBox="0 0 400 120" style="width:100%;height:auto" role="img" aria-label="Win rate chart"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--you)" stop-opacity=".5"/><stop offset="1" stop-color="var(--you)" stop-opacity="0"/></linearGradient></defs><path d="M${pts.map(p => p.join(' ')).join(' L')} L400 120 L0 120Z" fill="url(#wg)"/><polyline points="${line}" fill="none" stroke="var(--you)" stroke-width="2.5" stroke-linejoin="round"/><line x1="0" y1="60" x2="400" y2="60" stroke="var(--line2)" stroke-dasharray="4 4"/></svg>` : '<span class="mut">Play two matches to draw the chart.</span>'}</div>
-   <div class="card" style="padding:14px 16px"><div class="sec" style="margin:0 0 8px">Achievements</div><div class="row" style="gap:10px;flex-wrap:wrap">${ACHIEVEMENTS.map(({ n, f }) => { const ok = f(s); return `<div style="width:70px;text-align:center;opacity:${ok ? 1 : .35}"><span class="av" style="width:44px;height:44px;margin:0 auto;${ok ? '' : 'filter:grayscale(1)'}">${ok ? '★' : '🔒'}</span><span style="font-size:.7em">${esc(n)}</span></div>`; }).join('')}</div></div></div>
+   <div class="card" style="padding:14px 16px"><div class="sec" style="margin:0 0 8px">Achievements</div><div class="row" style="gap:10px;flex-wrap:wrap">${ACHIEVEMENTS.map(a => { const n = a.n, ok = badgeOn(a, s); return `<div style="width:70px;text-align:center;opacity:${ok ? 1 : .35}"><span class="av" style="width:44px;height:44px;margin:0 auto;${ok ? (a.c ? `color:var(--color-${a.c})` : '') : 'filter:grayscale(1)'}">${ok ? '★' : '🔒'}</span><span style="font-size:.7em">${esc(n)}</span></div>`; }).join('')}</div></div></div>
   <div class="card" style="padding:12px 16px"><div class="sec" style="margin:0 0 6px">Today's missions</div>${ms.map(m => `<div class="mission"><span class="grow">${esc(m.txt)}</span><b>${m.v}/${m.goal}</b></div>`).join('')}</div>
   <div class="card" style="padding:12px 16px"><div class="sec" style="margin:0 0 6px">Recent matches</div>${rows || '<span class="mut">No finished matches yet.</span>'}</div>`;
 }
@@ -23090,7 +23095,7 @@ const learnAnimHTML = i => { const A = LEARN_ANIM[i]; return A ? `<div class="ls
    - order: several effects trigger at the same time; the human turn player taps them in the order they resolve (numbered badges),
      answers optional ones Yes / No, and resolves. Answer = {order:[i], yes:[i], skip:[i]} (05b-decide.js choice record, field order).
    - confirm: one own effect asks before it resolves: optional = Yes / No, mandatory = Resolve.
-   Every row is one fixed-size panel: effect text left (the printed paragraph when it can be found; scrolls past three lines),
+   Every row is one panel, as tall as its text: effect text left (the printed paragraph when it can be found),
    card picture right (tap = card info), the zone and an Optional / Mandatory tag.
    --------------------------------------------------------------------- */
 /** the printed text of one effect of a card, found by its trigger or timing word ("When Summoned", "Flash"; n = the n-th one of
@@ -23114,7 +23119,7 @@ function fxPanelHTML(it, extra) {
   const text = para && !bare ? para : `[${it.trg}] ${it.desc}`;          // a keyword line alone ("(Legacy)") says nothing: the engine wording instead
   return `<div class="fxp${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.attr ? ' ' + extra.attr : ''}>
     ${extra && extra.badge != null ? `<span class="fxp-n">${extra.badge}</span>` : ''}
-    <div class="fxp-l"><div class="fxp-h"><b>${esc(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
+    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
       <div class="fxp-t">${esc(text)}</div>${extra && extra.foot ? extra.foot : ''}</div>
     ${card ? `<span class="fxp-art" data-cbzoom="${esc(it.id)}" title="Card info">${cardFaceHTML(card, false)}</span>` : ''}</div>`;
 }
@@ -23512,7 +23517,7 @@ function sideIds(p) {                                    // every card of one si
 }
 function deckTileHTML(label, name, key, open) {
   const k = key && CARDS[key];
-  return `<${open ? `button type="button" data-a="rs-dk" data-v="${open}" title="Show the cards of this deck"` : 'div'} class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></${open ? 'button' : 'div'}>`;
+  return `<${open ? `button type="button" data-a="rs-dk" data-v="${open}" title="Show the cards of this deck"` : 'div'} class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${nameHTML(name || '—')}</b></span></${open ? 'button' : 'div'}>`;
 }
 /** The facts of the finished offline match for resultHTML; onlineResultData gives the same shape. */
 function resultData() {
@@ -23520,14 +23525,14 @@ function resultData() {
   const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
   const rd = randOf() ? PREBUILT.find(d => d.id === randOf()) : null;      // a watched match keeps no G.meta: the names come from the seats
   return { W, draw: !G.winner, won: G.winner === 'player', why: G.last || '', you: G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '', youKey: pk,
-    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, decks: true, tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
+    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, decks: true, badges: (G.meta && G.meta.badges) || [], tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
 }
 function resultHTML(d = resultData()) {
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${d.W ? 'watch' : d.draw ? 'draw' : d.won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${d.W ? 'MATCH OVER' : d.draw ? 'DRAW' : d.won ? 'VICTORY' : 'DEFEAT'}</div><div class="rs-why">${esc(d.why)}</div>
     <div class="rs-decks">${deckTileHTML(d.W ? 'CPU 1 deck' : 'Your deck', d.you, d.youKey, d.decks && 'dk-you')}<span class="rs-vs">VS</span>${deckTileHTML(d.W ? 'CPU 2 deck' : 'Opp. deck', d.foe, d.foeKey, d.decks && 'dk-foe')}</div>
-    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'CPU 1 Life' : 'Your Life')}${tile(d.tiles[1], d.W ? 'CPU 2 Life' : 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
+    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'CPU 1 Life' : 'Your Life')}${tile(d.tiles[1], d.W ? 'CPU 2 Life' : 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>${d.badges && d.badges.length ? `<div class="rs-badges">${d.badges.slice(0, 3).map(badgeHTML).join('')}${d.badges.length > 3 ? `<span class="rs-badge"><b>+${d.badges.length - 3}</b></span>` : ''}</div>` : ''}
   </div>`;
 }
 const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
@@ -23555,12 +23560,12 @@ function showGameOver() {
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
   const rid = randOf(), rd = rid ? PREBUILT.find(d => d.id === rid) : null;      // your own random deck is already in your list
   const have = !!rd && SLOTS.some((s, i) => sameDeck(dkCards(i), cleanDeck(rd.cards)));
-  setTimeout(resultFit, 0);
+  const g = G; setTimeout(() => { resultFit(); resultPlay(g); }, 0);
   return modal({
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-      { label: 'View Board', value: 'board' },
+      { label: 'View Board', value: 'board' }, ...(bestOf(G) ? [{ label: 'Best Moment', value: 'best' }] : []),
       ...reviewButtons(), ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : [])])]
   }).then(async v => {
     if (v === 'again') {
@@ -23572,6 +23577,7 @@ function showGameOver() {
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-foe') { await uiInfo(v === 'dk-you' ? (W ? "CPU 1's deck" : 'Your deck') : W ? "CPU 2's deck" : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
+    else if (v === 'best') { await bestShow(bestOf(g)); if (G === g) showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
 }
@@ -23612,16 +23618,17 @@ async function onlineOver(summary) {
   if (!d.W) ON.report = d.port || { online: true, decks: d.decks };      // the bug icon and the game log send it along
   const list = (title, cards) => uiInfo(title, deckListHTML(Object.keys(cards).flatMap(id => Array(cards[id]).fill(id))));
   for (;;) {
-    setTimeout(resultFit, 0);
+    setTimeout(() => { resultFit(); resultPlay(o); }, 0);
     const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(d),
       buttons: [again ? { label: 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
-        { label: 'View Board', value: 'board' }, ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
+        { label: 'View Board', value: 'board' }, ...(bestOf(o) ? [{ label: 'Best Moment', value: 'best' }] : []), ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
         ...(!d.W && !d.won && !d.draw && notes.length ? [{ label: 'Review', value: 'review' }] : []), ...(again ? [{ label: 'Online Lobby', value: 'online' }] : [])])] });
     if (ON !== o) return;
     if (v === 'again') { onlineLeft('view-online'); onlineStart(pvp ? onlineNextRoom(room) : undefined, pvp ? { pvp: true, seat } : undefined); return; }
     if (v === 'online' || v === 'deck' || v === 'lobby') { onlineLeft({ online: 'view-online', deck: 'view-decks', lobby: 'view-lobby' }[v]); return; }
     if (v === 'dk-you') await list('Your deck', d.decks[0]);
     else if (v === 'dk-foe') await list("Opponent's deck", d.decks[1]);
+    else if (v === 'best') await bestShow(bestOf(o));
     else if (v === 'replay') downloadText(`aeterna-online-${d.port.seed}.json`, JSON.stringify(Object.assign({ seat }, d.port)));
     else if (v === 'review') { const w = await reviewDialog(notes, d.port, false, ON.pvp ? 'Opp.' : 'Bot'); if (w === 'watch') { onlineLeft('view-online'); await replayFromRecord(d.port, reviewFacts(notes).worst.t, seat); return; } }
     else { resultBtn(true, () => { if (ON === o) onlineOver(summary); }); return; }      // View Board or the close button: the last board stays
@@ -23872,6 +23879,191 @@ function warmCards() {
   const step = () => { if ($('view-playmat').classList.contains('active')) { setTimeout(step, 5000); return; } const end = performance.now() + 5; while (i < L.length && performance.now() < end) void CARDS[L[i++]]; if (i < L.length) idle(step); else PAGE_FX.warm = true; }; idle(step);
 }
 /* ---------------------------------------------------------------------
+   PAGES, SECOND PART (v0.289.0, docs/ai/battle-fx-plan.md section 11): the tapped picture grows into the card page, a tile of the lobby grows into its page, the marker of a tab
+   row slides, a sheet on the phone closes when it is pulled down, the step message shows its time, the numbers of the result count up. Same rules as 13zb-pages.js: only transform
+   and opacity, nothing with Animations Reduced or Off, nothing waits for it and the final state is there from the start.
+   --------------------------------------------------------------------- */
+const TAP = { id: '', r: /** @type {any} */ (null), t: 0, tile: /** @type {any} */ (null) };
+const pageRun = (e, k, ms, o = {}) => { const a = e.animate(k, Object.assign({ duration: ms, easing: PAGE_EASE, fill: 'backwards' }, o)); a.id = 'page'; return a; };
+const pageGhost = (r, css) => { const d = document.createElement('div'); d.className = 'pg-ghost'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;` + css; document.body.appendChild(d); return d; };
+/** where was tapped: read by cardGrow and tileGrow in the same click */
+document.addEventListener('click', e => {
+  const t = e.target instanceof Element ? e.target : null, b = t && /** @type {HTMLElement} */ (t.closest('[data-a="libcard"],[data-a="cp-open"],[data-a="zoom"]')), pic = b && (b.querySelector('.cf') || [...b.querySelectorAll('.cface')].find(x => x.getBoundingClientRect().width));
+  TAP.id = pic ? b.dataset.v || '' : ''; TAP.r = pic ? rectOf(pic) : null; TAP.t = performance.now(); TAP.tile = t && t.closest('#home-tiles .tile2') ? rectOf(t.closest('.tile2')) : null;
+}, true);
+/** the large picture of the card page starts where the tapped one was; the rest of the page only fades in */
+function cardGrow(id) {
+  const r0 = TAP.id === id && performance.now() - TAP.t < 600 ? TAP.r : null; TAP.r = null; if (!r0 || !pageFxOn()) return false;
+  const v = $('view-card'), box = /** @type {HTMLElement} */ (dq('#cp-tilt')); if (!box) return false;
+  v.getAnimations({ subtree: true }).forEach(a => { if (a.id === 'page') a.cancel(); });
+  const r = rectOf(box.querySelector('.cibig')); if (!r || r.y + r.h < 0 || r.y > innerHeight) return false;
+  pageRun(box, [{ transformOrigin: `${r.w / 2 + r.x - rectOf(box).x}px ${r.h / 2}px`, translate: `${r0.x + r0.w / 2 - r.x - r.w / 2}px ${r0.y + r0.h / 2 - r.y - r.h / 2}px`, scale: String(r0.w / r.w) }, { transformOrigin: `${r.w / 2 + r.x - rectOf(box).x}px ${r.h / 2}px`, translate: '0px 0px', scale: '1' }], 280);
+  const side = box.nextElementSibling; if (side) pageRun(side, [{ opacity: 0, translate: '0px 10px' }, { opacity: 1, translate: '0px 0px' }], 260, { delay: 60 });
+  return true;
+}
+/** a tile of the lobby grows into its page: a sheet of its colour opens from its place and fades */
+function tileGrow() {
+  const r = TAP.tile; TAP.tile = null; if (!r || !pageFxOn()) return; const top = rectOf($('app-nav')), y = top ? top.y + top.h : 0, W = innerWidth, H = innerHeight - y;
+  const d = pageGhost({ x: 0, y, w: W, h: H }, ''); pageRun(d, [{ opacity: .85, translate: `${r.x}px ${r.y - y}px`, scale: `${r.w / W} ${r.h / H}` }, { opacity: 0, translate: '0px 0px', scale: '1 1' }], 260).onfinish = () => d.remove(); setTimeout(() => d.remove(), 600);
+}
+/** the marker of a tab row slides from the old tab to the new one (not in the Deck Builder: its look is frozen) */
+const TAB_ON = '[aria-pressed="true"],[aria-current="page"],[aria-selected="true"]';
+document.addEventListener('click', e => {
+  const b = /** @type {HTMLElement} */ (e.target instanceof Element && e.target.closest('.seg button,#app-tabs .nv')); if (!b || !pageFxOn()) return; const v = b.closest('.app-view'); if (v && PAGE_FLAT.includes(v.id)) return;
+  const row = b.parentElement, old = /** @type {HTMLElement} */ (row.querySelector(TAB_ON)), r0 = old && old !== b && rectOf(old); if (!r0) return; const s = getComputedStyle(old), css = `background:${s.backgroundColor};clip-path:${s.clipPath}`, i = [...row.children].indexOf(b), rid = row.id;
+  requestAnimationFrame(() => {      // the page may have drawn the row again
+    const now = /** @type {HTMLElement} */ (b.isConnected ? b : rid && $(rid) ? $(rid).children[i] : null), r = now && now.matches(TAB_ON) ? rectOf(now) : null; if (!r || Math.abs(r.y - r0.y) > 4) return;
+    const d = pageGhost(r, css); pageRun(d, [{ translate: `${r0.x - r.x}px 0px`, scale: `${r0.w / r.w} 1` }, { translate: '0px 0px', scale: '1 1' }], 150).onfinish = () => d.remove(); setTimeout(() => d.remove(), 500);
+    pageRun(now, [{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 170); });
+}, true);
+/** the message of the step band slides in; its line shows the time it stays */
+function warnFx(w) { if (!pageFxOn()) return; pageRun(w, [{ opacity: 0, translate: '0px -8px' }, { opacity: 1, translate: '0px 0px' }], 200); w.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 2200, pseudoElement: '::after' }); }
+
+/* a sheet on the phone: pulled down it closes, by the same rule as the Escape key (16-events.js); a decision of the match springs back */
+const canDismiss = () => !!(MODAL && MODAL.cfg.uiOnly && (MODAL.cfg.buttons || []).some(b => b.value === null && !b.dis));
+(() => {
+  const o = $('action-modal'), box = /** @type {HTMLElement} */ (o && o.querySelector('.modal-box')); if (!box) return;
+  let y0 = 0, x0 = 0, t0 = 0, dy = 0, on = 0, m = null;      // on: 0 no, 1 finger down, 2 pulling
+  const set = v => { box.style.translate = v ? `0px ${v}px` : ''; };
+  box.addEventListener('touchstart', e => {
+    on = 0; if (e.touches.length !== 1 || !document.documentElement.classList.contains('layout-mobile')) return;
+    for (let n = /** @type {Element} */ (e.target); n && n !== o; n = n.parentElement) if (n.scrollTop > 0 || n.matches('input,textarea,select')) return;
+    on = 1; m = MODAL; dy = 0; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = performance.now();
+  }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!on || e.touches.length !== 1) return; const d = e.touches[0].clientY - y0;
+    if (on === 1) { if (Math.abs(d) < 8 && Math.abs(e.touches[0].clientX - x0) < 8) return; if (d < 8 || Math.abs(e.touches[0].clientX - x0) > d) { on = 0; return; } on = 2; }
+    if (e.cancelable) e.preventDefault(); dy = Math.max(0, d); set(canDismiss() ? dy : 26 * (1 - Math.exp(-dy / 90)));
+  }, { passive: false });
+  const end = cancel => {
+    if (on !== 2) { on = 0; return; } on = 0; const go = !cancel && m === MODAL && canDismiss() && (dy > 110 || (dy > 40 && dy / (performance.now() - t0) > .6)), from = box.style.translate; set(0);
+    if (!pageFxOn()) { if (go) closeModal(null); return; }
+    if (!go) { pageRun(box, [{ translate: from }, { translate: '0px 0px' }], 200); return; }
+    const a = pageRun(box, [{ translate: from }, { translate: `0px ${box.offsetHeight}px` }], 160, { easing: 'ease-in', fill: 'forwards' }); let done = false;
+    const fin = () => { if (done) return; done = true; if (m === MODAL) closeModal(null); a.cancel(); }; a.onfinish = fin; setTimeout(fin, 320);
+  };
+  box.addEventListener('touchend', () => end(false)); box.addEventListener('touchcancel', () => end(true));
+})();
+
+/* the result: the numbers count up once per match; the true numbers are in the page from the start and come back at a tap, or when the page is hidden */
+const RESULT_SEEN = new WeakSet();
+function resultPlay(key) {
+  const box = dq('#action-modal .rs'); if (!box || !key || RESULT_SEEN.has(key)) return; RESULT_SEEN.add(key); if (!pageFxOn()) return;
+  const L = [...dqa('.rs-tile b', box)].map(e => ({ e, n: Number(e.textContent) })).filter(x => Number.isFinite(x.n) && x.n > 0), t0 = performance.now(), ms = 900; let over = false;
+  const end = () => { if (over) return; over = true; for (const x of L) x.e.textContent = String(x.n); document.removeEventListener('pointerdown', end, true); document.removeEventListener('visibilitychange', end); };
+  const step = t => { if (over) return; if (!box.isConnected || t - t0 > ms + 90 * L.length) { end(); return; } L.forEach((x, i) => { const p = Math.max(0, Math.min(1, (t - t0 - i * 90) / ms)); x.e.textContent = String(Math.round(x.n * (1 - (1 - p) ** 3))); }); requestAnimationFrame(step); };
+  document.addEventListener('pointerdown', end, true); document.addEventListener('visibilitychange', end); setTimeout(end, ms + 90 * L.length + 300); requestAnimationFrame(step);
+  [...box.children].forEach((e, i) => { if (!e.matches('.rs-big')) pageRun(e, [{ opacity: 0, translate: '0px 10px' }, { opacity: 1, translate: '0px 0px' }], 320, { delay: 80 + i * 70 }); });
+  if (box.matches('.win')) { const a = box.querySelector('.rs-dk-art'); if (a) { const g = document.createElement('i'); g.className = 'rs-light'; a.appendChild(g); g.animate([{ translate: '-130% 0' }, { translate: '130% 0' }], { duration: 900, delay: 700, fill: 'both', easing: 'ease-in-out' }).onfinish = () => g.remove(); } }
+}
+/* ---------------------------------------------------------------------
+   MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the Key Card of the active deck stands in the lobby and turns to the pointer or the
+   tilt of the phone; a light runs over the rare cards of the Library and the card page (stronger by rarity tier, tierOf in 13gd-enter.js); the light of the lobby follows the time
+   of day; built-in playmats. Display only.
+   --------------------------------------------------------------------- */
+const LIGHT = { raf: 0, x: 0, y: 0, tilt: false };
+/** the light on a rare card; '' for a common or uncommon one */
+const foilHTML = c => { const t = tierOf(c); return t < 3 ? '' : `<span class="fo" data-t="${t}" aria-hidden="true"><i></i></span>`; };
+function lightApply() {
+  LIGHT.raf = 0; const { x, y, tilt } = LIGHT, k = $('lobkey'), t = /** @type {HTMLElement} */ (k && k.querySelector('.lk-t')); if (t) t.style.transform = `perspective(600px) rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`;
+  for (const e of dqa('#lobkey .fo i,#cp-tilt .fo i')) e.style.translate = `${(x * 34).toFixed(1)}% ${(y * 12).toFixed(1)}%`;
+  if (tilt) { const c = /** @type {HTMLElement} */ (dq('#cp-tilt .cibig')); if (c) c.style.transform = `perspective(700px) rotateY(${(x * 9).toFixed(1)}deg) rotateX(${(-y * 9).toFixed(1)}deg)`; }
+}
+function lightTo(x, y, tilt) {
+  if (!pageFxOn() || !(['view-lobby', 'view-card'].some(v => $(v).classList.contains('active')))) return; const m = v => Math.max(-1, Math.min(1, v)); LIGHT.x = m(x); LIGHT.y = m(y); LIGHT.tilt = tilt; if (!LIGHT.raf) LIGHT.raf = requestAnimationFrame(lightApply);
+}
+document.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const el = $('view-card').classList.contains('active') ? dq('#cp-tilt .cibig') : $('lobkey'), r = rectOf(el); if (r) lightTo((e.clientX - r.x - r.w / 2) / (innerWidth * .4), (e.clientY - r.y - r.h / 2) / (innerHeight * .5), false); }, { passive: true });
+window.addEventListener('deviceorientation', e => { if (e.gamma == null || isPC()) return; lightTo(e.gamma / 28, ((e.beta || 0) - 45) / 32, true); });      // an iPhone gives no tilt without a permission question: there the card only breathes
+
+/** the Key Card of the deck in use, beside the title; it leaves when it has no room (small window, large text) */
+function lobKey() {
+  const host = dq('#view-lobby .herotop'), sl = SLOTS[ACTIVE_SLOT], id = sl && deckTotal(PLAYER_DECK) ? dkCover(sl.cards, sl.key)[0] : ''; let b = $('lobkey'); if (!host) return; if (!id || !CARDS[id]) { if (b) b.remove(); return; }
+  if (!b) { b = /** @type {any} */ (document.createElement('button')); b.id = 'lobkey'; b.type = 'button'; b.dataset.a = 'cp-open'; host.appendChild(b); }
+  const sig = id + '|' + cardImgSrc(id); if (b.dataset.sig !== sig) { b.dataset.sig = sig; b.dataset.v = id; b.setAttribute('aria-label', `Key Card of your deck: ${CARDS[id].name}`); b.title = CARDS[id].name; b.innerHTML = `<span class="lk-in"><span class="lk-t">${mkFace(CARDS[id])}${foilHTML(CARDS[id])}</span></span>`; }
+  lobFit();
+}
+function lobFit() {
+  const b = $('lobkey'); if (!b || !$('view-lobby').classList.contains('active')) return; b.style.visibility = ''; const r = rectOf(b), box = []; if (!r) return;
+  for (const e of dqa('#view-lobby .herotop>.l button,#view-lobby .cotd')) box.push(e.getBoundingClientRect());
+  const w = document.createTreeWalker(dq('#view-lobby .herotop>.l'), NodeFilter.SHOW_TEXT), g = document.createRange(); for (let n; (n = w.nextNode());) if (n.nodeValue.trim()) { g.selectNodeContents(n); box.push(...g.getClientRects()); }      // the lines of text, not their blocks
+  if (r.w < 44 || box.some(q => q.width && q.left < r.x + r.w - 2 && q.right > r.x + 2 && q.top < r.y + r.h - 2 && q.bottom > r.y + 2)) b.style.visibility = 'hidden';
+}
+window.addEventListener('resize', lobFit);
+
+/** light of the lobby by the clock of the device; with Weather on also a few particles of the season */
+const dayPart = h => (h < 5 || h >= 21 ? 'night' : h < 10 ? 'morning' : h < 16 ? 'day' : 'evening'), SEASONS = ['snow', 'petal', 'spark', 'leaf'], seasonOf = m => SEASONS[Math.floor(((m + 1) % 12) / 3)];      // month 11, 0, 1 = snow
+function lobbySky(d = new Date()) {
+  const bg = /** @type {HTMLElement} */ (dq('#view-lobby>.lob-bg')); if (!bg) return; bg.dataset.day = dayPart(d.getHours()); const on = SETTINGS.weather === 'on' && animMode() === 'full', old = bg.querySelector('.lob-se'), s = on ? seasonOf(d.getMonth()) : '';
+  if (old && /** @type {HTMLElement} */ (old).dataset.s === s) return; if (old) old.remove(); if (!on) return; const e = document.createElement('div'); e.className = 'lob-se'; e.dataset.s = s;
+  e.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 61 + 7) % 100}%;--d:${14 + (i * 5) % 9}s;--w:-${(i * 5) % 19}s;--z:${4 + i % 4}px;--k:${(i * 37) % 120 - 60}px"></i>`).join(''); bg.appendChild(e);
+}
+
+/* built-in playmats (Settings > Appearance); your own picture wins */
+const MATS = ['nebula', 'depths', 'embers', 'grove'];
+function matStyle() { const m = MATS.includes(SETTINGS.mat) ? SETTINGS.mat : ''; if (m) document.documentElement.dataset.mat = m; else delete document.documentElement.dataset.mat; if ($('set-matbg')) $('set-matbg').value = m; if ($('set-emote')) $('set-emote').value = SETTINGS.cpuEmote === 'off' ? 'off' : 'on'; }
+document.addEventListener('change', e => {
+  const t = /** @type {HTMLSelectElement} */ (e.target); if (t.id === 'set-matbg') { if (t.value) SETTINGS.mat = t.value; else delete SETTINGS.mat; } else if (t.id === 'set-emote') { if (t.value === 'off') SETTINGS.cpuEmote = 'off'; else delete SETTINGS.cpuEmote; } else return; saveSettings(); matStyle();
+});
+/* ---------------------------------------------------------------------
+   MORE LIFE, MATCH (v0.289.0, docs/ai/battle-fx-plan.md section 12, 3 / 4 / 6 / 7 / 8): both Key Cards on the opening screen, badges that drop in at match end, the CPU's
+   reactions, the strongest strike played again, the counter of a chain of effects. Display only: nothing here draws from the engine's random numbers or answers a question.
+   --------------------------------------------------------------------- */
+/* ---- opening screen ---- */
+function gateCards() {
+  const d = resultData(), one = (k, id, deck) => (CARDS[id] ? `<figure class="gk ${k}"><span class="gk-c">${mkFace(CARDS[id])}${foilHTML(CARDS[id])}</span><figcaption><b>${esc(CARDS[id].name)}</b><span>${esc(deck || '')}</span></figcaption></figure>` : '');
+  const a = one('me', d.youKey || G.p.player.keySpirit, d.you), b = one('foe', d.foeKey, d.foe); return a || b ? `<div class="gate-vs">${a}${a && b ? '<b class="gk-vs" translate="no">VS</b>' : ''}${b}</div>` : '';
+}
+
+/* ---- badges: kept once earned, also when the match history is cleared ---- */
+const badgeOn = (a, s = profileStats()) => s.life.got.includes(a.n) || a.f(s);
+/** run(): records the match. Returns the badges it earned */
+function badgesOf(run) {
+  const all = () => { const s = profileStats(); return ACHIEVEMENTS.filter(a => badgeOn(a, s)).map(a => a.n); }, old = all(); run(); const now = all(), o = statsLoad(); o.got = now; statsSave(o); return now.filter(n => !old.includes(n));
+}
+const badgeHTML = (n, i = 0) => { const a = ACHIEVEMENTS.find(x => x.n === n); return `<span class="rs-badge" style="--i:${i}${a && a.c ? `;--bc:var(--color-${a.c})` : ''}"><i aria-hidden="true">★</i><span><small>New badge</small><b>${esc(n)}</b></span></span>`; };
+/** 10 cores on one of your Spirits: noted during the match, counted when it ends */
+function goalNote() { if (G && G.meta && !G.watch && !G.meta.c10 && G.p.player.spirits.some(x => x.cores + (x.soul ? 1 : 0) >= 10)) G.meta.c10 = true; }
+
+/* ---- reactions of the CPU ---- */
+const FEEL = { hurt: ['😮', '😢'], proud: ['😎', '🔥'], burst: ['😎', '⚔️'], last: ['😡', '😮'] }, FEEL_GAP = 18000; let FEEL_AT = -FEEL_GAP;
+function cpuFeel(kind, seed) {
+  if (SIM || !G || !G.meta || G.watch || G.puzzle || ON.sock || SETTINGS.cpuEmote === 'off' || animMode() === 'off' || (kind !== 'last' && performance.now() - FEEL_AT < FEEL_GAP)) return false; FEEL_AT = performance.now(); const g = G;
+  aeLater(() => { const r = rectOf(lifeEl('opponent')), L = $('ae-fx'); if (!r || !L || G !== g || G.over) return; const o = rectOf(L), d = document.createElement('div'), left = r.x > innerWidth / 2; d.className = 'ae-feel ' + (left ? 'l' : 'r'); d.setAttribute('aria-hidden', 'true'); d.textContent = FEEL[kind][seed % 2]; d.style.cssText = `top:${r.y + r.h / 2 - o.y}px;left:${(left ? r.x - 8 : r.x + r.w + 8) - o.x}px`; L.appendChild(d); setTimeout(() => d.remove(), 2200); });
+  return true;
+}
+function feelStrike(ev) { if (ev.life <= 0 || ev.guard || ev.last) return; if (ev.side === 'opponent') { if (ev.life > 1) cpuFeel('proud', G.turnNo); } else if (G.p.opponent.life - ev.life === 1) cpuFeel('last', G.turnNo); else if (ev.life > 1) cpuFeel('hurt', G.turnNo); }
+
+/* ---- the strongest strike of the match ---- */
+const BEST = { k: /** @type {any} */ (null), s: 0, v: /** @type {any} */ (null) };
+function bestNote(ev, card, turn, k) {
+  if (!k || ev.guard) return; if (BEST.k !== k) Object.assign(BEST, { k, s: 0, v: null }); const c = card(ev.uid), foes = ev.foes.map(u => ({ c: card(u), dn: ev.down.includes(u) })).filter(x => x.c), dn = foes.filter(x => x.dn).length; if (!c || (!ev.life && !dn)) return;
+  const s = ev.life * 4 + (ev.last ? 7 : 0) + dn * 3 + (ev.bp || 0) / 6000; if (s > BEST.s) Object.assign(BEST, { s, v: { ev: { ...ev }, c: c.id, foes: foes.map(x => x.c.id), dn: foes.map(x => x.dn), turn } });
+}
+const bestOf = k => (k && BEST.k === k && BEST.v && animMode() === 'full' ? BEST.v : null);
+/** shows it on a stage over the last board; ends after the strike or at a tap */
+function bestShow(b) {
+  const L = $('ae-fx'), ev = b.ev, who = ev.side === 'player' ? 'me' : 'foe', d = document.createElement('div'); aeQueueReset(); d.id = 'moment'; d.className = who + (b.foes.length ? '' : ' life'); d.setAttribute('role', 'status');
+  const n = b.dn.filter(Boolean).length, txt = [ev.life ? `${ev.life} Life in one strike` : n > 1 ? `${n} cards destroyed` : `${CARDS[b.foes[b.dn.indexOf(true)]].name} destroyed`, ev.bp ? `${ev.bp} BP` : ''].filter(Boolean).join(' · ');
+  d.innerHTML = `<div class="mo-c a" data-m="0">${mkFace(CARDS[b.c])}</div>${b.foes.slice(0, 3).map((id, i) => `<div class="mo-c b" data-m="${i + 1}" style="--i:${i}">${mkFace(CARDS[id])}</div>`).join('')}<div class="mo-t"><small>Best moment · Turn ${b.turn}</small><b>${esc(CARDS[b.c].name)}</b><span>${esc(txt)}</span></div>`;
+  L.insertBefore(d, L.firstChild);
+  return new Promise(res => {
+    let over = false; const end = () => { if (over) return; over = true; document.removeEventListener('pointerdown', end, true); document.removeEventListener('keydown', end, true); aeQueueReset(); d.remove(); res(); };
+    setTimeout(() => {
+      if (over) return; const uid = i => -1000 - i, at = u => rectOf(d.querySelector(`[data-m="${-1000 - u}"]`)); FIGHT.n = 0; document.addEventListener('pointerdown', end, true); document.addEventListener('keydown', end, true);
+      strikeView(Object.assign({}, ev, { uid: uid(0), foes: b.foes.slice(0, 3).map((x, i) => uid(i + 1)), down: b.dn.slice(0, 3).map((x, i) => (x ? uid(i + 1) : 0)).filter(Boolean), last: false, fall: b.dn[0] === true }), at, u => CARDS[u === uid(0) ? b.c : b.foes[-1000 - u - 1]], 'best');
+      b.dn.slice(0, 3).forEach((x, i) => { const e = d.querySelector(`[data-m="${i + 1}"]`); if (x && e) e.animate([{ opacity: 1, scale: '1' }, { opacity: 0, scale: '.9' }], { duration: 420, delay: 620, fill: 'forwards', easing: 'ease-in' }); }); setTimeout(end, 2600);
+    }, 650);
+  });
+}
+
+/* ---- effects one after the other: from the third on a small counter ---- */
+const COMBO = { n: 0, k: '', at: 0, t: /** @type {any} */ (0) };
+function comboNote(ev) {
+  if (SIM || SETTINGS.effPop === 'off' || animMode() === 'off') return; const now = performance.now(), k = ev.side + '|' + (ON.frame ? ON.frame.t : G ? G.turnNo : 0); if (COMBO.k !== k || now - COMBO.at > 4500) COMBO.n = 0; COMBO.k = k; COMBO.at = now; if (++COMBO.n < 3) return;
+  const L = $('ae-fx'); let d = $('ae-combo'); if (!d) { d = /** @type {any} */ (document.createElement('div')); d.id = 'ae-combo'; d.setAttribute('aria-hidden', 'true'); L.appendChild(d); } const f = rectOf(dq('#view-playmat .field-row-wrapper')), o = rectOf(L); if (f && o) { d.style.top = `${f.y - o.y + 6}px`; d.style.left = `${f.x + f.w / 2 - o.x}px`; } d.className = ev.side === 'opponent' ? 'cpu' : ''; d.innerHTML = `<b>${COMBO.n}</b> effects in a chain`;
+  if (animMode() === 'full') d.animate([{ scale: '1.18' }, { scale: '1' }], { duration: 200, easing: 'ease-out' }); clearTimeout(COMBO.t); COMBO.t = setTimeout(() => d.remove(), 2600);
+}
+/* ---------------------------------------------------------------------
    CARD IMAGES  (user supplied files kept in IndexedDB, never uploaded)
    --------------------------------------------------------------------- */
 const IMG = {};           // card id -> blob: URL
@@ -24075,7 +24267,7 @@ function libTool(a, v) {
 function altBadgeHTML(id) { const n = artAltCount(id); if (!n) return ''; const on = !!(!IMG[id] && artVEff(id)); return `<span class="alt-badge${on ? ' on' : ''}" title="${n} alternative art${n > 1 ? 's' : ''}${on ? ' - used in your decks and in battle' : ''}" aria-hidden="true">ALT${n > 1 ? ' ' + n : ''}</span>`; }
 function libCardHTML(id) {
   const c = CARDS[id];
-  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false, true)}${altBadgeHTML(id)}</div>`;      // owner 2026-11-12: the Library shows the normal picture
+  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false, true)}${foilHTML(c)}${altBadgeHTML(id)}</div>`;      // owner 2026-11-12: the Library shows the normal picture
 }
 function libWindow(force) {
   const el = $('lib-grid'); if (!el) return;
@@ -24450,8 +24642,8 @@ function tagOver() {
    --------------------------------------------------------------------- */
 const STATS_KEY = 'aeterna.stats.v1', STAT_COLORS = ['red', 'purple', 'green', 'white', 'yellow', 'blue'];
 function statsLoad() {
-  try { const o = JSON.parse(localStorage.getItem(STATS_KEY)); if (o && typeof o === 'object') return { won: o.won | 0, n: o.n | 0, col: o.col && typeof o.col === 'object' ? o.col : {}, tag: o.tag | 0, flags: o.flags && typeof o.flags === 'object' ? o.flags : {} }; } catch (e) { /* blocked or damaged: start again */ }
-  return { won: 0, n: 0, col: {}, tag: 0, flags: {} };
+  try { const o = JSON.parse(localStorage.getItem(STATS_KEY)); if (o && typeof o === 'object') return { won: o.won | 0, n: o.n | 0, col: o.col && typeof o.col === 'object' ? o.col : {}, tag: o.tag | 0, flags: o.flags && typeof o.flags === 'object' ? o.flags : {}, got: Array.isArray(o.got) ? o.got.filter(x => typeof x === 'string').slice(0, 200) : [] }; } catch (e) { /* blocked or damaged: start again */ }
+  return { won: 0, n: 0, col: {}, tag: 0, flags: {}, got: [] };      // got: names of the badges earned (13ze-moments.js)
 }
 function statsSave(o) { try { localStorage.setItem(STATS_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
 /** the colour most of the player's deck cards have in this match ('' when no colour card) */
@@ -25881,7 +26073,7 @@ function hideLoading() {
   const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
   ld.classList.add('done'); musicTick();
   if (!BOOT_MS) BOOT_MS = Math.round(performance.now());
-  pageEnter('view-lobby', null); setTimeout(() => homeMore(), 650); setTimeout(warmCards, 1500);      // the work of Home waits for the end of the fade
+  matStyle(); pageEnter('view-lobby', null); setTimeout(() => homeMore(), 650); setTimeout(warmCards, 1500);      // the work of Home waits for the end of the fade
   setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
 }
 navSync(); avatarSync();

@@ -3,7 +3,7 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { getBrowser, closeBrowser, PRODUCT_URL } from './lib/game.mjs';
-import { SCREENS, VIEWPORTS, KNOWN, measure } from '../../tools/lib/ui_measure.mjs';
+import { SCREENS, VIEWPORTS, KNOWN, measure, reset } from '../../tools/lib/ui_measure.mjs';
 
 before(getBrowser); after(closeBrowser);      // one browser before the parallel tests start
 async function open(v) {
@@ -13,7 +13,7 @@ async function open(v) {
 describe('UL', { concurrency: 4 }, () => { for (const v of VIEWPORTS) test(`UL ${v.name}: no page is wider than the screen, no text leaves its panel, one slant, no two controls on each other`, async () => {
   const { ctx, p, errs } = await open(v), bad = [];
   for (const [n, act] of Object.entries(SCREENS)) {
-    await p.evaluate(() => { BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); }); await p.evaluate(act); await p.waitForTimeout(350);
+    await p.evaluate(reset); await p.evaluate(act); await p.waitForTimeout(350);
     for (const f of await p.evaluate(measure)) { const s = `${f.rule} ${n} ${f.what}`; if (!KNOWN.some(k => k.test(s))) bad.push(`${s} ${f.n || ''}`); }
   }
   assert.deepEqual(bad, []); assert.deepEqual(errs, []); await ctx.close();

@@ -61,13 +61,13 @@ function onlineShow(m) {
   if (first) aeSettle();      // the row slides to the card first (owner 2026-12-26)
   for (const c of m.cues || []) {
     const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
-    if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
+    if (c.type === 'effect') { comboNote(ev); effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
     else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
     else if (!on) continue;
     else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); if (c.blk && animMode() === 'full') { const b = now.cards.get(c.blk) || prev.cards.get(c.blk); if (b) shieldOpen(CARDS[b.id], at(c.blk)); } }
     else if (c.type === 'trigger') { if (!late()) triggerView({ ...c, side }); }
     else if (c.type === 'guard') { if (!late()) guardShow(c.uid); }
-    else if (c.type === 'strike') { if (!late()) strikeView(ev, u => at(u)(), u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }, f.turn); }
+    else if (c.type === 'strike') { const card = u => { const x = prev.cards.get(u) || now.cards.get(u); return x && CARDS[x.id]; }; bestNote(ev, card, f.t, ON); if (!late()) strikeView(ev, u => at(u)(), card, f.turn); }
     else if (c.type === 'burst') burstFlip(ev, set[side]);
     else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
   }
@@ -150,7 +150,7 @@ function renderOnline(showing) {
   if (!ON.frame) {
     const wait = ON.pvp && !ON.connecting && !ON.lostAt;
     renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. ${ON.open ? 'Your room is in the list of open rooms.' : ''} Room code: ${ON.room}` : 'Waiting for the match…',
-      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">PLAY THE BOT INSTEAD</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">Copy Invite Link</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">Play the Bot Instead</button>' : ''}<button class="ae-ghost" data-a="oleave">Cancel</button></div>`);
     return;
   }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
@@ -256,7 +256,7 @@ function onlinePick(d) {
   clearOnlinePick();
   return new Promise(res => {
     ON.pick = { uids: new Set(d.uids || []), mark: d.mark, buttons: d.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(safePickHtml(d.text));
+    $('pick-text').innerHTML = camelBreak(pickIcon(safePickHtml(d.text)));
     $('pick-btns').innerHTML = (d.buttons || []).map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-a="opk" data-v="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     renderOnline();

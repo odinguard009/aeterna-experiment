@@ -1,6 +1,6 @@
 # Battle effects plan: attack, block, summon animations and sound (owner request 2026-12-27)
 
-The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0 and v0.285.1), F8 for the most part (v0.286.0), F9 is open. Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
+The Brave look is a setting with both layouts (cards at the upper corners / strip below), owner 2026-12-27. Status: F1 to F7 are built (v0.285.0 and v0.285.1), F8 in v0.286.0 and v0.289.0, F9 in v0.289.0 (section 12; open: a motion for card sleeves, a look on a real phone). Times are base values in ms; the speed setting multiplies them (`spdF`). Judged from the code, the credits and the file lengths; nobody has listened to the sounds for this plan.
 
 ## 1. What is there now and what is wrong with it
 

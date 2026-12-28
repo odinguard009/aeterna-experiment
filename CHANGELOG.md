@@ -4,6 +4,26 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.289.0
+- **Tidy dialogs and pages, and a livelier game around the match.** No card and no rule changed.
+- **Owner review of the dialogs:** only main buttons lean now; dialogs, card rows, tags, fields, panels and second buttons are rectangles.
+  - A row in "Order Pending Effects" and Flash Timing is as tall as its text; names, pictures and order numbers are no longer cut, and a list no longer scrolls inside another list.
+  - Yes / No, Cancel and View Field have their label in the middle; the helper buttons of the order sheet stand in two rows of three.
+  - Card Detail on a phone: facts beside the picture, the effect text over the full width below; a long joined name breaks between its words.
+  - In a long card list Cancel, None, Pass and View Field stay in sight at the bottom; Card Detail on PC shows more of the effect text than before.
+  - "Manifest" without a sentence shows the card text; "Burst" no longer starts with a stray "s".
+  - The main button of a Yes / No question has your colour like every other main button (it was yellow).
+- **The same on the pages:** equal side space in every panel, normal upper and lower case in the online lobby, dark amber instead of yellow text in light mode, the text on a card without a picture readable in light mode, the chosen Settings tab stays in sight on a phone. The Deck Builder itself is unchanged (compared piece by piece with v0.288.0); its shared dialogs have the new look.
+- **Pages:** a tapped card picture grows into its card page, a lobby tile opens its page, tab markers slide, a sheet closes when it is pulled down, result numbers count up.
+- **More life:**
+  - your Key Card stands in the lobby, light runs over rare cards, the lobby follows the time of day and the season;
+  - a match opens with both Key Cards;
+  - badges for small goals drop in at the end of a match and are kept on the profile page;
+  - the CPU reacts to a big hit and to its last Life (a setting);
+  - "Best Moment" plays the strongest strike of the match again; a counter shows three or more effects in a chain;
+  - built-in playmats with one slow light (a setting).
+- **Checks:** the pages, their sections and 27 dialogs are measured in seven screen sizes (`node tools/ui_audit.mjs`); dialogs of a running online match were measured once by hand. Not checked: a real phone, and the sounds by ear.
+
 ## v0.288.0
 - **100 more complete cards from BS60 on: 4,441 in all.** Among them the "Armored Beast" cards that swap between the Hand and the Removed Zone, cards that answer a core from the Void or a Curse, the Awaken cards of SD66 and more collaboration cards (Kamen Rider, Ultraman, Evangelion, Gundam, Godzilla, TIGER & BUNNY). Every printed sentence of a new card is tested both ways.
 - **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: the Accel of BSC45-021 could destroy an Ultimate, its text names a Spirit. The same check over all complete cards found no other wrong card.
