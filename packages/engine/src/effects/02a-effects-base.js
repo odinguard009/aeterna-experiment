@@ -284,7 +284,7 @@ function flagActiveField(owner, flag, subject, pred) {
   for (const side of [owner, opp]) for (const src of fieldMagOn(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || e.zone === 'removed' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
+      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || e.zone === 'removed' || e.zone === 'soul' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if ((e.lv && !e.lv.includes(L)) || (e.returnBy && !returnBy(e))) continue;
       if ((e.oc && !ocActive(src)) || (e.attackingOnly && subject !== G.attacker)) continue;

@@ -235,3 +235,66 @@ FX_TRIGGERS.push('CORES_PUT'); FX_TRIGGER_TEXT.CORES_PUT = 'When your effects pu
   if (cp && T.length) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'CORES_PUT', src: null, ctx: { subject: T[0], subjects: T } });
   if (sp && t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'SOUL_PLACED', src: null, ctx: { subject: t } });
   return r; }; }
+
+/* ---- batch 5 ---- */
+/* STATIC REMAIN_DISCARD {to:'own', match, all?, once?}: "when your <match> Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of them remains, exhausted". One card per simultaneous leaving
+   (official Q&A of CB30-046); all: every one of them for that one card; once: once per turn. A depleted Spirit can't be kept (official Q&A of CB34-RV010).
+   shortcut: always taken, as REMAIN_SWAP; ask the player when the leave path can wait for an answer */
+{ const was = STATIC_PARSE.REMAIN_DISCARD; STATIC_PARSE.REMAIN_DISCARD = (e, o) => { if (e.to === 'own') { if (!hasMatch(e.match)) return 'needs "match"'; o.match = e.match; if (e.all === true) o.all = true; if (e.once === true) o.once = true; } return was ? was(e, o) : null; }; }
+{ const base = leaveHook;
+  leaveHook = (p, s, why, battle) => {
+    if (base(p, s, why, battle)) return true;
+    if (battle || !G || !G.fxBy || G.fxBy === p.key || s.noRemain || !['destroyed', 'returned'].includes(why) || !p.spirits.includes(s)) return false;
+    const wave = G.waveN || 0;
+    for (const f of fieldList(p)) for (const { e } of fxEntries(f)) {
+      if (e.trigger !== 'STATIC' || e.flag !== 'REMAIN_DISCARD' || e.to !== 'own' || (e.lv && !e.lv.includes(lvNo(f))) || !fxMatch(CARDS[s.id], e.match, s) || !fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: f })) continue;
+      const same = f.keepW === wave && f.keepT === G.turnNo; if (same ? !e.all : (e.once && f.keepT === G.turnNo) || p.hand.length <= (p.remainDue || 0)) continue;
+      if (!same) { f.keepW = wave; f.keepT = G.turnNo; p.remainDue = (p.remainDue || 0) + 1; G.evQ.push({ type: 'REMAIN_DISCARD', key: p.key, inst: f }); }
+      s.exhausted = true; log(`${CARDS[f.id].name}: ${CARDS[s.id].name} remains on the Field, exhausted${same ? '' : ', by discarding a card from the Hand'}.`); return true; }
+    return false;
+  }; }
+/* STATIC NO_END_ATTACK with zone 'soul': the card in your Soul State protects the attack too */
+const soulEndLock = (o, att) => o.soulState.some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'NO_END_ATTACK' && e.zone === 'soul' && fxMatch(CARDS[att.id], e.match, att) && fxIf(o, G.p[other(o.key)], e.if || {}, { selfInst: f })));
+/* REVEAL_DEPLOY costLeCounters: "with a cost equal or inferior to your number of counters" */
+{ const X = FX_ACTIONS.REVEAL_DEPLOY, { chk, txt } = X; X.chk = a => (a.costLeCounters == null || a.costLeCounters === true) && chk((({ costLeCounters, ...r }) => r)(a)); X.txt = a => txt(a) + (a.costLeCounters ? ' (its cost can be your number of counters at most)' : ''); }
+/* REVEAL_SWAP {match}: "reveal a card from your decktop; you can switch it with a <match> card from your Hand; return the revealed card to the decktop or deckbottom". A swap is no Hand increase (official Q&A of CB34-034) */
+FX_ACTIONS.REVEAL_SWAP = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'reveal a card from your decktop; you can switch it with a matching card from your Hand, then the revealed card returns to the decktop or the deckbottom',
+  can: c => c.p.deck.length > 0,
+  run: async (c, a) => {
+    const p = c.p, nm = _pn(c), top = p.deck.splice(0, 1); p.revealed = top; log(`${nm}: ${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ')}.`); io.view({ type: 'board' });
+    await revealedFx(p); if (G.over) return; let r = p.revealed[0]; if (!r) return;
+    const L = p.hand.filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match) && (!p.cpu || (CARDS[h.id].cost < CARDS[r.id].cost && canPlayCard(p, h) === false)));      // the CPU gives a card it cannot pay now for a stronger one
+    const h = L.length ? await chooseCard(c, L, `✨ ${nm}`, `You can switch ${esc(CARDS[r.id].name)} with a card from your Hand.`, true) : null;
+    if (h) { removeFrom(p.hand, h); p.hand.push(r); p.revealed = [h]; log(`${nm}: ${CARDS[r.id].name} (revealed) and ${CARDS[h.id].name} (Hand) change places.`); r = h; io.view({ type: 'board' }); }
+    const up = p.cpu ? canPlayCard(p, r) : (await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: 'Return the revealed card to the top or the bottom of your Deck?', cards: cardIds([r]), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, p.key)) === true;
+    removeFrom(p.revealed, r); if (up) p.deck.unshift(r); else p.deck.push(r); log(`${nm}: the revealed card returns to the ${up ? 'top' : 'bottom'} of the Deck.`); c.ctx.did = true; io.view({ type: 'board' }); } };
+/* SUMMON_HAND noCharge: "this effect doesn't trigger Core Charge" (Neo-Core Charge included, official Q&A of CB32-049): the summon is not heard by the Core Charge of a Grandwalker Nexus */
+{ const X = FX_ACTIONS.SUMMON_HAND, { chk, txt, run, cands } = X, rest = a => (({ noCharge, ...r }) => r)(a);
+  X.chk = a => (a.noCharge == null || a.noCharge === true) && chk(rest(a)); X.txt = a => txt(a) + (a.noCharge ? "; this doesn't trigger Core Charge" : '');
+  X.run = async (c, a) => { if (!a.noCharge) return run(c, a); const L = cands(c, a); for (const x of L) x.noCharge = true; try { return await run(c, a); } finally { for (const x of L) delete x.noCharge; } }; }
+/* SOUL_TRASH_TO other: "another <match> Spirit/Nexus you control" */
+{ const X = FX_ACTIONS.SOUL_TRASH_TO, { chk, cands } = X; X.chk = a => (a.other == null || (a.other === true && a.self == null)) && chk((({ other, ...r }) => r)(a)); X.cands = (c, a) => cands(c, a).filter(x => !a.other || x !== c.src); }
+/* OPP_CORES_TO_RESERVE voidPerDepleted: "for each Spirit depleted, put a core from the Void to this Spirit" */
+{ const X = FX_ACTIONS.OPP_CORES_TO_RESERVE, { chk, txt, run } = X, rest = a => (({ voidPerDepleted, ...r }) => r)(a);
+  X.chk = a => (a.voidPerDepleted == null || a.voidPerDepleted === true) && chk(rest(a)); X.txt = a => txt(a) + (a.voidPerDepleted ? ', and put a core from the Void to this Spirit for each depleted target' : '');
+  X.run = async (c, a) => { const was = c.opp.spirits.slice(); await run(c, a); if (!a.voidPerDepleted || !c.p.spirits.includes(c.src)) return; const n = was.filter(t => !c.opp.spirits.includes(t)).length;
+    if (n) { const k = takeFromVoid(c.p, n); c.src.cores += k; log(`${_pn(c)}: ${k} core${k === 1 ? '' : 's'} from the Void.`); io.view({ type: 'board' }); } }; }
+/* BRAVE_HAND {match}: "summon a <match> Brave card from your Hand to directly brave it to your Spirit" at any time: its cost is paid, no cores go on it */
+const braveHandTo = (p, h) => braveTargets(p, h).filter(s => CARDS[s.id].type === 'Spirit');
+FX_ACTIONS.BRAVE_HAND = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'summon a matching Brave card from your Hand directly combined with one of your Spirits (paying its cost)',
+  cands: (c, a) => c.p.hand.filter(h => CARDS[h.id].brave && CARDS[h.id].type === 'Brave' && fxMatch(CARDS[h.id], a.match) && !cardUseLocked(c.p, CARDS[h.id]) && braveAfford(c.p, h) && braveHandTo(c.p, h).length > 0), can: (c, a) => FX_ACTIONS.BRAVE_HAND.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const p = c.p, L = FX_ACTIONS.BRAVE_HAND.cands(c, a); c.ctx.did = false; if (!L.length) return;
+    const h = await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose the Brave card to summon (you pay its cost).'); if (!h) return; const T = braveHandTo(p, h), k = CARDS[h.id];
+    const t = p.cpu ? T.slice().sort((x, y) => Number(y === G.attacker) - Number(x === G.attacker) || Number(x.exhausted) - Number(y.exhausted) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, T, `🗡 <b>${esc(k.name)}</b><br>Tap the Spirit to combine with.`); if (!t || !braveFits(h, t)) return;
+    const n = effCost(p, k); let plan = null; if (wantPayChoice(p, n, 0)) { plan = await askPayment(p, k, n, 0); if (!plan) return; }
+    const side = await askBraveSide(p, h, t); if (!p.hand.includes(h) || !fieldList(p).includes(t)) return;
+    braveSummon(p, h, t, plan, side); c.ctx.did = true; c.ctx.picked = h; io.view({ type: 'board' }); await braveSummonedFx(p, h); } };
+/* OPP_MAGIC_LIFE_TAX_TURN: "during this turn, unless the opponent sends one of their Lives to the Reserve, they can't use Magic cards/Accel": one Life for each use. A Hand unaffected by opposing effects pays nothing (official Q&A of CB32-054).
+   The CPU never pays its last Life. */
+function lifeTaxOn(p, inst) { const t = p.magLifeTax; return !!(t && G && t.turn === G.turnNo && inst && !(p.hand.includes(inst) && handSafe(inst, p, { p: G.p[other(p.key)], opp: p, src: t.src, ctx: {} }))); }
+function lifeTaxHit(p, inst) { return lifeTaxOn(p, inst) && (Math.min(p.life, lifeLim(p)) < 1 || (p.cpu && p.life < 2)); }
+function lifeTaxPay(p, inst) { if (!lifeTaxOn(p, inst) || p.life < 1) return; const k = lifeTake(p, 1, 'reserve'); log(`${CARDS[p.magLifeTax.src.id].name}: ${k} of ${poss(p)} Life goes to the Reserve to use ${CARDS[inst.id].name}.`); if (p.life <= 0) win(other(p.key), `${poss(p)} Life reached 0`); else if (k) G.burstQ.push({ key: p.key, when: 'LIFE_DECREASE', inst: null }); }
+{ const base = noMagicHit; noMagicHit = (p, card) => base(p, card) || lifeTaxHit(p, [...p.hand, ...p.trash, ...p.removed, ...p.soulState].find(h => CARDS[h.id] === card)); }
+FX_ACTIONS.OPP_MAGIC_LIFE_TAX_TURN = { chk: a => kwKeys(a, []), txt: () => "during this turn, the opponent can't use Magic cards or Accel unless they send one of their Life cores to the Reserve each time",
+  run: async c => { c.opp.magLifeTax = { turn: G.turnNo, src: c.src }; c.ctx.did = true; log(`${_pn(c)}: this turn each Magic or Accel costs ${poss(c.opp)} side one Life.`); } };

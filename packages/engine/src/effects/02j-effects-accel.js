@@ -17,7 +17,7 @@ const accelMainStep = p => !!G && !G.over && G.active === p.key && (G.step === 4
 function accelOK(p, inst, idx, timing) {
   if (!G || G.over || !p.hand.includes(inst)) return false;
   const e = (CARDS[inst.id].effects || [])[idx]; if (!e || e.trigger !== 'ACCEL') return false;
-  if ((p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) || magAccOut(p, inst)) return false;      // v498 BS69-NX01
+  if ((p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) || magAccOut(p, inst) || lifeTaxHit(p, inst)) return false;      // v498 BS69-NX01
   if (cardUseLocked(p, CARDS[inst.id]) || (noHand(p) && p.hand.includes(inst)) || (timing === 'FLASH' && flashCostLocked(CARDS[inst.id]))) return false;      // v584 OPP_CARD_LOCK_TURN, v580 FLASH_COST_LOCK
   if (timing === 'FLASH' ? !e.timing.includes('FLASH') : (e.flashOnly || !accelMainStep(p))) return false;
   if (accelHandLock(p) || (e.once && usedThisTurn(p, inst, idx, e))) return false;
@@ -35,7 +35,7 @@ const accelLabel = (p, x) => `⚡ Accel: ${CARDS[x.inst.id].name} (Pay ${accelCo
 async function useAccel(p, inst, idx, plan, timing) {
   if (!accelOK(p, inst, idx, timing || (accelMainStep(p) ? 'MAIN' : 'FLASH'))) return false;
   const card = CARDS[inst.id], e = card.effects[idx], c = accelCost(p, e, inst), opp = G.p[other(p.key)];
-  removeFrom(p.hand, inst);
+  lifeTaxPay(p, inst); if (G.over) return true; removeFrom(p.hand, inst);
   const had = reserveTotal(p); payCost(p, c, plan); const full = had - reserveTotal(p) >= c;
   if (e.once) markUsed(p, inst, idx, e);
   log(`${who(p)} ${p.cpu ? 'uses' : 'use'} the Accel effect of ${card.name} (paid ${c}): ${fxDescribe(e)}.`);

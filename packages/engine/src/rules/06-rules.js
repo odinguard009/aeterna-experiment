@@ -544,6 +544,7 @@ async function magicWallNegate(p, opp, inst) {
   return true;
 }
 async function castMagic(p, ch) {                         // ch = { inst, target, plan }
+  if (p.limbo !== ch.inst) lifeTaxPay(p, ch.inst); if (G.over) return;
   if (!ch.free) magicTaxPay(p);      // v550 MAGIC_SOUL_TAX_TURN
   const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = (inst.chgZone = p.trash.includes(inst) ? 'trash' : p.removed.includes(inst) ? 'removed' : 'hand', CARDS[inst.id]), m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);

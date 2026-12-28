@@ -10,7 +10,7 @@
 function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
   if (G && by && (G.p[other(by.key)].noEndTurn === G.turnNo || (G.attacker && G.battleNo != null && G.p[other(by.key)].noEndBattle === G.battleNo))) return true;      // v673 OPP_NO_END_ATTACK_TURN
   const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
-  return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
+  return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att) || soulEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
 const _matchTxt = m => m && m.family ? `"${m.family.join('"/"')}" family ` : m && m.name ? `"${m.name.join('"/"')}" ` : '';
 Object.assign(FX_ACTIONS, {

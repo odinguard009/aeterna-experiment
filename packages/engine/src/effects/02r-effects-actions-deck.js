@@ -70,7 +70,7 @@ Object.assign(FX_ACTIONS, {
       let k = 0; const paid = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837); summonPaid ends p.simul before the summoned card's own effects run
       try { for (let j = 0; j < (a.maxSummon || 1); j++) {
         c.p.simul = paid;
-        const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || nameOf(x) !== nameOf(c.src)) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : a.payN != null ? canPlaceN(c.p, x, a.payN) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.payN != null ? ` (you pay ${a.payN} cost).` : a.pay ? ' (you pay its cost).' : '.'), true);
+        const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.costLeCounters || CARDS[x.id].cost <= c.p.count) && (!a.diffName || nameOf(x) !== nameOf(c.src)) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : a.payN != null ? canPlaceN(c.p, x, a.payN) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.payN != null ? ` (you pay ${a.payN} cost).` : a.pay ? ' (you pay its cost).' : '.'), true);
         if (!dep) break;
         removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; const put = await summonBy(c.p, dep, a.pay, a.payN != null ? { costN: a.payN } : a.exhausted ? { exhausted: true } : undefined); c.p.revealed = top;      /* a reveal of the summoned card used the same zone */ if (put) { k++; paid.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
       } } finally { c.p.simul = null; }
