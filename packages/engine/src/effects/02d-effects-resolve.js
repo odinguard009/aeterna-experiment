@@ -204,8 +204,9 @@ async function resolvePool(pending) {
       let ord = cands.slice();
       if (v && typeof v === 'object' && Array.isArray(v.order)) {
         ord = v.order.map(i => cands[i]).filter(Boolean); cands.forEach(x => { if (!ord.includes(x)) ord.push(x); });
-        (v.skip || []).forEach(i => { if (cands[i]) answered.set(cands[i], false); });
-        (v.yes || []).forEach(i => { if (cands[i]) answered.set(cands[i], true); });
+        const mine = i => cands[i] && cands[i].owner === turnP && cands[i].e.optional;      // Yes / No is only for the turn player's own optional effects: the other player is asked about theirs, a mandatory one cannot be skipped
+        [].concat(v.skip || []).forEach(i => { if (mine(i)) answered.set(cands[i], false); });
+        [].concat(v.yes || []).forEach(i => { if (mine(i)) answered.set(cands[i], true); });
       } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
       planned = ord; chosen = ord[0];
     }

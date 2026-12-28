@@ -68,11 +68,11 @@ const canDismiss = () => !!(MODAL && MODAL.cfg.uiOnly && (MODAL.cfg.buttons || [
 /* the result: the numbers count up once per match; the true numbers are in the page from the start and come back at a tap, or when the page is hidden */
 const RESULT_SEEN = new WeakSet();
 function resultPlay(key) {
-  const box = dq('#action-modal .rs'); if (!box || !key || RESULT_SEEN.has(key)) return; RESULT_SEEN.add(key); if (!pageFxOn()) return;
-  const L = [...dqa('.rs-tile b', box)].map(e => ({ e, n: Number(e.textContent) })).filter(x => Number.isFinite(x.n) && x.n > 0), t0 = performance.now(), ms = 900; let over = false;
+  const box = dq('#action-modal .rs'); if (!box || !key || RESULT_SEEN.has(key)) return; RESULT_SEEN.add(key); if (!pageFxOn() || CV.low) return;      // CV.low: this phone was slow in the match
+  const L = [...dqa('.rs-tile b', box)].map(e => ({ e, n: Number(e.textContent) })).filter(x => Number.isFinite(x.n) && x.n > 0), t0 = performance.now(), ms = 900; let over = false, last = 0;
   const end = () => { if (over) return; over = true; for (const x of L) x.e.textContent = String(x.n); document.removeEventListener('pointerdown', end, true); document.removeEventListener('visibilitychange', end); };
-  const step = t => { if (over) return; if (!box.isConnected || t - t0 > ms + 90 * L.length) { end(); return; } L.forEach((x, i) => { const p = Math.max(0, Math.min(1, (t - t0 - i * 90) / ms)); x.e.textContent = String(Math.round(x.n * (1 - (1 - p) ** 3))); }); requestAnimationFrame(step); };
+  const step = t => { if (over) return; if (!box.isConnected || t - t0 > ms + 90 * L.length) { end(); return; } if (t - last >= 75) { last = t; L.forEach((x, i) => { const p = Math.max(0, Math.min(1, (t - t0 - i * 90) / ms)), s = String(Math.round(x.n * (1 - (1 - p) ** 3))); if (x.e.textContent !== s) x.e.textContent = s; }); } requestAnimationFrame(step); };      // at most every 75 ms and only a number that changed: each write lays the page out again (measured 2026-12-28: 27 instead of 42 frames a second on a slow phone)
   document.addEventListener('pointerdown', end, true); document.addEventListener('visibilitychange', end); setTimeout(end, ms + 90 * L.length + 300); requestAnimationFrame(step);
   [...box.children].forEach((e, i) => { if (!e.matches('.rs-big')) pageRun(e, [{ opacity: 0, translate: '0px 10px' }, { opacity: 1, translate: '0px 0px' }], 320, { delay: 80 + i * 70 }); });
-  if (box.matches('.win')) { const a = box.querySelector('.rs-dk-art'); if (a) { const g = document.createElement('i'); g.className = 'rs-light'; a.appendChild(g); g.animate([{ translate: '-130% 0' }, { translate: '130% 0' }], { duration: 900, delay: 700, fill: 'both', easing: 'ease-in-out' }).onfinish = () => g.remove(); } }
+  if (box.matches('.win')) { const a = box.querySelector('.rs-dk-art'); if (a) { const g = document.createElement('i'); g.className = 'rs-light'; a.appendChild(g); g.animate([{ translate: '-130% 0' }, { translate: '130% 0' }], { duration: 900, delay: 1400, fill: 'both', easing: 'ease-in-out' }).onfinish = () => g.remove(); } }
 }

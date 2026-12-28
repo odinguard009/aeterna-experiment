@@ -57,6 +57,12 @@ function choiceHTML(d) {
   if (d.cardsStyle === 'mull') return `<div class="mull-list">${d.cards.map(id => mullCardHTML(CARDS[id], /Starting Hand/.test(d.title || ''))).join('')}</div>` + (d.html || '');
   return (d.html || '') + cardStripHTML(d.cards, d.cardsHead);
 }
+/** the dialog of a `choice` question: the order sheet of simultaneous effects (2026-11-08), one effect to confirm, or the buttons. One function for the local and the online match, so they cannot differ */
+function askDialog(d) {
+  if (Array.isArray(d.order) && d.order.length) return webOrder(d);
+  if (d.confirmFx) return modal({ title: d.title, html: confirmFxHTML(d), buttons: d.buttons, peek: d.peek, wide: true });
+  return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
+}
 function webDecide(seat, d) {
   if (d && d.cpu) {                             // v0.105.0 (M6 step 1): CPU seats answer the port (no UI; the same policy as their inline CPU)
     const log = (window.__cpuDecideLog = window.__cpuDecideLog || []);
@@ -72,9 +78,7 @@ function askHuman(seat, d) {
   switch (d && d.kind) {
     case 'choice':
       if (/Coin/.test(d.title || '')) snd('coin');
-      if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
-      if (d.confirmFx) return modal({ title: d.title, html: confirmFxHTML(d), buttons: d.buttons, peek: d.peek, wide: true });
-      return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
+      return askDialog(d);
     case 'pick': return webPick(d);
     case 'payment': return webPayment(CARDS[d.card], d.cost, d.L);
     case 'info': return modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });

@@ -46,3 +46,5 @@ function matStyle() { const m = MATS.includes(SETTINGS.mat) ? SETTINGS.mat : '';
 document.addEventListener('change', e => {
   const t = /** @type {HTMLSelectElement} */ (e.target); if (t.id === 'set-matbg') { if (t.value) SETTINGS.mat = t.value; else delete SETTINGS.mat; } else if (t.id === 'set-emote') { if (t.value === 'off') SETTINGS.cpuEmote = 'off'; else delete SETTINGS.cpuEmote; } else return; saveSettings(); matStyle();
 });
+/* the light on a sleeve keeps its place in time when the board is drawn again (a new element would start over and, in a busy turn, never show it) */
+document.addEventListener('animationstart', e => { if (e.animationName === 'slv') /** @type {Element} */ (e.target).getAnimations({ subtree: true }).forEach(a => { if (/** @type {any} */ (a).animationName === 'slv') a.startTime = 0; }); });

@@ -4,6 +4,18 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.289.1
+- **An online match asks its questions with the same dialogs as a match against the CPU.** No card and no rule changed.
+  - When several effects trigger together you choose their order; before, an online match only offered the shown order. You answer Yes or No only for your own effects; the other player is always asked about theirs. An effect to confirm shows its card, and Flash Timing asks first and then lists the cards.
+  - A choice of cards shows the cards with their text; before, an online match showed only a list of names. "View Field" is there too.
+  - "Opponent" instead of "CPU" marks the effects and the Hand of a human opponent. The panels on a phone read Life, Reserve, Hand, Deck, Trash, Count, Void and Banished in full, with one core icon that keeps its size.
+  - The quiet life of the board (playmat light, weather, sleeve light) runs online; it never started there before.
+  - The NEXT button and the LOG button use the drawn icons; the NEXT arrow no longer covers its word. "BURST-MIR" is no longer cut with large text.
+- **Card sleeves have one slow light** on your set Burst and, on PC, on your Deck, with animations on Full. The motion of before was too small to see. No card moves.
+- **The result screen is smooth again on a slow phone.** Its counting numbers of v0.289.0 laid the page out again in every frame: 27 pictures a second instead of 42, at a phone size with the processor slowed to a quarter. Now it is 42 to 45, against 45 in v0.288.0; the board is as before, the opening with both Key Cards is a little slower than in v0.288.0 (39 to 45 against 45). A phone that was slow in the match gets the result without the counting.
+- **Sounds:** all 111 files were measured. None clips or is cut off at the end; two quiet effects (a star strike and Accel) play twice as strong.
+- **Checks:** every kind of question that an online server asks is now measured in seven screen sizes by an automatic test, with the longest card names. Not checked: a real phone, and the sounds by ear.
+
 ## v0.289.0
 - **Tidy dialogs and pages, and a livelier game around the match.** No card and no rule changed.
 - **Owner review of the dialogs:** only main buttons lean now; dialogs, card rows, tags, fields, panels and second buttons are rectangles.

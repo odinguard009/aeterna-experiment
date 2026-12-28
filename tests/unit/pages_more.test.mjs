@@ -32,6 +32,11 @@ test('PM-03 the numbers of the result count up once; a tap shows the true ones a
     const g2 = window.G = BS.testSetup(); g2.meta = G.meta; g2.over = true; g2.winner = 'opponent'; g2.turnNo = 9; showGameOver(); const t2 = N(); await w(1900); o.push(N() === t2); BS.closeModal('board'); const g3 = BS.testSetup(); g3.meta = G.meta; g3.over = true; g3.turnNo = 9; BS.SETTINGS.anim = 'off'; showGameOver(); const t3 = N(); await w(200); o.push(N() === t3); return o; });
   assert.deepEqual(r, [true, true, true, true, true, true]); assert.deepEqual(errors, []); await cx.close();
 });
+test('PM-03b the counting numbers write to the page a few times only, never in every frame; a phone that was slow in the match gets the plain result', async () => {
+  const { cx, page } = await open();
+  const r = await page.evaluate(async () => { const go = async low => { const G = window.G = BS.testSetup(); G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; G.over = true; G.winner = 'player'; G.turnNo = 60; CV.low = low; let n = 0; showGameOver(); const m = new MutationObserver(() => n++); m.observe(document.querySelector('.rs-tiles'), { childList: true, subtree: true, characterData: true }); await w(1500); m.disconnect(); BS.closeModal('board'); return n; }; return [await go(0), await go(1)]; });
+  assert.ok(r[0] > 2 && r[0] <= 20, String(r[0])); assert.equal(r[1], 0); await cx.close();
+});
 test('PM-04 the marker of a tab row and the sheet of a lobby tile move and are gone again; the Deck Builder has none', async () => {
   const { cx, page, errors } = await open();
   const r = await page.evaluate(async () => { const o = [], n = () => document.querySelectorAll('.pg-ghost').length; switchView('view-settings'); await w(400); const s = [...document.querySelectorAll('#set-mode button')], b = s.find(x => x.getAttribute('aria-pressed') !== 'true'); b.click(); await w(40); o.push(n()); await w(700); o.push(n(), getComputedStyle(b).opacity);

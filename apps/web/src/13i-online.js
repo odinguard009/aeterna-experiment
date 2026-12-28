@@ -127,17 +127,17 @@ function onlineFieldArea(p, isPlayer) {
   } else {
     rows = onlineRow(ON.look ? `${esc(onlineWho(k).slice(0, 16))} ↔` : isPlayer ? 'YOUR FIELD ↔' : ON.pvp ? 'OPPONENT FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
   }
-  const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}">${label}: ${pre || ''}<b>${val}</b></div>`;
-  const lifeGems = `<span class="gems sm${p.life <= 2 ? ' life-low' : ''}">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
+  const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
+  const lifeGems = `<span class="gems sm${p.life <= 2 ? ' life-low' : ''}"><i class="g-core" aria-hidden="true"></i></span>`;      // one core icon, as on the local board: the pill keeps its size
   const pills = [pill('LIFE', onlineLifeTxt(p), 'life', lifeGems), pill('RES', p.res + (p.rs ? '+S' : ''), 'reserve', p.rs ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', typeof p.hand === 'number' ? p.hand : p.hand.length, 'hand'), pill('DECK', p.deck, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
     pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
-  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">HAND <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
+  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">${ON.pvp ? 'Opponent' : 'CPU'} Hand <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
   const burst = p.burst ? (p.burst === 'set' ? 'SET' : 'SET') : null;
   const baTitle = p.mirage ? (p.burst ? 'MIRAGE+BURST' : 'MIRAGE') : p.burst ? 'BURST' : 'BURST·MIR';
   const baCard = p.mirage ? `<div class="ba-card set-mirage" style="--card-col:${colorVar(CARDS[p.mirage].symbol)}">${cardFaceHTML(CARDS[p.mirage], false)}</div>` : (p.burst ? '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>' : '<div class="ba-card"></div>');
   const baLab = p.mirage || p.burst ? '<div class="ba-lab set">SET</div>' : '<div class="ba-lab empty">EMPTY</div>';
-  const burstArea = `<div class="burst-area" data-a="ozone" data-v="${k}:burst" title="Burst / Mirage Area"><div class="ba-title">${baTitle}</div>${baCard}${baLab}</div>`;
+  const burstArea = `<div class="burst-area" data-a="ozone" data-v="${k}:burst" title="Burst / Mirage Area"><div class="ba-title">${baTitle.replace(/[·+]/g, '$&<wbr>')}</div>${baCard}${baLab}</div>`;
   const soulN = p.soulState.length, soulLast = soulN ? p.soulState[soulN - 1] : null, soulCard = soulLast && CARDS[soulLast];
   const soulArea = `<div class="soul-area" data-a="ozone" data-v="${k}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${soulN ? `<div class="ba-card has-soul${imgCls(soulLast)}" style="${imgSty(soulLast).replace(/^;/, '')}">${soulCard && !imgCls(soulLast) ? `<span class="ss-name">${nameHTML(soulCard.name)}</span>` : ''}<span class="ss-count">${soulN}</span><span class="ss-sub">CARD${soulN === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>'}<div class="ba-lab${soulN ? ' set' : ' empty'}">${soulN ? `${soulN} IN` : 'EMPTY'}</div></div>`;
   const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}">${burstArea}<div class="fc-main">${oppHand}${rows}</div>${soulArea}</div>`;
@@ -164,7 +164,7 @@ function renderOnline(showing) {
   const keep = scrollKeep();
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>${icoSVG('📄')} LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -183,7 +183,7 @@ function renderOnline(showing) {
         <div class="control-top-row">
           <div class="turn-title">${turnLbl}</div>
           <div class="phase-steps-container" data-scroll="phase"><div class="phase-steps">${stepChips}</div></div>
-          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="onext" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">▶</span><span class="tx">NEXT</span></button></div>
+          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="onext" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">${icoSVG('▶')}</span><span class="tx">NEXT</span></button></div>
         </div>
         <div class="control-log-row" title="Last game log line">${esc(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.peerGone ? 'Your opponent lost the connection. They lose the match if they are not back in 90 seconds.' : ON.said || f.last || '')}</div>
         <div class="step-warn" role="status" aria-live="polite"${STEP_WARN && Date.now() - STEP_WARN.at < 2200 ? '' : ' hidden'}><b>ILLEGAL MOVE</b><span class="sw-t">${STEP_WARN ? esc(STEP_WARN.text) : ''}</span></div>
@@ -207,7 +207,7 @@ function renderOnline(showing) {
         <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:hand"><div class="zone-label"><span>Hand Cnt</span></div><span class="sub-text">${pv(Array.isArray(P.hand) ? P.hand.length : P.hand)}</span></div>
       </div>
     </div>`;
-  scrollBack(keep); aeCarry(); if (!showing) aeSettle();
+  scrollBack(keep); aeCarry(); if (!showing) aeSettle(); aliveIdle();
 }
 
 /* ---------- decisions ---------- */
@@ -224,7 +224,7 @@ async function onlineDecide(d) {
   if (busy || (REVEAL && d.kind !== 'action')) { await Promise.race([REVEAL ? null : busy, new Promise(r => setTimeout(r, 1000))].filter(Boolean)); if (ON.decision !== d) return; }
   if (d.kind !== 'action') revealClose();
   if (d.kind === 'choice') {
-    const v = await modal({ title: d.title, html: choiceHTML(d), buttons: d.buttons, wide: d.wide });
+    const v = await askDialog(d);
     onlineAnswer(d, v);
   } else if (d.kind === 'info') {
     await modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });

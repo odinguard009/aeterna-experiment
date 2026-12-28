@@ -38,7 +38,7 @@ DESTROY_LIMITS, FX_ACTIONS
 ## packages/engine/src/effects/02c-effects-parse.js (391 lines, ~14.9k tokens)
 canPlaceFree, canPlaceBraveFree, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (547 lines, ~14.1k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (548 lines, ~14.2k tokens)
 fxCan, FX_NOW, actionSpiritOnly, maySkip, runActions, runAct, subAct, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, exhaustHeard, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulFrom, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulCost, soulTake, soulOk, soulToNexus, manifestTargets, maniAlt, maniFree, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, onceWide, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, zoneActs, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (223 lines, ~6.3k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
@@ -224,8 +224,8 @@ cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_PO
 ## packages/engine/src/cpu/09d-cpu-lookahead.js (72 lines, ~1.2k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
 CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 
-## apps/web/src/10-modals.js (286 lines, ~6.5k tokens) — MODALS (promise based)
-camelBreak, modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
+## apps/web/src/10-modals.js (287 lines, ~6.5k tokens) — MODALS (promise based)
+camelBreak, modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cardOfBtn, uiInfo, modal, PEEK, peekBoard, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
 
 ## apps/web/src/11-human.js (375 lines, ~10.2k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
 humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, descText, glossText, FX_TERM_RE, familyRowHTML, FX_JUNK, FX_HEAD, fxLevelRuns, effectLines, FX_CORE_RE, fxCoreIcon, fxMark, fxTerms, fxTermLinks, fxMark0, slashBreak, effectTextHTML, cardDetailHTML, residualHTML, ART_HEX, ART_CACHE, artMix, ART_SEQ, artOwnIds, cardArtSVG, phLong, cardFacePlaceholder, cardFaceHTML, cardStripHTML, mullCardHTML, openZoom, handButtons, HAND_INTENTS, runHandAction, humanCast, humanAttack, onNext, REB_SIDES, rebirthSideOf, DB_ART_ID, showCardDetail, openHandModal, openFieldModal
@@ -248,8 +248,8 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, randomDeck
 ## apps/web/src/13d-pages.js (74 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (85 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
+## apps/web/src/13e-host.js (89 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, askDialog, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
@@ -320,14 +320,14 @@ TEXT_SIZES, applyTextSize, applyAccess, SHORTCUTS, shortcutsDialog
 ## apps/web/src/13t-learn-anim.js (272 lines, ~7.5k tokens) — LEARN ANIMATION LIBRARY (owner review 2026-11-08)
 LS_STEPS, LS_RUN, lsCard, lsPick, lsGW, lsStageHTML, lsKit, LEARN_ANIM, learnAnimPlay, learnAnimHTML
 
-## apps/web/src/13u-fxorder.js (89 lines, ~1.9k tokens) — EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
+## apps/web/src/13u-fxorder.js (89 lines, ~2k tokens) — EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
 fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 
 ## apps/web/src/13v-marks.js (136 lines, ~3.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveMid, braveCardsHTML, pairHosts, hostJoin, braveStripHTML, MODES, condsOf, modesOf, modeHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
-## apps/web/src/13va-audio.js (143 lines, ~5k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
-SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, SND_OFTEN, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
+## apps/web/src/13va-audio.js (144 lines, ~5k tokens) — MUSIC AND SOUND (v0.277.0, owner 2026-12-25). Recorded music and effects from apps/web/audio (list and makers: CREDITS.md there). A file is fetched when it is
+SND_VER, SND_BASES, SND_EMPTY, SND_OWN, SND_GAIN, sndVol, sndOn, sndDb, sndStore, sndFetch, sndGet, sndBoot, sndLocked, sndStart, SND_FX, sndLevels, SND_OFTEN, SND_UP, snd, SFX_OF, sfx, CUE_SND, cueSnd, PRESSABLE, musicStop, musicPlay, sndBoard, KEY_LIFE, musicKey, musicKeyOf, keyOnField, musicKeySeen, musicTick, sndSettings, sndOwn, sndOwnDel, sndSet
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
@@ -338,7 +338,7 @@ sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML
 ## apps/web/src/13xa-result-online.js (51 lines, ~1.4k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
 deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
 
-## apps/web/src/13y-alive.js (54 lines, ~1.1k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+## apps/web/src/13y-alive.js (54 lines, ~1.2k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
 ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, enterNew, animAlive, weather, aliveIdle
 
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
@@ -353,7 +353,7 @@ PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter, warmCards
 ## apps/web/src/13zc-pages-more.js (78 lines, ~2.3k tokens) — PAGES, SECOND PART (v0.289.0, docs/ai/battle-fx-plan.md section 11): the tapped picture grows into the card page, a tile of the lobby grows into its page, the marker of a tab
 TAP, pageRun, pageGhost, cardGrow, tileGrow, TAB_ON, warnFx, canDismiss, RESULT_SEEN, resultPlay
 
-## apps/web/src/13zd-lobby-life.js (48 lines, ~1.4k tokens) — MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the Key Card of the active deck stands in the lobby and turns to the pointer or the
+## apps/web/src/13zd-lobby-life.js (50 lines, ~1.5k tokens) — MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the Key Card of the active deck stands in the lobby and turns to the pointer or the
 LIGHT, foilHTML, lightApply, lightTo, lobKey, lobFit, dayPart, lobbySky, MATS, matStyle
 
 ## apps/web/src/13ze-moments.js (59 lines, ~1.8k tokens) — MORE LIFE, MATCH (v0.289.0, docs/ai/battle-fx-plan.md section 12, 3 / 4 / 6 / 7 / 8): both Key Cards on the opening screen, badges that drop in at match end, the CPU's

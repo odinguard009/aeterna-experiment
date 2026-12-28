@@ -79,9 +79,9 @@ function paintModal() {
   };
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
-    + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
+    + (c.peek && (G || ON.frame) ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
   /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first and slanted; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
-  const A = $('modal-actions'), pri = vis.filter(b => /\bprimary\b/.test(b.cls || '') && !cid(b)).length, sec = vis.filter(b => !/\bprimary\b/.test(b.cls || '')).map(b => String(b.label || '').replace(IC_RE, '').trim().length).concat(c.peek && G ? [10] : []);
+  const A = $('modal-actions'), pri = vis.filter(b => /\bprimary\b/.test(b.cls || '') && !cid(b)).length, sec = vis.filter(b => !/\bprimary\b/.test(b.cls || '')).map(b => String(b.label || '').replace(IC_RE, '').trim().length).concat(c.peek && (G || ON.frame) ? [10] : []);
   A.classList.toggle('cards', used.size > 0); A.classList.toggle('many', pri > 1); A.classList.toggle('two', !used.size && pri < 2 && sec.length > 1 && Math.max(...sec) <= 19); A.classList.toggle('odd', sec.length % 2 === 1);
   requestAnimationFrame(() => dqa('#modal-actions .modal-btn.primary').forEach(b => { const h = /** @type {HTMLElement} */ (b); h.classList.remove('tall'); h.style.setProperty('--h', String(h.offsetHeight)); h.classList.toggle('tall', h.offsetHeight > 52); }));      // the lean of the main button follows its height; one of several lines stays upright
   if (used.size) {
@@ -123,10 +123,11 @@ function modal(cfg) {
   });
 }
 let PEEK = null;
+const peekBoard = () => { if (ON.frame) renderOnline(); else if (G) render(); };
 function endPeek(silent) {
   if (!PEEK) return;
   PEEK = null; $('action-modal').classList.remove('peeking'); $('peek-bar').classList.remove('active');
-  if (!silent) { if (MODAL) paintModal(); if (G) render(); }
+  if (!silent) { if (MODAL) paintModal(); peekBoard(); }
 }
 function paintPeek() {
   if (!PEEK) return;
@@ -137,9 +138,9 @@ function paintPeek() {
 function startPeek() {
   if (!MODAL) return;
   PEEK = { cfg: MODAL.cfg, btns: [] };
-  $('action-modal').classList.add('peeking'); paintPeek(); $('peek-bar').classList.add('active'); if (G) render();
+  $('action-modal').classList.add('peeking'); paintPeek(); $('peek-bar').classList.add('active'); peekBoard();
 }
-function peekRefresh() { if (PEEK) { paintPeek(); if (G) render(); } }
+function peekRefresh() { if (PEEK) { paintPeek(); peekBoard(); } }
 function closeModal(val = null) {
   endPeek(true);
   $('action-modal').classList.remove('active');
@@ -172,7 +173,7 @@ function webPick(cfg) {
     setTimeout(() => { const e = document.querySelector('.tcg-card.pickable'); if (e) e.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 60);
   }).then(v => {
     document.documentElement.classList.remove('picking'); $('pick-bar').classList.remove('active'); aeStrip(null);
-    PICK = null; if (G) render();
+    PICK = null; peekBoard();
     recIn({ k: 'pick', v: v === undefined ? null : v });
     return v;
   });

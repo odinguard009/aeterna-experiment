@@ -27,7 +27,7 @@ function fxPanelHTML(it, extra) {
   const text = para && !bare ? para : `[${it.trg}] ${it.desc}`;          // a keyword line alone ("(Legacy)") says nothing: the engine wording instead
   return `<div class="fxp${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.attr ? ' ' + extra.attr : ''}>
     ${extra && extra.badge != null ? `<span class="fxp-n">${extra.badge}</span>` : ''}
-    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
+    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? `<span class="fx-tag cpu">${ON.pvp ? 'Opponent' : 'CPU'}</span>` : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
       <div class="fxp-t">${esc(text)}</div>${extra && extra.foot ? extra.foot : ''}</div>
     ${card ? `<span class="fxp-art" data-cbzoom="${esc(it.id)}" title="Card info">${cardFaceHTML(card, false)}</span>` : ''}</div>`;
 }
@@ -49,7 +49,7 @@ function webOrder(d) {
     buttons: [{ label: 'Yes To All', value: '__yes' }, { label: 'No To All', value: '__no' }, { label: 'Reset', value: '__reset' },
       { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
     onPress: v => {
-      if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional) st.yes.add(i); }); }
+      if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional && it.owner === 'you') st.yes.add(i); }); }
       else if (v === '__no') items.forEach((it, i) => { if (it.optional && it.owner === 'you') { st.skip.add(i); st.yes.delete(i); } });
       else if (v === '__reset') { st.order = []; st.skip.clear(); st.yes.clear(); }
       else if (v === '__mand') { items.forEach((it, i) => { if (!it.optional && !st.order.includes(i)) st.order.push(i); }); }
