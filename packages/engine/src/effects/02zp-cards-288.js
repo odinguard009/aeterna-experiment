@@ -240,7 +240,7 @@ FX_TRIGGERS.push('CORES_PUT'); FX_TRIGGER_TEXT.CORES_PUT = 'When your effects pu
 /* STATIC REMAIN_DISCARD {to:'own', match, all?, once?}: "when your <match> Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of them remains, exhausted". One card per simultaneous leaving
    (official Q&A of CB30-046); all: every one of them for that one card; once: once per turn. A depleted Spirit can't be kept (official Q&A of CB34-RV010).
    shortcut: always taken, as REMAIN_SWAP; ask the player when the leave path can wait for an answer */
-{ const was = STATIC_PARSE.REMAIN_DISCARD; STATIC_PARSE.REMAIN_DISCARD = (e, o) => { if (e.to === 'own') { if (!hasMatch(e.match)) return 'needs "match"'; o.match = e.match; if (e.all === true) o.all = true; if (e.once === true) o.once = true; } return was ? was(e, o) : null; }; }
+STATIC_PARSE.REMAIN_DISCARD = (e, o) => { if (e.to === 'own') { if (!hasMatch(e.match)) return 'needs "match"'; o.match = e.match; if (e.all === true) o.all = true; if (e.once === true) o.once = true; } return null; };
 { const base = leaveHook;
   leaveHook = (p, s, why, battle) => {
     if (base(p, s, why, battle)) return true;

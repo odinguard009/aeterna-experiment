@@ -1107,6 +1107,11 @@
     "to"
    ]
   },
+  "BRAVE_HAND": {
+   "fields": [
+    "match"
+   ]
+  },
   "BRAVE_SUBJECT": {
    "fields": [
     "n"
@@ -2487,7 +2492,8 @@
     "toVoid",
     "total",
     "untilOne",
-    "upgrade"
+    "upgrade",
+    "voidPerDepleted"
    ]
   },
   "OPP_CORES_TO_TRASH": {
@@ -2589,6 +2595,9 @@
    ]
   },
   "OPP_MAGIC_ACCEL_UNLESS_DESTROY": {
+   "fields": []
+  },
+  "OPP_MAGIC_LIFE_TAX_TURN": {
    "fields": []
   },
   "OPP_NEXUS_ALL_TO": {
@@ -2968,6 +2977,7 @@
    "fields": [
     "add",
     "allowBrave",
+    "costLeCounters",
     "diffName",
     "exhausted",
     "match",
@@ -3081,6 +3091,11 @@
    "fields": [
     "match",
     "pay"
+   ]
+  },
+  "REVEAL_SWAP": {
+   "fields": [
+    "match"
    ]
   },
   "RUMBLE": {
@@ -3290,6 +3305,7 @@
   "SOUL_TRASH_TO": {
    "fields": [
     "match",
+    "other",
     "self"
    ]
   },
@@ -3356,6 +3372,7 @@
     "many",
     "match",
     "max",
+    "noCharge",
     "noFx",
     "noTribute",
     "pay",
