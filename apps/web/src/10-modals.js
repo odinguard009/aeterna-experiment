@@ -123,10 +123,11 @@ function modal(cfg) {
   });
 }
 let PEEK = null;
+const peekBoard = () => { if (ON.frame) renderOnline(); else if (G) render(); };
 function endPeek(silent) {
   if (!PEEK) return;
   PEEK = null; $('action-modal').classList.remove('peeking'); $('peek-bar').classList.remove('active');
-  if (!silent) { if (MODAL) paintModal(); if (G) render(); }
+  if (!silent) { if (MODAL) paintModal(); peekBoard(); }
 }
 function paintPeek() {
   if (!PEEK) return;
@@ -137,9 +138,9 @@ function paintPeek() {
 function startPeek() {
   if (!MODAL) return;
   PEEK = { cfg: MODAL.cfg, btns: [] };
-  $('action-modal').classList.add('peeking'); paintPeek(); $('peek-bar').classList.add('active'); if (G) render();
+  $('action-modal').classList.add('peeking'); paintPeek(); $('peek-bar').classList.add('active'); peekBoard();
 }
-function peekRefresh() { if (PEEK) { paintPeek(); if (G) render(); } }
+function peekRefresh() { if (PEEK) { paintPeek(); peekBoard(); } }
 function closeModal(val = null) {
   endPeek(true);
   $('action-modal').classList.remove('active');
@@ -172,7 +173,7 @@ function webPick(cfg) {
     setTimeout(() => { const e = document.querySelector('.tcg-card.pickable'); if (e) e.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 60);
   }).then(v => {
     document.documentElement.classList.remove('picking'); $('pick-bar').classList.remove('active'); aeStrip(null);
-    PICK = null; if (G) render();
+    PICK = null; peekBoard();
     recIn({ k: 'pick', v: v === undefined ? null : v });
     return v;
   });

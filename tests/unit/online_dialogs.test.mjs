@@ -24,6 +24,10 @@ async function record() {
     H.stop();
   }
   const any = got.action; got.info = { view: any.view, m: { t: 'decide', d: { kind: 'info', title: 'Revealed Cards', html: 'Your opponent looked at the top three cards of the deck and put them back in any order.' } } };      // the one kind this match does not ask; written by hand
+  /* the two sheets of the effects: the records the engine asks with (02d-effects-resolve.js), with cards of this match */
+  const own = any.view.frame.p.player.hand.filter(id => E.CARDS[id]), it = (i, owner, optional) => ({ id: own[i % own.length], uid: i + 1, owner, trg: 'When Attacks', desc: 'draw 1 card, then discard 1 card from your hand', optional, zone: 'Field' });
+  got['choice: order'] = { view: any.view, m: { t: 'decide', d: { kind: 'choice', title: '⚡ Order Pending Effects', peek: true, wide: true, order: [it(0, 'you', true), it(1, 'you', false), it(2, 'cpu', false)], html: 'Several effects trigger at the same time.', buttons: [{ label: 'Resolve In Shown Order', cls: 'primary', value: 'default' }] } } };
+  got['choice: confirm'] = { view: any.view, m: { t: 'decide', d: { kind: 'choice', title: '✨ ' + E.CARDS[own[0]].name, peek: true, cards: [own[0]], confirmFx: { optional: true, trg: 'When Attacks', zone: 'Field' }, html: 'You can draw 1 card.', buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] } } };
   return { kinds: [...E.DECISION_KINDS], got };
 }
 before(async () => { [rec] = await Promise.all([record(), getBrowser()]); }); after(closeBrowser);
@@ -55,22 +59,41 @@ describe('OD-02', { concurrency: 4 }, () => { for (const v of VIEWPORTS) test(`O
   for (const [n, x] of Object.entries(rec.got)) {
     assert.equal(await show(p, x), true, n + ' is shown');
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${v.name}-${n.replace(/\W+/g, '-')}.png` });
-    for (const f of await p.evaluate(measure)) { const s = `${f.rule} online ${n} ${f.what}`; if (!KNOWN.some(k => k.test(s))) bad.push(`${s} ${f.n || ''}`); }
+    const found = await p.evaluate(measure); if (n === 'choice: flash') { await p.evaluate(() => modalPress(0)); await p.waitForTimeout(60); found.push(...await p.evaluate(measure)); }      // its second page: the list of cards
+    for (const f of found) { const s = `${f.rule} online ${n} ${f.what}`; if (!KNOWN.some(k => k.test(s))) bad.push(`${s} ${f.n || ''}`); }
   }
   assert.deepEqual(bad, []); assert.deepEqual(errs, []); await ctx.close();
 }); });
-test('OD-03 a card choice shows the cards themselves; View Field puts the dialog away and brings it back; a new board of the server takes nothing from it', async () => {
+test('OD-03 a card choice shows the cards themselves; View Field puts the dialog away and brings it back; a question that ends closes both', async () => {
   const { ctx, p } = await open(VIEWPORTS[1]); await show(p, rec.got['choice: cards']);
   const r = await p.evaluate(() => { const o = [], q = s => document.querySelector(s), st = () => [document.querySelectorAll('#modal-actions .cardbtn').length > 0, !!q('#action-modal.peeking'), !!q('#peek-bar.active')]; o.push(st()); q('#modal-actions [data-peek]').click(); o.push(st()); q('#peek-btns [data-peekfn="back"]').click(); o.push(st()); q('#modal-actions [data-peek]').click(); onlineDropAsk(); o.push([!!MODAL, !!q('#peek-bar.active')]); return o; });
   assert.deepEqual(r, [[true, false, false], [true, true, true], [true, false, false], [false, false]]); await ctx.close();
 });
 test('OD-04 the check sees a fault: a slanted second button and a button out of sight', async () => {
   const { ctx, p } = await open(VIEWPORTS[1]); await p.addStyleTag({ content: '#modal-actions .modal-btn.cancel{position:static!important;margin-top:900px!important;clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%)!important}' });
-  await show(p, rec.got['choice: flash']); const got = new Set((await p.evaluate(measure)).map(f => f.rule)); for (const r of ['LEAN', 'REACH']) assert.ok(got.has(r), r + ' in ' + [...got].join()); await ctx.close();
+  await show(p, rec.got['choice: flash']); await p.evaluate(() => modalPress(0)); const got = new Set((await p.evaluate(measure)).map(f => f.rule)); for (const r of ['LEAN', 'REACH']) assert.ok(got.has(r), r + ' in ' + [...got].join()); await ctx.close();
 });
 test('OD-05 the online board has the same quiet life as the local one: the layer of the playmat light, the light on the sleeve, the canvas switch and the weather; it ends with the match', async () => {
   const { ctx, p, errs } = await open(VIEWPORTS[1]); await p.evaluate(() => { BS.SETTINGS.anim = 'full'; BS.SETTINGS.weather = 'on'; $('ae-fx').classList.remove('fx-cv'); });
   const x = JSON.parse(JSON.stringify(rec.got.action)); x.view.frame.p.player.burst = 'set'; x.view.frame.p.player.nexus = [{ id: '26RSD03-010', uid: 900, c: 0, s: 0, x: 0, h: 0, lv: 1, bp: 0 }]; await show(p, x);
   const st = () => p.evaluate(() => [!!$('ae-idle'), !!$('ae-wx'), $('ae-fx').classList.contains('fx-cv'), document.getAnimations().some(a => /** @type {any} */ (a).animationName === 'slv')]);
   assert.deepEqual(await st(), [true, true, true, true]); await p.evaluate(() => { ON.over = true; renderOnline(); }); assert.deepEqual((await st()).slice(0, 2), [false, false]); assert.deepEqual(errs, []); await ctx.close();
+});
+test('OD-06 the order sheet of an online match lets the player choose the order and sends it; a Flash question asks first, then lists the cards', async () => {
+  const { ctx, p, errs } = await open(VIEWPORTS[1]); await p.evaluate(() => { window.sent = []; ON.sock.readyState = 1; ON.sock.send = s => window.sent.push(JSON.parse(s)); });
+  await show(p, rec.got['choice: order']);
+  await p.evaluate(() => { const q = s => /** @type {any} */ (document.querySelector(s)); q('[data-ford="2"]').click(); q('[data-ford="0"]').click(); q('[data-fno="0"]').click(); [...document.querySelectorAll('#modal-actions .modal-btn')].find(b => /^Resolve$/.test(b.textContent.trim())).click(); });
+  await p.waitForFunction(() => window.sent.some(m => m.t === 'answer'));
+  assert.deepEqual(await p.evaluate(() => window.sent.filter(m => m.t === 'answer')), [{ t: 'answer', v: { order: [2, 0, 1], yes: [], skip: [0] } }]);
+  await show(p, rec.got['choice: flash']); const n = () => p.evaluate(() => document.querySelectorAll('#modal-actions .cardbtn').length); assert.equal(await n(), 0); await p.evaluate(() => modalPress(0)); assert.ok(await n() > 0);
+  assert.deepEqual(errs, []); await ctx.close();
+});
+test('OD-07 a match against the CPU leaves nothing on the online board, and an online match nothing on the next local one', async () => {
+  const { ctx, p, errs } = await open(VIEWPORTS[1]);
+  await p.evaluate(() => { onlineLeft('view-lobby'); BS.SETTINGS.anim = 'full'; window.G = BS.testSetup(); G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; switchView('view-playmat'); BS.render(); connectOnline('ws://test', 'TEST', {}); onlineMsg({ t: 'welcome', token: 'x', seat: 'player', room: 'TEST' }); ON.back = false; });
+  await show(p, rec.got['choice: cards']); const board = () => p.evaluate(() => [!!document.querySelector('[data-a="onext"]'), !!document.querySelector('[data-a="next"]')]);
+  await p.evaluate(() => /** @type {any} */ (document.querySelector('#modal-actions [data-peek]')).click()); assert.deepEqual(await board(), [true, false]);
+  await p.evaluate(() => /** @type {any} */ (document.querySelector('#peek-btns [data-peekfn="back"]')).click()); assert.deepEqual(await board(), [true, false]);
+  assert.deepEqual(await p.evaluate(() => { ON.over = true; renderOnline(); onlineLeft('view-lobby'); window.G = BS.testSetup(); G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; switchView('view-playmat'); BS.render(); return [ON.frame === null, !!$('ae-idle'), !!document.querySelector('[data-a="next"]')]; }), [true, true, true]);
+  assert.deepEqual(errs, []); await ctx.close();
 });

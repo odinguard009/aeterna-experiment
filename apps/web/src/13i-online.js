@@ -132,7 +132,7 @@ function onlineFieldArea(p, isPlayer) {
   const pills = [pill('LIFE', onlineLifeTxt(p), 'life', lifeGems), pill('RES', p.res + (p.rs ? '+S' : ''), 'reserve', p.rs ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', typeof p.hand === 'number' ? p.hand : p.hand.length, 'hand'), pill('DECK', p.deck, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
     pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length + p.banished.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
-  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">HAND <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
+  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">${ON.pvp ? 'Opponent' : 'CPU'} Hand <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
   const burst = p.burst ? (p.burst === 'set' ? 'SET' : 'SET') : null;
   const baTitle = p.mirage ? (p.burst ? 'MIRAGE+BURST' : 'MIRAGE') : p.burst ? 'BURST' : 'BURST·MIR';
   const baCard = p.mirage ? `<div class="ba-card set-mirage" style="--card-col:${colorVar(CARDS[p.mirage].symbol)}">${cardFaceHTML(CARDS[p.mirage], false)}</div>` : (p.burst ? '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>' : '<div class="ba-card"></div>');
@@ -164,7 +164,7 @@ function renderOnline(showing) {
   const keep = scrollKeep();
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>${icoSVG('📄')}LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>${icoSVG('📄')} LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -224,7 +224,7 @@ async function onlineDecide(d) {
   if (busy || (REVEAL && d.kind !== 'action')) { await Promise.race([REVEAL ? null : busy, new Promise(r => setTimeout(r, 1000))].filter(Boolean)); if (ON.decision !== d) return; }
   if (d.kind !== 'action') revealClose();
   if (d.kind === 'choice') {
-    const v = await modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide })      /* the same dialog as in a local match (13e-host.js) */;
+    const v = await askDialog(d);
     onlineAnswer(d, v);
   } else if (d.kind === 'info') {
     await modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });

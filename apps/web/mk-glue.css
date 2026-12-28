@@ -1004,7 +1004,7 @@ html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduc
 /* v0.289.0 pages, second part (13zc-pages-more.js) */
 .pg-ghost{position:fixed;z-index:70;pointer-events:none;transform-origin:0 0;background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2))}#cp-tilt{z-index:1}
 .step-warn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.rs-dk-art{position:relative}.rs-light{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%)}
+.rs-tile{contain:layout paint}.rs-dk-art{position:relative}.rs-light{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%)}
 /* v0.289.0 more life: Key Card in the lobby, light on rare cards, time of day (13zd-lobby-life.js) */
 #lobkey{position:absolute;z-index:2;right:calc(clamp(300px,44cqw,620px) + clamp(14px,3cqw,48px) + 28px);top:50%;width:clamp(116px,10.4cqw,190px);translate:0 -50%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 12px 18px #000a)}
 #lobkey:focus-visible{outline:2px solid var(--you-text);outline-offset:4px}#lobkey .lk-in,#lobkey .lk-t{display:block;position:relative}#lobkey .lk-t{transition:transform .25s ease-out}#lobkey .cf.foil::before{display:none}

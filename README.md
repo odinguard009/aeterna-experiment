@@ -28,7 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
-| v0.289.1 | 2026-12-28 | Online match with the same dialogs, panels and quiet life as a match against the CPU; light on card sleeves |
+| v0.289.1 | 2026-12-28 | Online match with the same dialogs as a match against the CPU, choose the order of effects online; smoother result screen; light on card sleeves |
 | v0.289.0 | 2026-12-28 | Tidy rectangular dialogs and pages, your Key Card in the lobby, opening with both Key Cards, badges, best moment |
 | v0.288.0 | 2026-12-28 | 100 more complete BS60+ cards (4,441), each read twice against its Japanese text; older cards fixed along the way |
 | v0.287.1 | 2026-12-28 | Old attack arrow back, animations in order, Core Charge conditions shown, tidy panels, a guard for every part |

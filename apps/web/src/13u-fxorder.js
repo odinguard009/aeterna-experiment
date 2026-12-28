@@ -27,7 +27,7 @@ function fxPanelHTML(it, extra) {
   const text = para && !bare ? para : `[${it.trg}] ${it.desc}`;          // a keyword line alone ("(Legacy)") says nothing: the engine wording instead
   return `<div class="fxp${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.attr ? ' ' + extra.attr : ''}>
     ${extra && extra.badge != null ? `<span class="fxp-n">${extra.badge}</span>` : ''}
-    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
+    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? `<span class="fx-tag cpu">${ON.pvp ? 'Opponent' : 'CPU'}</span>` : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
       <div class="fxp-t">${esc(text)}</div>${extra && extra.foot ? extra.foot : ''}</div>
     ${card ? `<span class="fxp-art" data-cbzoom="${esc(it.id)}" title="Card info">${cardFaceHTML(card, false)}</span>` : ''}</div>`;
 }
