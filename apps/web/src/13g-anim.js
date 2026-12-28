@@ -9,11 +9,11 @@
    --------------------------------------------------------------------- */
 const spdF = () => (SPEEDS[SETTINGS.speed] || 1) * aeTickPace();     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
 /* 2026-12-23 catch-up: when the queue is behind the board (measured up to 5.8 s), new cues play faster so the picture does not trail the game */
-function aePace() { const lag = AE_END - performance.now(); return lag > 2500 ? 0.4 : lag > 1500 ? 0.6 : 1; }
+function aePace() { const lag = AE_END - performance.now(); return lag > 5000 ? 0.4 : lag > 3200 ? 0.6 : 1; }      // 2026-12-28: was 2500 / 1500, less than one played-card window (2.5 s), so every entrance after a window ran at 40 % of its length
 let AE_PACE = null;                                 // one factor for one update: delays, durations and slots of its cues must agree
 function aeTickPace() { if (AE_PACE === null) { AE_PACE = aePace(); Promise.resolve().then(() => { AE_PACE = null; }); } return AE_PACE; }
 /** run fn when the cues already queued have played (now when nothing is queued): sound belongs to the picture, not to the engine */
-function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') setTimeout(fn, lag); else fn(); }
+function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') aeIn(fn, lag, fn); else fn(); }
 function animMode() {                              // v0.99 U8a: an explicit choice wins; only Auto (no choice) follows the device's reduced motion
   if (SETTINGS.speed === 'instant') return 'off';  // Instant plays no cue: the board just changes
   const m = SETTINGS.anim;
@@ -56,6 +56,20 @@ function animIdle() {                               // a promise that resolves w
 /** the running picture was skipped: the queue is free and whoever waits for it goes on */
 const AE_WAIT = new Set();
 function aeCut() { AE_END = 0; AE_GRP = null; AE_TICK = null; for (const r of AE_WAIT) r(); AE_WAIT.clear(); }
+/* owner 2026-12-28 (cues came late, twice or not at all): every cue that waits in the queue has its timer here. A skip used to free the queue but leave these timers
+   running, so old cues played over the new ones. aeIn(fn, ms, onSkip): onSkip runs at once when the queue is skipped (information, not decoration). */
+const AE_JOBS = new Map();
+function aeIn(fn, ms, onSkip = null) { const t = setTimeout(() => { AE_JOBS.delete(t); fn(); }, ms); AE_JOBS.set(t, onSkip); return t; }
+const OWN_IDS = new Set(['in', 'fx', 'turn', 'slide']);
+/** a tap: the board shows the result at once. Nothing that was booked before plays after it. */
+function aeSkip() {
+  if (SIM || animMode() === 'off') return; const now = []; for (const [t, f] of AE_JOBS) { clearTimeout(t); if (f) now.push(f); } AE_JOBS.clear();
+  CV.L = []; PLAYED_Q = [];
+  for (const a of new Set([...ALIVE_ANIMS, ...(document.getAnimations ? document.getAnimations().filter(a => OWN_IDS.has(a.id)) : [])])) { try { a.finish(); } catch (e) { /* already gone */ } }
+  ALIVE_ANIMS.clear(); const L = $('ae-fx'); if (L) L.querySelectorAll('[class*="ae-a-"],.ae-rib,.ae-magic').forEach(x => x.remove());
+  aeCut(); for (const f of now) f();
+}
+document.addEventListener('click', aeSkip, true);      // a click, not a touch: a finger that scrolls skips nothing
 /* owner 2026-11-15: a cue is anchored to its card. `r` may be a function (see anc) that reads the card's rect when the cue really starts
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
@@ -79,14 +93,13 @@ function aeFx(cls, r, html, ms, place) {
     if (place) { const t = () => { if (!d.isConnected) return; if (place(d) === false) d.remove(); else requestAnimationFrame(t); }; requestAnimationFrame(t); }   // the card left: its cue goes with it
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });   // the CSS cues keep their look, only their pace follows the speed
   };
-  if (delay > 4) setTimeout(go, delay); else go();
+  if (delay > 4) aeIn(go, delay); else go();
   return d;
 }
 function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (anc); v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
   const place = d => { const A = a(), B = b(); if (!A || !B) return false;
     const x1 = A.x + A.w / 2, y1 = A.y + A.h / 2, dx = B.x + B.w / 2 - x1, dy = B.y + B.h / 2 - y1;
     placeR(d, { x: x1, y: y1 - 11, w: Math.hypot(dx, dy), h: 22 }); d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`); return true; };
-  if (!still) aimShow(a, b, cpu, 850);
   aeFx(`ae-a-beam${blk ? ' snd-block' : ''}${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
 }
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
@@ -106,7 +119,7 @@ function flyGem(a, b, side, soul, nth, torn = false) {            // a, b: rects
     if (live) { const t0 = performance.now() + lag, to = b, t = () => { if (!d.isConnected) return; const q = live(), k = Math.min(1, Math.max(0, (performance.now() - t0) / (480 * f))); if (q) { d.style.translate = `${(q.x + q.w / 2 - to.x - to.w / 2) * k}px ${(q.y + q.h / 2 - to.y - to.h / 2) * k}px`; if (k === 1) b = q; } requestAnimationFrame(t); }; requestAnimationFrame(t); }      // the target may still slide
     setTimeout(() => d.remove(), 900 * f + lag);
   };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a$="zone"][data-v="${side}:${x}"]`)) : anc(x, null)();
 /* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
@@ -156,7 +169,7 @@ function drawFly(ev) {
   const go = () => { const [a, b] = ends(); if (!a || !b) return;      // PF9 item 2: read when the card starts to fly
     d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`; L.appendChild(d); const run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, fill: 'backwards', easing: 'ease-in-out' });
     run.onfinish = () => d.remove(); setTimeout(() => d.remove(), 900 * f); };
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 const burstRect = side => [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).find(r => r && (side === 'opponent') === (r.y + r.h / 2 < innerHeight / 2));
 function burstFlip(ev, r = burstRect(ev.side)) {
@@ -177,7 +190,7 @@ function keyCut(uid, k) {
   G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
   keyCutShow(uid, f.id, k, sideWord(k, '', 'CPU'));
 }
-function turnSlot(ms) { const q = aeSlot(ms); setTimeout(() => snd('turncard'), q); return q; }
+function turnSlot(ms) { const q = aeSlot(ms); aeIn(() => snd('turncard'), q); return q; }
 function keyCutShow(uid, id, k, who) {
   const c = CARDS[id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
   aeGroup('key' + uid);
@@ -219,7 +232,7 @@ function animPlay(prev, now, full, net) {
     }
   }
   for (const [uid, c] of cards) if (!prev.cards.has(uid)) { const kc = CARDS[c.id], isKey = net ? !!(now.key && now.key[c.k] === c.id) : !!G && G.p[c.k].keySpirit === c.id; if (full && kc && bigEnter(kc, isKey) && !PLAYED_Q.some(q => q.ev.id === c.id)) playedReveal({ id: c.id, side: c.k, who: net && ON.look ? onlineWho(c.k) : net ? (c.k === 'player' ? 'You' : 'Opponent') : undefined }, 'SUMMON');
-    aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
+    aeGroup('c' + uid); const ty = (CARDS[c.id] || {}).type; aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : '') + (ty === 'Nexus' ? ' snd-nexus' : ty === 'Brave' ? ' snd-brave' : ''), anc(uid, c.r), '', 500); if (full) enterNew(uid, c, isKey);      /* its whole entrance is booked here, before the next group fixes its start */ if (full && !net) keyCut(uid, c.k); else if (full && now.key && now.key[c.k] === c.id && !(ON.cut = ON.cut || {})[c.k]) { ON.cut[c.k] = true; keyCutShow(uid, c.id, c.k, 'OPPONENT'); } }
   const fallen = [...prev.cards.keys()].filter(u => !cards.has(u) && (now.way ? now.way(u) : 'destroyed') === 'destroyed').length > 1;
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     const kg = kept && kept.get(uid), way = now.way ? now.way(uid) : 'destroyed'; if (kg && kg.r) o.r = kg.r;

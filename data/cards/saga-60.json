@@ -3800,7 +3800,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge: (Ninja Gale/Shellman/Worldswalker/Avatar & Cost 3 or more) (Core Charge via Summon/Advent only once per turn)\n◆When you summon/advent a target Spirit, put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\nWhen this card is revealed from Deck by your Green effect, you can add it to the Hand.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to either your Reserve or to any of your Spirits. Then, you can return a \"Ninja Gale\" family Spirit you control to the Hand.\n\nGrand Field [LV2] (After Your Burst Activates)\nReturn three opposing exhausted Spirits/Ultimates to the Hand. Then, for each card in the opposing Hand, refresh a Spirit you control.",
+  "text": "GWrule\n\nCore Charge: (Ninja Gale/Shellman & Cost 3 or more, Super Burst) (Ninja Gale & Brave)\n◆When you summon/advent a target Spirit, put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\nWhen this card is revealed from Deck by your Green effect, you can add it to the Hand.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to either your Reserve or to any of your Spirits. Then, you can return a \"Ninja Gale\" family Spirit you control to the Hand.\n\nGrand Field [LV2] (After Your Burst Activates)\nReturn three opposing exhausted Spirits/Ultimates to the Hand. Then, for each card in the opposing Hand, refresh a Spirit you control.",
   "image": "BS74-CP02.png",
   "block": "P",
   "saga": 60,
@@ -36681,7 +36681,7 @@
    "Grandwalker",
    "Kamen"
   ],
-  "text": "GWrule\n\nCore Charge: (\"Den-O\"/\"Zeronos\" & Cost 3 or more) (Clown & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Opposing Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) By putting a \"Clown\" family Brave card from your Hand onto the Removed Zone, during this battle, your Life can't be reduced by the opponent. This effect can only be used once per turn.\n\nGrand Field [LV2] (Your Main Step)\nWhen you're summoning a \"Kamen\"/\"Clown\" family card, this Nexus gains two extra White symbols.",
+  "text": "GWrule\n\nCore Charge: (\"Den-O\"/\"Zeronos\" & Cost 3 or more) (Clown & Brave) (\"DenLiner\" & Nexus)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Opposing Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) By putting a \"Clown\" family Brave card from your Hand onto the Removed Zone, during this battle, your Life can't be reduced by the opponent. This effect can only be used once per turn.\n\nGrand Field [LV2] (Your Main Step)\nWhen you're summoning a \"Kamen\"/\"Clown\" family card, this Nexus gains two extra White symbols.",
   "image": "PB46-RV005.png",
   "block": "P",
   "saga": 60,
@@ -36818,7 +36818,7 @@
    "Grandwalker",
    "Kamen"
   ],
-  "text": "GWrule\n\nCore Charge: (Kamen & \"W\"/\"Accel\"/\"Skull\")\n◆When you summon/advent a target Spirit, you can put a core from the void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Exhaust an opposing Spirit, and put a core from the Void to your Trash.\n\nGrand Field [LV2] (Your Attack Step)\nWhen only the opposing Spirit is destroyed by your Cost 6 or more \"W\"-named Spirit via BP comparison, you can refresh that Spirit you control.",
+  "text": "GWrule\n\nCore Charge: (Kamen & \"W\"/\"Accel\"/\"Skull\") (\"Prism Bicker\" & Brave)\n◆When you summon/advent a target Spirit, you can put a core from the void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Exhaust an opposing Spirit, and put a core from the Void to your Trash.\n\nGrand Field [LV2] (Your Attack Step)\nWhen only the opposing Spirit is destroyed by your Cost 6 or more \"W\"-named Spirit via BP comparison, you can refresh that Spirit you control.",
   "image": "PB46-RV008.png",
   "block": "P",
   "saga": 60,
@@ -73254,7 +73254,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash -\n(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of your Brave Spirit's battle, send an opposing Life to their Reserve.",
+  "text": "GWrule\n\nCore Charge: (Astral Dragon/Astral Soul/Astral Deity/Galaxian/Worldswalker & Cost 3 or more) (Brave)\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash -\n(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of your Brave Spirit's battle, send an opposing Life to their Reserve.",
   "image": "SD43-CP01.png",
   "block": "P",
   "saga": 60,
@@ -73295,7 +73295,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit.",
+  "text": "GWrule\n\nCore Charge: (Armed Machine/Astral Soul/Astral Deity/Galaxian/Worldswalker & Cost 3 or more) (Brave)\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit.",
   "image": "SD43-CP02.png",
   "block": "P",
   "saga": 60,
@@ -85164,7 +85164,7 @@
   "families": [
    "Grandwalker"
   ],
-  "text": "Core Charge: (Grand Siesta, Diva & Cost 5 or more)\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Summon a Cost 5 or less Grand Siesta Spirit card from your Hand by paying one cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2]\nYour \"Grand Style\" family Spirits can't be blocked, and when they would leave the Field due to opposing effects, return them to the Hand.",
+  "text": "Core Charge: (Diva & Cost 3 or more)\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Summon a Cost 5 or less Grand Siesta Spirit card from your Hand by paying one cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2]\nYour \"Grand Style\" family Spirits can't be blocked, and when they would leave the Field due to opposing effects, return them to the Hand.",
   "image": "SD58-CP01.png",
   "block": "P",
   "saga": 60,

@@ -26,6 +26,8 @@ test('AN02 the attack shows an arrow (thick, with a head) in Full', async () => 
   await setup('full');
   await page.evaluate(() => { BS.G.attacker = window.__a; BS.render(); return 1; });
   assert.equal(await count('#ae-fx .ae-a-beam.arrow'), 1);
+  // owner 2026-12-28: the row of chevrons is the arrow the player sees (v0.286.0 hid it behind a drawn one)
+  assert.deepEqual(await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#ae-fx .ae-a-beam.arrow')); return [s.visibility, s.animationName, /svg/.test(s.webkitMaskImage || s.maskImage)]; }), ['visible', 'aeArrow', true]);
 });
 test('AN03 exhausting turns the card 90 degrees, heavy exhaust 180, through a Web Animation; Reduced and Off do not animate', async () => {
   await setup('full');

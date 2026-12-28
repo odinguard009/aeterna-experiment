@@ -72,7 +72,7 @@ const cardGeo = (r, c, src) => () => { const q = typeof r === 'function' ? r() :
 const cardDraw = (ms, geo, draw, o) => cvPlay(ms, (x, t) => { const g = geo(); if (g) draw(x, g, t / ms); }, o);
 /** a card that comes from far away travels in the overlay: a row of the Field cuts off what is outside it */
 function flyIn(c, rg, frames, ms, lag) {
-  const L = $('ae-fx'), at = aeSlot(1) + lag; if (!L) return; setTimeout(() => {
+  const L = $('ae-fx'), at = aeSlot(1) + lag; if (!L) return; aeIn(() => {
     const r = typeof rg === 'function' ? rg() : rg; if (!r) return; if (typeof frames === 'function') frames = frames(r); const e = document.createElement('div'); e.className = 'ae-a-ghost'; e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; e.innerHTML = cardFaceHTML(c, true); L.appendChild(e);
     const a = e.animate(frames, { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)' }); ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => { ALIVE_ANIMS.delete(a); e.remove(); };
     const t = () => { if (!e.isConnected) return; const q = typeof rg === 'function' ? rg() : null; if (q) { e.style.left = q.x + 'px'; e.style.top = q.y + 'px'; } requestAnimationFrame(t); }; requestAnimationFrame(t); }, at);      // the row may still slide: it lands where the card is now
@@ -91,7 +91,7 @@ function enterShow(uid, c, how, by, key) {
   const land = lag + ms * .72 * f; if (ult) cardDraw(600, geo, ENTER.ultimate[1], { lag: land, start: () => fxSnd('in-ultimate') });
   fxWarm(geo0() ? fxCol(card)[0] : '#ffffff', fxCol(card)[1], '#ffffff', '#ffd76a'); cardDraw(TIER_MS[t] * .85, geo, (x, g, p) => tierDraw(t, x, g, p), { f, lag: land / f });
   if (nexus) cardDraw(420, geo, (x, g, p) => { for (let i = 0; i < 8; i++) glow(x, g.x + (i - 3.5) * g.w * .17, g.y + g.h * .45 - fxRnd(i) * 14 * p, g.s * .16 * (1 + p), '#c9b08c', .6 * (1 - p)); });
-  if (dive) setTimeout(() => fxShake(t === 6 ? 5 : 4), aeSlot(1) + land * spdF());
+  if (dive) aeIn(() => fxShake(t === 6 ? 5 : 4), aeSlot(1) + land * spdF());
   if (!short) fxSnd('tier' + t, null, aeSlot(1) + (how ? land * spdF() * .6 : 0));
 }
 /** the board moves a little: only the battle screen, never a dialog */
@@ -131,12 +131,12 @@ function refreshWave(uids) { uids.forEach((u, i) => { const el = fieldEl(u), r =
 function dropShow(k, ids, zone) {
   const a = zone === 'hand' ? WAY_TO.hand(k) : zoneOf(k, 'deck'), b = zoneOf(k, 'trash'), L = $('ae-fx'); if (!a || !b || !L || !ids.length) return; aeGroup('drop' + k); const f = spdF(), show = ids.slice(-5), n = show.length, ms = 620, step = 70, mx = innerWidth / 2, my = (a.y + b.y + a.h) / 2, w = isPC() ? 74 : 54, all = aeSlot((ms + step * n) * f);
   show.forEach((id, i) => { const c = CARDS[id]; if (!c) return; const d = document.createElement('div'); d.className = 'ae-a-drop'; d.style.cssText = `left:${a.x + a.w / 2 - w / 2}px;top:${a.y + a.h / 2 - w * .7}px;width:${w}px;height:${w * 1.4}px`; d.innerHTML = cardFaceHTML(c, true) + (i === n - 1 && ids.length > n ? `<b>+${ids.length - n}</b>` : ''); const dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2), fx = (mx - a.x - a.w / 2) * .5 + (i - (n - 1) / 2) * w * .7, fy = (my - a.y - a.h / 2) * .5;
-    setTimeout(() => { L.appendChild(d); fxSnd('drop', 'card'); d.animate([{ transform: 'translate(0,0) scale(.5)', opacity: .3 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .3 }], { duration: ms * f, easing: 'ease-in-out' }).onfinish = () => d.remove(); }, all + i * step * f); });
+    aeIn(() => { L.appendChild(d); fxSnd('drop', 'card'); d.animate([{ transform: 'translate(0,0) scale(.5)', opacity: .3 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${fx}px,${fy}px) rotate(${(i - (n - 1) / 2) * 6}deg) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${dx}px,${dy}px) scale(.35)`, opacity: .3 }], { duration: ms * f, easing: 'ease-in-out' }).onfinish = () => d.remove(); }, all + i * step * f); });
 }
 /** Ultimate Trigger: the back of the card glows, it turns over, then the word */
 function triggerView(ev) {
   const c = CARDS[ev.id], L = $('ae-fx'); if (SIM || !c || !L || animMode() === 'off') return; const f = (fxShort() || animMode() !== 'full' ? .6 : 1) * spdF(), ms = 1500 * f; aeGroup('trg' + (++AE_SEQ));
-  setTimeout(() => {
+  aeIn(() => {
     const d = document.createElement('div'); d.className = 'ae-trg' + (ev.side === 'opponent' ? ' cpu' : ''); d.innerHTML = `<div class="tg-card"><i></i>${cardFaceHTML(c, true)}</div><b class="${ev.hit ? 'hit' : ''}">${ev.guard ? 'Guarded' : ev.hit ? 'Hit' : 'No hit'}</b><span>Cost ${ev.cost}${ev.guard ? '' : ev.hit ? `, below ${ev.need}` : `, not below ${ev.need}`}</span>`; L.appendChild(d);
     const [card, word, note] = /** @type {any} */ (d.children), back = card.firstElementChild, full = animMode() === 'full', skip = { finish: () => end() }, end = () => { ALIVE_ANIMS.delete(skip); d.remove(); }; ALIVE_ANIMS.add(skip);
     if (full) card.animate([{ transform: 'perspective(700px) rotateY(0)' }, { transform: 'perspective(700px) rotateY(0) scale(1.04)', offset: .7 }, { transform: 'perspective(700px) rotateY(90deg)', offset: .85 }, { transform: 'perspective(700px) rotateY(0)' }], { duration: ms * .5, easing: 'ease-in-out' });
@@ -149,7 +149,7 @@ document.addEventListener('click', e => { const el = e.target instanceof Element
 /** the counter of a side went up or down */
 function countShow(k, d) { const r = () => zoneRect(k, 'count'); if (!r()) return; aeGroup('count' + k); aeFx('ae-a-bp cnt' + (d < 0 ? ' down' : ''), r, `${d > 0 ? '+' : '−'}${Math.abs(d)}`, 600); if (d > 0) cardDraw(500, cardGeo(r, null), (x, g, p) => box(x, g, 1 + 5 * p, 3 * (1 - p) + 1, '#ffd447', 1 - p)); }
 /** @param {string} n @param {string|null} [alt] */
-const fxSnd = (n, alt = null, wait = 0) => { const go = () => { if (SND.buf[n]) snd(n); else if (alt) snd(alt); }; if (wait > 4) setTimeout(go, wait); else go(); };
+const fxSnd = (n, alt = null, wait = 0) => { const go = () => { if (SND.buf[n]) snd(n); else if (alt) snd(alt); }; if (wait > 4) aeIn(go, wait); else go(); };
 /** what a board adds for these signs (offline: p = a side of G; the online board fills the same fields from its frame) */
 const pileOf = p => ({ tr: p.trash.map(x => x.id), deck: p.deck.length, hand: p.hand.length });
 function pilesPlay(prev, now) {

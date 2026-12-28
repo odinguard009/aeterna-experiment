@@ -242,3 +242,5 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 - Extra Draw / Refresh Steps start no "start of step" effects; a Hand tax or Draw Lock does not see a card used through another effect; a once-per-turn limit is shared between a Spirit and its Soul State.
 - Card shapes not built: a Life limit from cards (BS38-073, BS41-091, BS47-100, BS47-101, BS49-004, BS49-017, BS52-RV008), one Imagine Brave on each side (BS72-X06), redirected effects (BS31-048, BS37-047), CB26-CX02, CB28-CX03, BS73-066 with every cause, BS40-049.
 - 16 Contract cards have no `rcode`; the swap is refused with the Hand limit of BS41-XX02.
+- PB42-014: name and English text belong to another card (the Japanese card is Revi & Vice); partial, correct both with the card input.
+- cpu-bench (Regression): Node 22 ran out of its 6 GB heap once on 2026-12-28 (77 s in), the rerun of the same commit passed; the same happened on 2026-11-11. Cause not proven (old vm contexts not collected in time is the guess). If it comes back: run the matches in child processes.

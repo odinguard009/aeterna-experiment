@@ -18,15 +18,15 @@ const fieldEl = uid => document.querySelector(`[data-a$="field"][data-v$=":${uid
 function aliveBurst(r, color, big, ms) {
   const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', ms || 650); if (d && color) d.style.setProperty('--c', color);
 }
+/** summon / deploy (animPlay calls it in the step of the card): drop in + light in the card's colour */
+function enterNew(uid, c, isKey) {
+  enterShow(uid, c, c.how, c.by, isKey); const k = CARDS[c.id];      // 13gd-enter.js
+  aliveBurst(anc(uid, c.r), k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '', false, 500);
+}
 function animAlive(prev, now) {
   if (SIM || animMode() !== 'full') return;
   for (const [uid, c] of now.cards) {
-    const o = prev.cards.get(uid), el = fieldEl(uid); aeGroup('c' + uid);
-    if (!o) {                                            // summon / deploy: drop in + light in the card's colour
-      enterShow(uid, c, c.how, c.by, now.net ? !!now.key && now.key[c.k] === c.id : !!G && G.p[c.k].keySpirit === c.id);      // 13gd-enter.js
-      const k = CARDS[c.id], col = k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '';
-      aliveBurst(anc(uid, c.r), col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
-    }
+    const o = prev.cards.get(uid), el = fieldEl(uid); if (!o) continue; aeGroup('c' + uid);
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el && bodyOf(el), [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
@@ -52,9 +52,3 @@ function aliveIdle() {
   d.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 83) % 100}%;--d:${9 + (i * 7) % 8}s;--w:${(i * 37) % 7 - 3}s;--s:${i % 2 ? 'var(--you)' : 'var(--cpu)'};--y:${i % 2 ? 1 : -1}"></i>`).join('');
   host.appendChild(d);
 }
-/* a tap finishes the running cues (they are decoration only) */
-document.addEventListener('pointerdown', () => {
-  for (const a of [...ALIVE_ANIMS]) { try { a.finish(); } catch (e) { /* already gone */ } }
-  ALIVE_ANIMS.clear();
-  const L = $('ae-fx'); if (L) L.querySelectorAll('.ae-a-burst,.ae-a-sum,.ae-a-lv,.ae-a-bp,.ae-a-flash,.ae-a-card-shard,.ae-a-shard').forEach(x => x.remove());
-}, true);

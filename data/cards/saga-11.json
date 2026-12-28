@@ -5108,7 +5108,7 @@
    "Primal",
    "Olym"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Yellow.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) By discarding two cards from your decktop, draw a card from the deckbottom.\n\nGrand Field [LV2] (Your Attack Step)\nAll your originally Cost 6/7/8 \"Dark Artes\" family Spirits have two Yellow symbols and can't be blocked.",
+  "text": "GWrule\n\nCore Charge: (Dark Artes/Primal & Cost 3 or more) (Rebirth Nexus)\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Yellow.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) By discarding two cards from your decktop, draw a card from the deckbottom.\n\nGrand Field [LV2] (Your Attack Step)\nAll your originally Cost 6/7/8 \"Dark Artes\" family Spirits have two Yellow symbols and can't be blocked.",
   "image": null,
   "block": "52",
   "saga": 11,
@@ -5159,7 +5159,7 @@
    "Primal",
    "Navigator"
   ],
-  "text": "Core Charge:\n◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nAdd one of the Rebirth cards sent to Trash by this Nexus' Core Charge to the Hand.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send four cores from this Nexus to the Void) Refresh a \"Primal\" family Spirit you control.\n\nGrand Field [LV2]\n(Can't Stack) When you're summoning/deploying/using a \"Primal\" family card, fill one of its reduction symbols.",
+  "text": "Core Charge: (Primal & Cost 3 or more) (Rebirth Nexus)\n◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nAdd one of the Rebirth cards sent to Trash by this Nexus' Core Charge to the Hand.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send four cores from this Nexus to the Void) Refresh a \"Primal\" family Spirit you control.\n\nGrand Field [LV2]\n(Can't Stack) When you're summoning/deploying/using a \"Primal\" family card, fill one of its reduction symbols.",
   "image": "The GuideGirl Vina.png",
   "block": "52",
   "saga": 11,
@@ -10231,7 +10231,7 @@
    "Primal",
    "Hindida"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent/Deploy a target Spirit/Brave/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus' color is also treated as White, and its symbol is also treated as Blue.\n\n{{gp|3}} [LV1][LV2] Flash - (Your Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that has \"(When Attacks) Draw a card, then discard a card from your Hand.\" with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"WBS\"-named card is sent from the Hand to the Removed Zone/Trash, you can destroy an opposing Cost 6 or less Spirit.",
+  "text": "GPGWrule\n\nCore Charge: (Fighting Spirit/Primal & Cost 3 or more) (Blue & God Arms & Brave) (Rebirth Nexus)\n◆When you Summon/Advent/Deploy a target Spirit/Brave/Nexus, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus' color is also treated as White, and its symbol is also treated as Blue.\n\n{{gp|3}} [LV1][LV2] Flash - (Your Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that has \"(When Attacks) Draw a card, then discard a card from your Hand.\" with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"WBS\"-named card is sent from the Hand to the Removed Zone/Trash, you can destroy an opposing Cost 6 or less Spirit.",
   "image": null,
   "block": "53",
   "saga": 11,
@@ -21366,7 +21366,7 @@
    "Primal",
    "Amahara"
   ],
-  "text": "Core Charge:\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's original symbols are also treated as Green and Purple, one of each color.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send four cores from this Nexus to the Void) Summon a Cost 3/5/7 \"Yomi\"/\"Kamiumi\" from your Trash, without paying the cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2] (Your Attack Step)\nWhile your \"Spiritual Beast\"/\"Plant Spirit\" family Spirit is attacking, the opponent can't activate Burst effects.",
+  "text": "Core Charge: (Spiritual Beast/Plant Spirit & Cost 3 or more)\n◆When you summon/advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's original symbols are also treated as Green and Purple, one of each color.\n\n{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send four cores from this Nexus to the Void) Summon a Cost 3/5/7 \"Yomi\"/\"Kamiumi\" from your Trash, without paying the cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2] (Your Attack Step)\nWhile your \"Spiritual Beast\"/\"Plant Spirit\" family Spirit is attacking, the opponent can't activate Burst effects.",
   "image": null,
   "block": "55",
   "saga": 11,

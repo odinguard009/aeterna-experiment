@@ -20,7 +20,7 @@ CSS keyframes: 103
 | kc-in | mk-glue.css | 847 |
 | kc-in-r | mk-glue.css | 848 |
 | gate-call | mk-glue.css | 996 |
-| lob-light | mk-glue.css | 1068 |
+| lob-light | mk-glue.css | 1082 |
 | mk-foil | mockup.css | 125 |
 | mk-shake | mockup.css | 158 |
 | mk-pulse | mockup.css | 160 |
@@ -109,7 +109,7 @@ CSS keyframes: 103
 | coin-spin | styles.css | 1257 |
 | aeMagic | styles.css | 1280 |
 
-Functions in 13g-anim.js: 36
+Functions in 13g-anim.js: 38
 
 | Function | Line | Comment above it |
 | --- | --- | --- |
@@ -127,25 +127,27 @@ Functions in 13g-anim.js: 36
 | aeQueueReset | 51 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
 | animIdle | 52 |  |
 | aeCut | 58 |  |
-| anc | 63 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
-| ancLast | 65 | the same getter for a picture that must end where it was aimed, also when the card has left: the last place it |
-| aeAt | 66 |  |
-| placeR | 67 |  |
-| aeFx | 68 |  |
-| aeBeam | 85 |  |
-| flyGem | 95 |  |
-| coreEnd | 111 |  |
-| isUid | 116 |  |
-| coreFly | 117 |  |
-| cfFlush | 123 |  |
-| coreFlows | 129 |  |
-| drawFly | 151 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
-| burstRect | 161 |  |
-| burstFlip | 162 |  |
-| cpuSide | 170 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
-| focusNew | 172 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
-| keyCut | 175 |  |
-| turnSlot | 180 |  |
-| keyCutShow | 181 |  |
-| animCues | 187 |  |
-| animPlay | 207 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |
+| aeIn | 62 |  |
+| aeSkip | 65 | a tap: the board shows the result at once. Nothing that was booked before plays after it. |
+| anc | 77 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
+| ancLast | 79 | the same getter for a picture that must end where it was aimed, also when the card has left: the last place it |
+| aeAt | 80 |  |
+| placeR | 81 |  |
+| aeFx | 82 |  |
+| aeBeam | 99 |  |
+| flyGem | 108 |  |
+| coreEnd | 124 |  |
+| isUid | 129 |  |
+| coreFly | 130 |  |
+| cfFlush | 136 |  |
+| coreFlows | 142 |  |
+| drawFly | 164 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
+| burstRect | 174 |  |
+| burstFlip | 175 |  |
+| cpuSide | 183 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
+| focusNew | 185 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
+| keyCut | 188 |  |
+| turnSlot | 193 |  |
+| keyCutShow | 194 |  |
+| animCues | 200 |  |
+| animPlay | 220 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |

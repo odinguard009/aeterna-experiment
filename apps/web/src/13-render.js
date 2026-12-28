@@ -348,7 +348,7 @@ function render() { aeKeep(); if (G) aeShowGone(fieldList(G.p.player).concat(fie
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
 let CUE = { g: null, turn: 0, step: -1, act: '' };
-function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); }
+function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); for (const t of AE_JOBS.keys()) clearTimeout(t); AE_JOBS.clear(); CV.low = CV.slow = 0; }      // a new match: nothing of the last one still waits, and the phone gets a new chance to show the long pictures
 function aeRibbon(text, opt) {
   const L = $('ae-fx'); if (!L) return;
   const clear = () => { L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t); };
@@ -356,12 +356,12 @@ function aeRibbon(text, opt) {
   const r = document.createElement('div'); opt = opt || {};
   r.className = 'ae-rib' + (opt.cpu ? ' cpu' : '') + (opt.banner ? ' banner' : '');
   r.innerHTML = (opt.eyebrow ? `<span class="ae-rib-e">${esc(opt.eyebrow)}</span>` : '') + `<b>${esc(text)}</b>`;
-  const f = spdF(), ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
+  const f = spdF() * (opt.step ? .65 : 1), ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
   /* PF9 item 1 (owner 2026-11-15): the ribbon waits for its turn in the cue queue (it used to show at once, over the cues still playing). Revert: show at once, no aeGroup/aeSlot */
   const go = () => { if (aeRibbon.cut !== cut) return; clear(); L.appendChild(r); aeRibbon.t = setTimeout(() => r.remove(), ms);
     if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); }); };
   aeGroup('rib' + (++AE_SEQ)); const q = aeSlot(ms);
-  if (q > 4) setTimeout(go, q); else go();
+  if (q > 4) aeIn(go, q); else go();
 }
 aeRibbon.t = 0; aeRibbon.cut = 0;   // the timer id lives on the function; initialized so the checker accepts the property
 function aeStrip(text) {
@@ -379,7 +379,7 @@ function fxCues() {
   if (CUE.ban) { if (turn >= 1 && !MODAL) { CUE.ban = false; aeRibbon('GATE OPEN, RELEASE!', { banner: true, eyebrow: 'MATCH START' }); } return; }   // turn 1 starts: coin toss and starting hand are done
   if (fresh) return;
   if (turn !== prev.turn || act !== prev.act) return aeRibbon(`${sideWord(act, 'PLAYER', 'OPPONENT')} TURN ${turn}`, { cpu: act !== 'player' });
-  if (step !== prev.step && /^(MAIN|ATTACK)/.test(G.steps[step] || '')) aeRibbon(`${G.steps[step]} STEP`, { cpu: act !== 'player' });
+  if (step !== prev.step && /^(MAIN|ATTACK)/.test(G.steps[step] || '')) aeRibbon(`${G.steps[step]} STEP`, { cpu: act !== 'player', step: true });
 }
 /* ---- game log drawer ---- */
 let LOG_OPEN = false;

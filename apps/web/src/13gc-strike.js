@@ -11,27 +11,26 @@ const TAU = Math.PI * 2, clamp01 = t => (t < 0 ? 0 : t > 1 ? 1 : t), seg = (ms, 
 const fxRnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };      // the same picture every time, and the game's own rng stays untouched
 
 /* ---- the canvas ---- */
-/** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], P: Set<any>, T: Set<any>, raf: number, slow: number, last: number, low: number }} */
-const CV = { c: null, x: null, L: [], P: new Set(), T: new Set(), raf: 0, slow: 0, last: 0, low: 0 };
+/** @type {{ c: HTMLCanvasElement|null, x: CanvasRenderingContext2D|null, L: any[], err: any, raf: number, slow: number, last: number, low: number }} */
+const CV = { c: null, x: null, L: [], err: null, raf: 0, slow: 0, last: 0, low: 0 };
 /** the canvas has exactly the size of the page area the cards are measured in (100vh is taller than that while a phone shows its address bar: every picture stood too low) */
 function cvSize() { const c = CV.c; if (!c) return; const W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, CV.low ? 1.1 : isPC() ? 2 : 1.4); c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.width = W + 'px'; c.style.height = H + 'px'; }
 addEventListener('resize', cvSize);
 function cvFrame(t) {
   const x = CV.x, c = CV.c; if (!x || !c) { CV.raf = 0; return; }
-  if (CV.last) { const d = t - CV.last; CV.slow = d > 45 ? CV.slow + d : Math.max(0, CV.slow - d / 2); if (CV.slow > 700 && !CV.low) { CV.low = 1; CV.slow = 0; cvSize(); } else if (CV.slow > 3000) CV.low = 2; }      // a phone that cannot keep up: first fewer pixels, then the short pictures, until the page is opened again (Settings > Battle Effects = Full keeps the long ones)
+  if (CV.last) { const d = t - CV.last; CV.slow = d > 250 ? CV.slow : d > 45 ? CV.slow + d : Math.max(0, CV.slow - d / 2); if (CV.slow > 700 && !CV.low) { CV.low = 1; CV.slow = 0; cvSize(); } else if (CV.slow > 3000) CV.low = 2; }      // a phone that cannot keep up: first fewer pixels, then the short pictures, until the page is opened again (Settings > Battle Effects = Full keeps the long ones)
   CV.last = t; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); const k = c.width / innerWidth;
   for (const it of CV.L.slice()) {
     const p = (t - it.t0) / it.dur; if (p >= 1) { CV.L.splice(CV.L.indexOf(it), 1); continue; } if (p < 0) continue;
-    x.setTransform(k, 0, 0, k, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.lineCap = 'round'; x.lineJoin = 'round'; x.save(); try { it.draw(x, p * it.ms); } catch (e) { CV.L.splice(CV.L.indexOf(it), 1); } x.restore();
+    x.setTransform(k, 0, 0, k, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.lineCap = 'round'; x.lineJoin = 'round'; x.save(); try { it.draw(x, p * it.ms); } catch (e) { CV.err = e; CV.L.splice(CV.L.indexOf(it), 1); } x.restore();
   }
   if (CV.L.length) CV.raf = requestAnimationFrame(cvFrame); else { CV.raf = 0; CV.last = 0; c.remove(); CV.c = CV.x = null; }
 }
 /** draw(x, ms) for `ms` units starting `lag` units into the current group; real time = units * pace * f. start: runs once when it begins */
 function cvPlay(ms, draw, o = {}) {
   const f = spdF() * (o.f || 1), dur = ms * f, lag = (o.lag || 0) * f, wait = aeSlot(lag + dur) + lag, L = $('ae-fx'); if (!L) return;
-  const it = { ms, dur, draw, t0: 0, skip: !!o.skip, dead: false }; CV.P.add(it);
-  setTimeout(() => {
-    CV.P.delete(it); if (it.dead) return;
+  const it = { ms, dur, draw, t0: 0 };
+  aeIn(() => {
     if (!CV.c) { const c = document.createElement('canvas'); c.className = 'ae-cv'; CV.c = c; cvSize(); CV.x = c.getContext('2d'); L.appendChild(c); }
     if (o.start) o.start(); CV.L.push(it); it.t0 = performance.now(); if (!CV.raf) CV.raf = requestAnimationFrame(cvFrame);
   }, wait);
@@ -161,7 +160,7 @@ function blow(ca, cb, A, B, o) {
     if (o.shield) { x.save(); shieldAct(x, g, ms, o.shield === 'break'); x.restore(); } g.s *= big; x.save(); drawn(x, g, ms); x.restore();
     if (ms > 400 && !o.miss) { x.save(); HITS[hit](x, g, seg(ms, 400, BLOW)); x.restore(); if (!o.shield && !o.life) { x.save(); x.globalCompositeOperation = 'lighter'; fxRim(x, g.B, 2, 2.5, '#ffffff', 1 - seg(ms, 400, 620)); x.restore(); } }
     if (o.over) o.over(x, g, ms);
-  }, { f, lag: o.lag, skip: true, start: () => strikeSnd(st, 'go') });
+  }, { f, lag: o.lag, start: () => strikeSnd(st, 'go') });
   const lag = (o.lag || 0) * f * spdF(), D = BLOW * f, g = g0;      // owner 2026-12-27: the attacking card keeps its place, only the effect travels
   const k = 400 / BLOW, X = Math.cos(g.an), Y = Math.sin(g.an), sh = n => `${X * n}px ${Y * n}px`; if (o.hitEl) fxMove(o.hitEl, [{ translate: '0px 0px' }, { translate: '0px 0px', offset: k }, { translate: sh(10), offset: k + .05, easing: 'ease-out' }, { translate: sh(8), offset: k + .1 }, { translate: sh(-3), offset: k + .24, easing: 'ease-in-out' }, { translate: '0px 0px', offset: k + .38 }, { translate: '0px 0px' }], D, lag);
   strikeSnd(o.miss ? 'guard' : o.shield === 'hold' ? 'shield' : hit, 'hit', aeSlot(1) + lag + 400 * f * spdF()); if (o.shield === 'break') strikeSnd('break', 'hit', aeSlot(1) + lag + 455 * f * spdF());
@@ -174,9 +173,9 @@ function strikeView(ev, at0, card, turn) {
   const def = ev.side === 'player' ? 'opponent' : 'player', ca = card(ev.uid), a0 = at0(ev.uid), foe = ev.foes[0], b0 = foe ? at0(foe) : rectOf(lifeEl(def)); if (!ca || !a0 || !b0) return;
   let lr = b0; const A = ancLast(ev.uid, a0), B = foe ? ancLast(foe, b0) : () => (lr = rectOf(lifeEl(def)) || lr);
   aeGroup('strike' + (++AE_SEQ)); FIGHT.life = ev.life > 0 ? def : null;
-  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 1500, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2 || (ev.bp || 0) >= 20000);
+  const cb = foe ? card(foe) : null, short = fxShort() || FIGHT.n > 5 || AE_END - performance.now() > 3200, big = !short && (ev.life > 2 || (ca.symbols || 1) > 2 || (ev.bp || 0) >= 20000);
   if (mode !== 'full') { cvPlay(350, (x, ms) => { const t = ms / 350, g = strikeGeo(A(), B(), ca, cb); if (ev.guard) guardDraw(x, g, t); else { glow(x, g.bx, g.by, g.s, g.c1, 1 - t); ring(x, g.bx, g.by, g.s * .7, 4, '#ffffff', 1 - t); } }, { start: () => strikeSnd(strikeHit(strikeStyle(ca)), 'hit') }); return; }
-  if (big || ev.last) setTimeout(() => fxShake(ev.last ? 6 : 4), aeSlot(1) + 400 * (ev.last ? 1.4 : 1) * spdF());
+  if (big || ev.last) aeIn(() => fxShake(ev.last ? 6 : 4), aeSlot(1) + 400 * (ev.last ? 1.4 : 1) * spdF());
   const f = short ? .5 : ev.last ? 1.4 : 1, focus = !short, el = fieldEl(ev.uid), fell = foe && ev.down.includes(foe);
   if (!foe) { const n = Math.min(6, ev.life); blow(ca, null, A, B, { f, focus, hitEl: lifeEl(def), life: true, big: big || ev.last, miss: ev.guard, over: (x, q, ms) => { if (ms < 400) return; const t = seg(ms, 400, BLOW); if (ev.guard) return guardDraw(x, q, t);
     x.globalCompositeOperation = 'lighter'; for (let i = 0; i < n * 2; i++) { const an = i / (n * 2) * TAU + .5, P = [[q.bx, q.by]]; for (let j = 1; j < 5; j++) P.push([q.bx + Math.cos(an + (fxRnd(i * 4 + j) - .5) * .8) * q.B.w * .14 * j * easeO(Math.min(1, t * 4)), q.by + Math.sin(an + (fxRnd(i * 7 + j) - .5) * .8) * q.B.h * .14 * j * easeO(Math.min(1, t * 4))]); fxLine(x, P, 1.8, '#ffffff', 1 - t); }
@@ -186,17 +185,6 @@ function strikeView(ev, at0, card, turn) {
   blow(ca, cb, A, B, { f, focus, hitEl: fieldEl(foe), big, shield: ev.direct ? null : fell ? 'break' : 'hold', over: (x, q, ms) => { if (!fell && !ev.fall && ms > 400) guardDraw(x, q, seg(ms, 400, BLOW)); } });
   for (const u of ev.foes.slice(1)) { const r = at0(u), R = r && ancLast(u, r), dn = ev.down.includes(u); if (R) cvPlay(BLOW, (x, ms) => { const q = strikeGeo(A(), R(), ca, card(u)); shieldAct(x, q, ms, dn); if (dn && ms > 400) HITS[strikeHit(strikeStyle(ca))](x, q, seg(ms, 400, BLOW)); }, { f }); }
   if (wins || lose) blow(cb, ca, B, A, { f: f * .8, lag: (lose ? 260 : 900) / .8, hitEl: el, big: false });      // the blocker strikes back in its own style; same BP: the two blows cross
-}
-/** who attacks whom: one arrow of light from edge to edge, never over the pictures, and a frame that closes on the target. a, b: getters */
-const sideCol = cpu => { const v = getComputedStyle(document.documentElement).getPropertyValue(cpu ? '--cpu' : '--you').trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : cpu ? '#ff5d6c' : '#3fd8b4'; };
-function aimShow(a, b, cpu, ms) {
-  const col = sideCol(cpu); fxWarm(col); cvPlay(ms, (x, t) => {
-    const A = a(), B = b(); if (!A || !B) return; const ax = A.x + A.w / 2, ay = A.y + A.h / 2, bx = B.x + B.w / 2, by = B.y + B.h / 2, an = Math.atan2(by - ay, bx - ax), C = Math.cos(an), S = Math.sin(an), D = Math.hypot(bx - ax, by - ay), out = R => Math.min(R.w / 2 / Math.max(.001, Math.abs(C)), R.h / 2 / Math.max(.001, Math.abs(S))) + 3;
-    const d0 = Math.min(out(A), D * .45), d1 = Math.max(d0 + 14, D - Math.min(out(B), D * .45)), p = t / ms, k = easeO(seg(p, .04, .4)), al = Math.min(1, p * 8) * (1 - seg(p, .84, 1)), w = Math.max(7, Math.min(13, A.w * .13)), at = d => [ax + C * d, ay + S * d], e = d0 + (d1 - d0) * k, P = []; for (let i = 0; i <= 10; i++) P.push(at(d0 + (e - w - d0) * i / 10));
-    x.save(); x.globalCompositeOperation = 'source-over'; ribbon(x, P, w * 1.7, '#05080f', al * .6); x.globalCompositeOperation = 'lighter'; ribbon(x, P, w, col, al); ribbon(x, P, w * .36, '#ffffff', al * .9); const q = seg(p, .4, .84), m = at(d0 + (e - d0) * ((q * 1.6) % 1)); if (q) spr(x, 'trace', m[0], m[1], w * 1.2, '#ffffff', al * Math.sin(((q * 1.6) % 1) * Math.PI), an + Math.PI / 2, w * 7); spr(x, 'soft', ...at(e - w), w * 4, col, al * .6); x.restore();
-    const h = at(e), H = (d, s) => [h[0] - C * d - S * s, h[1] - S * d + C * s]; x.globalAlpha = al; x.fillStyle = '#ffffff'; x.strokeStyle = col; x.lineWidth = 2; fxPath(x, [h, H(w * 2, w * 1.15), H(w * 1.35, 0), H(w * 2, -w * 1.15)]); x.closePath(); x.fill(); x.stroke();
-    const z = easeO(seg(p, .3, .52)); if (z) { const o = 14 * (1 - z) + 4, l = Math.min(B.w, B.h) * .24; for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const X = bx + sx * (B.w / 2 + o), Y = by + sy * (B.h / 2 + o); fxLine(x, [[X - sx * l, Y], [X, Y], [X, Y - sy * l]], 2.6, z < 1 ? '#ffffff' : col, al * z); } }
-  });
 }
 /** a card that is destroyed outside a strike or after it: it breaks apart in the light of its colour. o: the card of the last board, k: its place now */
 function fallShow(o, k) {
@@ -214,11 +202,8 @@ function exitShow(o, k, way) {
   d.innerHTML = cardFaceHTML(c, true); L.appendChild(d); const ms = to ? 460 : 520, dx = to ? to.x + to.w / 2 - k.x : 0, dy = to ? to.y + to.h / 2 - k.y : 0, wait = aeSlot(ms * f);
   const F = to ? [{ opacity: 1, translate: '0px 0px', scale: '1' }, { opacity: 1, translate: `${dx * .15}px ${dy * .15 - 14}px`, scale: '1.06', offset: .25 }, { opacity: .5, translate: `${dx}px ${dy}px`, scale: '.35' }] : way === 'removed' ? [{ opacity: 1, scale: '1' }, { opacity: 1, scale: '.12 1.1', offset: .55 }, { opacity: 0, scale: '.02 1.3' }] : [{ opacity: 1, translate: '0px 0px', scale: '1' }, { opacity: 0, translate: '0px 16px', scale: '.94' }];
   d.animate(F, { duration: ms * f, delay: wait, fill: k.r ? 'forwards' : 'both', easing: 'ease-in' }).onfinish = () => d.remove();
-  setTimeout(() => strikeSnd('out-' + way, 'go'), wait);
+  aeIn(() => strikeSnd('out-' + way, 'go'), wait);
 }
 /* the sound of each part; a file that is not there yet is replaced by one of the older effects */
 const STRIKE_ALT = { metal: 'block', shield: 'block', guard: 'block', break: 'hit', burning: 'destroy', stone: 'destroy' };
-function strikeSnd(n, phase, wait = 0) { const go = () => { const k = (phase === 'go' ? 'go-' : 'hit-') + n; if (SND.buf[k]) snd(k); else if (phase === 'hit') snd(STRIKE_ALT[n] || 'hit'); }; if (wait > 4) CV.T.add(setTimeout(go, wait)); else go(); }
-/** a tap shows the result of the running strike at once */
-function strikeSkip() { if (!CV.L.some(i => i.skip)) return; for (const i of CV.P) i.dead = true; CV.P.clear(); CV.L = []; for (const t of CV.T) clearTimeout(t); CV.T.clear(); aeCut(); }
-document.addEventListener('pointerdown', strikeSkip, true);
+function strikeSnd(n, phase, wait = 0) { const go = () => { const k = (phase === 'go' ? 'go-' : 'hit-') + n; if (SND.buf[k]) snd(k); else if (phase === 'hit') snd(STRIKE_ALT[n] || 'hit'); }; if (wait > 4) aeIn(go, wait); else go(); }
