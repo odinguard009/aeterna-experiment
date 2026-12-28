@@ -3874,7 +3874,8 @@
       "do": "REFRESH_SPIRIT",
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) You can target an opposing Spirit. Exhaust it. Then, you can target one of your Spirits. Refresh it."
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -3896,7 +3897,8 @@
     },
     "match": {
      "noUlt": true
-    }
+    },
+    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your effect, you can target an opposing exhausted Spirit. Heavy exhaust it."
    }
   ]
  },

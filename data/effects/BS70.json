@@ -342,7 +342,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3 (Your Attack Step) (Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card."
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your \"Gekiha\" family Spirit attacks, you can draw a card."
    }
   ]
  },
@@ -458,8 +458,7 @@
       "do": "DESTROY",
       "bpLe": 10000
      }
-    ],
-    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set (Your Turn) Once per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost."
+    ]
    }
   ]
  },
@@ -512,8 +511,7 @@
     },
     "if": {
      "attackStep": true
-    },
-    "raw": "Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+    }
    }
   ],
   "burst": {
@@ -826,7 +824,7 @@
       "may": true
      }
     ],
-    "raw": "You can draw two cards. Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
+    "raw": "[LV1][LV2] (When Summoned) You can draw two cards. Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
    }
   ]
  },
@@ -913,7 +911,7 @@
       "drawDepl": 3
      }
     ],
-    "raw": "(Once per Turn: Same Name) Send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, draw three cards."
+    "raw": "[LV2][LV3] (When Attacks) (Once per Turn: Same Name) Send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, draw three cards."
    }
   ]
  },
@@ -977,7 +975,7 @@
       }
      }
     ],
-    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+    "raw": "[LV2] (Your Attack Step) While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
    },
    {
     "trigger": "SUMMONED",
@@ -992,7 +990,7 @@
       "to": "self"
      }
     ],
-    "raw": "Put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -1010,8 +1008,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
+    }
    }
   ],
   "fxComplete": true
@@ -1490,7 +1487,7 @@
       }
      }
     ],
-    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted."
    },
    {
     "trigger": "STATIC",
@@ -1504,8 +1501,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "This Spirit can block while exhausted."
+    }
    },
    {
     "trigger": "STATIC",
@@ -1533,8 +1529,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "Give every \"Gekiha\" family Spirit you control: \"{{ua|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
+    }
    }
   ],
   "fxComplete": true
@@ -1704,7 +1699,7 @@
       "to": "self"
      }
     ],
-    "raw": "You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
   ],
   "burst": {
@@ -1757,8 +1752,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "MANIFEST",
@@ -1798,8 +1792,7 @@
        }
       }
      }
-    ],
-    "raw": "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone. After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+    ]
    }
   ]
  },
@@ -2268,8 +2261,7 @@
        "n": 3
       }
      }
-    ],
-    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2290,7 +2282,7 @@
       }
      }
     ],
-    "raw": "Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Destroy an opposing Brave. After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +3."
    }
   ],
   "burst": {
@@ -2968,7 +2960,8 @@
       "all": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Spirit Brave (When Attacks) During this battle, this Spirit can't be blocked."
    },
    {
     "trigger": "BRAVED",
@@ -2998,7 +2991,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "{{B Engage|\"The SilverWheelContractor Brigit\" with five cores or more}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ For every two counters you have, draw a card. (Max. 4)"
    },
    {
     "trigger": "STATIC",

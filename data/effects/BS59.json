@@ -152,7 +152,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Ignoring the \"BP+\" of Braves, destroy an opposing 10000 BP or less Spirit, and draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1326,7 +1327,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Spirit to the deckbottom. After this effect resolves, put this card face-up beside your Hand. Flash Speed: Then, if you paid the whole cost from your Reserve during either Attack Step, you can summon this card without paying the cost."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1346,7 +1348,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When the attack of your Spirit with an effect whose name includes \"High Speed\" reduces the opposing Life, send an opposing Life to the Trash."
    }
   ]
  },
@@ -1399,7 +1402,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}} Return a Yellow-only Spirit/Brave card from your Trash to the Hand. When you've done so, immediately end the battle. After this effect resolves, put this card face-up beside your Hand."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -1433,7 +1437,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Chaos Holy Life (When Attacks) When blocked, and at the end of the battle, put a core from the Void to your Life."
    },
    {
     "trigger": "LIFE_UP",
@@ -1835,7 +1840,8 @@
      3
     ],
     "once": true,
-    "onceKey": "d"
+    "onceKey": "d",
+    "raw": "[LV2][LV3] {{C Count Break|3/6}} (When Attacks) By -3/-6 counters (send three/six cores from your Counter Area to the Void), when three cores are sent, return three cards from the opposing Trash to the opposing decktop; when six cores are sent, next turn doesn't occur for the opponent. This counter -6 can only be used once per game."
    },
    {
     "trigger": "ATTACKS",
@@ -1861,7 +1867,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] {{C Count Break|3/6}} (When Attacks) By -3/-6 counters (send three/six cores from your Counter Area to the Void), when three cores are sent, return three cards from the opposing Trash to the opposing decktop; when six cores are sent, next turn doesn't occur for the opponent. This counter -6 can only be used once per game."
    }
   ]
  },

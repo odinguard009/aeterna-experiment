@@ -874,7 +874,8 @@
     "lv": [
      3,
      4
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate Trigger hits, exhaust all opposing Spirits. After Ultimate Trigger, if your Life is at three or less, also, proceed to Cross Ultimate Trigger. Cross Ultimate Trigger When Cross Ultimate Trigger hits, for each opposing exhausted Spirit, this Ultimate gains an extra Ultimate symbol. xutb"
    }
   ]
  },
@@ -1150,7 +1151,8 @@
     ],
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Discard an opposing Burst."
    },
    {
     "trigger": "ATTACKS",
@@ -1171,7 +1173,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) This Spirit gains +5000 BP. Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, after the battle ends, this Spirit can continue to attack for once and only once more."
    }
   ]
  },
@@ -1208,7 +1211,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) The opponent can't activate their Bursts. Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, the opponent can't use cards from their Hand."
    }
   ]
  },
@@ -1260,7 +1264,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved on the Left/Right (When Attacks) Destroy an opposing 5000 BP or less Spirit. Double Drive While there are \"God-King\"/\"Ten Crown\" family Spirits braved to the Left and Right of this Brave, also, draw a card, and put a core from the Void to this Spirit."
    }
   ]
  },
@@ -1435,7 +1440,8 @@
     "once": false,
     "if": {
      "attackStep": true
-    }
+    },
+    "raw": "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it."
    },
    {
     "trigger": "ATTACKS",
@@ -1453,7 +1459,8 @@
      3
     ],
     "once": true,
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
    }
   ]
  },
@@ -1696,7 +1703,8 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved on the Left/Right (When Destroyed) Separate the destroyed Spirit, and only that Spirit returns to your Hand."
    }
   ]
  },
@@ -2056,7 +2064,8 @@
        "utHitsGe": 3
       }
      }
-    ]
+    ],
+    "raw": "Triple Ultimate Trigger [LV3][LV4] (When Attacks) For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash."
    }
   ]
  },
@@ -2116,7 +2125,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -2161,7 +2171,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life."
    },
    {
     "trigger": "STATIC",

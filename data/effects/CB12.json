@@ -219,7 +219,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -238,7 +239,8 @@
     ],
     "if": {
      "advented": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
    }
   ]
  },

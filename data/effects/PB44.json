@@ -72,7 +72,7 @@
       }
      }
     ],
-    "raw": "(Once per Turn: Same Name) Put a core from the Void to your other \"Idol\" family Spirit. If you have four counters or more, this effect puts +1 core."
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) Put a core from the Void to your other \"Idol\" family Spirit. If you have four counters or more, this effect puts +1 core."
    },
    {
     "trigger": "ATTACKS",
@@ -113,7 +113,7 @@
       ]
      }
     ],
-    "raw": "You can send a core from this Spirit to the Trash. When you've done so, besides any \"Arisugawa Otome\", you can summon/deploy an \"Idol\" family card from your Hand, without paying the cost."
+    "raw": "[LV3] Starlight Appeal (When Attacks) You can send a core from this Spirit to the Trash. When you've done so, besides any \"Arisugawa Otome\", you can summon/deploy an \"Idol\" family card from your Hand, without paying the cost."
    }
   ]
  },
@@ -137,8 +137,7 @@
       "do": "SUMMON_THIS",
       "payN": 1
      }
-    ],
-    "raw": "When your Spirit advents, you can summon this card from the Hand by paying one cost."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -160,7 +159,7 @@
       "rest": "either"
      }
     ],
-    "raw": "You can reveal four cards from your decktop. Among them, add an \"Idol\" family card to your Hand. Return any remaining cards to either the decktop or deckbottom."
+    "raw": "[LV2][LV3] Starlight Appeal (When Attacks) Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
    },
    {
     "trigger": "ATTACKS",
@@ -191,7 +190,7 @@
       ]
      }
     ],
-    "raw": "Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
+    "raw": "[LV2][LV3] Starlight Appeal (When Attacks) Draw a card. Then, you can send a core from this Spirit to the Trash. When you've done so, your counter +2."
    }
   ]
  },
@@ -228,7 +227,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV3] Flash - Starlight Appeal (Either Attack Step) Once per turn, you can send a core from this Spirit to the Trash. When you've done so, refresh one each of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", and during this turn, all your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" can't be blocked."
    },
    {
     "trigger": "ATTACKS",
@@ -243,7 +243,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can draw a card."
    },
    {
     "trigger": "ACTIVATE",
@@ -306,7 +307,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV3] Flash - Starlight Appeal (Either Attack Step) Once per turn, you can send a core from this Spirit to the Trash. When you've done so, refresh one each of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\", and during this turn, all your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" can't be blocked."
    }
   ]
  },

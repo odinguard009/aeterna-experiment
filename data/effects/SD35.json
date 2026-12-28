@@ -181,7 +181,8 @@
     "alsoBlocks": true,
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "{{Seal|During Seal}} [LV2][LV3] Leap (When Attacks/Blocks) By returning an opposing exhausted Spirit to the Hand, send an opposing Life to their Reserve, and put a core from the Void each to every \"God-King\"/\"Ten Crown\" family Spirit you control."
    }
   ]
  }

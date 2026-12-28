@@ -39,7 +39,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Cost 4 or less Spirit to the decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -65,7 +66,8 @@
      1,
      2
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] {{Resn|Gt/Key/Ba}} (When Attacks) You can reveal a card from the decktop. If that card is \"Gt\"/\"Key\"/\"Ba\"-named, you can summon/deploy it without paying the cost. Remaining card is discarded."
    }
   ]
  },
@@ -119,7 +121,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] (When Attacks) When this Spirit's Resonance Blast reveals a \"Rias Urovorun\" or a Cost 6 or more \"Diva\" family card, immediately send an opposing Life to the Reserve."
    }
   ]
  }

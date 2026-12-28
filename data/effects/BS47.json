@@ -1227,7 +1227,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Put two cores from the Void to any of your \"Sky\"-named Spirits/Ultimates."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1253,7 +1254,8 @@
     },
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] {{Seal|Sky Seal}} (Your Turn) When your \"Sky\"-named Spirit/Ultimate is summoned, you can send the (Soul Core) from your Reserve to your Life. This effect can only be used once per turn."
    }
   ]
  },
@@ -1551,7 +1553,8 @@
        "with": "trash"
       }
      }
-    }
+    },
+    "raw": "[LV2][LV3] deh (When Attacks) Draw a card. Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1584,7 +1587,8 @@
       "color": "yellow",
       "with": "trash"
      }
-    }
+    },
+    "raw": "[LV2][LV3] deh (When Attacks) Draw a card. Or, if your Field and Trash are Yellow cards only & 5 cards or more, draw until you have five cards in Hand."
    }
   ]
  },
@@ -1857,7 +1861,7 @@
       "thenSet": true
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+    "raw": "Core Charge: (Cost 3 or more, has a Burst effect) ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
     "once": false
    },
    {

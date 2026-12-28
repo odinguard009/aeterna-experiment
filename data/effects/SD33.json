@@ -214,7 +214,8 @@
      3,
      4
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3][LV4] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "STATIC",
@@ -300,7 +301,8 @@
      3,
      4
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "[LV2][LV3][LV4] (When Attacks) You can destroy an opposing 15000 BP or less Spirit."
    }
   ]
  }

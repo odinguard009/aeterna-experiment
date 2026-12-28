@@ -251,7 +251,7 @@
       }
      }
     ],
-    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+    "raw": "Flash - {{Contract Advent|\"Rei-Ohba\" & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ADVENT",
@@ -271,7 +271,7 @@
       }
      }
     ],
-    "raw": "Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
+    "raw": "[LV1][LV2] (When Summoned/Advents) Return two opposing Spirits to the Hand. If this Spirit was advented, this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -290,7 +290,7 @@
       "self": true
      }
     ],
-    "raw": "(Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
+    "raw": "During Advent [LV2] (When Attacks) (Once per Turn: Same Name) Send the (Soul Core) from your Trash to this Spirit."
    }
   ],
   "contractAdvent": {
@@ -683,7 +683,7 @@
       }
      }
     ],
-    "raw": "Draw two cards. Then, when it was manid, refresh a Spirit you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards. Then, when it was manid, refresh a Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -701,7 +701,7 @@
       ]
      }
     ],
-    "raw": "At the end of battle, send an opposing Life to the Reserve."
+    "raw": "[LV3] (When Attacks) At the end of battle, send an opposing Life to the Reserve."
    }
   ],
   "manifest": {
@@ -1161,7 +1161,8 @@
     ],
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) You can return a \"Rei-Ohba\" from your Trash to the Hand. When you've done so, you can return an opposing Spirit to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -1491,7 +1492,8 @@
     "match": {
      "type": "Spirit",
      "team": "CoZ12"
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your Spirit with \"CoZ12\" attacks, the opponent can only block with one or more Spirits whose levels add up to four or more, and only one of them battles."
    }
   ]
  },

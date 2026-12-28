@@ -366,7 +366,7 @@
       }
      }
     ],
-    "raw": "While you have four counters or more, this card/Spirit is also treated as \"Evol\""
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can discard an \"Enemy\" family card from your Hand. When you've done so, your counter +1, and once per turn, you can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -640,8 +640,7 @@
        ]
       }
      }
-    ],
-    "raw": "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -663,8 +662,7 @@
        ]
       }
      }
-    ],
-    "raw": "Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -687,8 +685,7 @@
     },
     "if": {
      "oppTurn": false
-    },
-    "raw": "While your \"Nightling\"/\"Enemy\" family Spirit/Ultimate is attacking, the opponent can't end the Attack Step via effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -703,8 +700,7 @@
       "Spirit",
       "Ultimate"
      ]
-    },
-    "raw": "This Spirit is unaffected by opposing Spirit/Ultimate effects."
+    }
    }
   ]
  },
@@ -886,7 +882,7 @@
       "may": true
      }
     ],
-    "raw": "Your counter +1, Then, you can put a core from the Void to any of your Spirits."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, Then, you can put a core from the Void to any of your Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -909,7 +905,7 @@
       }
      }
     ],
-    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, Then, you can put a core from the Void to any of your Spirits."
    }
   ]
  },
@@ -1272,7 +1268,8 @@
       "costLeSelf": true,
       "may": true
      }
-    ]
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Your counter +1. Then, draw two cards, and then discard two cards from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1294,7 +1291,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Your counter +1. Then, draw two cards, and then discard two cards from your Hand."
    }
   ]
  },
@@ -1820,8 +1818,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "Once per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1834,8 +1831,7 @@
     "if": {
      "step": "DRAW",
      "oppTurn": false
-    },
-    "raw": "Increase the number of cards you draw by +1."
+    }
    }
   ]
  },

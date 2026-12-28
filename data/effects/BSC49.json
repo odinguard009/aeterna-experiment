@@ -423,7 +423,7 @@
       "n": 1
      }
     ],
-    "raw": "You can draw a card."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card."
    }
   ]
  },
@@ -439,8 +439,7 @@
      2,
      4,
      6
-    ],
-    "raw": "{{Immortality|Cost 2/4/6}} (Either Attack Step) You can summon this card from the Trash when your Cost 2/4/6 Spirit is destroyed."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -451,8 +450,7 @@
      2
     ],
     "once": true,
-    "sameName": true,
-    "raw": "(Once per Turn: Same Name) When summoning cards via your \"Immortality\"-named effects, you can summon it, without paying the cost."
+    "sameName": true
    }
   ]
  },
@@ -1224,7 +1222,7 @@
       "n": 2
      }
     ],
-    "raw": "You can draw two cards from the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards from the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -1246,8 +1244,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "When you're summoning any Spirit card/Brave card, this Spirit's symbol is fixed as three Yellow symbols."
+    }
    }
   ]
  },
@@ -1330,15 +1327,14 @@
       }
      }
     ],
-    "raw": "You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
    },
    {
     "trigger": "STATIC",
     "flag": "TRASH_LOCK",
     "lv": [
      2
-    ],
-    "raw": "All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
+    ]
    }
   ]
  },
@@ -1464,7 +1460,8 @@
     ],
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
    }
   ]
  },
@@ -2159,7 +2156,7 @@
       }
      }
     ],
-    "raw": "You can draw three cards. When you've done so, discard two cards from your Hand."
+    "raw": "[LV1] (When Summoned) You can draw three cards. When you've done so, discard two cards from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -2172,8 +2169,7 @@
       "Astral Soul",
       "Galaxian"
      ]
-    },
-    "raw": "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+    }
    }
   ]
  },

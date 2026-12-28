@@ -1406,7 +1406,8 @@
       ]
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Spirit/Ultimate Brave (When Attacks) During this turn, give an opposing Spirit -5000 BP, and, once per turn, refresh this Spirit/Ultimate. When this effect brings it to 0 BP, return it to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -1720,7 +1721,7 @@
       "pickToHand": true
      }
     ],
-    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: (Cost 3 or more) (Ultimate) ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "ALLY_SUMMONED",

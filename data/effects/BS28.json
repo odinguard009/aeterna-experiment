@@ -126,7 +126,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When cores are put via this effect, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -139,7 +140,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ]
  },
@@ -916,7 +918,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put two cores from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -1321,7 +1324,8 @@
      4,
      5,
      6
-    ]
+    ],
+    "raw": "Double Ultimate Trigger [LV3][LV4][LV5][LV6] (When Attacks) For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb"
    },
    {
     "trigger": "STATIC",

@@ -81,7 +81,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] {{mb|Red}} (When Attacks) By discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards."
    }
   ]
  },
@@ -1468,7 +1469,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Emperor Road (When Attacks) Once per turn, this Spirit can battle up to four times in a row. (Before the end of battle, you can carry out another battle from the before-block Flash Timing (Max. 3 times).)"
    }
   ]
  },
@@ -1538,7 +1540,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - {{mflash|Green/Yellow}} (Your Attack Step) Once per turn, by putting a core from the Void to your Life, activate a Flash effect of your Green/Yellow Magic card Mirage, besides any During Set effects, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -1660,7 +1663,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "Quadruple Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Spirit. Double Hit When it hits twice or more, destroy an opposing Grandwalker Nexus. Triple Hit When it hits thrice or more, send an opposing Life to the Void. Quadruple Hit When it hits four times, destroy every opposing Spirit/Nexus/Grandwalker Nexus. qutb"
    }
   ]
  },

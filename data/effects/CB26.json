@@ -264,6 +264,63 @@
   ]
  },
  {
+  "id": "CB26-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "if": {
+       "hasContract": {
+        "family": [
+         "NEXT"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, put a core from the Void to any of your Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
+   }
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "CB26-021",
   "fxComplete": true,
   "effects": [
@@ -304,6 +361,56 @@
     "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ]
+ },
+ {
+  "id": "CB26-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2,
+     "if": {
+      "hasContract": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB26-026",
@@ -641,8 +748,7 @@
     "colors": [
      "green"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+    "symbol": true
    },
    {
     "trigger": "ATTACKS",
@@ -658,8 +764,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "You can put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -673,8 +778,7 @@
       "n": 2,
       "oppChooses": true
      }
-    ],
-    "raw": "The opponent exhausts two Spirits they control."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -688,8 +792,7 @@
       "n": 2,
       "oppChooses": true
      }
-    ],
-    "raw": "The opponent exhausts two Spirits they control."
+    ]
    }
   ]
  },
@@ -718,7 +821,7 @@
       "rest": "either"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -741,8 +844,7 @@
       "type": "Spirit",
       "bpLe": 0
      }
-    },
-    "raw": "While the opponent controls any 0 BP Spirit, all your \"Lara\"/MAGICAL CAT\" can't be returned to the Hand/Deck by opposing effects."
+    }
    }
   ]
  },
@@ -906,8 +1008,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "You can reveal three cards from your decktop. Add a \"Mr. BLACK\"/\"HE IS THOMAS\"/\"Buddy System\" among them to your Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -933,8 +1034,7 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ],
-    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -960,8 +1060,7 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ],
-    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+    ]
    }
   ]
  },
@@ -1313,7 +1412,8 @@
       ]
      }
     ],
-    "lifeFx": "by"
+    "lifeFx": "by",
+    "raw": "Contract Pre-Advent (When Attacks) (Once per turn: Same Name) When this Spirit reduces the opposing Life, you can summon a Cost 5 or less \"NEXT\" family card from your Hand, without paying the cost."
    }
   ]
  },
@@ -1350,7 +1450,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack at the start of the step if possible."
    },
    {
     "trigger": "STATIC",

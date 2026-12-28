@@ -277,7 +277,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card."
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Also, while (Soul Core) is on this Spirit, it gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -290,8 +290,7 @@
     "attackingOnly": true,
     "if": {
      "selfSoul": true
-    },
-    "raw": "[LV1][LV2] (When Attacks) Also, while (Soul Core) is on this Spirit, it gains +2000 BP."
+    }
    }
   ]
  }

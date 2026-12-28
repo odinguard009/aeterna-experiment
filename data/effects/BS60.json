@@ -3285,10 +3285,81 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you draw via your \"Azure Wave\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, draw two cards, then discard two cards from your Hand. If this effect discards any \"Azure Wave\" family cards, your counters +2."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -3348,7 +3419,8 @@
       "to": "anyNexus",
       "may": true
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -3370,7 +3442,8 @@
       "do": "SOUL_TRASH_TO",
       "self": true
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -3384,7 +3457,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    }
   ],
   "contractAdvent": {
@@ -4972,8 +5046,7 @@
     "caSrc": true,
     "if": {
      "attackStep": true
-    },
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -5404,7 +5477,8 @@
       "n": 3,
       "may": true
      }
-    ]
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can discard random cards from the opposing Hand until only three cards left."
    }
   ],
   "contractAdvent": {
@@ -5486,7 +5560,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) You can immediately use the Flash effect of a Yellow Magic card from your Hand. After that effect resolves, send an opposing Life to the Void."
    }
   ],
   "contractAdvent": {

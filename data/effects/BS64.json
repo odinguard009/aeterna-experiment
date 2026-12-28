@@ -505,8 +505,7 @@
      "name": [
       "The Flower Partner, Frau"
      ]
-    },
-    "raw": "When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
+    }
    }
   ]
  },
@@ -533,8 +532,7 @@
      {
       "do": "LIFE_BACK_TURN"
      }
-    ],
-    "raw": "(Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -551,7 +549,7 @@
       "may": true
      }
     ],
-    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "contractAdvent": {
@@ -663,7 +661,8 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "lifeFx": "by"
+    "lifeFx": "by",
+    "raw": "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -686,7 +685,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
    }
   ]
  },
@@ -821,7 +821,7 @@
       }
      }
     ],
-    "raw": "Return an opposing 10000 BP or less Spirit to the Hand. Then, if you have six counters or more, refresh a \"The Zero Partner, Wiz\" you control, including those that are in pre-advent condition."
+    "raw": "[LV1][LV2] (When Attacks) Return an opposing 10000 BP or less Spirit to the Hand. Then, if you have six counters or more, refresh a \"The Zero Partner, Wiz\" you control, including those that are in pre-advent condition."
    }
   ]
  },
@@ -907,8 +907,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -929,8 +928,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -957,8 +955,7 @@
        "costLe": 4
       }
      }
-    ],
-    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom. Add a Cost 4 or less “Silver Zero” family card revealed from deck by this Spirit's effect to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -985,8 +982,7 @@
        "costLe": 4
       }
      }
-    ],
-    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom. Add a Cost 4 or less “Silver Zero” family card revealed from deck by this Spirit's effect to the Hand."
+    ]
    }
   ]
  },
@@ -1743,8 +1739,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1755,7 +1750,7 @@
       "bpLe": 10000
      }
     ],
-    "raw": "Destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": true
@@ -1906,7 +1901,7 @@
       "do": "COMBINE_THIS"
      }
     ],
-    "raw": "You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+    "raw": "[LV1] Flash - (Either Attack Step) You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
    }
   ]
  },
@@ -1923,10 +1918,61 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Including being in Soul State/pre-advent condition, if you control any \"The Zero Partner, Wiz\", you can reveal two cards from the decktop. Among them, add a \"Zero Contract\" family card to the Hand. Discard any remaining cards.",
-   "During Brave (When Attacks) Put a core from the Void to any \"Silver Zero\" family Spirit/Nexus you control. Also, if you have seven counters or more, return an opposing Spirit to the deckbottom."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "hasNameAny": "The Zero Partner, Wiz"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Zero Contract"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1] (When Summoned) Including being in Soul State/pre-advent condition, if you control any \"The Zero Partner, Wiz\", you can reveal two cards from the decktop. Among them, add a \"Zero Contract\" family Spirit card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Silver Zero"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "counterGe": 7
+      }
+     }
+    ],
+    "raw": "During Brave (When Attacks) Put a core from the Void to any \"Silver Zero\" family Spirit/Nexus you control. Also, if you have seven counters or more, return an opposing Spirit to the deckbottom."
+   }
   ]
  },
  {
@@ -2219,7 +2265,7 @@
       "n": 2
      }
     ],
-    "raw": "When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
+    "raw": "[LV2] Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
    },
    {
     "trigger": "ACTIVATE",
@@ -2250,7 +2296,7 @@
       "do": "LIFE_LOCK_BATTLE"
      }
     ],
-    "raw": "(Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
+    "raw": "[LV1][LV2] (Either Attack Step) When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
    }
   ]
  },
@@ -2346,7 +2392,8 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "lifeFx": "by"
+    "lifeFx": "by",
+    "raw": "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand."
    }
   ],
   "magic": {
@@ -2566,7 +2613,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) For each five counters you have, destroy an opposing Spirit/Ultimate that is not during Contract Advent."
    }
   ]
  },
@@ -2653,7 +2701,8 @@
        "utHitsGe": 4
       }
      }
-    ]
+    ],
+    "raw": "During Advent Quadruple Ultimate Trigger [LV3][LV4] (When Attacks) For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols. qutb"
    }
   ]
  },
@@ -2790,7 +2839,8 @@
       ],
       "type": "Spirit"
      }
-    }
+    },
+    "raw": "During Brave (When Attacks/Blocks) Once per turn, while braved to a \"Zero Contract\" family Spirit, if you have seven counters or more, this Spirit can refresh."
    },
    {
     "trigger": "BLOCKS",
@@ -2863,7 +2913,8 @@
       "nexus": true,
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus."
    },
    {
     "trigger": "OPP_KILLED",

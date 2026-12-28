@@ -303,7 +303,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing Cost 5 or less Spirit to the Hand. When this effect returns two, discard a random card from the opposing Hand."
    }
   ]
  },
@@ -362,7 +363,8 @@
       },
       "mark": "armed"
      }
-    ]
+    ],
+    "raw": "Flash - {{Arm Int|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} (Opposing Attack Step) You can summon this card from the Hand at Cost 4 ( (Blue Core) (Blue Core) (Blue Core))."
    },
    {
     "trigger": "SUMMONED",
@@ -382,7 +384,8 @@
        "viaMark": "armed"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 or less Spirit. Also, if summoned via Armed Intervention, destroy an opposing Cost 5 or less Spirit."
    }
   ]
  },
@@ -826,7 +829,8 @@
     ],
     "from": {
      "costLe": 4
-    }
+    },
+    "raw": "[LV1][LV2] {{Barrage|Cost 4 or less}} This Nexus is unaffected by opposing Cost 4 or less effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -849,7 +853,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, destroy an opposing 4000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -872,7 +877,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Main Step) Once per turn, when your \"Sleeves\" family Spirit is summoned, draw a card."
    }
   ]
  }

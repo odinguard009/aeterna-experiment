@@ -1199,7 +1199,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Brave Spirit attacks, you can draw a card. When you've done so, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -1985,7 +1986,8 @@
      2,
      3,
      4
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level."
    },
    {
     "trigger": "ATTACKS",
@@ -2036,7 +2038,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level."
    }
   ]
  },
@@ -2060,7 +2063,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "STATIC",
@@ -2116,7 +2120,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
    }
   ]
  },
@@ -2146,7 +2151,8 @@
        "green": 3
       }
      }
-    ]
+    ],
+    "raw": "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4."
    },
    {
     "trigger": "ATTACKS",
@@ -2161,7 +2167,8 @@
      2
     ],
     "optional": true,
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "ACTIVATE",
@@ -2201,7 +2208,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4."
    }
   ]
  },
@@ -2248,7 +2256,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -2264,7 +2273,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "BLOCKS",

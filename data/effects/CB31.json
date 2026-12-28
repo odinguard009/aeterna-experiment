@@ -644,7 +644,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1. Also, during this battle, the opponent can't activate Burst effects."
    }
   ]
  },
@@ -765,7 +766,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can put a \"Kamen\" family card from your Hand onto your Removed Zone. When you've done so, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -1324,8 +1326,7 @@
       "may": true,
       "pierce": "heavy"
      }
-    ],
-    "raw": "Flash - {{Contract Advent|\"Kamen Rider Gaim\" & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",

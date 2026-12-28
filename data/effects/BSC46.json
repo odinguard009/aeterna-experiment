@@ -114,8 +114,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -199,7 +198,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve."
    }
   ]
  },
@@ -257,8 +257,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "Flash - {{Contract Advent|\"Muu\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -343,8 +342,7 @@
       "drawN": 1
      }
     ],
-    "spiritOnly": true,
-    "raw": "Flash - {{Mani|\"Adept Producer\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -1221,7 +1219,8 @@
       "maxSummon": 1,
       "rest": "hand"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Riolu-Rias Blast (When Attacks) You can reveal two cards from your decktop. Among them, you can summon a \"Diva\" family \"Riolu\"/\"Rias\", without paying the cost. Add any remaining cards to the Hand."
    }
   ]
  },

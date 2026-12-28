@@ -59,6 +59,63 @@
   ]
  },
  {
+  "id": "BS65-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_KILLED",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "killedBy": {
+      "color": "red"
+     },
+     "hasNameAny": "The Eagle Partner, Gut"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "family": [
+         "Scarlet Flame"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "COUNTER",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, by discarding a \"Scarlet Flame\" family card from your Hand, your counters +2."
+   }
+  ]
+ },
+ {
   "id": "BS65-003",
   "mechanics": [
    "Mirage"
@@ -190,8 +247,7 @@
       "do": "COUNTER",
       "n": 1
      }
-    ],
-    "raw": "When your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1."
+    ]
    },
    {
     "trigger": "OWN_DISCARD",
@@ -211,8 +267,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "Then, once per turn, you can draw a card."
+    ]
    },
    {
     "trigger": "START_ATTACK",
@@ -242,7 +297,7 @@
       ]
      }
     ],
-    "raw": "By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
    }
   ],
   "mirage": {
@@ -617,7 +672,8 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Exhaust two opposing Spirits/Ultimates."
    }
   ]
  },
@@ -836,7 +892,7 @@
       }
      }
     ],
-    "raw": "Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
    }
   ]
  },
@@ -887,8 +943,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "Give this Spirit and every White Brave Spirit you control: \"{{ua|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+    }
    },
    {
     "trigger": "STATIC",
@@ -913,8 +968,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "Give this Spirit and every White Brave Spirit you control: \"{{ua|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+    }
    }
   ]
  },
@@ -985,8 +1039,7 @@
        }
       }
      }
-    ],
-    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1010,8 +1063,7 @@
        }
       }
      }
-    ],
-    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
+    ]
    }
   ],
   "contractAdvent": {
@@ -1192,8 +1244,7 @@
       "rest": "trash",
       "may": true
      }
-    ],
-    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1225,7 +1276,7 @@
       "may": true
      }
     ],
-    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -1244,7 +1295,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
    }
   ],
   "contractAdvent": {
@@ -1290,8 +1341,7 @@
       "selfCost": true,
       "noBraveCost": true
      }
-    ],
-    "raw": "Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1306,7 +1356,7 @@
       "n": 3
      }
     ],
-    "raw": "Discard three cards from the opposing decktop."
+    "raw": "During OC [LV1][LV2] (When Attacks) Discard three cards from the opposing decktop."
    }
   ],
   "contractAdvent": {
@@ -1502,7 +1552,7 @@
       "n": 1
      }
     ],
-    "raw": "Your counter +1. Then, draw a card from the deckbottom."
+    "raw": "[LV3][LV4][LV5] (When Summoned) Your counter +1. Then, draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -1521,7 +1571,7 @@
       "anyType": true
      }
     ],
-    "raw": "Return a \"Holies\" family Magic card from your Trash to the Hand."
+    "raw": "[LV5] (When Attacks) Return a \"Holies\" family Magic card from your Trash to the Hand."
    }
   ],
   "summonIf": {
@@ -1618,7 +1668,7 @@
       }
      }
     ],
-    "raw": "Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
+    "raw": "[LV3][LV4] (When Summoned) Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
    },
    {
     "trigger": "STATIC",
@@ -1632,8 +1682,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "When the opponent would use cards from their Hand/Removed Zone, they can't use it unless they pay one extra cost."
+    }
    }
   ],
   "summonIf": {
@@ -1676,8 +1725,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_NO_DISCARD",
-    "raw": "This set card can't be discarded by the opponent."
+    "flag": "SET_NO_DISCARD"
    },
    {
     "trigger": "SUMMONED",
@@ -1706,8 +1754,7 @@
        "utHit": true
       }
      }
-    ],
-    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1736,8 +1783,7 @@
        "utHit": true
       }
      }
-    ],
-    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
+    ]
    }
   ],
   "burst": {
@@ -2221,7 +2267,8 @@
       "n": 5000,
       "zeroBottom": true
      }
-    ]
+    ],
+    "raw": "Type: Vision Flash - (It can be activated while on Field) █ By discarding this card, during this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom if its BP is brought to 0."
    }
   ]
  },
@@ -2306,7 +2353,8 @@
     ],
     "if": {
      "oppTurn": true
-    }
+    },
+    "raw": "Type: Vision Flash - (It can be activated while on Field) █ (Can't use in Your Turn) By discarding this card, during this battle, an opposing Spirit/Ultimate is fixed as having zero symbols."
    }
   ]
  },
@@ -2536,7 +2584,8 @@
        "type": "Ultimate"
       }
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks) The opponent can't activate Burst effects. Also, your counters +2, and put a core from the Void to any of your Ultimates."
    }
   ]
  },
@@ -2615,7 +2664,8 @@
     ],
     "oc": true,
     "once": true,
-    "optional": true
+    "optional": true,
+    "raw": "During OC [LV1][LV2][LV3] (When Attacks) Once per turn, you can return two opposing exhausted Spirits/Ultimates to the deckbottom."
    }
   ]
  },
@@ -2777,7 +2827,8 @@
     "once": false,
     "if": {
      "hasNameAny": "PartnerBug Gataru"
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
    },
    {
     "trigger": "SUMMONED",
@@ -2803,7 +2854,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Heavy exhaust an opposing Spirit/Ultimate. Then, if you have 6 counters or more, refresh all your “Gataru”/“Grün∴Baum\"."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2820,7 +2872,8 @@
      "family": [
       "Jade Thunder"
      ]
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
    }
   ]
  },

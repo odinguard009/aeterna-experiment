@@ -183,7 +183,7 @@ for (const k of ['SUMMON_FX_MUTE', 'DRAW_FX_MUTE']) STATIC_PARSE[k] = (e, o) => 
 /* p has drawn k cards: the event the "when the opponent draws" effects hear */
 function drawnEv(p, k) {
   if (!k || !G || G.over || !G.evQ) return; const src = G.fxBy === p.key ? G.fxSrc : null, k0 = src && CARDS[src.id];
-  const mute = !!k0 && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
+  const mute = !!k0 && withMirage(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'DRAW_FX_MUTE' && mirZoneOK(p, f, e) && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(k0, e.match, src)));
   G.evQ.push({ type: 'DRAWS', key: p.key, n: k, mute });
 }
 /* the Hand went up by the draw just before it */

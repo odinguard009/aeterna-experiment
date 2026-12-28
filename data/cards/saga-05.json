@@ -14745,7 +14745,8 @@
       "n": 1,
       "opp": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{pb|1}} (When Battles) Put one card from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded."
    }
   ]
  },
@@ -16240,7 +16241,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{sb|Cost 3/4}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 3/4 Spirit card in the same family as this Spirit from your Hand, without paying the cost."
    }
   ]
  },
@@ -19013,7 +19015,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When cores are put via this effect, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -19026,7 +19029,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ]
  },
@@ -21466,7 +21470,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put two cores from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -22652,7 +22657,8 @@
      4,
      5,
      6
-    ]
+    ],
+    "raw": "Double Ultimate Trigger [LV3][LV4][LV5][LV6] (When Attacks) For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb"
    },
    {
     "trigger": "STATIC",
@@ -26942,7 +26948,8 @@
      4,
      5
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV3][LV4][LV5] Great Unsheathe (When Summoned) You can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost."
    },
    {
     "trigger": "STATIC",
@@ -26983,7 +26990,8 @@
     ],
     "if": {
      "selfBraved": true
-    }
+    },
+    "raw": "During Brave Ultimate Trigger [LV4][LV5] (When Brave Attacks) When Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit. utb"
    }
   ]
  },
@@ -29663,7 +29671,8 @@
        "utHitsGe": 2
       }
      }
-    ]
+    ],
+    "raw": "Double Ultimate Trigger [LV3][LV4] (When Blocks) For each Ultimate Trigger hit, this Ultimate gains +5000 BP. Double Hit: If it hits twice, also, refresh this Ultimate. wutb"
    }
   ]
  },
@@ -32813,7 +32822,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] On Stage (Your Attack Step) Instead of attacking with this Spirit, by returning it to the deckbottom, summon a \"Stage Style\" family \"Hilda Margaret\" from your Hand/Removed Zone without paying the cost, and draw a card."
    }
   ]
  },
@@ -32916,7 +32926,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] On Stage (Your Attack Step) Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon a \"Stage Style\" family \"Delis Pertio\" from your Hand/Removed Zone, without paying the cost, and draw one card."
    }
   ]
  },
@@ -39984,7 +39995,8 @@
      4,
      5
     ],
-    "optional": true
+    "optional": true,
+    "raw": "Ultimate Unsheathe [LV3][LV4][LV5] (When Summoned) You can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7. When a Brave is summoned via this effect, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -40005,7 +40017,8 @@
     ],
     "if": {
      "selfBraved": true
-    }
+    },
+    "raw": "When Braved [LV4][LV5] (When Brave Attacks) During this turn, all your Brave Ultimates gain +3000 BP."
    }
   ]
  },

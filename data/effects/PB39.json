@@ -48,8 +48,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -68,8 +67,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+    }
    },
    {
     "trigger": "ATTACKS",

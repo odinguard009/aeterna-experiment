@@ -25,7 +25,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ACTIVATE",
@@ -65,7 +65,7 @@
       "total": 5000
      }
     ],
-    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
+    "raw": "[LV2] Flash - {{Funnel|5000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
    }
   ]
  },
@@ -139,7 +139,7 @@
       }
      }
     ],
-    "raw": "Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
    },
    {
     "trigger": "ACTIVATE",
@@ -179,7 +179,7 @@
       }
      }
     ],
-    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
+    "raw": "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -346,8 +346,7 @@
       },
       "rest": "either"
      }
-    ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -380,8 +379,7 @@
       },
       "rest": "either"
      }
-    ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -393,7 +391,7 @@
     "from": {
      "costLe": 5
     },
-    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+    "raw": "[LV2] {{VPSa|Cost 5 or less}} This Spirit is unaffected by opposing originally Cost 5 or less effects."
    },
    {
     "trigger": "STATIC",
@@ -414,8 +412,7 @@
       "Eternal Glacier",
       "Eternal Bonds"
      ]
-    },
-    "raw": "Your \"Eternal\" Nexuses are unaffected by opposing effects."
+    }
    }
   ]
  },
@@ -439,8 +436,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
+    }
    }
   ]
  },
@@ -473,7 +469,7 @@
       "pay": 2
      }
     ],
-    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "END_STEP",
@@ -504,7 +500,7 @@
       ]
      }
     ],
-    "raw": "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
+    "raw": "During Brave [LV2] (Your End Step) By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
    }
   ]
  },
@@ -622,7 +618,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
+    "raw": "[LV!][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "LEAVES",
@@ -646,8 +642,7 @@
        ]
       }
      }
-    ],
-    "raw": "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
+    ]
    }
   ]
  },
@@ -1583,7 +1578,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
    },
    {
     "trigger": "ATTACKS",
@@ -1601,7 +1597,8 @@
     "optional": true,
     "if": {
      "advented": true
-    }
+    },
+    "raw": "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks) You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
    }
   ]
  },

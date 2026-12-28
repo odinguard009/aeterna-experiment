@@ -14,7 +14,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -41,7 +42,8 @@
     "lv": [
      2
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2] Cast Off (When Attacks) By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider TheBee Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit"
    }
   ]
  },

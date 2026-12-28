@@ -907,7 +907,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life."
    },
    {
     "trigger": "OPP_EACH_STEP",
@@ -1030,7 +1031,8 @@
      1,
      2
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -1045,7 +1047,8 @@
     ],
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "OPP_BLOCKER_LOST",

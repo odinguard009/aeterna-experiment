@@ -139,8 +139,7 @@
        ]
       }
      }
-    ],
-    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -161,8 +160,7 @@
        ]
       }
      }
-    ],
-    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -176,8 +174,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -228,8 +225,7 @@
        }
       ]
      }
-    ],
-    "raw": "At the end of battle, you can discard two \"Evangelion\"/\"Godzilla\" from your Hand, and when two cards are discarded, send an opposing Life to the Reserve, and this Spirit refreshes."
+    ]
    }
   ]
  },
@@ -292,7 +288,8 @@
        "bpLeSelf": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] G.A.T. Field (Either Attack Step) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it. Also, when an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's attacks, destroy that Spirit/Ultimate."
    }
   ]
  }

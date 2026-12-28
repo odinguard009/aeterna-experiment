@@ -50226,14 +50226,6 @@
   "T_ALLY_LOST",
   "T_ATTACKS"
  ],
- "BS60-063": [
-  "A_DRAW",
-  "A_LOOT",
-  "C_LEVEL",
-  "K_MIRAGE",
-  "T_MIRAGE_LIFE",
-  "T_SUMMONED"
- ],
  "BS60-065": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -50847,15 +50839,6 @@
   "M_UP_TO",
   "T_ADVENT"
  ],
- "BS61-X03": [
-  "A_OPP_CORES_TO_RESERVE",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS61-X04": [
   "A_EXHAUST",
   "A_LIFE_TO_RESERVE",
@@ -50979,16 +50962,6 @@
   "K_MIRAGE",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
- ],
- "BS62-018": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "A_VOID",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BS62-019": [
   "C_LEVEL",
@@ -51728,17 +51701,6 @@
   "C_LEVEL",
   "K_BURST",
   "M_OPTIONAL",
-  "T_MIRAGE_LIFE",
-  "T_SUMMONED"
- ],
- "BS63-044": [
-  "A_REMOVED_ZONE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
   "T_MIRAGE_LIFE",
   "T_SUMMONED"
  ],
@@ -54400,17 +54362,6 @@
   "T_ADVENT",
   "T_ATTACKS"
  ],
- "CB26-020": [
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_BURST",
-  "T_ATTACKS",
-  "T_OPP_HAND_UP",
-  "T_SUMMONED"
- ],
  "CB26-022": [
   "A_DESTROY_BP",
   "C_LEVEL",
@@ -54441,16 +54392,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "M_UP_TO",
-  "T_SUMMONED"
- ],
- "CB26-025": [
-  "A_DRAW",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_BURST",
-  "T_ATTACKS",
   "T_SUMMONED"
  ],
  "CB26-027": [
@@ -55668,17 +55609,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS64-070": [
-  "A_SOUL_STATE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
- ],
  "BS64-071": [
   "A_SUMMON_FREE",
   "K_ADVENT",
@@ -55954,17 +55884,6 @@
   "M_OPTIONAL",
   "T_MIRAGE_LIFE",
   "T_SUMMONED"
- ],
- "BS65-002": [
-  "A_DISCARD_HAND",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS"
  ],
  "BS65-004": [
   "A_TRASH_TO_RESERVE",
@@ -57235,13 +57154,6 @@
   "K_ULTIMATE",
   "M_THEN",
   "T_MIRAGE_LIFE"
- ],
- "BS66-074": [
-  "A_COUNTER",
-  "C_LEVEL",
-  "M_THEN",
-  "T_DESTROYED",
-  "T_DESTROYED_OPP"
  ],
  "BS66-075": [
   "A_DESTROY_COST",

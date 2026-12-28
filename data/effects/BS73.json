@@ -339,7 +339,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -361,7 +362,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] Rekka Showdown (When Attacks) You can compare the BP of this Spirit with an opposing Spirit. Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect. █ Until the next opposing End Step, the opponent can't summon Cost 4 or less cards."
    }
   ]
  },
@@ -1446,7 +1448,7 @@
       "n": 1
      }
     ],
-    "raw": "You can put a core from the Void to your Trash."
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    },
    {
     "trigger": "STATIC",
@@ -1461,8 +1463,7 @@
       "Machine Beast"
      ],
      "type": "Spirit"
-    },
-    "raw": "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
+    }
    }
   ]
  },

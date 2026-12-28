@@ -99,7 +99,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 13000 BP or less Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -128,7 +129,8 @@
        "advented": true
       }
      }
-    }
+    },
+    "raw": "[LV2][LV3] Twinkle Bombardment (When Attacks) If you control any During Advent Spirit, you can reveal two cards from your decktop. For each \"Emperor Beast\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to the Hand."
    }
   ]
  },

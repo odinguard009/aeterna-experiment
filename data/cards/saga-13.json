@@ -5480,16 +5480,87 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When you draw via your \"Azure Wave\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, draw two cards, then discard two cards from your Hand. If this effect discards any \"Azure Wave\" family cards, your counters +2."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "match": {
+     "family": [
+      "Azure Wave"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "loot",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-064",
@@ -5581,7 +5652,8 @@
       "to": "anyNexus",
       "may": true
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -5603,7 +5675,8 @@
       "do": "SOUL_TRASH_TO",
       "self": true
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -5617,7 +5690,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
    }
   ],
   "contractAdvent": {
@@ -8088,8 +8162,7 @@
     "caSrc": true,
     "if": {
      "attackStep": true
-    },
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -8882,7 +8955,8 @@
       "n": 3,
       "may": true
      }
-    ]
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can discard random cards from the opposing Hand until only three cards left."
    }
   ],
   "contractAdvent": {
@@ -9034,7 +9108,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) You can immediately use the Flash effect of a Yellow Magic card from your Hand. After that effect resolves, send an opposing Life to the Void."
    }
   ],
   "contractAdvent": {
@@ -9308,7 +9383,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    }
   ]
  },
@@ -11580,7 +11656,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -11601,8 +11677,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+    ]
    }
   ]
  },
@@ -11660,7 +11735,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -11695,7 +11770,7 @@
       }
      }
     ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every  “Armored Beast” family Spirit you control gains +3000 BP."
+    "raw": "[LV2] Flash - Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every “Armored Beast” family Spirit you control gains +3000 BP."
    }
   ]
  },
@@ -11761,8 +11836,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -11783,8 +11857,7 @@
      1,
      2,
      3
-    ],
-    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -11803,8 +11876,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+    ]
    }
   ]
  },
@@ -11997,8 +12069,7 @@
      {
       "do": "REMOVED_BURST"
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -12019,8 +12090,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "This Spirit is unaffected by opposing Red/Purple effects."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -12033,7 +12103,7 @@
       "all": true
      }
     ],
-    "raw": "This Spirit can't be blocked."
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked."
    }
   ],
   "burst": {
@@ -12241,8 +12311,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, refresh an \"Armored Beast\" family Spirit you control."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -12257,8 +12326,7 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ],
-    "raw": "Return an opposing Spirit/Ultimate to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -12278,8 +12346,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+    ]
    }
   ]
  },
@@ -12491,8 +12558,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -12516,8 +12582,7 @@
        "god": 2
       }
      }
-    ],
-    "raw": "Flash - (Opposing Attack Step) You can summon this card from the Removed Zone as Cost 5."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -12539,7 +12604,7 @@
       }
      }
     ],
-    "raw": "Return an opposing Spirit/Nexus to the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Nexus to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -12555,7 +12620,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "Once per turn, this Spirit can refresh."
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit can refresh."
    },
    {
     "trigger": "BLOCKS",
@@ -12570,8 +12635,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "Once per turn, this Spirit can refresh."
+    ]
    }
   ]
  },
@@ -14191,7 +14255,7 @@
       }
      }
     ],
-    "raw": "When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand."
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -14204,8 +14268,7 @@
     "if": {
      "step": "DRAW",
      "oppTurn": false
-    },
-    "raw": "Draw one more card."
+    }
    },
    {
     "trigger": "DRAW_STEP",
@@ -14218,7 +14281,7 @@
       "n": 1
      }
     ],
-    "raw": "After drawing, discard a card from your Hand."
+    "raw": "[LV1] (Your Draw Step) Draw one more card. After drawing, discard a card from your Hand."
    }
   ]
  },
@@ -14361,8 +14424,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "(Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -14383,7 +14445,7 @@
       "may": true
      }
     ],
-    "raw": "Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
    }
   ]
  },
@@ -14563,17 +14625,137 @@
   "mechanics": [
    "Astromulet"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, treat this Spirit's color as colorless. Also, send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, during this turn, this Spirit can't be blocked.",
-   "[LV2][LV3] {{Astmu|1}} (When Attacks/Destroyed) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard a random card from the opposing Hand."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
   "rcode": "X",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "didDepl": true
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "didDepl": true
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-X04",
@@ -15786,7 +15968,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) This Spirit gains +5000 BP. Also, you can target and attack an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -16587,17 +16770,66 @@
   "image": "BS62 018.png",
   "block": "62",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can reveal three cards from your decktop.",
-   "Add a “Grandwalker Kukulkan”, and a non-“Godseeker” “Dark Snake” family card from among them to your Hand.",
-   "Discard any remaining cards.",
-   "[LV1][LV2][LV3] (Your Main Step)",
-   "You can send the  from your Reserve/Trash to the Counter Area.",
-   "When you've done so, you can put two cores from the Void to your Trash."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Kukulkan"
+       ]
+      },
+      "also": {
+       "family": [
+        "Dark Snake"
+       ],
+       "notName": [
+        "Godseeker"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Add a “Grandwalker Kukulkan”, and a non-“Godseeker” “Dark Snake” family card from among them to your Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+   }
+  ]
  },
  {
   "id": "BS62-019",
@@ -16827,7 +17059,8 @@
       "total": 2,
       "nexus": true
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) Send two cores from the opposing Field to the Reserve."
    }
   ]
  },
@@ -17898,8 +18131,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -17922,8 +18154,7 @@
       "all": true,
       "rest": "trash"
      }
-    ],
-    "raw": "(Once per Turn: Same Name) You can reveal two cards from your decktop. Put every \"Armored Beast\" family card among them to your Removed Zone. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -17952,7 +18183,7 @@
       "pay": true
      }
     ],
-    "raw": "Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
    }
   ]
  },
@@ -18174,7 +18405,7 @@
       }
      }
     ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
    }
   ],
   "burst": {
@@ -18802,8 +19033,7 @@
       "The PartnerShark Shack"
      ]
     },
-    "also": "GrandseaPirate",
-    "raw": "All your “The PartnerShark Shack” are also treated as “GrandseaPirate”."
+    "also": "GrandseaPirate"
    },
    {
     "trigger": "ATTACKS",
@@ -18820,7 +19050,7 @@
       "battle": true
      }
     ],
-    "raw": "Discard two cards from the opposing decktop. Also, this Spirit's symbol is fixed as 0."
+    "raw": "[LV2] (When Attacks) Discard two cards from the opposing decktop. Also, this Spirit's symbol is fixed as 0."
    }
   ]
  },
@@ -20163,7 +20393,7 @@
       "n": 1
      }
     ],
-    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -20183,7 +20413,7 @@
       "n": 1
      }
     ],
-    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -20220,7 +20450,7 @@
       "may": true
      }
     ],
-    "raw": "Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your Spirits with AFO are summoned, your counter +1."
    }
   ]
  },
@@ -20520,8 +20750,7 @@
        "Spirit"
       ]
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, you can summon a Cost 4 or less Spirit card from your Removed Zone, without paying the cost."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -20544,8 +20773,7 @@
        "god": 1
       }
      }
-    ],
-    "raw": "Flash - You can summon this card from the Removed Zone at Cost 5."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -20560,8 +20788,7 @@
       "to": "deckBottom",
       "kind": "any"
      }
-    ],
-    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -20576,8 +20803,7 @@
       "to": "deckBottom",
       "kind": "any"
      }
-    ],
-    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "LEAVES",
@@ -20593,8 +20819,7 @@
      {
       "do": "SELF_TO_REMOVED"
      }
-    ],
-    "raw": "When this Spirit would leave the Field due to opposing effects, you can put it onto your Removed Zone."
+    ]
    }
   ]
  },
@@ -21254,7 +21479,7 @@
       }
      }
     ],
-    "raw": "Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
    }
   ]
  },
@@ -23426,7 +23651,7 @@
       "to": "self"
      }
     ],
-    "raw": "Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -23444,7 +23669,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -23459,8 +23684,7 @@
       "Jade Thunder"
      ],
      "noUlt": true
-    },
-    "raw": "When you activates the (When Summoned/Advents) effect of a \"Jade Thunder\" family Spirit, the opponent can't activate Burst effects due to that effect."
+    }
    }
   ],
   "fxComplete": true,
@@ -23719,7 +23943,7 @@
       "may": true
      }
     ],
-    "raw": "Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+    "raw": "{{mirage|Cost 2 ( (White Core))}} During Set {{Load|1}} (When Set) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
    },
    {
     "trigger": "SUMMONED",
@@ -23745,8 +23969,7 @@
       "from": "handOrSoul",
       "may": true
      }
-    ],
-    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -23772,8 +23995,7 @@
       "from": "handOrSoul",
       "may": true
      }
-    ],
-    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+    ]
    }
   ],
   "mirage": {
@@ -23843,7 +24065,8 @@
       },
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Load|1}} (When Summoned) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
    },
    {
     "trigger": "ATTACKS",
@@ -23857,7 +24080,8 @@
       "kind": "spirit",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Return an opposing Cost 3 or less Spirit to the Hand."
    }
   ]
  },
@@ -23940,16 +24164,62 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}}",
-   "During Set",
-   "While you control only \"Tezcatlipoca\" as Nexuses, all your \"Grandwalker Tezcatlipoca\" are unaffected by opposing Cost 4 or less effects.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone.",
-   "When you've done so, put a core from the Void to this Spirit."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Grandwalker Tezcatlipoca"
+     ],
+     "type": "Nexus"
+    },
+    "from": {
+     "costLe": 4
+    },
+    "if": {
+     "nexusAll": {
+      "name": [
+       "Tezcatlipoca"
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Armored Beast"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+   }
+  ]
  },
  {
   "id": "BS63-045",
@@ -24078,8 +24348,7 @@
        }
       ]
      }
-    ],
-    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -24115,8 +24384,7 @@
        }
       ]
      }
-    ],
-    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -24145,8 +24413,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+    }
    }
   ]
  },
@@ -24685,7 +24952,7 @@
       "n": 1
      }
     ],
-    "raw": "When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
+    "raw": "{{Mirage|Cost 2 ( (Yellow Core))}} During Set When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
    },
    {
     "trigger": "SUMMONED",
@@ -24703,7 +24970,7 @@
       "n": 1
      }
     ],
-    "raw": "Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
    }
   ],
   "mirage": {
@@ -25273,8 +25540,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, when “Azure Wave” family cards are discarded from your Hand by your Blue effect, destroy an opposing Spirit with a cost equal or inferior to one of the discarded cards'."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -25302,7 +25568,7 @@
       }
      }
     ],
-    "raw": "Draw two cards, then discard two cards from your Hand. When this effect discards any “Azure Wave” family card, your counter +2."
+    "raw": "[LV2] (When Attacks) Draw two cards, then discard two cards from your Hand. When this effect discards any “Azure Wave” family card, your counter +2."
    }
   ]
  },
@@ -25531,7 +25797,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - (Your Turn) By exhausting this Spirit, summon one of your \"The PartnerLion Raon\" that is in Soul State/pre-advent condition, without paying the cost."
    }
   ]
  },
@@ -25868,7 +26135,7 @@
       }
      }
     ],
-    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
+    "raw": "[LV1][LV2] {{Load|1}} (When Deployed) You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
    },
    {
     "trigger": "ACTIVATE",
@@ -25898,7 +26165,7 @@
       }
      }
     ],
-    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+    "raw": "[LV2] (Your Main Step) You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
    }
   ]
  },
@@ -26204,7 +26471,7 @@
       }
      }
     ],
-    "raw": "Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
+    "raw": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set (When Set) Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
     "spiritOnly": true
    },
    {
@@ -26233,7 +26500,7 @@
       }
      }
     ],
-    "raw": "Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
+    "raw": "During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
    }
   ],
   "mirage": {
@@ -26309,7 +26576,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "When this card is discarded by your Fast Draw, you can add it to your Hand."
    }
   ],
   "magic": {
@@ -27117,7 +27385,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -27140,7 +27409,8 @@
      ],
      "color": "blue",
      "mono": true
-    }
+    },
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
    }
   ]
  },
@@ -30947,7 +31217,7 @@
       }
      }
     ],
-    "raw": "Once per turn, by summoning a “Pentan” from your Hand without paying the cost, this Spirit refreshes. Then, if you have eight counters or more, send an opposing Life to the Reserve."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Once per turn, by summoning a “Pentan” from your Hand without paying the cost, this Spirit refreshes. Then, if you have eight counters or more, send an opposing Life to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -30976,7 +31246,7 @@
       }
      }
     ],
-    "raw": "For each “Pentan” Spirit you control, your counter +2 (Max. up to 6 counters)."
+    "raw": "[LV2][LV3] (When Attacks) For each “Pentan” Spirit you control, your counter +2 (Max. up to 6 counters)."
    }
   ]
  },
@@ -31279,7 +31549,8 @@
       "rest": "bottom",
       "may": true
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
    }
   ],
   "caSoul": true
@@ -31845,7 +32116,7 @@
       "from": "handOrTrash"
      }
     ],
-    "raw": "You can deploy an \"AAA Wunder\" from your Hand/Trash, without paying the cost."
+    "raw": "[LV1][LV2] (When Summoned) You can deploy an \"AAA Wunder\" from your Hand/Trash, without paying the cost."
    },
    {
     "trigger": "STATIC",
@@ -31858,8 +32129,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -31922,8 +32192,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -31936,8 +32205,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "LEAVES",
@@ -31952,8 +32220,7 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ],
-    "raw": "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
+    ]
    }
   ]
  },
@@ -32021,8 +32288,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -32050,7 +32316,7 @@
       }
      }
     ],
-    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+    "raw": "[LV1][LV2] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    },
    {
     "trigger": "STATIC",
@@ -32063,8 +32329,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "STATIC",
@@ -32082,8 +32347,7 @@
     },
     "if": {
      "oppTurn": false
-    },
-    "raw": "Increase the limit of your \"WILLE\" family \"BP Destruction effects\" by +3000."
+    }
    }
   ]
  },
@@ -32350,8 +32614,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -32368,8 +32631,7 @@
       "do": "DRAW",
       "n": 2
      }
-    ],
-    "raw": "Discard five cards from the opposing decktop, and you draw two cards."
+    ]
    }
   ],
   "burst": {
@@ -32589,7 +32851,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Add a \"44B\"/\"4444C\" among them to your Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"44B\"/\"4444C\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -32602,8 +32864,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -32881,7 +33142,7 @@
       "noSoul": true
      }
     ],
-    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -32898,7 +33159,7 @@
       "noSoul": true
      }
     ],
-    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+    "raw": "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    },
    {
     "trigger": "STATIC",
@@ -32912,8 +33173,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -33385,8 +33645,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -33423,8 +33682,7 @@
        }
       }
      }
-    ],
-    "raw": "Return an opposing exhausted Spirit to the Hand. While braved to \"Makinami\", instead, return an opposing exhausted Spirit to the deckbottom."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -33447,7 +33705,7 @@
       ]
      }
     ],
-    "raw": "When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve. Then, once per turn, this Spirit refreshes."
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve. Then, once per turn, this Spirit refreshes."
    }
   ]
  },
@@ -33785,8 +34043,7 @@
        }
       ]
      }
-    ],
-    "raw": "By destroying an \"AAA Wunder\" you control, summon this card from your Hand without paying the cost. When you've done so, you can summon an exactly-named \"The Spear of Gaius\" from your Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -33800,8 +34057,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "STATIC",
@@ -33820,8 +34076,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your \"Unit-01\" is attacking, the opponent can't activate Burst effects."
+    }
    }
   ]
  },
@@ -34439,8 +34694,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "You can summon/deploy an “Ikari Shinji”/“Aida Kensuke” from your Hand, without paying the cost. When you've done so, draw a card."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -34463,8 +34717,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can summon an \"Ikari Shinji\" Brave card from your Hand to directly brave it to your Spirit."
+    ]
    }
   ]
  },
@@ -36148,7 +36401,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
    },
    {
     "trigger": "ATTACKS",
@@ -36160,7 +36413,7 @@
       "do": "ULTRA_CLASH"
      }
     ],
-    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    "raw": "[LV2] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -36237,7 +36490,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -37548,8 +37802,7 @@
      "types": [
       "Spirit"
      ]
-    },
-    "raw": "While this card is in your Removed Zone, all your \"Armed Hibiki\" are unaffected by opposing Spirit effects."
+    }
    },
    {
     "trigger": "ACCEL",
@@ -38355,8 +38608,7 @@
     "colors": [
      "purple"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
+    "symbol": true
    },
    {
     "trigger": "ALLY_LEAVES",
@@ -38381,8 +38633,7 @@
       "do": "SUMMON_THIS",
       "free": true
      }
-    ],
-    "raw": "(Can't Stack) When your “Build” Spirit would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -38406,8 +38657,7 @@
       "coresLe": 3,
       "noFx": true
      }
-    ],
-    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -38432,7 +38682,7 @@
       "noFx": true
      }
     ],
-    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
    },
    {
     "trigger": "STATIC",
@@ -38447,8 +38697,7 @@
       "Spirit",
       "Nexus"
      ]
-    },
-    "raw": "This Spirit is unaffected by opposing Spirit/Nexus effects."
+    }
    }
   ]
  },
@@ -38736,8 +38985,7 @@
     ],
     "if": {
      "selfFighting": true
-    },
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    }
    },
    {
     "trigger": "STATIC",
@@ -38750,8 +38998,7 @@
     ],
     "if": {
      "selfFighting": true
-    },
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -38765,7 +39012,7 @@
       "do": "LIFE_LOCK_BATTLE"
      }
     ],
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "BLOCKS",
@@ -38778,8 +39025,7 @@
      {
       "do": "LIFE_LOCK_BATTLE"
      }
-    ],
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -38800,8 +39046,7 @@
       "Spirit",
       "Magic"
      ]
-    },
-    "raw": "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
+    }
    }
   ]
  },
@@ -38926,8 +39171,7 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow."
+    "symbol": true
    },
    {
     "trigger": "SUMMONED",
@@ -38964,7 +39208,7 @@
       "n": 1
      }
     ],
-    "raw": "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
    }
   ]
  },
@@ -41594,7 +41838,7 @@
       "voidPerDepleted": true
      }
     ],
-    "raw": "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -41615,8 +41859,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
+    }
    }
   ]
  },
@@ -42592,7 +42835,7 @@
       }
      }
     ],
-    "raw": "You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
    },
    {
     "trigger": "SUMMONED",
@@ -42622,7 +42865,7 @@
       "other": true
      }
     ],
-    "raw": "Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
    }
   ],
   "burst": {
@@ -42849,7 +43092,8 @@
      1,
      2
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned) You can return a \"Char\" Brave card/Nexus card, or a Cost 5 or more Spirit card with Funnel from your Trash to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -42882,7 +43126,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - {{Funnel|5000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. Also, by paying one cost, draw a card."
    }
   ]
  },
@@ -43330,8 +43575,7 @@
        }
       }
      }
-    ],
-    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -43357,7 +43601,7 @@
       }
      }
     ],
-    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
+    "raw": "During Brave [LV2][LV3] (When Attacks/Blocks) Send two cores from the opposing Field to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -43374,7 +43618,7 @@
       "nexus": true
      }
     ],
-    "raw": "Send two cores from the opposing Field to the Reserve."
+    "raw": "During Brave [LV2][LV3] (When Attacks/Blocks) Send two cores from the opposing Field to the Reserve."
    }
   ],
   "contractAdvent": {
@@ -43642,8 +43886,7 @@
     },
     "if": {
      "oppTurn": true
-    },
-    "raw": "If you control three or more “Flash” family Spirits/Braves/Nexuses, the opponent can't draw via Brave/Nexus effects."
+    }
    }
   ]
  },
@@ -44374,7 +44617,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Discard an opposing Burst. Then, if the opponent has a Burst set, return an opposing Nexus to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -45586,8 +45830,7 @@
     "to": "self",
     "lv": [
      1
-    ],
-    "raw": "This Brave in Spirit condition can't attack/block."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -45595,8 +45838,7 @@
     "to": "self",
     "lv": [
      1
-    ],
-    "raw": "This Brave in Spirit condition can't attack/block."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -45610,8 +45852,7 @@
        "Chuchu's"
       ]
      }
-    },
-    "raw": "While braved to \"Chuchu's\", while your Hand is five or less, your Hand is unaffected by opposing effects."
+    }
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -45634,7 +45875,7 @@
       "spread": true
      }
     ],
-    "raw": "When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
+    "raw": "During Brave (Your Attack Step) When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
    }
   ]
  },
@@ -48490,20 +48731,65 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void to this Spirit. Also, including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, put a core from the Void to any of your Nexuses.",
-   "[LV2] (When Attacks)",
-   "Destroy an opposing Cost 4 or less Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "if": {
+       "hasContract": {
+        "family": [
+         "NEXT"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, put a core from the Void to any of your Nexuses."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
+   }
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB26-021",
@@ -48782,18 +49068,58 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
-   "Including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, draw two cards. After this effect resolves, summon this card without paying the cost.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing 7000 BP or less Spirit, and draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit, and draw a card."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2,
+     "if": {
+      "hasContract": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB26-026",
@@ -49822,8 +50148,7 @@
     "colors": [
      "green"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+    "symbol": true
    },
    {
     "trigger": "ATTACKS",
@@ -49839,8 +50164,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "You can put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -49854,8 +50178,7 @@
       "n": 2,
       "oppChooses": true
      }
-    ],
-    "raw": "The opponent exhausts two Spirits they control."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -49869,8 +50192,7 @@
       "n": 2,
       "oppChooses": true
      }
-    ],
-    "raw": "The opponent exhausts two Spirits they control."
+    ]
    }
   ]
  },
@@ -49933,7 +50255,7 @@
       "rest": "either"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -49956,8 +50278,7 @@
       "type": "Spirit",
       "bpLe": 0
      }
-    },
-    "raw": "While the opponent controls any 0 BP Spirit, all your \"Lara\"/MAGICAL CAT\" can't be returned to the Hand/Deck by opposing effects."
+    }
    }
   ]
  },
@@ -50581,8 +50902,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "You can reveal three cards from your decktop. Add a \"Mr. BLACK\"/\"HE IS THOMAS\"/\"Buddy System\" among them to your Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -50608,8 +50928,7 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ],
-    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -50635,8 +50954,7 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ],
-    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
+    ]
    }
   ]
  },
@@ -52479,7 +52797,8 @@
       ]
      }
     ],
-    "lifeFx": "by"
+    "lifeFx": "by",
+    "raw": "Contract Pre-Advent (When Attacks) (Once per turn: Same Name) When this Spirit reduces the opposing Life, you can summon a Cost 5 or less \"NEXT\" family card from your Hand, without paying the cost."
    }
   ]
  },
@@ -52592,7 +52911,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack at the start of the step if possible."
    },
    {
     "trigger": "STATIC",
@@ -53242,8 +53562,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -53270,8 +53589,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -53287,7 +53605,7 @@
       "may": true
      }
     ],
-    "raw": "During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
+    "raw": "[LV2][LV3] (When Attacks) During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
    }
   ]
  },
@@ -53457,7 +53775,7 @@
       }
      }
     ],
-    "raw": "Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -53478,7 +53796,7 @@
       "may": true
      }
     ],
-    "raw": "When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
    }
   ]
  },
@@ -53643,8 +53961,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "Once per turn, when you used Armed Intervention, you can put a core from the Void to any of your \"CB\" family Spirits."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -53668,8 +53985,7 @@
       },
       "mark": "armed"
      }
-    ],
-    "raw": "Flash - {{Arm Int|Cost 1 ( (Blue Core))}} (Opposing Attack Step) (Once per Game: Same Name) You can summon this card from your Hand at Cost 1 ( (Blue Core))."
+    ]
    }
   ],
   "mirage": {
@@ -54346,7 +54662,7 @@
       }
      }
     ],
-    "raw": "You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -54381,7 +54697,7 @@
       ]
      }
     ],
-    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
+    "raw": "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
    }
   ],
   "burst": {

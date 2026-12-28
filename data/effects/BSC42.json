@@ -722,7 +722,7 @@
       "n": 3
      }
     ],
-    "raw": "You can draw three cards."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw three cards."
    },
    {
     "trigger": "ATTACKS",
@@ -735,7 +735,7 @@
       "do": "DISCARD_ANY_CORES"
      }
     ],
-    "raw": "Discard any number of cards from your Hand, and for each card discarded, send a core from one opposing Spirit to the Trash."
+    "raw": "[LV2][LV3] (When Attacks) Discard any number of cards from your Hand, and for each card discarded, send a core from one opposing Spirit to the Trash."
    }
   ]
  },
@@ -774,8 +774,7 @@
     "color": "all",
     "if": {
      "anyLifeLe": 3
-    },
-    "raw": "While your Life or the opposing Life is at three or less, this card gains a (Six-Color Core) reduction symbol."
+    }
    }
   ]
  },
@@ -896,7 +895,7 @@
       "fullCost": true
      }
     ],
-    "raw": "You can summon any number of \"Jade Thunder\"/\"Parasite\" family Spirit cards from your Hand/Removed Zone by paying their original costs."
+    "raw": "[LV2] (When Destroyed) You can summon any number of \"Jade Thunder\"/\"Parasite\" family Spirit cards from your Hand/Removed Zone by paying their original costs."
    }
   ]
  },
@@ -1962,7 +1961,7 @@
       "n": 3
      }
     ],
-    "raw": "Draw three cards, then discard three cards from your Hand."
+    "raw": "[LV2][LV3] (When Attacks) Draw three cards, then discard three cards from your Hand."
    }
   ],
   "burst": {

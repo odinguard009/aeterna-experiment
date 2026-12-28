@@ -63,7 +63,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ During this turn, the opponent can't summon Cost 4 or less Spirits/Ultimates/Braves."
    }
   ]
  },
@@ -202,7 +203,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Spirit Soul: Green - When you are summoning an Ultimate card, this Spirit gains an extra (Green Symbol)."
    }
   ]
  },
@@ -511,7 +513,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Attacks) You can summon a Cost 6 or less Yellow Spirit card/Ultimate card from your Hand, without paying the cost. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, also, put cores from the Void to your Life until your Life is six."
    }
   ]
  },
@@ -870,7 +873,8 @@
      "selfSoul": true,
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Infinite Blade (Your Attack Step) While there is (Soul Core) on this Spirit, this Spirit can target and attack an opposing Spirit/Ultimate. When you do, this Spirit doesn't exhaust."
    },
    {
     "trigger": "STATIC",

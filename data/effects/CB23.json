@@ -24,7 +24,7 @@
       "from": "handOrTrash"
      }
     ],
-    "raw": "You can deploy an \"AAA Wunder\" from your Hand/Trash, without paying the cost."
+    "raw": "[LV1][LV2] (When Summoned) You can deploy an \"AAA Wunder\" from your Hand/Trash, without paying the cost."
    },
    {
     "trigger": "STATIC",
@@ -37,8 +37,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -66,8 +65,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -80,8 +78,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "LEAVES",
@@ -96,8 +93,7 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ],
-    "raw": "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
+    ]
    }
   ]
  },
@@ -130,8 +126,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -159,7 +154,7 @@
       }
      }
     ],
-    "raw": "You can reveal a card from your decktop. If that's a \"WILLE\" family card, add it to your Hand. Discard any remaining card. When a card is added to Hand by this effect, destroy an opposing 5000 BP or less Spirit."
+    "raw": "[LV1][LV2] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    },
    {
     "trigger": "STATIC",
@@ -172,8 +167,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "STATIC",
@@ -191,8 +185,7 @@
     },
     "if": {
      "oppTurn": false
-    },
-    "raw": "Increase the limit of your \"WILLE\" family \"BP Destruction effects\" by +3000."
+    }
    }
   ]
  },
@@ -212,8 +205,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -230,8 +222,7 @@
       "do": "DRAW",
       "n": 2
      }
-    ],
-    "raw": "Discard five cards from the opposing decktop, and you draw two cards."
+    ]
    }
   ],
   "burst": {
@@ -325,7 +316,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Add a \"44B\"/\"4444C\" among them to your Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"44B\"/\"4444C\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -338,8 +329,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -362,7 +352,7 @@
       "noSoul": true
      }
     ],
-    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -379,7 +369,7 @@
       "noSoul": true
      }
     ],
-    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+    "raw": "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    },
    {
     "trigger": "STATIC",
@@ -393,8 +383,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    }
   ]
  },
@@ -480,8 +469,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -518,8 +506,7 @@
        }
       }
      }
-    ],
-    "raw": "Return an opposing exhausted Spirit to the Hand. While braved to \"Makinami\", instead, return an opposing exhausted Spirit to the deckbottom."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -542,7 +529,7 @@
       ]
      }
     ],
-    "raw": "When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve. Then, once per turn, this Spirit refreshes."
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve. Then, once per turn, this Spirit refreshes."
    }
   ]
  },
@@ -590,8 +577,7 @@
        }
       ]
      }
-    ],
-    "raw": "By destroying an \"AAA Wunder\" you control, summon this card from your Hand without paying the cost. When you've done so, you can summon an exactly-named \"The Spear of Gaius\" from your Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -605,8 +591,7 @@
     "fightingOnly": true,
     "from": {
      "noSoul": true
-    },
-    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+    }
    },
    {
     "trigger": "STATIC",
@@ -625,8 +610,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your \"Unit-01\" is attacking, the opponent can't activate Burst effects."
+    }
    }
   ]
  },
@@ -852,8 +836,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "You can summon/deploy an “Ikari Shinji”/“Aida Kensuke” from your Hand, without paying the cost. When you've done so, draw a card."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -876,8 +859,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can summon an \"Ikari Shinji\" Brave card from your Hand to directly brave it to your Spirit."
+    ]
    }
   ]
  },

@@ -287,7 +287,7 @@
       "do": "ULTRA_CLASH"
      }
     ],
-    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ALLY_DESTROYS",
@@ -308,8 +308,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+    ]
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -333,8 +332,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+    ]
    }
   ],
   "burst": {
@@ -699,7 +697,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -1859,7 +1857,7 @@
       }
      }
     ],
-    "raw": "By exhausting this Spirit, put a card from your Hand onto your Removed Zone. When you've done so, draw a card."
+    "raw": "[LV1][LV2] (Your Main Step) By exhausting this Spirit, put a card from your Hand onto your Removed Zone. When you've done so, draw a card."
    }
   ]
  },
@@ -2177,7 +2175,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"Vanity Deity\"/\"Deified General\"/\"Imaginary Beast\" family Spirit card from your Hand, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -2435,7 +2434,7 @@
       "n": "lv"
      }
     ],
-    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "OPP_MILLED",
@@ -2456,8 +2455,7 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ],
-    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+    ]
    },
    {
     "trigger": "OPP_BANISHED",
@@ -2478,8 +2476,7 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ],
-    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+    ]
    }
   ],
   "burst": {
@@ -2865,7 +2862,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] Supreme Clash (When Attacks) You can target and attack an opposing Spirit/Ultimate. When you've done so, at the end of battle, send two opposing Lives to the Reserve."
    }
   ]
  },
@@ -2912,7 +2910,8 @@
      3
     ],
     "once": true,
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) Summon up to a total of three differently-named \"Makai\" or Cost 4 or less Purple-only Spirit cards from your Trash, without paying the cost."
    },
    {
     "trigger": "ALLY_LEAVES",
@@ -2985,7 +2984,8 @@
       "do": "RETURN_OPP_REMOVED",
       "may": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 7 ( (Green Core) (Green Core) (Six-Color Core) (Six-Color Core))}} Send two opposing Spirits/Ultimates to the Removed Zone. After this effect resolves, return up to one card from the opposing Removed Zone to the deckbottom. Also, put this card onto the Removed Zone."
    },
    {
     "trigger": "STATIC",
@@ -3032,7 +3032,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Heavy exhaust two opposing Spirits/Ultimates/Nexuses, and put two cores from the Void to your Spirits."
    }
   ]
  },
@@ -3072,7 +3073,8 @@
       "do": "SUMMON_ACCEL_SELF",
       "pay": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Six-Color Core))}} During this turn, give an opposing Spirit/Ultimate -10000 BP. Activate this effect twice, and destroy when it is brought to 0 BP. After this effect resolves, put this card onto the Removed Zone. Or, pay one cost to summon it."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -3125,7 +3127,8 @@
     "exSide": "own",
     "cause": "all",
     "self": true,
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] When this Spirit exhausts, you can destroy an opposing Spirit/Ultimate with the highest cost. For each cost of the target destroyed by this effect, discard a card from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -3140,7 +3143,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] {{G Assault|2}} (When Attacks) Up to twice per turn, you can exhaust a Nexus/Grandwalker Nexus you control. When you've done so, this Spirit refreshes twice, and during this battle, the cost of every card in the opposing Hand/Removed Zone increases by +2."
    }
   ]
  }

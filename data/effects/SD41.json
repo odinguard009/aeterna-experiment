@@ -149,7 +149,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Twinkle Necromancy (When Advents) You can summon Cost 0/1/3/6/9 Spirit cards, one of each, from your Trash, without paying the cost."
    },
    {
     "trigger": "STATIC",

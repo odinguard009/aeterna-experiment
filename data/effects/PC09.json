@@ -41,8 +41,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "Flash - (Your Turn) (Once per Turn: Same Name) You can switch this card from the Hand with a Cost 4/7 \"Oozora Akari\" you control in the same condition. When you've done so, put a core from the Void each to every Luminas Spirit you control."
+    ]
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -64,8 +63,7 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "(Can't Stack) At the end of the battle of your Luminas Spirits, send an opposing Life to the Reserve."
+    ]
    }
   ]
  },

@@ -26,7 +26,8 @@
     "once": false,
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "Flash - DNA Digivolution (Your Turn) By returning two \"Champion\" family Spirits you control to the Hand, summon this card from the Hand, without paying the cost."
    },
    {
     "trigger": "SUMMONED",
@@ -46,7 +47,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 15000 BP or less Spirit. Also, when summoned via DNA Digivolution, the cores of the Spirit destroyed by this effect are sent to the Trash, not the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -64,7 +66,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) At the end of the battle, put a core from the Void to your Life."
    }
   ]
  },
@@ -108,7 +111,8 @@
       "exhaustedOnly": true
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing exhausted Spirit to the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",

@@ -765,7 +765,8 @@
     "lv": [
      3,
      4
-    ]
+    ],
+    "raw": "Triple Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate-Trigger hits, destroy an opposing Cost 10 or less Spirit. Double Hit When it hits twice or more, send an opposing Life to their Reserve. Triple Hit When it hits thrice, send three cores from any opposing Grandwalker Nexuses to the Void. tutb"
    }
   ]
  },
@@ -1172,7 +1173,8 @@
     "optional": true,
     "once": true,
     "onceGame": true,
-    "onceKey": "kw-prayer-BS45-X01"
+    "onceKey": "kw-prayer-BS45-X01",
+    "raw": "[LV1][LV2][LV3] Super Boost (When Summoned) (Once per Game: Same Name) You can +3 cores each to every Red-only Grandwalker Nexus you control."
    },
    {
     "trigger": "SUMMONED",
@@ -1197,7 +1199,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Dragonshot (When Summoned) Destroy an opposing 20000 BP or less Spirit/Ultimate. This \"BP Destruction effect\" can't be prevented by any effect."
    },
    {
     "trigger": "ATTACKS",
@@ -1220,7 +1223,8 @@
     ],
     "lv": [
      3
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Activate this Spirit's Dragonshot."
    }
   ]
  },

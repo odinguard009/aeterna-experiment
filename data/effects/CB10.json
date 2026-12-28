@@ -39,7 +39,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Hyper Clock Up (When Attacks/Blocks) This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
    },
    {
     "trigger": "BLOCKS",
@@ -52,7 +53,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "When your \"Hyper Form\"-named Spirit attacks, you can activate this set card, ignoring the Burst condition."
    }
   ]
  },
@@ -262,7 +264,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] Time Vent (When Attacks) By banishing 11 \"Kamen\" family cards from your Trash, the opponent sends their own cores to the Void until they have a total of four cores left on their Grandwalker Nexuses/Field/Reserve/Trash. Neither player's effects can prevent this effect."
    }
   ]
  }

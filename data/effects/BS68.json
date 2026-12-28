@@ -79,8 +79,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -105,8 +104,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "If you control any \"The UltraBladeEmperorDragon Gladi-Bladra\", you can summon this Mirage. When you've done so, draw a card."
+    ]
    }
   ]
  },
@@ -411,7 +409,7 @@
       "n": 1
      }
     ],
-    "raw": "Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card."
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) Once per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -436,7 +434,7 @@
       "bpRank": "lowest"
      }
     ],
-    "raw": "When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
+    "raw": "[LV2][LV3] (Your Attack Step) When your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP."
    }
   ],
   "mirage": {
@@ -590,7 +588,7 @@
       "draw": 1
      }
     ],
-    "raw": "Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -607,7 +605,7 @@
       "costLe": 4
      }
     ],
-    "raw": "Including being in Soul State, if you control any \"Contractor Hades\", you can discard an opposing Cost 4 or less Magic card on the opposing Field."
+    "raw": "[LV2] (When Attacks) Including being in Soul State, if you control any \"Contractor Hades\", you can discard an opposing Cost 4 or less Magic card on the opposing Field."
    }
   ]
  },
@@ -662,7 +660,7 @@
       }
      }
     ],
-    "raw": "Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
    },
    {
     "trigger": "DESTROYED",
@@ -684,7 +682,7 @@
       }
      }
     ],
-    "raw": "Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Destroyed) Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
    }
   ],
   "trashOpp": true
@@ -763,7 +761,7 @@
       "do": "SET_THIS_MIRAGE"
      }
     ],
-    "raw": "Including being in Soul State, while you control any \"Contractor Hades\", you can set this card from the Trash."
+    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
    },
    {
     "trigger": "OWN_DISCARD",
@@ -779,8 +777,7 @@
       "do": "DESTROY",
       "coresLe": 2
      }
-    ],
-    "raw": "Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -807,7 +804,7 @@
       ]
      }
     ],
-    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
+    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
    },
    {
     "trigger": "ATTACKS",
@@ -833,8 +830,7 @@
        }
       ]
      }
-    ],
-    "raw": "Once per turn, by discarding a card from your Hand, draw two cards."
+    ]
    }
   ],
   "mirage": {
@@ -895,7 +891,7 @@
       ]
      }
     ],
-    "raw": "(Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
    }
   ],
   "manifest": {
@@ -949,7 +945,7 @@
       "thenDraw": 2
      }
     ],
-    "raw": "By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
+    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -965,7 +961,7 @@
       "n": 1
      }
     ],
-    "raw": "If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
+    "raw": "[LV2] (When Attacks) If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
    }
   ]
  },
@@ -1010,8 +1006,7 @@
        }
       ]
      }
-    ],
-    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1050,8 +1045,7 @@
        }
       ]
      }
-    ],
-    "raw": "Once per turn, during this turn, you can increase the LV cost of an opposing Spirit/Ultimate by +2. Also, by discarding a Purple \"Sorcerer\" card from your Hand, during this turn, increase the LV cost of an opposing Nexus by +2."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1072,8 +1066,7 @@
      "attackStep": true,
      "oppTurn": false,
      "oppSpiritsLe": 0
-    },
-    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
+    }
    },
    {
     "trigger": "STATIC",
@@ -1094,8 +1087,7 @@
      "attackStep": true,
      "oppTurn": false,
      "oppSpiritsLe": 0
-    },
-    "raw": "When your Purple \"Sorcerer\" would leave the Field due to opposing effects, if the opponent doesn't control any Spirit, all those Spirits can remain on the Field, exhausted."
+    }
    }
   ]
  },
@@ -1149,7 +1141,7 @@
       "each": 3
      }
     ],
-    "raw": "Send three cores from an opposing Spirit to the Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send three cores from an opposing Spirit to the Reserve."
    }
   ]
  },
@@ -1365,7 +1357,8 @@
       "do": "REMOVE_OPP_TRASH",
       "n": 2
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (When Attacks) You can banish up to two cards from the opposing Trash."
    }
   ]
  },
@@ -1650,8 +1643,7 @@
        }
       ]
      }
-    ],
-    "raw": "Flash - By discarding this card from the Removed Zone, deploy an \"Athena\" from your Removed Zone/Soul State."
+    ]
    },
    {
     "trigger": "ACCEL",
@@ -1883,7 +1875,7 @@
       ]
      }
     ],
-    "raw": "(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
    }
   ]
  },
@@ -2059,7 +2051,7 @@
       "n": 1
      }
     ],
-    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -2092,7 +2084,7 @@
       ]
      }
     ],
-    "raw": "Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, (Once per Turn: Same Name) if the opposing Life is at four or more, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit can't be blocked, and is unaffected by opposing effects."
    }
   ],
   "fxComplete": true
@@ -2513,8 +2505,7 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ],
-    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+    ]
    },
    {
     "trigger": "OPP_BANISHED",
@@ -2535,8 +2526,7 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ],
-    "raw": "(Can't Stack) When Magic cards are discarded/banished from the opposing deck via your \"Azure Wave\" family effects, you can return this card from your Trash to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2550,7 +2540,7 @@
       "n": "lv"
      }
     ],
-    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ]
  },
@@ -2633,7 +2623,7 @@
       "n": "lv"
      }
     ],
-    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "OPP_MILLED",
@@ -2654,8 +2644,7 @@
       "do": "COUNTER",
       "n": 1
      }
-    ],
-    "raw": "When Spirit cards/Ultimate cards are discarded from the opposing deck by your Crush, once per turn, your counter +1."
+    ]
    },
    {
     "trigger": "OPP_MILLED",
@@ -2679,8 +2668,7 @@
        "noUlt": true
       }
      }
-    ],
-    "raw": "When Nexus cards are discarded, once per turn, put a core from the Void to any of your Spirits."
+    ]
    }
   ]
  },
@@ -2803,7 +2791,7 @@
       "n": 1
      }
     ],
-    "raw": "Your counter +1."
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "SUMMONED",
@@ -2827,7 +2815,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -2857,7 +2845,7 @@
       }
      }
     ],
-    "raw": "(Can't Stack) When an opposing Cost 4 or less Spirit/Ultimate attacks, including being in Soul State, if you control any \"Contractor Hades\", you can send a core from the attacking target to the Trash."
+    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When an opposing Cost 4 or less Spirit/Ultimate attacks, including being in Soul State, if you control any \"Contractor Hades\", you can send a core from the attacking target to the Trash."
    }
   ],
   "mechanics": [

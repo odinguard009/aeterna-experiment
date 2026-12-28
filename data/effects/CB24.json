@@ -212,7 +212,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
    },
    {
     "trigger": "ATTACKS",
@@ -224,7 +224,7 @@
       "do": "ULTRA_CLASH"
      }
     ],
-    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    "raw": "[LV2] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -262,7 +262,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -812,8 +813,7 @@
      "types": [
       "Spirit"
      ]
-    },
-    "raw": "While this card is in your Removed Zone, all your \"Armed Hibiki\" are unaffected by opposing Spirit effects."
+    }
    },
    {
     "trigger": "ACCEL",
@@ -993,8 +993,7 @@
     "colors": [
      "purple"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
+    "symbol": true
    },
    {
     "trigger": "ALLY_LEAVES",
@@ -1019,8 +1018,7 @@
       "do": "SUMMON_THIS",
       "free": true
      }
-    ],
-    "raw": "(Can't Stack) When your “Build” Spirit would leave the Field due to the opponent, you can summon this card from the Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -1044,8 +1042,7 @@
       "coresLe": 3,
       "noFx": true
      }
-    ],
-    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1070,7 +1067,7 @@
       "noFx": true
      }
     ],
-    "raw": "Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
    },
    {
     "trigger": "STATIC",
@@ -1085,8 +1082,7 @@
       "Spirit",
       "Nexus"
      ]
-    },
-    "raw": "This Spirit is unaffected by opposing Spirit/Nexus effects."
+    }
    }
   ]
  },
@@ -1134,8 +1130,7 @@
     ],
     "if": {
      "selfFighting": true
-    },
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    }
    },
    {
     "trigger": "STATIC",
@@ -1148,8 +1143,7 @@
     ],
     "if": {
      "selfFighting": true
-    },
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1163,7 +1157,7 @@
       "do": "LIFE_LOCK_BATTLE"
      }
     ],
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "BLOCKS",
@@ -1176,8 +1170,7 @@
      {
       "do": "LIFE_LOCK_BATTLE"
      }
-    ],
-    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1198,8 +1191,7 @@
       "Spirit",
       "Magic"
      ]
-    },
-    "raw": "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
+    }
    }
   ]
  },
@@ -1231,8 +1223,7 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true,
-    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow."
+    "symbol": true
    },
    {
     "trigger": "SUMMONED",
@@ -1269,7 +1260,7 @@
       "n": 1
      }
     ],
-    "raw": "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
    }
   ]
  },
@@ -2354,7 +2345,7 @@
       "voidPerDepleted": true
      }
     ],
-    "raw": "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -2375,8 +2366,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
+    }
    }
   ]
  },

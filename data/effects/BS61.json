@@ -40,7 +40,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    }
   ]
  },
@@ -1115,7 +1116,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Put a “Grandwalker Tezcatlipoca”, and a non-“Godseeker” “Armored Beast” family card from among them to your Removed Zone. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -1136,8 +1137,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+    ]
    }
   ]
  },
@@ -1164,7 +1164,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Put a \"Grandwalker Tezcatlipoca\" among them to the Removed Zone. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -1199,7 +1199,7 @@
       }
      }
     ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every  “Armored Beast” family Spirit you control gains +3000 BP."
+    "raw": "[LV2] Flash - Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, during this turn, every “Armored Beast” family Spirit you control gains +3000 BP."
    }
   ]
  },
@@ -1230,8 +1230,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1252,8 +1251,7 @@
      1,
      2,
      3
-    ],
-    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1272,8 +1270,7 @@
        ]
       }
      }
-    ],
-    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone."
+    ]
    }
   ]
  },
@@ -1328,8 +1325,7 @@
      {
       "do": "REMOVED_BURST"
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can immediately activate the following Burst."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1350,8 +1346,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "This Spirit is unaffected by opposing Red/Purple effects."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1364,7 +1359,7 @@
       "all": true
      }
     ],
-    "raw": "This Spirit can't be blocked."
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked."
    }
   ],
   "burst": {
@@ -1504,8 +1499,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, refresh an \"Armored Beast\" family Spirit you control."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1520,8 +1514,7 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ],
-    "raw": "Return an opposing Spirit/Ultimate to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1541,8 +1534,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "You can reveal a card from your decktop. If that's an \"Armored Beast\" family card, put it onto the Removed Zone. Discard any remaining card."
+    ]
    }
   ]
  },
@@ -1642,8 +1634,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1667,8 +1658,7 @@
        "god": 2
       }
      }
-    ],
-    "raw": "Flash - (Opposing Attack Step) You can summon this card from the Removed Zone as Cost 5."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -1690,7 +1680,7 @@
       }
      }
     ],
-    "raw": "Return an opposing Spirit/Nexus to the Hand."
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Nexus to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1706,7 +1696,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "Once per turn, this Spirit can refresh."
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit can refresh."
    },
    {
     "trigger": "BLOCKS",
@@ -1721,8 +1711,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "Once per turn, this Spirit can refresh."
+    ]
    }
   ]
  },
@@ -2369,7 +2358,7 @@
       }
      }
     ],
-    "raw": "When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand."
+    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set When the opponent increases cores from the Void by an effect, you can return a Red-only card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -2382,8 +2371,7 @@
     "if": {
      "step": "DRAW",
      "oppTurn": false
-    },
-    "raw": "Draw one more card."
+    }
    },
    {
     "trigger": "DRAW_STEP",
@@ -2396,7 +2384,7 @@
       "n": 1
      }
     ],
-    "raw": "After drawing, discard a card from your Hand."
+    "raw": "[LV1] (Your Draw Step) Draw one more card. After drawing, discard a card from your Hand."
    }
   ]
  },
@@ -2430,8 +2418,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "(Can't Stack) When your \"Blood Crystal\" family effect destroys Spirits/Ultimates you or the opponent controls, you can draw a card."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2452,7 +2439,7 @@
       "may": true
      }
     ],
-    "raw": "Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2. Then, you can destroy a Spirit/Ultimate you or the opponent controls with one core or less on it."
    }
   ]
  },
@@ -2491,10 +2478,130 @@
   "mechanics": [
    "Astromulet"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, treat this Spirit's color as colorless. Also, send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, during this turn, this Spirit can't be blocked.",
-   "[LV2][LV3] {{Astmu|1}} (When Attacks/Destroyed) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard a random card from the opposing Hand."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "didDepl": true
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ONCE",
+      "key": "col",
+      "then": [
+       {
+        "do": "TREAT_COLORLESS"
+       }
+      ]
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "didDepl": true
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1,
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   }
   ]
  },
  {

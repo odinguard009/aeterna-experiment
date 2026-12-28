@@ -16610,7 +16610,8 @@
       "do": "REFRESH_SPIRIT",
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) You can target an opposing Spirit. Exhaust it. Then, you can target one of your Spirits. Refresh it."
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -16632,7 +16633,8 @@
     },
     "match": {
      "noUlt": true
-    }
+    },
+    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your effect, you can target an opposing exhausted Spirit. Heavy exhaust it."
    }
   ]
  },
@@ -22560,8 +22562,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the opposing Life is reduced, target an opposing Cost 6 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
+    }
    }
   ]
  },

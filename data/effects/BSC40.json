@@ -1187,7 +1187,7 @@
       }
      }
     ],
-    "raw": "Once per turn, by summoning a “Pentan” from your Hand without paying the cost, this Spirit refreshes. Then, if you have eight counters or more, send an opposing Life to the Reserve."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Once per turn, by summoning a “Pentan” from your Hand without paying the cost, this Spirit refreshes. Then, if you have eight counters or more, send an opposing Life to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -1216,7 +1216,7 @@
       }
      }
     ],
-    "raw": "For each “Pentan” Spirit you control, your counter +2 (Max. up to 6 counters)."
+    "raw": "[LV2][LV3] (When Attacks) For each “Pentan” Spirit you control, your counter +2 (Max. up to 6 counters)."
    }
   ]
  },
@@ -1401,7 +1401,8 @@
       "rest": "bottom",
       "may": true
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's \"Fongneena\", add it to the Hand. Return any remaining card to the deckbottom."
    }
   ],
   "caSoul": true

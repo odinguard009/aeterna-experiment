@@ -885,7 +885,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -927,7 +927,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    },
    {
     "trigger": "ATTACKS",
@@ -942,7 +942,7 @@
       "n": "lv"
      }
     ],
-    "raw": "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    }
   ]
  },
@@ -976,7 +976,8 @@
     "optional": true,
     "if": {
      "selfSoul": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. When you've done so, you can put a core from the Void to any of your Nexus."
    },
    {
     "trigger": "STATIC",
@@ -1917,7 +1918,8 @@
       "do": "SUMMON_THIS",
       "soulAll": true
      }
-    ]
+    ],
+    "raw": "Flash - Soul Swift - Love (Either Attack Step) You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it."
    },
    {
     "trigger": "SUMMONED",
@@ -1933,7 +1935,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "Flash - Soul Swift - Love (Either Attack Step) You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it."
    },
    {
     "trigger": "ATTACKS",
@@ -1949,7 +1952,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -1974,7 +1978,8 @@
     "optional": true,
     "if": {
      "selfSoul": true
-    }
+    },
+    "raw": "[LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
    }
   ]
  },
@@ -2229,8 +2234,7 @@
       "do": "RETURN_OPP_SUN",
       "to": "deckBottom"
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) You can return opposing Spirit/Ultimate/Nexus, one of each, to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2246,8 +2250,7 @@
       "to": "deckBottom"
      }
     ],
-    "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
+    "alsoBlocks": false
    },
    {
     "trigger": "STATIC",

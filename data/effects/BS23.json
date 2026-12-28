@@ -57,7 +57,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -78,7 +79,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Terra Dragon\" family Spirit attacks, draw a card."
    }
   ]
  },
@@ -489,7 +491,8 @@
       "do": "BUNSHIN",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
    }
   ]
  },

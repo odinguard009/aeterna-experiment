@@ -1005,8 +1005,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead."
+    }
    },
    {
     "trigger": "DESTROYED",
@@ -1027,7 +1026,7 @@
       }
      }
     ],
-    "raw": "You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
    }
   ]
  },
@@ -1093,7 +1092,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can send a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void. When you've done so, discard a card from your Hand, and draw a card."
    },
    {
     "trigger": "DESTROYED",
@@ -1456,7 +1456,7 @@
       }
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -2767,8 +2767,7 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_NO_DISCARD",
-    "raw": "This set card can't be discarded by the opponent."
+    "flag": "SET_NO_DISCARD"
    },
    {
     "trigger": "STATIC",
@@ -2782,8 +2781,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+    }
    },
    {
     "trigger": "STATIC",
@@ -2797,8 +2795,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -2814,7 +2811,7 @@
       "to": "self"
      }
     ],
-    "raw": "You can put a core from the Void to this Spirit."
+    "raw": "[LV2][LV3] (When Blocks) You can put a core from the Void to this Spirit."
    }
   ],
   "burst": {
@@ -4200,7 +4197,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
+    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4217,7 +4214,7 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirit."
+    "raw": "During Left/Right Brave (When Attacks/Blocks) Your counter +1. Then, put a core from the Void to any of your Spirit."
    }
   ]
  },
@@ -4401,8 +4398,7 @@
     "braved": true,
     "if": {
      "oppTurn": false
-    },
-    "raw": "The opponent can't end the Attack Step via effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -4415,8 +4411,7 @@
      "step": "ATTACK",
      "oppTurn": true
     },
-    "noStack": true,
-    "raw": "During Nexus Brave Contract Field (Opposing Attack Step) (Can't Stack) Unless the opponent sends a core from their Reserve to the Trash, they can't attack."
+    "noStack": true
    }
   ]
  },
@@ -5493,7 +5488,8 @@
     "onceKey": "seal",
     "if": {
      "hasNameAny": "Contractor Artemis"
-    }
+    },
+    "raw": "[LV2][LV3] Grand Leap (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -5534,7 +5530,8 @@
      2,
      3
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "[LV2][LV3] Grand Leap (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
    }
   ]
  },
@@ -6347,7 +6344,8 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "During Right Brave with Spirit (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. Then, +1 core to one of your Grandwalker Nexuses."
    },
    {
     "trigger": "STATIC",
@@ -6981,7 +6979,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -7003,7 +7002,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] Rekka Showdown (When Attacks) You can compare the BP of this Spirit with an opposing Spirit. Destroy the targets with the same or lower BP, and when only the opposing target is destroyed, activate the following effect. █ Until the next opposing End Step, the opponent can't summon Cost 4 or less cards."
    }
   ]
  },
@@ -8987,7 +8987,7 @@
       "n": 1
      }
     ],
-    "raw": "You can put a core from the Void to your Trash."
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    },
    {
     "trigger": "STATIC",
@@ -9002,8 +9002,7 @@
       "Machine Beast"
      ],
      "type": "Spirit"
-    },
-    "raw": "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
+    }
    }
   ]
  },
@@ -16144,7 +16143,7 @@
       "may": true
      }
     ],
-    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -16169,7 +16168,7 @@
       ]
      }
     ],
-    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+    "raw": "[LV2] {{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
    }
   ]
  },
@@ -16234,7 +16233,7 @@
       "payN": 1
      }
     ],
-    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+    "raw": "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "DESTROYED",
@@ -16257,7 +16256,7 @@
       "payN": 1
      }
     ],
-    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
    },
    {
     "trigger": "ATTACKS",
@@ -16282,7 +16281,7 @@
       ]
      }
     ],
-    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+    "raw": "[LV2] {{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
    }
   ],
   "manifest": {
@@ -16370,7 +16369,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can exhaust an opposing Spirit. Then, you can put a core from the Void to this Spirit. Then, when summoned from the deck, you can activate this Spirit's War Catalyze."
    },
    {
     "trigger": "ATTACKS",
@@ -16390,7 +16390,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
    },
    {
     "trigger": "ATTACKS",
@@ -16412,7 +16413,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
    }
   ]
  },
@@ -17591,8 +17593,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -17606,8 +17607,7 @@
       "do": "REFRESH"
      }
     ],
-    "alsoBlocks": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    "alsoBlocks": true
    }
   ],
   "fxComplete": true,
@@ -18004,8 +18004,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "[LV2][LV3] (Your Turn) Besides drawing, when your Hand increases via your effects, the opponent can't activate any \"when Hand increases\" effects."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -19035,14 +19034,13 @@
       "rest": "either"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
+    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
    },
    {
     "trigger": "STATIC",
     "flag": "COST_DESTROY_PLUS",
     "n": 1,
-    "nexusBrave": true,
-    "raw": "Increase the limit of your \"Cost Destruction Effects\" by +1."
+    "nexusBrave": true
    }
   ],
   "bicon": [
@@ -22360,8 +22358,7 @@
       "do": "COUNTER",
       "n": 2
      }
-    ],
-    "raw": "(Can't Stack) When your Life, or the opposing Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), you can +2 counter."
+    ]
    },
    {
     "trigger": "OPP_LIFE_DOWN",
@@ -22380,8 +22377,7 @@
       "do": "COUNTER",
       "n": 2
      }
-    ],
-    "raw": "(Can't Stack) When your Life, or the opposing Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), you can +2 counter."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -22401,8 +22397,7 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ],
-    "raw": "[LV2][LV3](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can destroy an opposing Nexus."
+    ]
    }
   ],
   "fxComplete": true,
@@ -24201,8 +24196,7 @@
        ]
       }
      }
-    ],
-    "raw": "(Flash) Contract Advent: Awakened Dragon (Your Turn) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Summoned/Advents) (Once per Turn: Same Name) By +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses, summon or return to the Hand one of your \"Awakened Dragon\" family cards in Soul State. [LV2][LV3] (When Attacks) You can let an \"Awakened Dragon\" family card from your Trash or this Spirit's pre-advent cards enter Soul State."
+    ]
    }
   ],
   "fxComplete": true,
@@ -24653,8 +24647,7 @@
       "do": "REFRESH",
       "may": true
      }
-    ],
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
+    ]
    }
   ]
  },
@@ -25229,8 +25222,7 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can draw a card from the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -25245,8 +25237,7 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ],
-    "raw": "Flash - {{Mani|\"Contractor Indra\"|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -26529,8 +26520,7 @@
      {
       "do": "REVEALED_SUMMON"
      }
-    ],
-    "raw": "When this card is revealed from the deck by your effect, you can deploy it."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -26551,7 +26541,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can +1 counter."
+    "raw": "When this card is revealed from the deck by your effect, you can deploy it. [LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can +1 counter. Then, once per turn, if your Life or the opposing Life is at three or less, you can draw a card. [LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -26576,7 +26566,7 @@
       "n": 1
      }
     ],
-    "raw": "Then, once per turn, if your Life or the opposing Life is at three or less, you can draw a card."
+    "raw": "When this card is revealed from the deck by your effect, you can deploy it. [LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can +1 counter. Then, once per turn, if your Life or the opposing Life is at three or less, you can draw a card. [LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
    },
    {
     "trigger": "ACTIVATE",
@@ -26605,8 +26595,7 @@
       "pay": true,
       "payN": 1
      }
-    ],
-    "raw": "[LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
+    ]
    }
   ],
   "fxComplete": true,
@@ -26843,7 +26832,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1] Flash - (Either Attack Step) By destroying this Nexus, send cores from an opposing Spirit/Ultimate to the Reserve until one core remains."
    }
   ]
  },
@@ -28888,7 +28878,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2."
    },
    {
     "trigger": "ACTIVATE",
@@ -28934,7 +28925,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2."
    },
    {
     "trigger": "STATIC",
@@ -29312,7 +29304,8 @@
       "red",
       "green"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
    }
   ]
  },
@@ -29635,7 +29628,6 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
     "onceKey": "sa"
    }
   ],
@@ -29838,7 +29830,7 @@
       "n": 1
      }
     ],
-    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can heavy exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -29854,7 +29846,7 @@
       "n": 1
      }
     ],
-    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, by paying three costs, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -29882,7 +29874,7 @@
       ]
      }
     ],
-    "raw": "At the end of battle, by paying three costs, refresh this Spirit."
+    "raw": "[LV2][LV3] (When Attacks) At the end of battle, by paying three costs, refresh this Spirit."
    }
   ],
   "burst": {
@@ -30090,8 +30082,7 @@
       "ask": true
      }
     ],
-    "alsoBlocks": true,
-    "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For each of your differently-named cards in Soul State, you can put a core from the Void to any of your Spirits. When three or more cores are put via this effect, and it is summoned via an effect, you can send your Soul Core to the Trash. [LV2][LV3] (When Attacks/Blocks) You can +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. Then, by returning one of your \"Awakened Dragon\" family cards in Soul State to the Hand, refresh this Spirit."
+    "alsoBlocks": true
    }
   ]
  },
@@ -30999,7 +30990,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -31010,8 +31001,7 @@
     ],
     "if": {
      "handLe": 5
-    },
-    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+    }
    }
   ]
  },
@@ -34657,7 +34647,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -34699,7 +34689,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    },
    {
     "trigger": "ATTACKS",
@@ -34714,7 +34704,7 @@
       "n": "lv"
      }
     ],
-    "raw": "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    }
   ]
  },
@@ -34833,7 +34823,8 @@
     "optional": true,
     "if": {
      "selfSoul": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. When you've done so, you can put a core from the Void to any of your Nexus."
    },
    {
     "trigger": "STATIC",
@@ -37263,7 +37254,8 @@
       "do": "SUMMON_THIS",
       "soulAll": true
      }
-    ]
+    ],
+    "raw": "Flash - Soul Swift - Love (Either Attack Step) You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it."
    },
    {
     "trigger": "SUMMONED",
@@ -37279,7 +37271,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "Flash - Soul Swift - Love (Either Attack Step) You can summon this card from the Hand/Removed Zone by using one (Soul Core) to pay for the entire summon cost, and putting cores from your Reserve onto it."
    },
    {
     "trigger": "ATTACKS",
@@ -37295,7 +37288,8 @@
      2,
      3
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -37320,7 +37314,8 @@
     "optional": true,
     "if": {
      "selfSoul": true
-    }
+    },
+    "raw": "[LV2][LV3] True Catalyze (When Attacks) If (Soul Core) is on this Spirit, you can immediately activate one of your Soul Bursts. After that Burst activates, you can heavy exhaust two opposing Spirits/Nexuses/Grandwalker Nexuses."
    }
   ]
  },
@@ -37941,8 +37936,7 @@
       "do": "RETURN_OPP_SUN",
       "to": "deckBottom"
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) You can return opposing Spirit/Ultimate/Nexus, one of each, to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -37958,8 +37952,7 @@
       "to": "deckBottom"
      }
     ],
-    "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
+    "alsoBlocks": false
    },
    {
     "trigger": "STATIC",
@@ -38897,7 +38890,7 @@
       "n": 1
      }
     ],
-    "raw": "You can draw a card."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card."
    }
   ]
  },
@@ -38947,8 +38940,7 @@
      2,
      4,
      6
-    ],
-    "raw": "{{Immortality|Cost 2/4/6}} (Either Attack Step) You can summon this card from the Trash when your Cost 2/4/6 Spirit is destroyed."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -38959,8 +38951,7 @@
      2
     ],
     "once": true,
-    "sameName": true,
-    "raw": "(Once per Turn: Same Name) When summoning cards via your \"Immortality\"-named effects, you can summon it, without paying the cost."
+    "sameName": true
    }
   ]
  },
@@ -40920,7 +40911,7 @@
       "n": 2
      }
     ],
-    "raw": "You can draw two cards from the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards from the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -40942,8 +40933,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "When you're summoning any Spirit card/Brave card, this Spirit's symbol is fixed as three Yellow symbols."
+    }
    }
   ]
  },
@@ -41186,15 +41176,14 @@
       }
      }
     ],
-    "raw": "You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
+    "raw": "[LV1][LV2] (When Summoned) You can discard a card from your Hand. When you've done so, look at the entire opposing Hand, and discard a Magic card/card with Accel among them."
    },
    {
     "trigger": "STATIC",
     "flag": "TRASH_LOCK",
     "lv": [
      2
-    ],
-    "raw": "All the cards in either player's Trash are unaffected by effects except this one, and their effects can't be used."
+    ]
    }
   ]
  },
@@ -41624,7 +41613,8 @@
     ],
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
    }
   ]
  },
@@ -42911,7 +42901,7 @@
       }
      }
     ],
-    "raw": "You can draw three cards. When you've done so, discard two cards from your Hand."
+    "raw": "[LV1] (When Summoned) You can draw three cards. When you've done so, discard two cards from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -42924,8 +42914,7 @@
       "Astral Soul",
       "Galaxian"
      ]
-    },
-    "raw": "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+    }
    }
   ]
  },
@@ -45605,8 +45594,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "This Spirit's color and symbol are also treated as Red."
+    "color": true
    },
    {
     "trigger": "ACTIVATE",
@@ -45636,8 +45624,7 @@
      {
       "do": "SWAP_HAND_DECK"
      }
-    ],
-    "raw": "If you control any \"Barone\", by exhausting this Spirit, swap a card from your Hand with a card from your decktop or deckbottom."
+    ]
    }
   ]
  },
@@ -46047,8 +46034,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "This Spirit's color and symbol are also treated as Red."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -46062,8 +46048,7 @@
      "white"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "This Spirit's color and symbol are also treated as Purple/White."
+    "color": true
    }
   ]
  },
@@ -46562,8 +46547,7 @@
       "Magic"
      ]
     },
-    "braved": true,
-    "raw": "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
+    "braved": true
    },
    {
     "trigger": "LEAVES",
@@ -46576,8 +46560,7 @@
        "type": "Brave"
       }
      }
-    ],
-    "raw": "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
+    ]
    }
   ]
  },
@@ -46925,8 +46908,7 @@
      "type": "Brave"
     },
     "color": "red",
-    "n": 1,
-    "raw": "Give every \"Devotee\" family Brave card in your Hand/Removed Zone an extra (Red Core) reduction symbol."
+    "n": 1
    },
    {
     "trigger": "STATIC",
@@ -46939,8 +46921,7 @@
     "if": {
      "step": "DRAW",
      "oppTurn": false
-    },
-    "raw": "You draw +1 card."
+    }
    }
   ]
  },
