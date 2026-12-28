@@ -231,7 +231,7 @@ async function resolvePool(pending) {
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
     const bm0 = G.burstMute; if ((trg === 'SUMMONED' || trg === 'ADVENT') && !isUlt(f) && flagActive(owner, 'SUMMON_FX_MUTE', f)) G.burstMute = opp.key;
     G.resolving = (G.resolving || 0) + 1;
-    try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); if (trg === 'LEAVES' && cardHasKeyword(card, 'True-Curse')) curseUsed(owner, f); } finally { G.resolving--; }
+    try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); if (trg === 'LEAVES' && cardHasKeyword(card, 'True-Curse')) curseUsed(owner, f); holyUsed(owner, f, e, trg); } finally { G.resolving--; }
     if (trg === 'SUMMONED') summonFxDone(owner, f);
     io.view({ type: 'board' }); await wait(350);
     if (trg === 'SUMMONED' && (trigger === 'SUMMONED' || trigger === 'ADVENT') && !G.over) await maybeBurst(opp, trigger === 'ADVENT' ? 'OPP_ADVENT_FX' : 'OPP_SUMMON_FX', { summoned: f });   // v0.71: an Advent's (When Summoned) effect only answers the "/Advents" condition

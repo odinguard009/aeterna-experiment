@@ -38359,17 +38359,70 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - (Either Attack Step)",
-   "By destroying an opposing Spirit with two cores or less on it, summon this card from your Hand.",
-   "[LV2] Flash - (When Attacks)",
-   "You can switch a Cost 6 or more \"Kamen Rider Evol\" Spirit card in your Trash with this Spirit in refreshed state."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY",
+       "coresLe": 2,
+       "match": {
+        "type": "Spirit"
+       }
+      },
+      "then": [
+       {
+        "do": "SUMMON_THIS"
+       }
+      ]
+     }
+    ],
+    "raw": "Flash - (Either Attack Step) By destroying an opposing Spirit with two cores or less on it, summon this card from your Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "SWAP_IN",
+      "self": true,
+      "from": "trash",
+      "match": {
+       "name": [
+        "Kamen Rider Evol"
+       ],
+       "type": "Spirit",
+       "costGe": 6
+      }
+     }
+    ],
+    "raw": "You can switch a Cost 6 or more \"Kamen Rider Evol\" Spirit card in your Trash with this Spirit in refreshed state."
+   }
   ]
  },
  {

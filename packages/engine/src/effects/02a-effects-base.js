@@ -62,7 +62,7 @@ function fxMatch(card, m, inst) {
   if (m.familyAll && !m.familyAll.every(n => cfam(card, inst).includes(n))) return false;
   if (m.keyword && !instKeyword(card, inst, m.keyword)) return false;
   if (m.notKeyword && [].concat(m.notKeyword).some(k => cardHasKeyword(card, k))) return false;
-  if (m.millsOpp && !millsOpp(card)) return false;
+  if (m.millsOpp && !millsOpp(card, m.millsOpp)) return false;
   if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k) && !setOnlyKw(card, inst, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;

@@ -166,7 +166,7 @@ function symZeroOn(i) {
   if (!G || symZeroBusy) return false;
   if (i.symZeroTurn === G.turnNo || (i.symZeroB && i.symZeroB === G.battleNo && G.attacker)) return true;
   const o = G.p.player.spirits.includes(i) ? G.p.player : G.p.opponent.spirits.includes(i) ? G.p.opponent : null; if (!o) return false;
-  symZeroBusy = true; try { return symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
+  symZeroBusy = true; try { return symZeroSelf(o, i) || symZeroAllOn(o, i) || symZeroLocked(o, i); } finally { symZeroBusy = false; }
 }
 function symStrip(i, L) {
   if (!G || !L.length) return L; if (symZeroOn(i)) return [];

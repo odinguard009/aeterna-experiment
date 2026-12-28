@@ -31,7 +31,7 @@ const canPlacePaid = (p, inst, noTribute) => { const k = CARDS[inst.id]; return 
 const canPlaceBy = (p, inst, pay, noTribute) => pay ? canPlacePaid(p, inst, noTribute) : canPlaceFree(p, inst);
 async function summonPaid(p, inst, opts) {                  // official: "summon/deploy" without "without paying the cost" pays the cost (with cost reduction)
   if (opts && opts.costN != null ? !canPlaceN(p, inst, opts.costN) : !canPlacePaid(p, inst, opts && opts.noTribute)) return false;      // v0.183 noTribute: "summon without using Tribute" (the cost is still paid)
-  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card); const L = minCores(card, p);
+  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card, inst); const L = minCores(card, p);
   if (opts && opts.viaShaman) { inst.viaShamanTurn = G.turnNo; if (card.shamanReduction) c = Math.max(0, c - (Object.values(card.reduction || {}).reduce((a, b) => a + b, 0))); }      // v201 Shamanism: fulfill all reduction symbols
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
@@ -120,7 +120,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP', 'CURSE_USED'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }

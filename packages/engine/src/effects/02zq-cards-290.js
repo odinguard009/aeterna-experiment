@@ -123,7 +123,7 @@ FX_ACTIONS.SUMMON_SET_SELF = { chk: a => kwKeys(a, []), txt: () => 'summon this 
 { const X = FX_ACTIONS.SUMMON_DISCARDED, { chk, txt, can, run } = X, L = (c, a) => (c.ctx.discarded || []).filter(x => c.p.trash.includes(x) && fxMatch(CARDS[x.id], a.match) && canPlacePaid(c.p, x));
   X.chk = a => { const { pay, ...r } = a; return (pay == null || (pay === true && !a.any)) && chk(r); }; X.txt = a => a.pay ? 'summon a matching card that your effect discarded from the Hand (paying its cost)' : txt(a); X.can = (c, a) => a && a.pay ? L(c, a).length > 0 : can(c, a);
   X.run = async (c, a) => { if (!a.pay) return run(c, a); c.ctx.did = false; const T = L(c, a), t = !T.length ? null : c.p.cpu || T.length < 2 ? T[0] : await chooseCard(c, T, `✨ ${CARDS[c.src.id].name}`, 'Choose the discarded card to summon (you pay its cost).', true); if (!t) return;
-    removeFrom(c.p.trash, t); c.p.hand.push(t); if (await summonPaid(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); } }; }
+    t.trashPay = true; removeFrom(c.p.trash, t); c.p.hand.push(t); const ok = await summonPaid(c.p, t); delete t.trashPay; if (ok) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); } }; }
 /* OWN_FIELD_TO_REMOVED self:true: "you can put this Spirit onto the Removed Zone" */
 { const X = FX_ACTIONS.OWN_FIELD_TO_REMOVED, { chk, txt, cands } = X; X.chk = a => { const { self, ...r } = a; return self == null ? chk(a) : self === true && a.match == null && kwKeys(r, []); };
   X.txt = a => a.self ? 'put this Spirit onto your Removed Zone' : txt(a); X.cands = (c, a) => a.self ? c.p.spirits.filter(t => t === c.src && !t.token) : cands(c, a); }

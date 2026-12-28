@@ -32,13 +32,13 @@ async function banishSummonOffer(p, inst) {
 
 /* SUMMON_THIS {payN?}: "you can summon this card": from the Hand or the Trash, paying its cost (payN = paying N cost instead) */
 FX_ACTIONS.SUMMON_THIS = { chk: a => (a.payN == null || (Number.isInteger(a.payN) && a.payN >= 0 && a.payN <= 9)) && (a.free == null || (a.free === true && a.payN == null)) && (a.soul == null || (a.soul === true && !a.free)) && (a.reduceAll == null || (a.reduceAll === true && a.payN == null && !a.free)) && Object.keys(a).every(k => ['do', 'if', 'payN', 'free', 'reduceAll', 'soul'].includes(k)),
-  costN: (c, a) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[c.src.id]) : effCost(c.p, CARDS[c.src.id]),      // reduceAll: "fulfilling all its reduction symbols"
+  costN: (c, a) => a.payN != null ? a.payN : a.reduceAll ? reducedCost(CARDS[c.src.id]) : effCost(c.p, CARDS[c.src.id], c.src),      // reduceAll: "fulfilling all its reduction symbols"
   txt: a => a.free ? 'summon this card without paying the cost' : `summon this card (paying ${a.payN != null ? a.payN + ' cost' : 'its cost'}${a.soul ? ', the Soul Core included' : ''})`, zone: c => [c.p.hand, c.p.trash].find(z => z.includes(c.src)),
   can: (c, a) => !!FX_ACTIONS.SUMMON_THIS.zone(c) && (a.free ? canPlaceFree(c.p, c.src) : canPlaceN(c.p, c.src, FX_ACTIONS.SUMMON_THIS.costN(c, a))),
   run: async (c, a) => {
     c.ctx.did = false; if (!FX_ACTIONS.SUMMON_THIS.can(c, a)) return;
-    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z !== c.p.hand; if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
-    if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN: FX_ACTIONS.SUMMON_THIS.costN(c, a) })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
+    const z = FX_ACTIONS.SUMMON_THIS.zone(c), t = z !== c.p.hand, costN = FX_ACTIONS.SUMMON_THIS.costN(c, a); if (t) { removeFrom(z, c.src); c.p.hand.push(c.src); }
+    if (a.free ? await summonFree(c.p, c.src) : await summonPaid(c.p, c.src, { costN })) c.ctx.did = true; else if (t) { removeFrom(c.p.hand, c.src); z.push(c.src); }
   } };
 /* SELF_TO_REMOVED: "put this card (from the Hand, or as it leaves the Field) onto the Removed Zone" */
 FX_ACTIONS.SELF_TO_REMOVED = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'put this card onto your Removed Zone',

@@ -15,7 +15,7 @@ function selfRemovedEv(owner, card) {
 }
 /* CURSE_USED: "when you activate "Curse"-named effects": Curse at the battle resolution (official Q&A BS71-013), True-Curse when it answers */
 FX_TRIGGERS.push('CURSE_USED'); FX_TRIGGER_TEXT.CURSE_USED = 'When you activate a "Curse"-named effect';
-const curseUsed = (p, src) => { if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'CURSE_USED'))) G.evQ.push({ type: 'FX', key: p.key, trig: 'CURSE_USED', src: null, ctx: { subject: src } }); };
+let curseUsed = (p, src) => { if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'CURSE_USED'))) G.evQ.push({ type: 'FX', key: p.key, trig: 'CURSE_USED', src: null, ctx: { subject: src } }); };
 /* statics of the owner's Field: TRASH_SAFE {match, if} = "your <match> cards in the Trash", REMOVED_SAFE = "the cards in your Removed Zone are unaffected by opposing effects", DECK_SAFE = "cards can't be discarded from your deck via opposing effects" */
 STATIC_FLAGS.push('TRASH_SAFE', 'REMOVED_SAFE', 'DECK_SAFE'); STATIC_PARSE.TRASH_SAFE = (e, o) => { if (!hasMatch(e.match)) return 'needs a "match"'; o.match = e.match; return null; };
 const zoneStatic = (p, flag, card) => fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === flag && (!e.lv || e.lv.includes(lvNo(f))) && (!e.match || fxMatch(card, e.match)) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: f })));

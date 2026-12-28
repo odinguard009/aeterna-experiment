@@ -228,16 +228,6 @@ function summonSymbols(p, card) {
    a reduction symbol saves an EX card). EX colour = the card's colour(s) (no two-colour EX card exists in block A). */
 /* v0.205 EX_SYMBOL_TRASH: a Trash card is also an EX-symbol card while its exMark matches the current turn and step */
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
-/* v0.186 STATIC HAND_COST {n, match} ("The cost of all <family> Spirit cards in your Hand becomes N"): the base cost of a matching card the owner pays for */
-function handCostSet(p, card) {
-  if (!G) return null; if (card.costLife) return p.life; const opp = G.p[other(p.key)];
-  for (const src of fieldList(p)) {
-    const L = lvNo(src);
-    for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'HAND_COST' && !(e.lv && !e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, opp, e.if, { selfInst: src })) return e.n;
-  }
-  if (card.handCost && Number.isInteger(card.handCost.n) && fxIf(p, opp, card.handCost.if, { selfInst: card })) return card.handCost.n;      // v198 card field handCost {n, if}: "this card in Hand becomes Cost N"
-  return null;
-}
 function summonTaxOf(p, card) {                  // v180 STATIC SUMMON_TAX on the opposing field: extra cost to summon a matching card
   if (!G) return 0; const opp = G.p[other(p.key)]; let n = 0;
   for (const src of fieldList(opp)) { const L = lvNo(src);      // v640 anyType: every card type; perCounter
@@ -251,14 +241,14 @@ function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT:
   return n;
 }
 const trashSymsOn = (p, card) => !!card && (card.trashSymbols || (!!G && fieldList(p).some(f => { const L = lvNo(f); return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'TRASH_SYMBOLS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match))); })) || !!(card.trashSymbolsIf && (p.attacksThisTurn || 0) >= card.trashSymbolsIf.attacksGe));      // v192 trashSymbolsIf {attacksGe: "if you've made N or more attacks this turn"}
-function effCost(p, card) {                       // cost reduction is mandatory when possible
+function effCost(p, card, inst) {                       // cost reduction is mandatory when possible
   let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
   if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of cardSyms(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
   symFixedOnSummon(p, card, syms); syms.push(...freeRedSyms(p, card)); if (redLock(p, card)) syms = [];
   const extra = extraReduction(p, card), lp = legacyPlan(p, card, syms, extra);
   const r = lp ? lp.total : reductionOf(reductionAs(p, card), syms, extra);
-  const hc = handCostSet(p, card), base = hc == null ? card.cost : hc;
+  const hc = handCostSet(p, card, inst), base = hc == null ? card.cost : hc;
   const per = card.costPer ? Math.min(card.costPer.max, card.costPer.n * costPerCount(p, card.costPer)) : 0;      // v0.196 costPer
   const redTotal = Object.values(card.reduction || {}).reduce((a, b) => a + b, 0);
   const redIf = card.reduceIf && G && fxIf(p, G.p[other(p.key)], card.reduceIf, {}) ? (card.reducePerOppReserve ? Math.min(redTotal, G.p[other(p.key)].reserve.n + (G.p[other(p.key)].reserve.soul ? 1 : 0)) : redTotal) : 0;      // v208 "When summoning this card, if <cond>, fulfill all / one per opposing Reserve core of its reduction symbols"
@@ -266,7 +256,7 @@ function effCost(p, card) {                       // cost reduction is mandatory
   return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
-function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c, p) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
+function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c, inst) + minCores(c, p) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
 
 /* take n cores: Reserve first, then spare field cores, then the Soul Core last */
 function takeCores(p, n, excludeUid) {
@@ -424,7 +414,7 @@ function draw(p, n) {
 function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k, byOppFx: G.fxBy !== other(p.key), src: G.fxSrc, mute: drawnUp(p) }); }
 function summon(p, inst, plan, opts) {
   if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
-  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
+  const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card, inst);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   inst.how = opts && opts.hs ? 'highSpeed' : cameFrom(p, inst); inst.noCharge = p.noChargeNow === true;
