@@ -1290,7 +1290,6 @@
        "costLe": 30,
        "pure": true,
        "match": {
-        "type": "Spirit",
         "notFamily": [
          "Angel"
         ]

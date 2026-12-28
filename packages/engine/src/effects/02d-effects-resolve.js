@@ -493,6 +493,7 @@ async function activateFx(p, f, idx) {
   const card = CARDS[f.id], e = effAt(f, idx);
   if (!e || !activatable(p, f).some(x => x.idx === idx)) return false;
   const opp = G.p[other(p.key)];
+  const nb = idx >= NB_IDX && bravesOf(f)[Math.floor((idx - NB_IDX) / 20)], cs = nb ? /Contract Skill|\{\{cs\|/.test(CARDS[nb.id].desc || '') : !!card.contract;      // a Contract Skill or a Grand Skill: a combined Brave prints which
   await bpReachedCheck(p, 'base');
   if (e.cost && e.cost.nexusToVoid) { f.cores -= e.cost.nexusToVoid; p.void += e.cost.nexusToVoid; nexusVoided(p, f.uid); log(`${card.name}: ${e.cost.nexusToVoid} cores are sent to the Void.`); }
   if (e.cost && e.cost.exhaustSelf) { f.exhausted = true; exhaustedLater(p, f, [f]); log(`${card.name} is exhausted.`); }
@@ -506,8 +507,8 @@ async function activateFx(p, f, idx) {
   if (!G.over) await bpReachedCheck(p, 'fire', (e.timing || []).includes('FLASH'));
   if (e.invoke && !G.over && cardHasKeyword(card, 'Amplify') && e.actions.some(x => x.do === 'BP_TARGET' && x.per)) await fireFx(p, 'AMPLIFY', f, { subject: f });   // v0.197 "When your Spirit activates Amplify" (the per-count Invoke BP boost)
   if (e.cost && e.cost.exhaustSelf && !G.over) await fireFx(p, 'NEXUS_EXHAUST', f);   // v0.197 "When this Nexus exhausts" (Invoke / Activate cost only)
-  if (e.cost && e.cost.nexusToVoid && card.contract && !e.caInst && !G.over) await fireFx(p, 'CONTRACT_SKILL', null, { subject: f });      // 02zq
-  if (e.cost && e.cost.nexusToVoid && !card.contract && !G.over) await maybeBurst(opp, 'OPP_GRAND_SKILL', {});      // v717 a Contract Skill is not a Grand Skill
+  if (e.cost && e.cost.nexusToVoid && cs && !e.caInst && !G.over) await fireFx(p, 'CONTRACT_SKILL', null, { subject: f });      // 02zq
+  if (e.cost && e.cost.nexusToVoid && !cs && !G.over) await maybeBurst(opp, 'OPP_GRAND_SKILL', {});      // v717 a Contract Skill is not a Grand Skill
   if (e.silverWheel && !G.over) await fireFx(p, 'SILVER_WHEEL', f);   // v0.50: "when you activate Silver Wheel"
   io.view({ type: 'board' }); await wait(350); await flushBursts();
   return true;

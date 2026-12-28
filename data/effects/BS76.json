@@ -3452,7 +3452,7 @@
       "may": true
      }
     ],
-    "raw": "When summoning this card, if there are no opposing Spirits that can attack/block, this card becomes Cost 4."
+    "raw": "[LV1-2-3] (When Summoned/Attacks) If you control any \"Contractor Indra\", during this game, an opposing Spirit/Ultimate can't attack/block. Then, if there are no opposing Spirits that can attack/block, you can draw a card from the deckbottom."
    },
    {
     "trigger": "STATIC",

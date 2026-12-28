@@ -250,3 +250,5 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 - cpu-bench (Regression): Node 22 ran out of its 6 GB heap once on 2026-12-28 (77 s in), the rerun of the same commit passed; the same happened on 2026-11-11. Cause not proven (old vm contexts not collected in time is the guess). If it comes back: run the matches in child processes.
 ## Known simplifications found in v0.291.0
 - LOOK_SORT (CB26-056): the CPU looks at the three cards and keeps their order (it does not rate its next draws).
+- LOCK_BRAVED (CB23-052): the CPU never chooses its own Spirit.
+- To check: `match.type: 'Spirit'` compares the printed card type, so it misses a Brave in Spirit form (found on CB23-060, BS57-X09, BSC42-081, fixed there). Other actions and statics with that match were not searched yet.

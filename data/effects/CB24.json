@@ -1288,7 +1288,7 @@
       "noFx": true
      }
     ],
-    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Purple."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, treat this Spirit's color as colorless. Also, destroy an opposing Spirit with three cores or less on it, and the effects of the destroyed Spirit can't activate."
    },
    {
     "trigger": "STATIC",

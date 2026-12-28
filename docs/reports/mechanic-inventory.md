@@ -6,15 +6,15 @@
 
 | Mechanic | Status | Waiting | Playable | Prep | Glossary | Note |
 |---|---|---|---|---|---|---|
-| Soul Core in card text | partial | 742 | 2392 | ··· | - | Soul Core rules done (setup, Seal, Life, Reserve); cards that move or pay with it follow their own keywords |
-| Magic card | partial | 731 | 1779 | RD· | - | Main/Flash, cost, targets, ACTIONS effects (v0.41/v0.47.0); Magic reveals and some types open (rules-coverage) |
+| Soul Core in card text | partial | 741 | 2392 | ··· | - | Soul Core rules done (setup, Seal, Life, Reserve); cards that move or pay with it follow their own keywords |
+| Magic card | partial | 728 | 1779 | RD· | - | Main/Flash, cost, targets, ACTIONS effects (v0.41/v0.47.0); Magic reveals and some types open (rules-coverage) |
 | Brave card | partial | 344 | 920 | RD· | - | Brave part 1 v0.60.0 (combine data, braved effects); part 2 open: summon from Hand first, two-sided Braves, 171 Brave conditions |
-| Mirage | partial | 232 | 605 | R·· | K_MIRAGE | partial: 06-rules.js mirage set/usable, 02d-effects-resolve.js only MIRAGE_OWN_LIFE/OPP_LIFE triggers (subagent grep 2026-10-19) |
+| Mirage | partial | 228 | 605 | R·· | K_MIRAGE | partial: 06-rules.js mirage set/usable, 02d-effects-resolve.js only MIRAGE_OWN_LIFE/OPP_LIFE triggers (subagent grep 2026-10-19) |
 | Ultimate card | partial | 222 | 409 | ··· | - | Ultimate type + Ultra Manifest v0.46.0, compiler v0.56.0; Ultimate Trigger level lines missing in the export (110 cards) |
-| Soul Burst | missing | 92 | 29 | ··· | K_BURST | no engine match (grep 2026-10-19); the K_BURST glossary seed is too broad (the wiki redirects Soul Burst to Burst) |
 | Ultimate Trigger | partial | 92 | 341 | R·· | K_ULTIMATE | partial: ULT_TRIGGER + utHit (02i-effects-keywords.js); Guard and Trigger Counter not wired |
+| Soul Burst | missing | 91 | 29 | ··· | K_BURST | no engine match (grep 2026-10-19); the K_BURST glossary seed is too broad (the wiki redirects Soul Burst to Burst) |
 | Rush | partial | 85 | 319 | R·· | - | partial: per-action if.hasSymbol (02a-effects-base.js), single-symbol forms only; multi-symbol forms open |
-| Rebirth / pre-Rebirth / reborn | missing | 54 | 218 | ··· | - | no engine rule; importer has rebirthTo/rebirthSide (display only, v0.32) but no staged card fills them; rules-coverage: not implemented; the export may lack the Rebirth side link (check, like the Brave combine data) |
+| Rebirth / pre-Rebirth / reborn | missing | 53 | 218 | ··· | - | no engine rule; importer has rebirthTo/rebirthSide (display only, v0.32) but no staged card fills them; rules-coverage: not implemented; the export may lack the Rebirth side link (check, like the Brave combine data) |
 | Grandwalker Nexus | partial | 51 | 270 | ··· | - | Saga Brave onto a Grandwalker Nexus (v0.35.0); Grandwalker Nexus effects open (roadmap card sessions) |
 | Heavy Armor | partial | 41 | 82 | ··· | K_ARMOR | partial: STATIC UNAFFECTED with from colours/types (v0.58.0, 02a-effects-base.js, 02c-effects-parse.js, compile_effects.py); granted Armor open |
 | Core Charge | missing | 40 | 294 | ··· | - | no engine match outside Neo-Core Charge (02b-effects-actions.js), grep 2026-10-19 |
@@ -146,14 +146,14 @@
 | War Catalyze | missing | 0 | 0 | ··· | - | no engine/compiler/test match (A4 grep 2026-10-19) |
 | Wave Crush | missing | 0 | 0 | ··· | K_CRUSH | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
 | XV Crush | missing | 0 | 0 | ··· | K_CRUSH | no code for the variant in the engine or the compilers (A4 grep 2026-10-19); base handler reusable |
-| Spirit card | done | 3513 | 11031 | ··· | - | base rules: summon, levels, BP, attack/block (rules-coverage A) |
-| Nexus card | done | 644 | 1527 | ··· | - | deploy, levels, Nexus effects through the effect engine |
-| Burst | done | 369 | 1836 | ··· | K_BURST | v0.55.2 resolution order |
+| Spirit card | done | 3495 | 11031 | ··· | - | base rules: summon, levels, BP, attack/block (rules-coverage A) |
+| Nexus card | done | 643 | 1527 | ··· | - | deploy, levels, Nexus effects through the effect engine |
+| Burst | done | 368 | 1836 | ··· | K_BURST | v0.55.2 resolution order |
 | Contract Advent | done | 136 | 639 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
 | Accel | done | 134 | 473 | ··· | K_ACCEL | v0.50.0 |
 | Advent | done | 133 | 1403 | ··· | K_ADVENT | engine done (CLAUDE.md Done list) |
 | Manifest | done | 59 | 8 | ··· | K_MANIFEST | v0.46.0 Ultra Manifest |
-| High Speed | done | 38 | 230 | ··· | K_HIGH_SPEED | v0.49.0 |
+| High Speed | done | 37 | 230 | ··· | K_HIGH_SPEED | v0.49.0 |
 | AFO | done | 18 | 33 | ··· | - | runs since v0.284.0 / v0.287.0 (docs/reports/keyword-readiness.md) |
 | Crush | done | 13 | 109 | ··· | K_CRUSH | v0.49.0 |
 | Holy Life | done | 12 | 88 | ··· | K_HOLY_LIFE | v0.49.0 |

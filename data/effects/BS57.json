@@ -1645,7 +1645,10 @@
       "opposing": true,
       "costLe": 30,
       "match": {
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
       },
       "if": {
        "utHitsGe": 4

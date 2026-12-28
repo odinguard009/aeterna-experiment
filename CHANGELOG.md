@@ -12,9 +12,11 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - Nexuses that "can't be destroyed by opposing effects" through another card are really safe now (BSC49-081);
   - a Spirit depleted because its Soul Core paid for an Advent counts as depleted by the effect of the card that advents (official Q&A);
   - "another Spirit/Nexus" in the condition of a constant effect never counts the card itself;
-  - a combined Brave that is unaffected by opposing effects can't be chosen by effects that destroy or return a Brave.
+  - a combined Brave that is unaffected by opposing effects can't be chosen by effects that destroy or return a Brave;
+  - the skill that a combined Brave gives to a Grandwalker Nexus counts as a Contract Skill or a Grand Skill by the text of the Brave, not by the Nexus;
+  - "destroy every Spirit" of BS57-X09 and BSC42-081 also reaches a Brave in Spirit form.
 - **Checks:** full tests and the regression run on GitHub. No page, colour or button changed.
-- Known simplification: with CB26-056 the CPU looks at the three cards and keeps their order.
+- Known simplifications: with CB26-056 the CPU looks at the three cards and keeps their order; with CB23-052 the CPU never chooses its own Spirit.
 
 ## v0.290.0
 - **Back stays in the game, lists fit the theme, and avatars you make yourself.** No card and no rule changed.
