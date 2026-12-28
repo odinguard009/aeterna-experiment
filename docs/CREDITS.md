@@ -4,9 +4,8 @@ Third-party pictures used in the game, with their licences.
 
 | What | Where in the game | Source | Author | Licence |
 |---|---|---|---|---|
-| Dragon head silhouette | Coin toss, HEAD face (`apps/web/mk-glue.css`, `--coin-hd`) | game-icons.net, `lorc/dragon-head.svg` (github.com/game-icons/icons) | Lorc | CC BY 3.0 |
-| Spiked tail silhouette | Coin toss, TAIL face (`apps/web/mk-glue.css`, `--coin-tl`) | game-icons.net, `lorc/spiked-tail.svg` (github.com/game-icons/icons) | Lorc | CC BY 3.0 |
+| Battle Spirits mark | Coin toss, both faces (`apps/web/mk-glue.css`, `--coin-hd`, `--coin-tl`) | traced from a picture the project owner supplied | its rights holders | trademark of its owners, used by this non-commercial fan project |
 
-Changes: only the fill colour (black on the white HEAD face, white on the black TAIL face) and the size; the outlines are unchanged.
+The mark is black on the WHITE face and white on the BLACK face. The two silhouettes of game-icons.net used up to v0.289.1 are gone. The chibi avatars (`apps/web/src/13pz-chibi.js`) are drawn for this project.
 
 Card names, card text, card art and trademarks belong to their owners (see the README).

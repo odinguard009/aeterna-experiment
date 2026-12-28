@@ -603,7 +603,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .ae-strip[hidden] { display: none; }
   @keyframes aeRib { 0% { opacity: 0; transform: scaleY(.2); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ae-rib { animation: none; } #pick-bar, #peek-bar, .modal-overlay { transition: none; } }
-  #action-modal .modal-btns { position: sticky; bottom: -16px; z-index: 2; margin: 0 -18px -16px; padding: 10px 18px 16px; background: var(--ae-panel2); }
+  #action-modal .modal-btns { position: sticky; bottom: -18px; z-index: 2; margin: 0 -22px -18px; padding: 10px 22px 18px; background: var(--ae-panel2); }   /* exactly the padding of .modal-box, so nothing of a long dialog shows below or beside the buttons */
+  html.layout-mobile #action-modal .modal-btns { bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); margin-bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
   html.layout-mobile .modal-overlay { align-items: flex-end; }
   html.layout-mobile .modal-box { width: 100%; max-width: none; max-height: 86vh; padding-bottom: max(16px, env(safe-area-inset-bottom)); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
   /* v0.138.0 mockup parity: the dialog family of the mockup (.pop): colour bar on top, left-aligned outlined kind chip, italic title, buttons on the right; phone = bottom sheet */

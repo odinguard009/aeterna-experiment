@@ -69,7 +69,7 @@ function pairHosts(a) {
   return r;
 }
 const hostJoin = (r, i) => { const f = r[i], q = f && f.brave && braveMid(f) ? r[f.braveSide === 'R' ? i - 1 : i + 1] : null; return q && q.brave === f.brave && q.braveSide !== f.braveSide ? (f.braveSide === 'R' ? 'R' : 'L') : ''; };
-/** the other Brave look (Settings > Game > Brave cards: Strip): one readable line per Brave below its card */
+/** the other Brave look (Settings > Appearance > Brave cards: Strip): one readable line per Brave below its card */
 function braveStripHTML(f) {
   return bravesOf(f).map((x, i, L) => { const b = CARDS[x.id], side = isImagine(x) ? (f.braveSide === 'R' ? 'Right · ' : 'Left · ') : '';
     return `<button class="bv-strip" style="--bvc:${colorVar(b.symbol)};--i:${L.length - 1 - i}" data-a="zoom" data-v="${b.id}" title="${esc(`Brave: ${b.name} · Cost +${b.cost}${b.brave ? ` · BP +${b.brave.bp}` : ''}`)}">${markSvg(SWORD_D)}<b>${side}${esc(b.name.replace(/^The /, ''))}</b>${b.brave && CARDS[f.id].type !== 'Nexus' ? `<i>+${kBP(b.brave.bp)}</i>` : ''}</button>`; }).join('');
