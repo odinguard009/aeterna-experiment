@@ -87,6 +87,7 @@ document.addEventListener('click', e => {
   else if (a.startsWith('dk-')) { if (a !== 'dk-more' && $('dk-msg')) $('dk-msg').textContent = ''; dkAct(a, v); }
   else if (a.startsWith('ab-')) abAct(a, v);
   else if (a === 'go-lobby') switchView('view-lobby');
+  else if (a === 'pf-name') pfNameEdit();
   else if (a === 'go-play') switchView('view-play');
   else if (a === 'go-settings' || a === 'options') switchView('view-settings');
   else if (a === 'emote') emotePop();
@@ -144,7 +145,7 @@ document.addEventListener('click', e => {
       refreshViews(); renderSetPage();
     });
   }
-  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.music = true; delete SETTINGS.musicVol; delete SETTINGS.sfxVol; delete SETTINGS.pageSound; sndSet('sound', true); delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.payMode; delete SETTINGS.handSort; delete SETTINGS.fieldSort; delete SETTINGS.braveLook; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
+  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.music = true; delete SETTINGS.musicVol; delete SETTINGS.sfxVol; delete SETTINGS.pageSound; sndSet('sound', true); delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.payMode; delete SETTINGS.handSort; delete SETTINGS.fieldSort; delete SETTINGS.braveLook; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
   else if (a === 'go-lib') switchView('view-library');
   else if (a === 'set-sec') setSection(v);
   else if (a === 'set-mat-clear') matClear();

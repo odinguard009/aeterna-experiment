@@ -116,7 +116,7 @@ function renderHomeMore() {
   const h = HISTORY && HISTORY[HISTORY.length - 1];
   $('home-last').innerHTML = (typeof resumeHomeHTML === 'function' ? resumeHomeHTML() : '') + (h ? `<div class="row"><span class="tag">${esc(h.won ? 'Win' : 'Loss')}</span><b>vs ${esc(h.cpu || 'CPU')}</b></div><span class="sub" style="font-size:.84em">Turn ${h.turns || '?'} · ${esc(h.you || '')}</span><button class="btn sm" style="align-self:flex-start" data-a="go-history">History</button>`
     : '<span class="sub" style="font-size:.84em">No match played yet.</span><button class="btn sm" style="align-self:flex-start" data-a="go-play">Play one</button>');
-  lobKey(); lobbySky();      // 13zd-lobby-life.js
+  lobbySky();      // 13zd-lobby-life.js
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('input', e => { if (evC(e, '#gl-q')) renderGlossary(); });

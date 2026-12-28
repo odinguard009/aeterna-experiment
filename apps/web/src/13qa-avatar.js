@@ -33,7 +33,7 @@ function avatarInner(id = AVATAR) {
 const avatarCls = (frame = AV_FRAME, filter = AV_FILTER) => `pav fr-${frame} fl-${filter}`;
 const avatarHTML = size => `<span class="${avatarCls()}" style="--s:${size}px" aria-hidden="true">${avatarInner()}</span>`;
 /** Every place outside the Profile page that shows the picture: the header chips */
-function avatarSync() { for (const e of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.av-me'))) { e.className = 'av-me ' + avatarCls(); e.innerHTML = avatarInner(); } }
+function avatarSync() { for (const e of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.av-me'))) { e.className = 'av-me ' + avatarCls(); e.innerHTML = avatarInner(); } const n = $('pc-name'); if (n) n.textContent = pfName(); }
 function avatarChanged() { avStore(AVATAR_KEY, AVATAR); avStore(AVATAR_LOOK, AV_FRAME + '|' + AV_FILTER); avatarSync(); if ($('view-profile').classList.contains('active')) renderProfilePage(); const d = $('av-dlg'); if (d) d.outerHTML = avatarDialogHTML(); }
 function setAvatar(v) { if (v === 'own' ? !AVPIC.url : avId(v) !== v) return; AVATAR = v; avatarChanged(); }
 function setAvatarLook(v) {

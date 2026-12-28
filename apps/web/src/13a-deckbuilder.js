@@ -542,12 +542,8 @@ function dbPlayNow() {                // Play: the same gate as the My decks til
 function dbSheet(which) {             // phone: 'deck' opens the deck sheet, '' closes it; 'menu' (the ... button) toggles the deck options
   const vw = $('view-deckbuilder'), b = $('bld');
   if (which === 'menu') { const o = !b.classList.contains('dopen'); b.classList.toggle('dopen', o); vw.classList.toggle('db-open-menu', o); $('db-menu-btn').setAttribute('aria-expanded', String(o)); return; }
-  if (which === 'size') {                // phone deck sheet: normal -> maximized -> minimized (header only) -> normal (owner review 2026-10-27)
-    const next = { '': 'max', max: 'min', min: '' }[b.dataset.size || ''] || '', btn = $('db-size-btn');
-    b.dataset.size = next; vw.dataset.dsize = next;
-    btn.textContent = { '': '⤢', max: '▾', min: '▴' }[next]; btn.setAttribute('aria-label', { '': 'Maximize the deck panel', max: 'Minimize the deck panel', min: 'Restore the deck panel' }[next]);
-    return;
-  }
+  const big = which === 'size' && !b.dataset.size, btn = $('db-size-btn');      // phone deck sheet: normal -> maximized -> closed to its bar (owner 2026-12-28)
+  b.dataset.size = big ? 'max' : ''; btn.textContent = big ? '▾' : '⤢'; btn.setAttribute('aria-label', big ? 'Minimize the deck panel' : 'Maximize the deck panel'); if (big) return;
   b.classList.remove('dopen'); vw.classList.remove('db-open-menu'); $('db-menu-btn').setAttribute('aria-expanded', 'false');
   b.classList.toggle('sheet', which === 'deck'); vw.classList.toggle('db-open-deck', which === 'deck');
 }
