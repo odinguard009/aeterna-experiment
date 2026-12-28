@@ -32,16 +32,16 @@ async function record() {
 }
 before(async () => { [rec] = await Promise.all([record(), getBrowser()]); }); after(closeBrowser);
 
-async function open(v) {
+async function open(v, pvp = false) {
   const ctx = await (await getBrowser()).newContext({ viewport: { width: v.w, height: v.h }, isMobile: v.w < 900, hasTouch: v.w < 900 }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(PRODUCT_URL); await p.waitForFunction(() => !!window.BS);
-  await p.evaluate(t => {
+  await p.evaluate(([t, pvp]) => {
     BS.closeModal(null); if (t) document.documentElement.dataset.ts = t; G = null;
     window.WebSocket = /** @type {any} */ (class { constructor() { this.readyState = 0; setTimeout(() => this.onopen && this.onopen(), 0); } send() {} close() {} });
     const long = {}; for (const c of Object.values(BS.CARDS)) if (!long[c.type] || c.name.length > long[c.type].name.length) long[c.type] = c;
     window.longer = o => { let s = JSON.stringify(o); for (const id of new Set(s.match(/[A-Z0-9]+-[A-Z]*\d+/g) || [])) { const c = BS.CARDS[id]; if (!c || long[c.type] === c) continue; const q = x => JSON.stringify(x).slice(1, -1); s = s.split(`"${id}"`).join(`"${long[c.type].id}"`).split(q(c.name)).join(q(long[c.type].name)); } return JSON.parse(s); };
-    connectOnline('ws://test', 'TEST', {}); onlineMsg({ t: 'welcome', token: 'x', seat: 'player', room: 'TEST' }); ON.back = false;
-  }, v.text || '');
+    connectOnline('ws://test', 'TEST', { pvp }); onlineMsg({ t: 'welcome', token: 'x', seat: 'player', room: 'TEST' }); ON.back = false;
+  }, [v.text || '', pvp]);
   return { ctx, p, errs };
 }
 /** shows one message (the coin is tossed before the first board, so that one has no view); answers whether the page put its dialog, bar or board on the screen */
@@ -96,4 +96,13 @@ test('OD-07 a match against the CPU leaves nothing on the online board, and an o
   await p.evaluate(() => /** @type {any} */ (document.querySelector('#peek-btns [data-peekfn="back"]')).click()); assert.deepEqual(await board(), [true, false]);
   assert.deepEqual(await p.evaluate(() => { ON.over = true; renderOnline(); onlineLeft('view-lobby'); window.G = BS.testSetup(); G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; switchView('view-playmat'); BS.render(); return [ON.frame === null, !!$('ae-idle'), !!document.querySelector('[data-a="next"]')]; }), [true, true, true]);
   assert.deepEqual(errs, []); await ctx.close();
+});
+test('OD-08 against a human the board and the order sheet say Opponent and stay tidy; Yes To All leaves the effect of the opponent open', async () => {
+  for (const v of VIEWPORTS.filter(x => x.text || x.w === 1280)) {
+    const { ctx, p, errs } = await open(v, true), bad = [], look = async n => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${v.name}-pvp-${n}.png` }); for (const f of await p.evaluate(measure)) { const s = `${f.rule} pvp ${n} ${f.what}`; if (!KNOWN.some(k => k.test(s))) bad.push(s); } };
+    await show(p, rec.got.action); await look('action'); if (v.w >= 900) assert.match(await p.evaluate(() => document.querySelector('.opp-hand-pill').textContent), /^Opponent Hand \d+$/);
+    const x = JSON.parse(JSON.stringify(rec.got['choice: order'])); x.m.d.order[2].optional = true; await show(p, x); await look('order');
+    const r = await p.evaluate(async () => { const q = [...document.querySelectorAll('#modal-actions .modal-btn')], tag = document.querySelector('.fx-tag.cpu').textContent; window.sent = []; ON.sock.readyState = 1; ON.sock.send = s => window.sent.push(JSON.parse(s)); /** @type {any} */ (q.find(b => /Yes To All/.test(b.textContent))).click(); /** @type {any} */ ([...document.querySelectorAll('#modal-actions .modal-btn')].find(b => b.textContent.trim() === 'Resolve')).click(); await new Promise(r => setTimeout(r, 80)); return [tag, window.sent.find(m => m.t === 'answer').v]; });
+    assert.deepEqual(r, ['Opponent', { order: [0, 1, 2], yes: [0], skip: [] }]); assert.deepEqual(bad, []); assert.deepEqual(errs, []); await ctx.close();
+  }
 });

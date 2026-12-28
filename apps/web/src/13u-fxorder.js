@@ -49,7 +49,7 @@ function webOrder(d) {
     buttons: [{ label: 'Yes To All', value: '__yes' }, { label: 'No To All', value: '__no' }, { label: 'Reset', value: '__reset' },
       { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
     onPress: v => {
-      if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional) st.yes.add(i); }); }
+      if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional && it.owner === 'you') st.yes.add(i); }); }
       else if (v === '__no') items.forEach((it, i) => { if (it.optional && it.owner === 'you') { st.skip.add(i); st.yes.delete(i); } });
       else if (v === '__reset') { st.order = []; st.skip.clear(); st.yes.clear(); }
       else if (v === '__mand') { items.forEach((it, i) => { if (!it.optional && !st.order.includes(i)) st.order.push(i); }); }
