@@ -816,16 +816,73 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -",
-   "(Once per Turn: Same Name) If you control any \"Contractor Ra-Harakhti\", you can set this card from the Hand.",
-   "{{Mirage|Cost 4 ()}}",
-   "During Set (When Set)",
-   "You can return an opposing exhausted Spirit/Ultimate to the deckbottom.",
-   "[LV2][LV3] (Your Attack Step)",
-   "(Can't Stack) When the attack of your \"Weapon Insect\" family Spirit reduces the opposing Life, if you have six counters or more, send an opposing Life to the Reserve."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "hand",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "controlName": "Contractor Ra-Harakhti"
+    },
+    "actions": [
+     {
+      "do": "SET_THIS_MIRAGE"
+     }
+    ],
+    "raw": "Flash - (Once per Turn: Same Name) If you control any \"Contractor Ra-Harakhti\", you can set this card from the Hand."
+   },
+   {
+    "trigger": "MIRAGE_SET",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Green Core) (Green Core))}} You can return an opposing exhausted Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Weapon Insect"
+     ]
+    },
+    "if": {
+     "counterGe": 6,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When the attack of your \"Weapon Insect\" family Spirit reduces the opposing Life, if you have six counters or more, send an opposing Life to the Reserve."
+   }
+  ],
+  "mirage": {
+   "cost": 4,
+   "reduction": {
+    "green": 2
+   }
+  }
  },
  {
   "id": "BS72-028",

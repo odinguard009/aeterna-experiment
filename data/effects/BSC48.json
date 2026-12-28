@@ -38,6 +38,97 @@
   ]
  },
  {
+  "id": "BSC48-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Homura Toshiie"
+       ]
+      },
+      "also": {
+       "family": [
+        "Vassal",
+        "Lord"
+       ],
+       "familyAll": [
+        "Emperor Beast"
+       ],
+       "notName": [
+        "The GunDog Zash"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Homura Toshiie\", and a \"Vassal\"/\"Lord\" & \"Emperor Beast\" family card, besides any \"The GunDog Zash\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "r",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Homura Toshiie"
+       ]
+      },
+      "also": {
+       "family": [
+        "Vassal",
+        "Lord"
+       ],
+       "familyAll": [
+        "Emperor Beast"
+       ],
+       "notName": [
+        "The GunDog Zash"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Homura Toshiie\", and a \"Vassal\"/\"Lord\" & \"Emperor Beast\" family card, besides any \"The GunDog Zash\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "type": "Ultimate"
+    },
+    "raw": "When you're summoning an Ultimate card, this Spirit gains two extra Red symbols."
+   }
+  ]
+ },
+ {
   "id": "BSC48-004",
   "fxComplete": true,
   "effects": [
@@ -838,6 +929,50 @@
      }
     ],
     "alsoAdvent": true
+   }
+  ]
+ },
+ {
+  "id": "BSC48-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "to": "own",
+    "n": 3,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "LotusMonarch",
+      "Advent Wisdom King",
+      "WisdomKing",
+      "Douji"
+     ],
+     "notName": [
+      "Doujikiri"
+     ]
+    },
+    "raw": "Once per turn, when your \"LotusMonarch\"/\"WisdomKing\"/\"Douji\" would leave the Field due to opposing effects, you can discard three cards from the opposing decktop. When you've done so, one of those targets remains on the Field, exhausted."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    }
   ]
  },

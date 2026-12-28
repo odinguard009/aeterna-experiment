@@ -2518,5 +2518,110 @@
     "n": 2
    }
   ]
+ },
+ {
+  "id": "BSC49-XV08",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ],
+    "raw": "This Spirit can't be blocked, and is unaffected by opposing Purple/Green/White/Blue Spirit/Brave/Nexus/Magic effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "This Spirit can't be blocked, and is unaffected by opposing Purple/Green/White/Blue Spirit/Brave/Nexus/Magic effects."
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     2,
+     3
+    ],
+    "exSide": "own",
+    "cause": "all",
+    "self": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Devotee",
+        "Galaxian",
+        "Grandwalker"
+       ]
+      },
+      "rest": "trash",
+      "peek": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "When this Spirit exhausts, you can reveal a card from your decktop. If that's a card with \"Devotee\"/ \"Galaxian\"/ \"Grandwalker\" family, this Spirit refreshes. Discard the revealed card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "braved": true,
+    "color": "white",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Devotee",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "All your \"Devotee\"/ \"Astral Deity\"/ \"Galaxian\" family Spirits gain an extra White symbol."
+   }
+  ]
  }
 ]

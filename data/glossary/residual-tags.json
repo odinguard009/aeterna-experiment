@@ -53066,12 +53066,6 @@
   "M_BY_DOING",
   "T_ATTACKS"
  ],
- "CB24-029": [
-  "A_REFRESH",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "CB24-031": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -56834,17 +56828,6 @@
   "M_OPTIONAL",
   "T_ADVENT"
  ],
- "BS66-043": [
-  "A_BANISH",
-  "A_COUNTER",
-  "A_VOID",
-  "A_VOID_TO_MATCHING",
-  "C_LEVEL",
-  "K_CRUSH",
-  "M_THEN",
-  "T_ALLY_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS66-047": [
   "A_COUNTER",
   "A_DISCARD_OPP",
@@ -57433,17 +57416,6 @@
  "BS67-016": [
   "A_REMOVED_ZONE",
   "M_OPTIONAL"
- ],
- "BS67-018": [
-  "A_DESTROY_COST",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_BURST",
-  "K_BURST_THEN_MAIN",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN"
  ],
  "BS67-021": [
   "A_COUNTER",
@@ -59097,17 +59069,6 @@
   "M_OPTIONAL",
   "T_DURING_BRAVE"
  ],
- "CB29-052": [
-  "A_CANT_ATTACK_BLOCK",
-  "A_REFRESH",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DURING_BRAVE",
-  "T_SUMMONED"
- ],
  "CB29-053": [
   "A_CANT_ATTACK_BLOCK",
   "K_BRAVE",
@@ -59554,12 +59515,6 @@
   "K_ADVENT",
   "M_OPTIONAL",
   "M_THEN",
-  "T_SUMMONED"
- ],
- "CB30-012": [
-  "C_LEVEL",
-  "M_BY_DOING",
-  "T_ATTACKS",
   "T_SUMMONED"
  ],
  "CB30-014": [
@@ -60126,10 +60081,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS68-012": [
-  "A_BANISH",
-  "A_SOUL_STATE"
- ],
  "BS68-013": [
   "A_OPP_CORES_TO_RESERVE",
   "C_COUNTER",
@@ -60399,15 +60350,6 @@
   "K_GRANDWALKER",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
- ],
- "BS68-073": [
-  "A_COUNTER",
-  "A_DRAW_BOTTOM",
-  "C_LEVEL",
-  "K_HOLY_LIFE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ALLY_SUMMONED"
  ],
  "BS68-074": [
   "A_DISCARD_OPP",
@@ -63993,19 +63935,6 @@
   "M_BY_DOING",
   "T_SUMMONED"
  ],
- "BSC46-013": [
-  "A_COUNTER",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_ADVENT",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_MIRAGE_LIFE",
-  "T_SUMMONED"
- ],
  "BSC46-014": [
   "A_TRASH_TO_RESERVE",
   "A_VOID",
@@ -67239,19 +67168,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS72-027": [
-  "A_EXHAUST",
-  "A_LIFE_TO_RESERVE",
-  "C_LEVEL",
-  "C_ONCE",
-  "F_OTHER_NOSTACK",
-  "K_MIRAGE",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE",
-  "T_ALLY_LIFE_HIT",
-  "T_MIRAGE_LIFE"
- ],
  "BS72-028": [
   "A_SOUL_STATE",
   "A_SUMMON_FREE",
@@ -68423,14 +68339,6 @@
   "M_OPTIONAL",
   "T_MANIFESTS"
  ],
- "BS74-014": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_GRANDWALKER",
-  "S_UNAFFECTED"
- ],
  "BS74-015": [
   "A_TRASH_TO_RESERVE",
   "A_VOID",
@@ -69438,18 +69346,6 @@
   "T_ACTIVATE",
   "T_ALLY_SUMMONED"
  ],
- "BS75-RV002": [
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_OPP_HAND_UP",
-  "T_SUMMONED"
- ],
  "BS75-RV003": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
@@ -69958,15 +69854,6 @@
   "T_MIRAGE_LIFE",
   "T_START_ATTACK"
  ],
- "BSC48-003": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BSC48-006": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -70048,14 +69935,6 @@
   "M_OPTIONAL",
   "S_UNAFFECTED",
   "T_MIRAGE_LIFE"
- ],
- "BSC48-023": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_CRUSH",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_ATTACKS"
  ],
  "BSC48-025": [
   "A_DISCARD_OPP",
@@ -71114,17 +70993,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "S_UNAFFECTED"
- ],
- "BSC49-XV08": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_SYMBOL",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
-  "T_DURING_BRAVE"
  ],
  "BSC49-XV09": [
   "A_CANT_ATTACK_BLOCK",
@@ -74121,17 +73989,6 @@
   "M_BY_DOING",
   "M_THEN",
   "M_UP_TO",
-  "T_ATTACKS"
- ],
- "CBX01-X02": [
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_BURST",
-  "K_ULTIMATE",
-  "M_THEN",
-  "S_UNAFFECTED",
   "T_ATTACKS"
  ],
  "CP14-01": [
@@ -85859,10 +85716,6 @@
   "M_OPTIONAL"
  ],
  "SD67-RV003": [],
- "SD67-RV005": [
-  "K_ULTIMATE",
-  "M_OPTIONAL"
- ],
  "SD67-X01": [
   "A_DESTROY_COST",
   "A_LIFE_TO_RESERVE",

@@ -51,7 +51,7 @@ with sync_playwright() as p:
     def start(seed, deck=None, choose='FIRST', contract='Add to Hand'):
         pg = page(b)
         run(pg, "await BS.startNewGame({seed:%d%s});" % (seed, (',deckA:' + json.dumps(deck)) if deck else ''), 50)
-        wait_btn(pg, 'HEAD'); press(pg, 'HEAD')
+        wait_btn(pg, 'WHITE'); press(pg, 'WHITE')
         if wait_btn(pg, 'FIRST', 1500): press(pg, choose)
         if wait_btn(pg, 'Add to Hand', 1500): press(pg, contract)      # v0.40.2: the Contract card is optional in the starting Hand
         wait_btn(pg, 'Redraw All Cards')
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     won = lost = None
     for seed in range(1, 12):
         pg = page(b); run(pg, "await BS.startNewGame({seed:%d});" % seed, 50)
-        wait_btn(pg, 'HEAD'); press(pg, 'HEAD')
+        wait_btn(pg, 'WHITE'); press(pg, 'WHITE')
         if wait_btn(pg, 'FIRST', 1200):
             if won is None:
                 won = 'SECOND' in ' '.join(btns(pg)); press(pg, 'SECOND'); (wait_btn(pg, 'Add to Hand', 800) and press(pg, 'Add to Hand')); wait_btn(pg, 'Keep Hand'); press(pg, 'Keep Hand'); settle(pg)

@@ -170,8 +170,8 @@ COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, 
 ## packages/engine/src/core/03b-rebirth.js (58 lines, ~1.2k tokens)
 REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebirthLeave, rebirthSweep
 
-## packages/engine/src/core/04-decks.js (235 lines, ~11.3k tokens) — DECK STORAGE AND VALIDATION
-deckTotal, copyRoom, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, deckFmt, switchSlot, loadPrebuilt, randomDeckPool, CPU_DECK_NAME, cpuDeckFor
+## packages/engine/src/core/04-decks.js (241 lines, ~11.5k tokens) — DECK STORAGE AND VALIDATION
+deckTotal, copyRoom, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, deckFmt, switchSlot, loadPrebuilt, randomDeckPool, cpuOwnDeck, CPU_DECK_NAME, cpuDeckFor
 
 ## packages/engine/src/core/04b-auto-deck.js (240 lines, ~6.6k tokens) — AUTO DECK
 AD_ROLES, AD_FLAGS, AD_STYLES, AD_KIND, AD_PREFS, adPrefs, AD_CACHE, adFeat, adHas, adMeets, adLegalIds, adRecipes, adRand, AD_W, autoDeck, AD_WHY, adName
@@ -242,10 +242,10 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (161 lines, ~4.2k tokens) — ZONES, LOG, RULES COVERAGE
 sideWord, openZoneModal, fxPrinted, fxNotNow, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (475 lines, ~13k tokens) — RENDERING
+## apps/web/src/13-render.js (478 lines, ~13.1k tokens) — RENDERING
 fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fdBadge, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, scrollKeep, scrollBack, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
 
-## apps/web/src/13a-deckbuilder.js (590 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
+## apps/web/src/13a-deckbuilder.js (586 lines, ~14.7k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
 DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW, filterPipsHTML, filterTypesHTML, DB_BPS, DB_CORES, DB_FAMS, DB_ICONS, DB_VALS, dbVals, dbFamilies, ddMode, ddList, ddSel, ddSortDef, ddButton, ddMenuEl, ddPick, ddReset, DBF, DB_UNDO, DB_IO, dbArr, dbTypeOf, dbSetOf, dbFilterOK, dbPlusOK, dbGroupOK, DBV, DB_GAP, DB_COLL, dbIndex, dbSets, dbActiveCount, DB_RARITY_ORDER, DB_SORT_VAL, DB_SORT_KEYS, dbSortCmp, dbFilter, fxMarked, FX_MARK_LBL, fxMarkHTML, dbCardHTML, dbWindow, dbScroll, dbSearchInput, dbBar, DB_MIN, dbMinApply, dbMinToggle, dbMenu, dbDd, DB_TAB, dbTab, renderDbLook, dbCover, SLEEVE_BLOB, dbSleeveSet, dbSleeveClear, dbLook, dbToggle, dbResetFilters, DB_SAVE_T, dbSaved, dbNameCommit, dbNameInput, dbSave, dbSnap, dbCanAdd, dbChange, dbReplace, dbSetFmt, dbClear, dbUndo, dbRedo, dbTestHand, DB_SIZE_KEY, DB_SIZE, dbSize, dbFlyFrom, dbFlyTo, DB_LP, DB_PEEK, dbPeekHide, dbTap, dbKey, dbDetect, dbCsv, dbDeckPng, dbImport, dbExport, dbShareCode, dbShareResolve, dbShare, DB_COLCH, dbRingHTML, dbChips, DB_ODDS, dbOddsPct, dbOddsHTML, dbOddsRefresh, dbOddsKey, dbOddsRedraw, dbStatsHTML, dbRowsHTML, renderDbDeck, dbPlayNow, dbSheet, renderDeckBuilder
 
 ## apps/web/src/13b-nav.js (125 lines, ~3.7k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
@@ -281,11 +281,11 @@ TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, o
 ## apps/web/src/13ge-shield.js (103 lines, ~4.7k tokens) — SHIELDS (v0.286.0, owner 2026-12-28): a block shows the shield of the colour of the blocking card. Seven designs (six colours and colourless), each with its own
 SHIELD_KEYS, shieldKey, SHIELD_PATH, SHIELD_COL, SHIELD_IMG, shieldPaint, shieldCrown, shieldImg, SHIELD_PIECES, shieldDraw, shieldBits, shieldRise, shieldAct, shieldOpen
 
-## apps/web/src/13h-decks.js (201 lines, ~5.8k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
+## apps/web/src/13h-decks.js (201 lines, ~5.9k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
-## apps/web/src/13hb-autobuild.js (150 lines, ~5.4k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
-AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abFind, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
+## apps/web/src/13hb-autobuild.js (171 lines, ~6.3k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
+AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abNorm, abOff, AB_IDX, abIndex, abFind, abElse, AB_SIZE_KEY, abSize, abSizer, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
 
 ## apps/web/src/13i-online.js (646 lines, ~13.5k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
 ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFM, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineMoves, onlineMove, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
@@ -314,10 +314,13 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (56 lines, ~1.1k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugNote, bugFile, bugSend, reportDevice, reportId, reportOpen
 
-## apps/web/src/13q-progress.js (58 lines, ~1.9k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
-RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, historyDialog, renderProfilePage
+## apps/web/src/13pz-pixel.js (112 lines, ~3.9k tokens) — PIXEL ART AVATARS (owner 2026-12-28): the Key Spirits of the anime casts (one for each color in each series), the thirteen Zodiac X Rares and the TwelveGodKings, and any other card the player picks.
+PIXELS, PX_BOX, pxPreset, pxKey, pxRead, pixArt, PX_DONE, pxHold, PX_SEEN, pxDots, pxMake, pxInner, PX_KEY, PX_MINE, PXM, pxEraOf, pxFind, pxPic, pxHits, pxMap, pxMakerHTML, pxKeep, pxDraw, pxAct
 
-## apps/web/src/13qa-avatar.js (69 lines, ~2k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
+## apps/web/src/13q-progress.js (66 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
+RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, historyDialog, pfClean, pfNameHTML, pfNameEdit, renderProfilePage
+
+## apps/web/src/13qa-avatar.js (74 lines, ~2.3k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
 AVATARS, AV_FRAMES, AV_FILTERS, AVATAR_KEY, AVPIC, avStored, avStore, avId, AVATAR, avOpen, avatarInner, avatarCls, avatarHTML, avatarSync, avatarChanged, setAvatar, setAvatarLook, avatarUse, avatarUpload, avatarSay, avatarDialogHTML, avatarDialog
 
 ## apps/web/src/13r-learn.js (64 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
@@ -362,13 +365,19 @@ PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter, warmCards
 ## apps/web/src/13zc-pages-more.js (78 lines, ~2.3k tokens) — PAGES, SECOND PART (v0.289.0, docs/ai/battle-fx-plan.md section 11): the tapped picture grows into the card page, a tile of the lobby grows into its page, the marker of a tab
 TAP, pageRun, pageGhost, cardGrow, tileGrow, TAB_ON, warnFx, canDismiss, RESULT_SEEN, resultPlay
 
-## apps/web/src/13zd-lobby-life.js (50 lines, ~1.5k tokens) — MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the Key Card of the active deck stands in the lobby and turns to the pointer or the
-LIGHT, foilHTML, lightApply, lightTo, lobKey, lobFit, dayPart, lobbySky, MATS, matStyle
+## apps/web/src/13zd-lobby-life.js (35 lines, ~1.1k tokens) — MORE LIFE, LOBBY AND CARDS (v0.289.0, docs/ai/battle-fx-plan.md section 12, 1 / 2 / 5 / 9): the picture of the card page turns to the pointer or the tilt of the
+LIGHT, foilHTML, lightApply, lightTo, dayPart, lobbySky, MATS, matStyle
 
 ## apps/web/src/13ze-moments.js (59 lines, ~1.8k tokens) — MORE LIFE, MATCH (v0.289.0, docs/ai/battle-fx-plan.md section 12, 3 / 4 / 6 / 7 / 8): both Key Cards on the opening screen, badges that drop in at match end, the CPU's
 gateCards, badgeOn, badgesOf, badgeHTML, goalNote, FEEL, cpuFeel, feelStrike, BEST, bestNote, bestOf, bestShow, COMBO, comboNote
 
-## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
+## apps/web/src/13zf-back.js (61 lines, ~1.3k tokens) — BACK (owner 2026-12-28): the back button of the phone, the back button of the browser and Backspace on a PC go one step back inside Aeterna and never leave it by accident.
+BACK, backState, backNote, backBtn, backLayer, goBack, backT, backSay, backDepth, backGuard
+
+## apps/web/src/13zg-picker.js (58 lines, ~1.7k tokens) — LIST PICKER (owner 2026-12-28): every <select> of the page opens a list in the look of Aeterna instead of the plain list of the device. One handler for all of them, also for those
+PKR, pkrOpts, pkrTitle, pickerList, pickerOpen, pickerClose, pickerSet
+
+## apps/web/src/14-images.js (354 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
@@ -440,5 +449,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (414 lines, ~9.3k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (416 lines, ~9.3k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, BOOT_PICS, toggleFullscreen, scenarioFromHash

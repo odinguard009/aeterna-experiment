@@ -216,10 +216,16 @@ function randomDeckPool(format) {
   const ready = PREBUILT.filter(d => !d.hidden && !d.missing && d.id !== 'train' && legal(d.cards)).map(d => ({ id: d.id, name: d.name, cards: d.cards, key: d.key }));
   return own.concat(ready).map(d => Object.assign(d, { key: keyOfDeck(d.cards, d.key) }));
 }
+/** one of your own decks for the CPU (owner 2026-12-28): 'slot:3' = the fourth slot; null when it is empty or not legal in the format */
+function cpuOwnDeck(sel, format) {
+  const m = /^slot:(\d+)$/.exec(String(sel)), i = m ? Number(m[1]) : -1, s = SLOTS[i]; if (!s) return null;
+  const cards = i === ACTIVE_SLOT ? PLAYER_DECK : s.cards; return deckTotal(cards) > 0 && validateDeck(cards, format).ok ? { name: s.name, cards: Object.assign({}, cards), key: s.key } : null;
+}
 let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
 function cpuDeckFor(format, seed) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
   if (sel === 'mine') { CPU_DECK_NAME = 'Mirror of ' + SLOTS[ACTIVE_SLOT].name; CPU_KEY = keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || pickKey(PLAYER_DECK); return Object.assign({}, PLAYER_DECK); }
+  const own = cpuOwnDeck(sel, format); if (own) { CPU_DECK_NAME = own.name; CPU_KEY = keyOfDeck(own.cards, own.key) || pickKey(own.cards); return own.cards; }
   /* Format legality comes from the cards themselves: a Standard deck is legal in Eternal and may serve as the Eternal CPU
      deck (v0.201.0: every listed deck is a Standard printer now), an Eternal deck is not legal in Standard. */
   const usable = d => !d.missing && validateDeck(d.cards, format).ok;      // an incomplete starter is never picked for the CPU

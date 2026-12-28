@@ -148,7 +148,7 @@ async function dkAct(a, v) {
   if (a === 'dk-del') {
     const ok = await modal({ uiOnly: true, title: 'Delete this deck?', html: `<b>${esc(SLOTS[i].name)}</b> (${deckTotal(dkCards(i))} cards) is removed from this device. This cannot be undone.`, buttons: [{ label: 'Delete', cls: 'danger', value: 1 }, { label: 'Cancel', cls: 'cancel', value: null }] });
     if (ok) {
-      SLOTS[i] = { name: 'Deck ' + (i + 1), cards: {} };
+      SLOTS[i] = { name: 'Deck ' + (i + 1), cards: {} }; if (SETTINGS.cpuDeck === 'slot:' + i) { SETTINGS.cpuDeck = 'random'; saveSettings(); }      // the next deck in this slot is not the one the CPU was given
       if (i === ACTIVE_SLOT) { PLAYER_DECK = {}; const o = SLOTS.findIndex((s, k) => k !== i && dkUsed(k)); if (o >= 0) switchSlot(o); else saveDeck(); } else saveDeck();
       renderHome();
     }

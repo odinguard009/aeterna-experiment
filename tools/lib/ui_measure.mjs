@@ -46,7 +46,7 @@ export const SCREENS = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, 
 export const KNOWN = [/^SPILL builder .*\.ov > /, /^SPILL builder .*\.drow > \.st/, /^LAP builder #db-costs/,
   /* an open menu lies over the page */ /^(LAP|SPILL) decks-menu \.dk-menu > /];
 /** runs inside the page: no window of the screen before is left open */
-export function reset() { const g = /** @type {any} */ (globalThis); g.clearPick(); g.BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); }
+export function reset() { const g = /** @type {any} */ (globalThis); g.clearPick(); g.BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); const b = document.getElementById('bug-overlay'); if (b) b.hidden = true; }
 /** runs inside the page: the rules */
 export function measure() {
   const out = [], W = innerWidth, H = innerHeight, add = (rule, el, n) => out.push({ rule, what: nameOf(el), n });
@@ -73,20 +73,20 @@ export function measure() {
       if (P.length < 4 || P.some(z => z.some(Number.isNaN))) break; const inside = (x, y) => { let ok = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) ok = !ok; return ok; };
       const y0 = r.top + r.height * .25, y1 = r.bottom - r.height * .25; if (![[r.left + 1, y0], [r.left + 1, y1], [r.right - 1, y0], [r.right - 1, y1]].every(z => inside(...z))) add('SPILL', e, 'over the slanted edge of ' + nameOf(p).slice(0, 40)); break; }
   }
-  /* slanted boxes: the lean of the first long edge, and a square ground behind the shape */
-  for (const e of all) { const r = vis(e); if (!r || r.height < 18 || row(e)) continue; const own = getComputedStyle(e); let cp = own.clipPath, ps = false; if (!cp.startsWith('polygon')) { cp = getComputedStyle(e, '::before').clipPath || ''; ps = true; if (!cp.startsWith('polygon') || getComputedStyle(e, '::before').content === 'none') continue; }
-    const P = points(cp, r); if (P.length < 4 || P.some(z => z.some(Number.isNaN))) continue; const f = P[0], l = P[P.length - 1]; if (Math.abs(f[1]) > 1 || l[0] > 1 || f[0] < 3 || f[0] > r.width * .4 || e.closest('#view-deckbuilder,.pav,.av,.av-btn,.cf,[class^="ls-"]')) continue;   // diamonds, cores and avatars lean by design; the Deck Builder is frozen
-    const deg = Math.atan2(f[0], l[1]) * 180 / Math.PI; if (Math.abs(deg - 15) > 2.5 && !(e.closest('#view-playmat') && Math.abs(deg - 45) < 3)) add('SLANT', e, `${deg.toFixed(1)} degrees, ${Math.round(r.height)} px high`);
-    if (ps && (own.backgroundImage !== 'none' || !/rgba\(.*, 0\)|transparent/.test(own.backgroundColor))) add('BACK', e, 'square ground'); }
-  /* dialogs (owner 2026-12-28): only the one main button leans; the label of a button stands in its middle; one scroller, not a scroller in a scroller */
-  if (!modal) for (const e of all) { if (e.closest('#view-deckbuilder,#view-playmat,.pav,.av,.av-btn,.cf,[class^="ls-"],.g-core,.g-soul,.coin-d') || !vis(e)) continue; const cp = getComputedStyle(e).clipPath; if (!cp.startsWith('polygon') || e.matches('.btn.pri,.btn.yes,.nv')) continue;
-    const P = points(cp, e.getBoundingClientRect()); if (P.length === 4 && P[0][0] > 3 && P[3][0] < 1 && P[0][1] < 1 && Math.abs(P[3][1] - P[1][1]) > 2) add('LEAN', e, 'only main buttons and page tabs lean'); }
+  /* one button shape (owner 2026-12-28, docs/DESIGN.md "Shape rule"): every button of the page, its bars and its dialog leans 6 degrees; nothing else leans. Rows, cards, tiles, switches, colour dots and the round magnifier are pressed too, but they are no buttons in this sense. */
+  const PLAIN = '.cardbtn,.card,.dbox,.opt,.pchip,.sw,.sw2,.pip,.pcol,.mag-btn,.drow *,.cfw,.ab-tile,.ab-th,.av-o,.av-btn,.rc-row,.cp-rel,.rs-deck,.pk-o,.fxp,.arto,#lib-lore-nav *,#db-deckbar,#pf-name,.ask-deck,.cface *';
+  const isBtn = e => e.matches('button,.btn,[role=button]') && (e.matches('#set-menu .opt,.dk-menu .opt,.drow .pm') || !e.matches(PLAIN));
+  for (const e of document.querySelectorAll('body *')) { if (e.closest('svg,.cface,.cf,.sleeve,.ae-cv,#ae-fx,.coin-d,[hidden]')) continue; const r = vis(e); if (!r || r.height < 12 || r.width < 12) continue; const s = getComputedStyle(e), b = isBtn(e), P = s.clipPath.startsWith('polygon') ? points(s.clipPath, r) : [];
+    const f = P[0], l = P[P.length - 1], para = P.length === 4 && !P.some(z => z.some(Number.isNaN)) && Math.abs(f[1]) < 1 && l[0] < 1 && Math.abs(P[1][1]) < 1 && f[0] > 1 && f[0] < r.width * .45, skew = /^matrix\(/.test(s.transform) && Math.abs(Number(s.transform.slice(7).split(',')[2])) > .05 && Math.abs(Number(s.transform.slice(7).split(',')[1])) < .02;
+    /* the diamond buttons (owner 2026-12-28: "already good"): top bar icons and NEXT */
+    if (b && e.matches('.ibtn:not(.sq),.inline-next-btn')) { if (!(P.length === 4 && Math.abs(P[0][0] - r.width / 2) < 1 && Math.abs(P[1][1] - r.height / 2) < 1)) add('SLANT', e, 'a diamond button that is no diamond'); continue; }
+    if (!b && (para || skew)) add('LEAN', e, 'only buttons lean'); if (!b) continue; if (e.closest('.ae-head') && r.right > innerWidth + 1) add('OUT', e, `${Math.round(r.right)} of ${innerWidth}`); if (!para || skew) { add('SLANT', e, 'a button without the button shape'); continue; }
+    const deg = Math.atan2(f[0], l[1]) * 180 / Math.PI; if (Math.abs(deg - 6) > 1.6) add('SLANT', e, `${deg.toFixed(1)} degrees, ${Math.round(r.height)} px high`); }
   /* Cancel, None, Pass and View Field stay in sight under a long list */
   if (modal) for (const e of modal.querySelectorAll('#modal-actions .modal-btn:not(.cardbtn)')) { const r = vis(e); if (r && (r.bottom > H + 1 || r.top < 0)) add('REACH', e, `a button of the dialog lies ${Math.round(r.bottom - H)} px below the screen`); }
   const dlg = root.closest('.modal-overlay,#zoom-overlay') || document.querySelector('#pick-bar.active,#peek-bar.active');
   if (dlg) for (const e of dlg.querySelectorAll('*')) {
-    if (e.closest('svg,.cface,.cf,.sleeve,.pav,[class^="ls-"],.g-core,.g-soul,.dk-fan,.coin-d') || !vis(e)) continue; const c = getComputedStyle(e), P = c.clipPath.startsWith('polygon') ? points(c.clipPath, e.getBoundingClientRect()) : null;
-    if (((P && P.length === 4) || (/^matrix\(/.test(c.transform) && Math.abs(Number(c.transform.slice(7).split(',')[2])) > .05)) && !e.matches('.modal-btn.primary')) add('LEAN', e, 'a slanted shape that is not the main button');
+    if (e.closest('svg,.cface,.cf,.sleeve,.pav,[class^="ls-"],.g-core,.g-soul,.dk-fan,.coin-d') || !vis(e)) continue; const c = getComputedStyle(e);
     if (/auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 2 && !e.matches('textarea')) { let p = e.parentElement; while (p && dlg.contains(p)) { if (/auto|scroll/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight + 2) { add('NEST', e, 'scrolls inside ' + nameOf(p)); break; } p = p.parentElement; } }
     if (e.matches('button:not(.cardbtn,.opt,.rs-deck)') && e.textContent.trim() && !e.querySelector('img,.cface')) { const g = document.createRange(), q = e.getBoundingClientRect(); g.selectNodeContents(e); const R = [...g.getClientRects()].filter(x => x.width > 1); if (!R.length) continue; const l = Math.min(...R.map(x => x.left)), t = Math.max(...R.map(x => x.right)); if (Math.abs((l + t) / 2 - (q.left + q.right) / 2) > (e.querySelector('svg') ? 20 : 4)) add('CENTER', e, `label ${Math.round((l + t) / 2 - (q.left + q.right) / 2)} px off the middle`); if (l < q.left + 2 || t > q.right - 2) add('TIGHT', e, 'label touches the edge'); }
   }

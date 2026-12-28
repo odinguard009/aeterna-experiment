@@ -344,6 +344,83 @@
   }
  },
  {
+  "id": "CB30-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By discarding an \"Enemy\" family card from your Hand, draw a card."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Enemy"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By discarding an \"Enemy\" family card from your Hand, draw a card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Spirit with one core or less on it."
+   }
+  ],
+  "trashCost": 2
+ },
+ {
   "id": "CB30-013",
   "fxComplete": true,
   "effects": [

@@ -1,5 +1,5 @@
 // PF8 (owner 2026-11-15): m) keywords never shortened in card text (wiki template short names spelled out);
-// i) the coin toss: two faces with dragon-head / dragon-tail silhouettes, "HEAD or TAIL" with no bracketed words.
+// i) the coin toss: a black BS mark on white, a white one on black (owner 2026-12-28), "BLACK or WHITE" with no bracketed words.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -42,16 +42,16 @@ test('PF8-m5 template chips with a rule note are tappable (Grand Skill, Whirlwin
     return [chip('{{tk|Grand Skill}} effect'), chip('{{tk|Whirlwind}} effect'), chip('{{tk|Core Charge:}} effect'), chip('{{tk|Not A Keyword}} effect'), chip('{{tk|Ice Wall}} effect')]; });   // 2026-11-15: every real chip has a note now, so the plain case uses an invented name
   assert.deepEqual(r, ['Grand Skill', 'Whirlwind', 'Core Charge', '', 'Ice Wall']);
 });
-test('PF8-i1 coin text says HEAD or TAIL with no bracketed words', () => {
+test('PF8-i1 coin text says BLACK or WHITE with no bracketed words', () => {
   const s = readFileSync(join(ROOT, 'packages/engine/src/match/15-match.js'), 'utf8'), m = s.match(/Pick a side:[^<'`]*/);
-  assert.ok(m && /HEAD or TAIL/.test(m[0]) && !/[()]/.test(m[0]), m && m[0]);
+  assert.ok(m && /BLACK or WHITE/.test(m[0]) && !/[()]/.test(m[0]), m && m[0]);
 });
-test('PF8-i2 the coin has a white HEAD face and a black TAIL face, each with a silhouette picture', async () => {
+test('PF8-i2 the coin has the BS mark on both faces: black on the white one, white on the black one', async () => {
   const p = await page();
   const r = await p.evaluate(() => { const c = document.createElement('div'); c.className = 'coin-d coin-h'; document.body.appendChild(c);
-    const a = getComputedStyle(c, '::before'), b = getComputedStyle(c, '::after'), o = [a.backgroundImage.includes('svg'), b.backgroundImage.includes('svg'), /rgb\(255, 255, 255\)/.test(a.backgroundImage), /rgb\(0, 0, 0\)/.test(b.backgroundImage)]; c.remove(); return o; });
+    const a = getComputedStyle(c, '::before'), b = getComputedStyle(c, '::after'), o = [a.backgroundImage.includes('svg'), b.backgroundImage.includes('svg'), /rgb\(255, 255, 255\)/.test(a.backgroundImage), /rgb\(0, 0, 0\)/.test(b.backgroundImage), /%23111/.test(a.backgroundImage), /%23fff/.test(b.backgroundImage)]; c.remove(); return o; });
   assert.equal(r[0], true); assert.equal(r[1], true);
-  assert.deepEqual(r.slice(2), [true, true], 'HEAD face white, TAIL face black');
+  assert.deepEqual(r.slice(2), [true, true, true, true]);
 });
 test('PF8-m4 a number right after a keyword is part of its link ("Rumble 2", "Grand Skill 4"); a word without a number is unchanged', async () => {
   const p = await page();

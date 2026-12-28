@@ -692,6 +692,69 @@
   "caSoul": true
  },
  {
+  "id": "CBX01-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 7
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 7 or less effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Compass"
+       ]
+      },
+      "other": true,
+      "spread": true
+     }
+    ],
+    "raw": "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "any",
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Spirit",
+       "family": "Compass"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CBX01-X03",
   "fxComplete": true,
   "overCount": {

@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------
    DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
    PC (>= 900 px wide): filter rail | windowed card grid | deck panel. Phone: search bar + grid, filters in a bottom
-   sheet, the deck in a bottom bar that opens a full-height sheet. Tap a card = +1 copy; the (i) button or a right-click
-   opens the card detail (add / remove there too). Plan: docs/ai/deckbuilder-plan.md.
+   sheet, the deck in a bottom bar that opens a full-height sheet. The - i + under a card removes, reads and adds (owner 2026-12-28); a tap on
+   the card itself or a right-click opens the card detail (add / remove there too). Plan: docs/ai/deckbuilder-plan.md.
    --------------------------------------------------------------------- */
 const DB_COLORS = ['red', 'purple', 'green', 'white', 'yellow', 'blue'];
 const DB_TYPES = ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic', 'Contract'];
@@ -165,7 +165,7 @@ const fxMarkHTML = c => fxMarked(c) ? `<span class="fx-mark" role="img" aria-lab
 function dbCardHTML(id) {             // v0.137.0: the mockup tile (card face, hover buttons - / i / +, copy pips, "max" ring)
   const c = CARDS[id], n = PLAYER_DECK[id] || 0, mx = maxCopies(id, FORMAT), banned = legalityOf(id, FORMAT);
   const bd = [0, 1, 2].map(i => `<i${i < n ? ' class="f"' : ''}></i>`).join('');
-  return `<div class="tile${n && n >= mx ? ' max' : ''}${DBV.pulse === id ? ' pulse' : ''}" data-a="dbcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to add" tabindex="0">${cardFaceHTML(c, false, true)}${fxMarkHTML(c)}${altBadgeHTML(id)}${banned ? '<div class="ban-badge" title="Not legal in this format">🚫</div>' : banStatus(id, FORMAT) === 'limit1' ? '<div class="ban-badge lim">1</div>' : ''}<div class="ov"><button class="m" data-a="db-row" data-v="${id}:-1" aria-label="Remove one copy">−</button><button class="m" data-a="dbinfo" data-v="${id}" aria-label="Card details" style="font-size:15px">i</button><button data-a="db-row" data-v="${id}:1" aria-label="Add one copy">+</button></div><button class="inf" data-a="dbinfo" data-v="${id}" aria-label="Card details">i</button><div class="bd">${bd}</div></div>`;
+  return `<div class="tile${n && n >= mx ? ' max' : ''}${DBV.pulse === id ? ' pulse' : ''}" data-a="dbcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap for details" tabindex="0">${cardFaceHTML(c, false, true)}${fxMarkHTML(c)}${altBadgeHTML(id)}${banned ? '<div class="ban-badge" title="Not legal in this format">🚫</div>' : banStatus(id, FORMAT) === 'limit1' ? '<div class="ban-badge lim">1</div>' : ''}<div class="ov"><button class="m" data-a="db-row" data-v="${id}:-1" aria-label="Remove one copy">−</button><button class="m" data-a="dbinfo" data-v="${id}" aria-label="Card details" style="font-size:15px">i</button><button data-a="db-row" data-v="${id}:1" aria-label="Add one copy">+</button></div><div class="bd">${bd}</div></div>`;
 }
 function dbWindow(force) {             // renders the rows around the visible part of the grid
   const el = $('db-card-list'), list = DBV.list, n = list.length;
@@ -357,7 +357,7 @@ function dbFlyTo(id, a) {
 let DB_LP = 0, DB_LP_AT = 0;
 document.addEventListener('pointerdown', e => {
   const c = evC(e, '#db-card-list [data-a="dbcard"]'); clearTimeout(DB_LP);
-  if (!c || e.pointerType !== 'touch' || SETTINGS.longpress === 'off') return;
+  if (!c || e.pointerType !== 'touch' || SETTINGS.longpress === 'off' || evC(e, '.ov')) return;
   DB_LP = setTimeout(() => { DB_LP_AT = Date.now(); showCardDetail(c.dataset.v, 'deck'); DB_LP_AT = Date.now(); }, 550);   // stamped again after the (slow on a big library) detail render, so the 800 ms tap guard starts when it is on screen
 });
 ['pointerup', 'pointercancel', 'pointermove', 'scroll'].forEach(n => document.addEventListener(n, () => clearTimeout(DB_LP), true));
@@ -375,7 +375,7 @@ document.addEventListener('mouseover', e => {
   }, 350);
 });
 document.addEventListener('scroll', dbPeekHide, true);
-function dbTap(id) { if (Date.now() - DB_LP_AT < 800) return; if (!dbChange(id, 1)) showCardDetail(id, 'deck'); }   // illegal or at max: the detail says why
+function dbTap(id) { if (Date.now() - DB_LP_AT < 800) return; showCardDetail(id, 'deck'); }
 function dbKey(id) {                // the deck's Key Card mark: one card of any type per deck (owner 2026-11-08; Spirit only before); unmark by pressing again
   if (!CARDS[id] || CARDS[id].token) return;
   if (SLOTS[ACTIVE_SLOT].key === id) delete SLOTS[ACTIVE_SLOT].key;
@@ -508,7 +508,7 @@ function dbStatsHTML(v) {
 }
 function dbRowsHTML() {
   const ids = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id]);
-  if (!ids.length) return '<div class="db-empty" style="text-align:center;padding:40px 10px;color:var(--text3)"><div style="font-size:40px">🂠</div>The deck is empty.<br>Tap a card to add it.</div>';
+  if (!ids.length) return '<div class="db-empty" style="text-align:center;padding:40px 10px;color:var(--text3)"><div style="font-size:40px">🂠</div>The deck is empty.<br>Press + on a card to add it.</div>';
   return DB_TYPES.map(t => {
     const g = ids.filter(id => dbTypeOf(CARDS[id]) === t).sort((a, b) => CARDS[a].cost - CARDS[b].cost || DB_COLL.compare(CARDS[a].name, CARDS[b].name));
     if (!g.length) return '';
@@ -542,12 +542,8 @@ function dbPlayNow() {                // Play: the same gate as the My decks til
 function dbSheet(which) {             // phone: 'deck' opens the deck sheet, '' closes it; 'menu' (the ... button) toggles the deck options
   const vw = $('view-deckbuilder'), b = $('bld');
   if (which === 'menu') { const o = !b.classList.contains('dopen'); b.classList.toggle('dopen', o); vw.classList.toggle('db-open-menu', o); $('db-menu-btn').setAttribute('aria-expanded', String(o)); return; }
-  if (which === 'size') {                // phone deck sheet: normal -> maximized -> minimized (header only) -> normal (owner review 2026-10-27)
-    const next = { '': 'max', max: 'min', min: '' }[b.dataset.size || ''] || '', btn = $('db-size-btn');
-    b.dataset.size = next; vw.dataset.dsize = next;
-    btn.textContent = { '': '⤢', max: '▾', min: '▴' }[next]; btn.setAttribute('aria-label', { '': 'Maximize the deck panel', max: 'Minimize the deck panel', min: 'Restore the deck panel' }[next]);
-    return;
-  }
+  const big = which === 'size' && !b.dataset.size, btn = $('db-size-btn');      // phone deck sheet: normal -> maximized -> closed to its bar (owner 2026-12-28)
+  b.dataset.size = big ? 'max' : ''; btn.textContent = big ? '▾' : '⤢'; btn.setAttribute('aria-label', big ? 'Minimize the deck panel' : 'Maximize the deck panel'); if (big) return;
   b.classList.remove('dopen'); vw.classList.remove('db-open-menu'); $('db-menu-btn').setAttribute('aria-expanded', 'false');
   b.classList.toggle('sheet', which === 'deck'); vw.classList.toggle('db-open-deck', which === 'deck');
 }

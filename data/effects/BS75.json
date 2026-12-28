@@ -4239,11 +4239,40 @@
   "mechanics": [
    "Soul Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|S|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, put a core from the Void to any of your Spirits for each exhausted opposing Spirit/Ultimate.",
-   "[LV1][LV2][LV3] (When Summoned) You can heavy exhaust three opposing Spirits/Ultimates."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 3
+     }
+    ],
+    "raw": "You can heavy exhaust three opposing Spirits/Ultimates."
+   }
+  ],
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "VOID_TO_CARD",
+     "n": 1,
+     "to": "anySpirit",
+     "spread": true,
+     "perOppExhausted": true
+    }
+   ]
+  }
  },
  {
   "id": "BS75-X01",

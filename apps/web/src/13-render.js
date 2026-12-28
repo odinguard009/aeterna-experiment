@@ -125,7 +125,7 @@ const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CN
 let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
-  /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Game > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
+  /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Cards > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
   if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort), pad = Math.max(0, min - a.length), l = isPC() ? pad >> 1 : 0; return pairHosts(Array(l).fill(null).concat(a, Array(pad - l).fill(null))); }   // PC: centred like the as-played row
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
@@ -456,9 +456,10 @@ function switchView(id) {
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
   if (id === 'view-autobuild') renderAutoBuild();
+  backNote(was && was.id, id);      // 13zf-back.js
   if (was && was.id !== id) { pageEnter(id, was.id); tileGrow(); }      // 13zb-pages.js, 13zc-pages-more.js
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-bravelook').value = SETTINGS.braveLook || 'cards'; $('set-battlefx').value = fxShort() ? 'short' : 'full'; $('set-weather').value = SETTINGS.weather === 'on' ? 'on' : 'off'; matStyle(); $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-speed').value = SETTINGS.speed; sndSettings(); $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-mclock').value = String(SETTINGS.matchClock || 0); $('set-haptics').value = SETTINGS.haptics === 'on' ? 'on' : 'off'; $('set-autoskip').value = SETTINGS.autoSkip === 'on' ? 'on' : 'off'; $('set-dragplay').value = SETTINGS.dragPlay === 'off' ? 'off' : 'on'; $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-bravelook').value = SETTINGS.braveLook || 'cards'; $('set-battlefx').value = fxShort() ? 'short' : 'full'; $('set-weather').value = SETTINGS.weather === 'on' ? 'on' : 'off'; matStyle(); $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();
@@ -466,8 +467,10 @@ function renderLobby() {
   el.className = 'lobby-deck' + (v.ok ? '' : ' bad');
   el.textContent = v.ok ? `Your deck: ${v.total} cards · legal in ${fmtName(FORMAT)}` : `Your deck is not legal in ${fmtName(FORMAT)}: ${errSummary(v)}`;
   if ($('play-cpu') && $('view-play').classList.contains('active')) {      // reads every ready-made deck: only when the Play page is open, not at start-up
-    $('play-cpu').innerHTML = [...prebuiltOrder(FORMAT).map(({ d }) => `<option value="${d.id}">${esc(prebuiltLabel(d))}${validateDeck(d.cards, FORMAT).ok ? (d.missing ? ' (random instead)' : '') : ' (not legal in ' + fmtName(FORMAT) + ': random instead)'}</option>`), '<option value="random-standard">Random legal Standard deck</option>', '<option value="random-eternal">Random legal Eternal deck</option>', '<option value="random">Random legal deck</option>', '<option value="mine">Mirror: copy of your deck</option>'].join('');
-    $('play-cpu').value = SETTINGS.cpuDeck;
+    const opt = (v, t) => `<option value="${v}">${esc(t)}</option>`, own = SLOTS.map((s, i) => (cpuOwnDeck('slot:' + i, FORMAT) ? opt('slot:' + i, s.name) : '')).join(''), sel = /** @type {any} */ ($('play-cpu'));      // only decks that are legal in the chosen format
+    sel.innerHTML = opt('random', 'Random Standard Deck') + (FORMAT === 'eternal' ? opt('random-eternal', 'Random Eternal Deck') : '') + opt('mine', 'Mirror: Copy Of Your Deck') + (own ? `<optgroup label="My Decks">${own}</optgroup>` : '')
+      + `<optgroup label="Ready-Made Decks">${prebuiltOrder(FORMAT).filter(({ d }) => !d.missing && validateDeck(d.cards, FORMAT).ok).map(({ d }) => opt(d.id, prebuiltLabel(d))).join('')}</optgroup>`;
+    sel.value = SETTINGS.cpuDeck; if (sel.selectedIndex < 0) sel.value = 'random';      // the chosen deck is not legal here: the CPU takes a random one, and the list says so
   }
   renderPlay();
 }

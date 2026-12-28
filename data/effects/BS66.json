@@ -1336,6 +1336,62 @@
   "fxComplete": true
  },
  {
+  "id": "BS66-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "type": "Spirit",
+       "millsOpp": "banish"
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void each to this Spirit and a Spirit with \"Opposing Deck Banishing effects\" you control."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "keyword": "Crush"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "When your Spirit with Crush attacks, put a core from the Void to any of your Spirits."
+   }
+  ]
+ },
+ {
   "id": "BS66-044",
   "mechanics": [
    "Crush"

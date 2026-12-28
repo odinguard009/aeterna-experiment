@@ -603,7 +603,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .ae-strip[hidden] { display: none; }
   @keyframes aeRib { 0% { opacity: 0; transform: scaleY(.2); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ae-rib { animation: none; } #pick-bar, #peek-bar, .modal-overlay { transition: none; } }
-  #action-modal .modal-btns { position: sticky; bottom: -16px; z-index: 2; margin: 0 -18px -16px; padding: 10px 18px 16px; background: var(--ae-panel2); }
+  #action-modal .modal-btns { position: sticky; bottom: -18px; z-index: 2; margin: 0 -22px -18px; padding: 10px 22px 18px; background: var(--ae-panel2); }   /* exactly the padding of .modal-box, so nothing of a long dialog shows below or beside the buttons */
+  html.layout-mobile #action-modal .modal-btns { bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); margin-bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
   html.layout-mobile .modal-overlay { align-items: flex-end; }
   html.layout-mobile .modal-box { width: 100%; max-width: none; max-height: 86vh; padding-bottom: max(16px, env(safe-area-inset-bottom)); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
   /* v0.138.0 mockup parity: the dialog family of the mockup (.pop): colour bar on top, left-aligned outlined kind chip, italic title, buttons on the right; phone = bottom sheet */
@@ -847,23 +848,12 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   
   #view-play .sel, .ae-view .sel { width: 100%; min-height: 40px; padding: 6px 10px; font-size: calc(14px*var(--t)); font-weight: 700; color: var(--ae-text); background: var(--ae-chip); border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--ae-line2); }
   #view-play .sel option, .ae-view .sel option { background: var(--ae-panel1); color: var(--ae-text); }
-  #view-play .sel:focus-visible, .ae-ghost:focus-visible, .ae-mode:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+  #view-play .sel:focus-visible, .ae-ghost:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
   #view-play .lobby-deck { order: 3; flex-basis: 100%; font-size: calc(13px*var(--t)); color: var(--ae-text2); }
   #view-play .lobby-deck::before { content: "✓ "; color: var(--you-text); font-weight: 900; }
   #view-play .lobby-deck.bad { color: var(--ae-text); }
   #view-play .lobby-deck.bad::before { content: "! "; color: var(--cpu); }
   .pl-modes { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  #view-play .ae-mode { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 14px; border: 0; border-radius: 0; text-align: left; font: inherit; cursor: pointer; color: var(--ae-text); background: linear-gradient(180deg, var(--ae-panel1), var(--ae-panel2)); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); box-shadow: inset 0 0 0 1px var(--ae-line); transform: none; transition: box-shadow .15s, filter .15s; touch-action: manipulation; }
-  #view-play .ae-mode:hover { box-shadow: inset 0 0 0 1px var(--you); }
-  #view-play .ae-mode:active { filter: brightness(.94); background: linear-gradient(180deg, var(--ae-panel1), var(--ae-panel2)); color: var(--ae-text); }
-  #view-play .ae-mode.primary { background: linear-gradient(100deg, var(--you-soft), var(--ae-panel2) 70%); box-shadow: inset 0 0 0 1px var(--you), 0 0 22px var(--you-soft); font-size: inherit; }
-  #view-play .ae-mode .ic { width: 52px; height: 52px; flex: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--ae-chip); color: var(--you-text); display: flex; align-items: center; justify-content: center; }
-  #view-play .ae-mode.primary .ic { background: var(--you); color: var(--you-ink); }
-  #view-play .ae-mode .tx { flex: 1; min-width: 0; }
-  #view-play .ae-mode b { display: block; font-size: calc(16px*var(--t)); font-weight: 900; letter-spacing: .08em; }
-  #view-play .ae-mode .tx span { display: block; margin-top: 2px; font-size: calc(13px*var(--t)); font-weight: 400; color: var(--ae-text2); }
-  #view-play .ae-mode .chev { font-size: 24px; color: var(--ae-text2); }
-  #view-play .ae-mode.blocked .tx span::after { content: " · deck not ready"; color: var(--cpu); font-weight: 700; }
   
   
   
@@ -878,7 +868,6 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html.layout-pc .ae-phead { padding: 20px 24px; align-items: center; }
   html.layout-pc .ae-phead h1 { font-size: 40px; }
   html.layout-pc .pl-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  html.layout-pc #view-play .ae-mode { min-height: 96px; padding: 16px 20px; }
   
   /* mockup-v14 Play: three numbered step cards + ready box */
   .pl-stats { align-self: center; font-size: calc(12px*var(--t)); color: var(--ae-text2); letter-spacing: .08em; }
@@ -904,8 +893,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html.layout-mobile .pl-start { flex: 1 1 100%; }
   
   
-  #view-play .ae-mode, .ae-ghost { -webkit-tap-highlight-color: transparent; }
-  @media (prefers-reduced-motion: reduce) { #view-play .ae-mode { transition: none; } }
+  .ae-ghost { -webkit-tap-highlight-color: transparent; }
   /* =====================================================================
      v0.68.0 U4: Settings, How to play and Library pages (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings").
      Header card + section menu + rows (label, help line, control on the right). Same tokens and shapes as U2/U3.
@@ -1011,7 +999,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html, body { font-family: var(--f-text); }
   button, .modal-title, .turn-title, .ba-title, .step-chip, .ae-step, .ae-turn, .set-menu button, .db-chip, .zone-label { font-family: var(--f-display); }
   .tcg-card .cost, .tcg-card .bp, .stat-pill, .db-topcount, .opp-hand-pill, .ae-a-bp, .qty-badge, .stack-badge { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
-  .modal-btn.primary:not(.tall), .btn-nav-small, .db-chip, .db-row-btn, .opp-hand-pill, .db-topcount, .sel-badge, .stat-pill, #err-notice button, .sel, .db-search, .inline-next-btn {
+  .btn-nav-small, .db-chip, .db-row-btn, .opp-hand-pill, .db-topcount, .sel-badge, .stat-pill, #err-notice button, .sel, .db-search, .inline-next-btn {
     border-radius: 0; clip-path: var(--par); padding-inline: calc(var(--sk) + 4px); }
   .modal-btn { min-height: var(--btn-h); } .btn-nav-small, .db-chip, .sel, .db-search { min-height: var(--btn-h-s); }
   .inline-next-btn { width: 64px; height: 44px; border: 0; }

@@ -793,6 +793,107 @@
   ]
  },
  {
+  "id": "BS74-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "trash",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Nether",
+         "Evil Gate to the Thanatos"
+        ],
+        "notName": [
+         "Netherd",
+         "NetherWitch Helen"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "TRASH_SELF_TO_HAND"
+       }
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, by discarding a \"Nether\" from your Hand, return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Dionysus"
+    },
+    "raw": "While you control any \"Contractor Dionysus\", this Spirit is unaffected by opposing effects, and its symbol is fixed as zero."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_ZERO",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Dionysus"
+    },
+    "raw": "While you control any \"Contractor Dionysus\", this Spirit is unaffected by opposing effects, and its symbol is fixed as zero."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Dionysus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "All your \"Dionysus\" Grandwalker Nexuses can't be destroyed or have their cores brought to less than three by opposing effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Dionysus"
+     ],
+     "grandwalker": true,
+     "type": "Nexus"
+    },
+    "raw": "All your \"Dionysus\" Grandwalker Nexuses can't be destroyed or have their cores brought to less than three by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BS74-015",
   "mechanics": [
    "Mirage"

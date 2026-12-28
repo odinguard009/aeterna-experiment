@@ -56,7 +56,7 @@ const BASELINE = [
   "02d-effects-resolve.js: ask({ title: `✨ ${CARDS[inst.id].name}`, peek: t",
   "15-match.js: info(`Your deck is not legal in ${fmtName(FORMAT",
   "15-match.js: ask({ title: '🪙 Coin Toss', html: '<div class=\"",
-  "15-match.js: ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} —",
+  "15-match.js: ask({ title: `Coin: ${side}. You win!`, html: `<",
   "15-match.js: ask({ title: '📜 Contract card', html: 'Your Dec",
   "15-match.js: ask({ title: '🎴 Starting Hand', cards: cardIds(",
 ];
