@@ -9,7 +9,7 @@ const EMOTE_GAP = 30000;
 let EMOTE_AT = 0, EMOTE_NOW = () => Date.now();
 const emoteLeft = () => Math.max(0, Math.ceil((EMOTE_AT + EMOTE_GAP - EMOTE_NOW()) / 1000));
 /* v0.151.0: effect pop-ups (owner 2026-10-27, like Aegis): an info card for every effect that runs, never a question. PC: top-left, under the AETERNA header (owner 2026-10-30);
-   phone: under the top bar (over the CPU stats row), one at a time. Never over the field. Closes after 5 s or with the X; Settings > Game > Effect pop-ups turns it off. */
+   phone: under the top bar (over the CPU stats row), one at a time. Never over the field. Closes after 5 s or with the X; Settings > Animation > Effect pop-ups turns it off. */
 const EFF_MS = 5000;
 function effectPanel(ev) {
   if (SIM || SETTINGS.effPop === 'off') return;

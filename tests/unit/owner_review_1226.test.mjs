@@ -69,19 +69,19 @@ test('the row slides to a card that is out of view before its attack, block, cha
   assert.deepEqual(errors, []);
 });
 
-test('every slanted button leans the same 15 degrees on phone and in a dialog, and the Key Card picture is straight', async () => {
+test('every slanted button leans the same 6 degrees on phone and in a dialog, and the Key Card picture is straight', async () => {
   const { page, errors } = await open();
   const r = await page.evaluate(async () => {
     const wait = ms => new Promise(res => setTimeout(res, ms)), bad = {}; let n = 0;
     const look = w => { for (const e of document.querySelectorAll('button,.btn,.chip,.seg,.tag,.sbox,.stat-pill')) {
       if (!e.offsetWidth || !e.offsetHeight || e.offsetHeight > 80) continue; const m = /^polygon\(([\d.]+)px 0/.exec(getComputedStyle(e).clipPath); if (!m || !/%/.test(getComputedStyle(e).clipPath) || getComputedStyle(e).clipPath.split(',').length !== 4) continue;
-      n++; const d = Math.atan(m[1] / e.offsetHeight) * 180 / Math.PI; if (Math.abs(d - 15) > 2.5) bad[w + ' ' + (e.id || e.className)] = d.toFixed(1) + '/' + e.offsetHeight; } };
+      n++; const d = Math.atan(m[1] / e.offsetHeight) * 180 / Math.PI; if (Math.abs(d - 6) > 1.7) bad[w + ' ' + (e.id || e.className)] = d.toFixed(1) + '/' + e.offsetHeight; } };
     for (const v of ['view-lobby', 'view-play', 'view-decks', 'view-deckbuilder', 'view-settings', 'view-profile']) { BS.switchView(v); await wait(150); look(v); }
     modal({ uiOnly: true, title: 'T', html: 'x', buttons: [{ label: 'OK', value: 1 }, { label: 'A long label that needs more than one line in a small dialog on a phone, so this button is high', value: 2 }] }); await wait(200); look('dialog'); closeModal(null);
-    BS.startNewGame({ watch: true }); await wait(1200); look('battle');
+    BS.startNewGame({ watch: true }); await wait(1200); look('battle'); const ring = [...document.querySelectorAll('.ae-tools button')].filter(e => { e.focus({ focusVisible: true }); const c = getComputedStyle(e); return document.activeElement === e && (c.outlineStyle === 'none' || parseFloat(c.outlineOffset) > -2); }).map(e => e.className);
     const k = document.createElement('div'); k.className = 'ae-a-keycut'; k.innerHTML = '<i class="kc-art"></i>'; document.body.append(k); const art = getComputedStyle(k.firstChild).transform; k.remove();
-    return { n, bad, art };
+    return { n, bad, art, ring };
   });
-  assert.ok(r.n > 40, 'buttons were measured: ' + r.n); assert.deepEqual(r.bad, {}); assert.equal(r.art, 'none');
+  assert.ok(r.n > 40, 'buttons were measured: ' + r.n); assert.deepEqual(r.bad, {}); assert.equal(r.art, 'none'); assert.deepEqual(r.ring, [], 'the keyboard ring lies inside the cut shape');
   assert.deepEqual(errors, []);
 });

@@ -107,7 +107,7 @@ function renderHomeMore() {
   cotdShown = cotdSlot();
   const set = String(id).split('-')[0], sg = typeof sagaOf === 'function' ? sagaOf(set) : 0;     // owner review 2026-10-30: the card's name and series sit right under the heading
   const who = c ? `<div class="cd-who"><b class="cd-name" translate="no">${nameHTML(c.name, true)}</b><span class="cd-series">Series ${esc(set)}${sg ? ' · ' + esc(SAGA_NAMES[Number(sg) - 1] || '') : ''}</span></div>` : '';
-  const btns = `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-a="cp-open" data-v="${esc(id)}">Card Page</button><button class="btn sm" data-a="dbcard" data-v="${esc(id)}">+ Add To Deck</button></div>`;
+  const btns = `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-a="cp-open" data-v="${esc(id)}">Card Page</button><button class="btn sm" data-a="db-row" data-v="${esc(id)}:1">+ Add To Deck</button></div>`;
   const foot = `<span class="sub" style="font-size:.76em">New card at 00:00, 08:00 and 16:00 · in <span class="cd" id="cd">${cotdLeft()}</span></span>`;
   $('cotd').className = 'cotd' + (fl ? '' : ' solo');
   $('cotd').innerHTML = fl ? `${cf}<div class="card qb"><span class="eyebrow">Card Of The Day</span>${who}<div class="qm">“</div><div class="qt">${esc(fl).replace(/\n/g, '<br>')}</div><span class="mut" style="font-size:.8em">Flavor Text · ${esc(id)}</span>${btns}${foot}</div>`
@@ -116,7 +116,7 @@ function renderHomeMore() {
   const h = HISTORY && HISTORY[HISTORY.length - 1];
   $('home-last').innerHTML = (typeof resumeHomeHTML === 'function' ? resumeHomeHTML() : '') + (h ? `<div class="row"><span class="tag">${esc(h.won ? 'Win' : 'Loss')}</span><b>vs ${esc(h.cpu || 'CPU')}</b></div><span class="sub" style="font-size:.84em">Turn ${h.turns || '?'} · ${esc(h.you || '')}</span><button class="btn sm" style="align-self:flex-start" data-a="go-history">History</button>`
     : '<span class="sub" style="font-size:.84em">No match played yet.</span><button class="btn sm" style="align-self:flex-start" data-a="go-play">Play one</button>');
-  lobKey(); lobbySky();      // 13zd-lobby-life.js
+  lobbySky();      // 13zd-lobby-life.js
 }
 if (typeof document !== 'undefined') {
   document.addEventListener('input', e => { if (evC(e, '#gl-q')) renderGlossary(); });

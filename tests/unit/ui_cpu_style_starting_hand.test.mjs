@@ -28,18 +28,18 @@ const chip = ([group, value]) => { BS.DBF[group].clear(); BS.renderDeckBuilder()
 const pick = ([id, value]) => { const el = document.getElementById(id); el.value = value; el.dispatchEvent(new Event('change', { bubbles: true })); return el.value; };
 
 for (const screen of ['pc', 'phone']) {
-  test(`U01-${screen} Settings lists the CPU styles, balanced by default`, async () => {
-    const r = await ev(() => { BS.switchView('view-settings'); return { opts: [...document.querySelectorAll('#set-cpu option')].map(o => o.value), v: document.getElementById('set-cpu').value }; }, null, screen);
-    assert.deepEqual(r, { opts: ['balanced', 'aggressive', 'defensive'], v: 'balanced' });
+  test(`U01-${screen} the Play page lists the CPU styles, balanced by default; Settings has none (owner 2026-12-28)`, async () => {
+    const r = await ev(() => { BS.switchView('view-play'); return { opts: [...document.querySelectorAll('#pl-style [data-v]')].map(o => o.dataset.v), v: document.querySelector('#pl-style [aria-pressed=true]').dataset.v, set: !!document.getElementById('set-cpu') }; }, null, screen);
+    assert.deepEqual(r, { opts: ['balanced', 'aggressive', 'defensive', 'random'], v: 'balanced', set: false });
     await shot(screen, 'settings');
   });
   test(`U02-${screen} choosing a CPU style is saved and used by the CPU`, async () => {
-    const r = await ev(pick, ['set-cpu', 'aggressive'], screen).then(() => ev(() => ({ s: BS.SETTINGS.cpuProfile, n: BS.cpuProfileName(null), ls: JSON.parse(localStorage.getItem(BS.SET_KEY)).cpuProfile }), null, screen));
+    const r = await ev(() => document.querySelector('#pl-style [data-v=aggressive]').click(), null, screen).then(() => ev(() => ({ s: BS.SETTINGS.cpuProfile, n: BS.cpuProfileName(null), ls: JSON.parse(localStorage.getItem(BS.SET_KEY)).cpuProfile }), null, screen));
     assert.deepEqual(r, { s: 'aggressive', n: 'aggressive', ls: 'aggressive' });
   });
-  test(`U03-${screen} Reset settings returns the CPU style to balanced`, async () => {
-    const v = await ev(() => { document.querySelector('[data-a=set-reset]').click(); return document.getElementById('set-cpu').value; }, null, screen);
-    assert.equal(v, 'balanced');
+  test(`U03-${screen} Reset settings leaves the choices of the Play page alone`, async () => {
+    const v = await ev(() => { BS.SETTINGS.cpuDeck = 'mine'; document.querySelector('[data-a=set-reset]').click(); const r = [BS.cpuProfileName(null), BS.SETTINGS.cpuDeck]; BS.setCpuProfile('balanced'); BS.SETTINGS.cpuDeck = 'random'; return r.join(); }, null, screen);
+    assert.equal(v, 'aggressive,mine');
   });
   test(`U04-${screen} the deck builder has colour, cost and type filters`, async () => {
     const r = await ev(() => { BS.switchView('view-deckbuilder'); return ['db-pips', 'db-costs', 'db-types'].map(i => document.querySelectorAll('#' + i + ' [data-a="db-chip"]').length > 0); }, null, screen);   // v0.137.0: the mockup toolbar

@@ -108,7 +108,7 @@ function refreshViews() {
 
 /* ---------- library page ---------- */
 function libMsg(t, bad) { const m = $('lib-msg'); m.textContent = t; m.className = 'lib-msg' + (bad ? ' bad' : ''); }
-function libCount() {      // the import part of Settings > Cards And Saved Data
+function libCount() {      // the import part of Settings > Cards
   const ids = Object.keys(CARDS).filter(id => CARDS[id] && !CARDS[id].token && !id.startsWith('TRAIN-')), part = ids.filter(id => fxMarked(CARDS[id])).length;      // v0.79.0 (A1): two counts; v0.80.1: built-in Training cards are not counted
   $('lib-imgcount').textContent = `${Object.keys(IMG).length} image(s) loaded · ${ids.length.toLocaleString('en-US')} card(s) known: ${(ids.length - part).toLocaleString('en-US')} complete, ${part.toLocaleString('en-US')} marked "!" (effect not fully implemented)`;
 }
@@ -285,7 +285,6 @@ document.addEventListener('change', async e => {
   else if (t.id === 'lobby-bg-up' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await lobbyBgSet(f); }
   else if (t.id === 'set-mat' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await matSet(f); }
   else if (t.id === 'set-speed') { SETTINGS.speed = SPEEDS[t.value] ? t.value : 'normal'; saveSettings(); }
-  else if (t.id === 'set-cpu') setCpuProfile(t.value);
   else if (t.id === 'set-color') { setTheme('color', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-mode') { setTheme('mode', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }

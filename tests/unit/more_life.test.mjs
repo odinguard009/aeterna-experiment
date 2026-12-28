@@ -1,4 +1,4 @@
-// v0.289.0 (docs/ai/battle-fx-plan.md section 12): Key Card in the lobby, light on rare cards, opening screen, badges, reactions of the CPU, best moment, chain counter, playmats
+// v0.289.0 (docs/ai/battle-fx-plan.md section 12): light on rare cards, opening screen, badges, reactions of the CPU, best moment, chain counter, playmats
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
@@ -9,13 +9,8 @@ async function open(mob = false, vp = mob ? { width: 390, height: 780 } : { widt
     window.match = () => { const G = window.G = BS.testSetup(); G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; G.p.player.keySpirit = of(c => c.type === 'Spirit' && c.rcode === 'X'); switchView('view-playmat'); BS.render(); return G; }; window.put = (k, id) => { const a = BS.mkInst(id || of(c => c.type === 'Spirit' && c.rcode === 'C')); a.cores = 1; G.p[k].spirits.push(a); return a; }; });
   return { cx, page, errors };
 }
-test('ML-01 the Key Card of the deck in use stands in the lobby, covers nothing, opens its page and follows the deck; without a deck there is none', async () => {
-  for (const mob of [false, true]) {
-    const { cx, page, errors } = await open(mob);
-    const r = await page.evaluate(async () => { switchView('view-lobby'); await w(700); const b = document.querySelector('#lobkey'), id = dkCover(SLOTS[ACTIVE_SLOT].cards, SLOTS[ACTIVE_SLOT].key)[0], q = b.getBoundingClientRect(), o = [b.dataset.v === id, getComputedStyle(b).visibility, q.width > 60, document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2).closest('#lobkey') === b, q.right <= innerWidth];
-      b.click(); await w(400); o.push(document.querySelector('.app-view.active').id, CP_ID === id); const keep = PLAYER_DECK; PLAYER_DECK = {}; switchView('view-lobby'); o.push(!!document.querySelector('#lobkey')); PLAYER_DECK = keep; return o; });
-    assert.deepEqual(r, [true, 'visible', true, true, true, 'view-card', true, false], mob ? 'phone' : 'PC'); assert.deepEqual(errors, []); await cx.close();
-  }
+test('ML-01 no deck card stands in the lobby (owner 2026-12-28: it was in the way)', async () => {
+  const { cx, page } = await open(true); assert.equal(await page.evaluate(async () => { switchView('view-lobby'); await w(500); return document.querySelectorAll('#lobkey').length; }), 0); await cx.close();
 });
 test('ML-02 a rare card has a light by its tier, a common one none; the Deck Builder has none', async () => {
   const { cx, page } = await open();

@@ -31,7 +31,7 @@ test('SA2 Full plays a gem per core in the Refresh Step; Instant plays none', as
 });
 test('SA3 Settings lists Slow, Normal, Fast, Instant in that order, saves the pick and the Play page offers the same four', async () => {
   await page.evaluate(() => { BS.SETTINGS.speed = 'normal'; BS.switchView('view-settings'); });
-  await page.click('#set-menu [data-v="game"]');
+  await page.click('#set-menu [data-v="anim"]');
   assert.deepEqual(await page.$$eval('#set-speed option', o => o.map(x => x.value)), ['slow', 'normal', 'fast', 'instant']);
   await page.selectOption('#set-speed', 'slow');
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem(BS.SET_KEY)).speed), 'slow');

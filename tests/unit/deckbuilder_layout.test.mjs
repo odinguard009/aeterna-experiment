@@ -33,28 +33,29 @@ for (const screen of ['pc', 'phone']) {
     assert.deepEqual(r, screen === 'pc' ? [true, true, true, true, false, true] : [true, true, false, true, true, false]);   // v0.137.0: mockup builder (toolbar over the grid, deck panel / sheet, bottom bar)
     await (await open(screen)).page.screenshot({ path: join(SHOTS, `v053-deckbuilder-${screen}.png`) });
   });
-  test(`D02-${screen} tapping a card adds one copy; the deck panel row's − removes it; Undo restores`, async () => {
+  test(`D02-${screen} the + of a card adds one copy, the card itself opens its detail; the − removes the copy; Undo restores`, async () => {
     const r = await ev(screen, () => {
       BS.dbChange('BS74-072', -3); for (let i = 0; i < 3; i++) BS.dbChange('BS74-072', -1);
       const before = BS.PLAYER_DECK['BS74-072'] || 0;
       document.querySelector('#db-search').value = 'BS74-072'; BS.renderDeckBuilder();
-      document.querySelector('#db-card-list [data-a="dbcard"][data-v="BS74-072"]').click();
+      document.querySelector('#db-card-list [data-a="dbcard"][data-v="BS74-072"]').click(); const read = document.getElementById('action-modal').classList.contains('active') && !BS.PLAYER_DECK['BS74-072']; BS.closeModal(null);
+      const bar = [...document.querySelectorAll('#db-card-list .ov button')].map(b => b.textContent).join(''); document.querySelector('#db-card-list [data-a="db-row"][data-v="BS74-072:1"]').click();
       const added = BS.PLAYER_DECK['BS74-072'] || 0, pulse = !!document.querySelector('#db-card-list .pulse');
       document.querySelector('[data-a="db-row"][data-v="BS74-072:-1"]').click();
       const removed = BS.PLAYER_DECK['BS74-072'] || 0;
       document.querySelector('[data-a="db-undo"]').click();
       const undone = BS.PLAYER_DECK['BS74-072'] || 0;
       document.querySelector('#db-search').value = ''; BS.renderDeckBuilder();
-      return { before, added, pulse, removed, undone };
+      return { before, read, bar, added, pulse, removed, undone };
     });
-    assert.deepEqual(r, { before: 0, added: 1, pulse: true, removed: 0, undone: 1 });
+    assert.deepEqual(r, { before: 0, read: true, bar: '−i+', added: 1, pulse: true, removed: 0, undone: 1 });
   });
   test(`D03-${screen} a 4th copy is refused (the detail opens instead); the (i) button and right-click open the detail`, async () => {
     const r = await ev(screen, async () => {
       while ((BS.PLAYER_DECK['BS74-072'] || 0) < 3) BS.dbChange('BS74-072', 1);
       document.querySelector('#db-search').value = 'BS74-072'; BS.renderDeckBuilder();
       const card = () => document.querySelector('#db-card-list [data-a="dbcard"][data-v="BS74-072"]');
-      card().click(); await new Promise(r => setTimeout(r, 30));
+      card().querySelector('[data-v="BS74-072:1"]').click(); await new Promise(r => setTimeout(r, 30));
       const four = BS.PLAYER_DECK['BS74-072'], m1 = document.getElementById('action-modal').classList.contains('active'); BS.closeModal();
       card().querySelector('[data-a="dbinfo"]').click(); await new Promise(r => setTimeout(r, 30));
       const m2 = document.getElementById('action-modal').classList.contains('active'), same = BS.PLAYER_DECK['BS74-072']; BS.closeModal();

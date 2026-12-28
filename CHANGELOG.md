@@ -4,6 +4,23 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.290.0
+- **Back stays in the game, lists fit the theme, and avatars you make yourself.** No card and no rule changed.
+  - **Back button:** the back button of a phone, of the browser and Backspace on a PC go to the page before. An open dialog or a large card closes first, a match asks before you concede, and on Home a message says that the next press leaves Aeterna.
+  - **Lists:** every list opens as a panel in the look of Aeterna instead of the plain list of the browser: under the field on a PC, from below on a phone, with a search box when it is long.
+  - **CPU deck:** the list on the Play page now has your own legal decks and the ready-made decks beside Random and Mirror.
+  - **Pixel art avatars:** the Key Spirits of the anime casts (one for each color in eight series, Toppa Bashin to Double Drive), the thirteen Zodiac X Rares and the TwelveGodKings, 68 cards. The dots are made on your device from the real card picture, so they look like the card. "Make Your Own" does the same for any Spirit or Ultimate: tap its face on the picture and set the size. Without card pictures (offline file) an avatar shows a letter.
+  - **Deck Builder:** the buttons of a card sit in one bar at its foot, "- i +": take one out, open the detail, add one. A tap on the card itself opens the detail too. In light mode the type and BP of a card without a picture can be read again.
+  - **Player name:** tap your name on the Profile page and type. It shows on the Profile page, in the top bar on a PC and on the opening screen of a match. A long favourite deck name ends in "..." and opens My Decks.
+  - **Settings:** Animation, Sound, Cards and Saved Data are sections of their own and every setting is in the section it belongs to. The CPU style is set on the Play page only.
+  - **Auto Build:** the search ignores accents, punctuation and doubled letters ("Sagito" finds "Sagitto"), names a card of the other format instead of "no card", and keeps working while a phone keyboard completes words. The cards have sizes S, M and L.
+  - **Deck Builder on a phone:** the minimize button closes the deck sheet down to its bar in one more tap; before, it stopped halfway.
+  - **Match:** the magnifier of a card is in its lower left corner. The coin shows the Battle Spirits mark, black on the white side and white on the black side, and you choose Black or White.
+  - The Key Card picture on Home is gone. The buttons of a long dialog cover its lower edge completely.
+  - **One button shape:** every button on every page and in every dialog is the same parallelogram with a small lean of 6 degrees and a thin outline. Everything that is no button is a rectangle: cards, panels, rows, tags, counters, fields and avatars. The diamond buttons stay as they were: the icons of the top bar and NEXT on the battle page. This includes the Deck Builder and replaces the mix of rectangles and stronger slants of v0.289.0.
+  - "Your Hand 8" on the PC board stays on one line. With the largest text on a phone the Concede button is no longer cut at the edge.
+- **Checks:** tests for each point, with screenshots of the PC and the phone layout. Not checked: a real phone. Chrome on Android may skip pages that were opened without a tap when you press back.
+
 ## v0.289.1
 - **An online match asks its questions with the same dialogs as a match against the CPU.** No card and no rule changed.
   - When several effects trigger together you choose their order; before, an online match only offered the shown order. You answer Yes or No only for your own effects; the other player is always asked about theirs. An effect to confirm shows its card, and Flash Timing asks first and then lists the cards.

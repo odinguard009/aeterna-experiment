@@ -15,7 +15,7 @@ test('HM1 Card of the Day changes at 00:00, 08:00 and 16:00 local time, counts d
   const t0 = await page.locator('#cd').textContent(); assert.match(t0, /^0[0-8]:\d\d:\d\d$/);
   await page.waitForFunction(t => document.getElementById('cd').textContent !== t, t0, { timeout: 5000 });
   await page.click('#cotd .cfw'); await page.waitForSelector('#view-card.active');   // v0.141.0: the card opens its page, like the mockup
-  assert.equal(await page.locator('#cotd [data-a="dbcard"]').count(), 1); await page.evaluate(() => BS.switchView('view-lobby'));
+  assert.equal(await page.locator('#cotd [data-a="db-row"]').count(), 1); await page.evaluate(() => BS.switchView('view-lobby'));
 });
 test('HM2 the Continue panel names the active deck and the four tiles are shown', async () => {
   await page.evaluate(() => document.getElementById('zoom-overlay').classList.remove('active'));

@@ -80,10 +80,10 @@ function paintModal() {
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && (G || ON.frame) ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
-  /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first and slanted; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
+  /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
   const A = $('modal-actions'), pri = vis.filter(b => /\bprimary\b/.test(b.cls || '') && !cid(b)).length, sec = vis.filter(b => !/\bprimary\b/.test(b.cls || '')).map(b => String(b.label || '').replace(IC_RE, '').trim().length).concat(c.peek && (G || ON.frame) ? [10] : []);
   A.classList.toggle('cards', used.size > 0); A.classList.toggle('many', pri > 1); A.classList.toggle('two', !used.size && pri < 2 && sec.length > 1 && Math.max(...sec) <= 19); A.classList.toggle('odd', sec.length % 2 === 1);
-  requestAnimationFrame(() => dqa('#modal-actions .modal-btn.primary').forEach(b => { const h = /** @type {HTMLElement} */ (b); h.classList.remove('tall'); h.style.setProperty('--h', String(h.offsetHeight)); h.classList.toggle('tall', h.offsetHeight > 52); }));      // the lean of the main button follows its height; one of several lines stays upright
+  requestAnimationFrame(() => dqa('#modal-actions .modal-btn:not(.cardbtn)').forEach(b => { const h = /** @type {HTMLElement} */ (b); if (h.offsetHeight) h.style.setProperty('--h', String(h.offsetHeight)); }));      // the lean follows the height, so a button of several lines leans like the others
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
     dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });

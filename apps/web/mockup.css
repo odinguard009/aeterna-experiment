@@ -425,14 +425,12 @@
 .mk .fly .cf{width:100%;height:100%}
 .mk .shh{display:none;padding:8px 0 0;justify-content:center}
 .mk .shc{display:none!important}
-.mk .inf{display:none}
 .mk .tilt .cf{transform-style:preserve-3d;will-change:transform}
 @keyframes mk-coin{to{transform:rotateY(1260deg)}}
 .mk .hero{flex-direction:column}
 .mk .herotop{flex:none!important;min-height:400px}
 @container fr (max-width:700px){.mk .shh{display:flex}
 .mk .shc{display:inline-grid!important}
-.mk .inf{display:grid;position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:#000b;color:#fff;font-weight:900;z-index:7;place-items:center;font-size:calc(12px*var(--t));padding:0}
 .mk .hidem-p{display:none!important}
 .mk .bat{grid-template-rows:auto minmax(0,1fr) auto}
 .mk .plates.p2{display:flex}
@@ -455,7 +453,6 @@
 .mk .scrim{display:none}
 @container fr (max-width:700px){.mk .bld .scrim{display:block}
 }
-.mk .inf{left:4px!important;right:auto!important;top:30%!important}
 .mk .herotop{min-height:350px}
 .mk .bc,.mk .slot{width:104px}
 .mk .bc{font-size:1em}

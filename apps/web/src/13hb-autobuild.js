@@ -21,16 +21,35 @@ function openAutoBuild(key, from) {
   if (key !== AB.key) abFresh(); AB.key = key && CARDS[key] && !legalityOf(key, AB.fmt) ? key : ''; switchView('view-autobuild');
 }
 function abFresh() { AB.keep = {}; AB.ban = []; AB.list = []; AB.at = -1; AB.seed = 0; AB.prefs.lock = {}; AB.prefs.families = []; }
-/* the pack is searched as raw records: reading a card through CARDS opens it, and opening all of them takes a second */
+/* Search (owner 2026-12-28: "Sagito" found nothing because the card is spelled Sagitto): capitals, marks and doubled letters do not count, the words may come in any order, and when nothing
+   fits, words with one or two wrong letters are tried. The pack is searched as raw records: reading a card through CARDS opens it, and opening all of them takes a second. */
+const abNorm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/([^0-9])\1+/gu, '$1');
+/** wrong letters needed to turn a into the start of b, at most max + 1 */
+function abOff(a, b, max) {
+  let p = Array.from({ length: b.length + 1 }, (_, j) => j), o = p;
+  for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) { r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[j] = Math.min(r[j], o[j - 2] + 1); } if (Math.min(...r) > max) return max + 1; o = p; p = r; }
+  return Math.min(...p.slice(Math.max(0, a.length - max)));
+}
+let AB_IDX = { v: '', L: /** @type {any[]} */ ([]) };
+function abIndex(fmt) {
+  const v = fmt + CARDS_VER; if (AB_IDX.v === v) return AB_IDX.L; const raw = new Map(BUILTIN_PACK.map(o => [o && o.id, o])), L = [];
+  for (const id of adLegalIds(fmt)) { const o = raw.get(id) || CARDS[id]; if (o && !o.token && !/^TRAIN/.test(id)) { const n = abNorm(o.name); L.push({ id, i: abNorm(id), n, j: n.replace(/ /g, ''), f: (o.families || []).map(abNorm).join(' ') }); } }
+  AB_IDX = { v, L }; return L;
+}
 function abFind(q, fmt, max) {
-  const s = q.trim().toLowerCase(); if (!s) return null; const ids = adLegalIds(fmt), raw = new Map(BUILTIN_PACK.map(o => [o && o.id, o])), a = [], b = [];
-  for (const id of ids) {
-    const o = raw.get(id) || CARDS[id]; if (!o || o.token || /^TRAIN/.test(id)) continue; const n = String(o.name || '').toLowerCase();
-    if (n.startsWith(s) || id.toLowerCase().startsWith(s)) a.push(id); else if (n.includes(s) || (o.families || []).some(f => f.toLowerCase().includes(s))) b.push(id);
-  }
-  const out = []; for (const id of a.concat(b)) if (CARDS[id] && !legalityOf(id, fmt) && maxCopies(id, fmt) > 0 && out.push(id) > max) break;      // stop early: every id opened costs time
+  const s = abNorm(q); if (!s) return null; if (s.length < 2 && q.trim().length > 2) return [];      // "zzzz" is not a search for "z"
+  const w = s.split(' '), sj = s.replace(/ /g, ''), a = [], b = [], c = [], L = abIndex(fmt);
+  for (const x of L) if (x.n.startsWith(s) || x.i.startsWith(s) || x.i.replace(/ /g, '') === sj) a.push(x.id); else if (w.every(t => x.n.includes(t)) || (sj.length > 2 && x.j.includes(sj))) b.push(x.id); else if (w.every(t => x.n.includes(t) || x.f.includes(t))) c.push(x.id);
+  let all = a.concat(b, c);
+  if (!all.length && sj.length > 3) { const near = []; for (const x of L) { let n = 0; const W = x.n.split(' '); for (const t of w) { const m = t.length > 6 ? 2 : t.length > 3 ? 1 : 0; n += Math.min(99, ...W.map(y => { const d = abOff(t, y, m); return d > m ? 99 : d; })); if (n > 9) break; } if (n < 9) near.push([n, x.id]); } all = near.sort((p, r) => p[0] - r[0]).map(x => x[1]); }
+  const out = []; for (const id of all) if (CARDS[id] && !legalityOf(id, fmt) && maxCopies(id, fmt) > 0 && out.push(id) > max) break;      // stop early: every id opened costs time
   return out;
 }
+/** nothing in this format: how the other one does, with a button to change */
+const abElse = q => { const f = AB.fmt === 'standard' ? 'eternal' : 'standard', L = abFind(q, f, 24) || []; return L.length ? `<div class="ab-siz"><span class="sub">${L.length > 24 ? 'More than 24' : L.length} card${L.length === 1 ? '' : 's'} with this name in ${fmtName(f)}.</span><button class="btn sm" data-a="ab-set" data-v="fmt:${f}">Search ${fmtName(f)}</button></div>` : ''; };
+const AB_SIZE_KEY = 'aeterna.absize.v1'; let AB_SIZE = (() => { let v = ''; try { v = localStorage.getItem(AB_SIZE_KEY) || ''; } catch (e) { /* blocked */ } return ['s', 'm', 'l'].includes(v) ? v : ''; })();
+const abSize = () => AB_SIZE || (isPC() ? 'm' : 's');
+const abSizer = t => `<div class="ab-siz"><span class="sub" role="status">${t}</span><div class="seg" role="group" aria-label="Card size">${DB_SIZE_LIST.map(([v, l]) => `<button data-a="ab-size" data-v="${v}" aria-pressed="${abSize() === v}">${l}</button>`).join('')}</div></div>`;
 /** the first cards to choose from: your deck's Key Card, then the Key Cards of the official decks */
 function abIdeas(fmt) {
   const L = [keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key)]; for (const d of PREBUILT) if (!d.hidden && prebuiltFmt(d) === fmt) L.push(d.key || dkFront(d.cards));
@@ -47,14 +66,14 @@ function abAsk() {
   const p = AB.prefs, k = AB.key && CARDS[AB.key], found = abFind(AB.q, AB.fmt, AB.n), ids = found || abIdeas(AB.fmt), cols = Array.isArray(p.colors);
   const pick = k ? `<div class="card flat ab-key"><span class="ab-art">${cardFaceHTML(k, false)}</span><div class="grow"><span class="eyebrow">Key Card</span><b class="ab-kn" translate="no">${esc(k.name)}</b><span class="sub">${k.type} · Cost ${k.cost} · ${esc((k.families || []).join(', '))}</span>${k.partial ? '<span class="sub">A part of its effect does not run in Aeterna yet.</span>' : ''}<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="ab-key" data-v="">Change</button><button class="btn sm" data-a="zoom" data-v="${esc(k.id)}">Read Card</button></div></div></div>`
     : `<div class="card flat ab-pick"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="search grow" style="min-width:180px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ab-q" class="in" type="search" placeholder="Search a card" aria-label="Search a Key Card" autocomplete="off" spellcheck="false" style="width:100%" value="${esc(AB.q)}"></div><button class="btn" data-a="ab-luck">Surprise Me</button></div>
-      <span class="sub" role="status">${found ? (found.length ? `${found.length > AB.n ? 'More than ' + AB.n : found.length} card${found.length === 1 ? '' : 's'} found` : 'No card found. Try a part of the name or a family.') : 'Popular Key Cards. Search to use any other card.'}</span>
-      <div class="ab-tiles">${ids.slice(0, AB.n).map(id => abTile(id, 'ab-key')).join('')}</div>${ids.length > AB.n ? '<button class="btn sm" data-a="ab-moreids">Show More</button>' : ''}</div>`;
+      ${abSizer(found ? (found.length ? `${found.length > AB.n ? 'More than ' + AB.n : found.length} card${found.length === 1 ? '' : 's'} found` : `No ${fmtName(AB.fmt)} card found. Try a part of the name or a family.`) : 'Popular Key Cards. Search to use any other card.')}${found && !found.length ? abElse(AB.q) : ''}
+      <div class="ab-tiles" data-size="${abSize()}">${ids.slice(0, AB.n).map(id => abTile(id, 'ab-key')).join('')}</div>${ids.length > AB.n ? '<button class="btn sm" data-a="ab-moreids">Show More</button>' : ''}</div>`;
   const styles = Object.entries(AD_STYLES).map(([v, s]) => `<button class="opt${p.style === v ? ' on' : ''}" data-a="ab-set" data-v="style:${v}" aria-pressed="${p.style === v}"><div><b>${s.label}</b><span>${s.hint}</span></div></button>`).join('');
   const fams = abFamilies(), lock = Object.keys(p.lock), f2 = abFind(AB.q2, AB.fmt, 8), changed = abChanged();
   const more = `<div class="ab-more">${abSeg('colors', cols ? 'pick' : p.colors)}${cols ? `<div class="pips" role="group" aria-label="Colours to use">${COLORS.map(c => `<button class="pip${p.colors.includes(c) || (k && cardColors(k).includes(c)) ? ' on' : ''}" style="--c:${colorVar(c)}" data-a="ab-set" data-v="color:${c}" aria-label="${cap(c)}" aria-pressed="${p.colors.includes(c)}"><i></i></button>`).join('')}</div>` : ''}
     <div class="ab-opt"><b>Families To Prefer</b><div class="row" style="gap:7px;flex-wrap:wrap">${fams.map(x => abChip('ab-fam', x, x, p.families.includes(x))).join('')}<select id="ab-famsel" class="in chip" aria-label="Add a family"><option value="">Add A Family</option>${[...(AB.fams || [])].sort(DB_COLL.compare).map(x => `<option>${esc(x)}</option>`).join('')}</select></div></div>
     <div class="ab-two">${['curve', 'magic', 'nexus'].concat(AB.fmt === 'eternal' ? ['brave'] : []).concat(['recipe', 'size']).map(x => abSeg(x, p[x])).join('')}</div>
-    <div class="ab-opt"><b>Cards That Must Be In</b>${lock.length ? `<div class="row" style="gap:7px;flex-wrap:wrap">${lock.map(id => `<button class="chip on" data-a="ab-lock" data-v="${esc(id)}" aria-label="Remove ${esc(CARDS[id].name)}">${p.lock[id]}× <span translate="no">${esc(CARDS[id].name)}</span> <b class="x">✕</b></button>`).join('')}</div>` : ''}<input id="ab-q2" class="in" type="search" placeholder="Search a card to add" aria-label="Search a card that must be in the deck" autocomplete="off" spellcheck="false" value="${esc(AB.q2)}">${f2 ? `<div class="ab-tiles">${f2.slice(0, 8).filter(id => id !== AB.key && !p.lock[id]).map(id => abTile(id, 'ab-lock')).join('') || '<span class="sub">No card found.</span>'}</div>` : ''}</div>
+    <div class="ab-opt"><b>Cards That Must Be In</b>${lock.length ? `<div class="row" style="gap:7px;flex-wrap:wrap">${lock.map(id => `<button class="chip on" data-a="ab-lock" data-v="${esc(id)}" aria-label="Remove ${esc(CARDS[id].name)}">${p.lock[id]}× <span translate="no">${esc(CARDS[id].name)}</span> <b class="x">✕</b></button>`).join('')}</div>` : ''}<input id="ab-q2" class="in" type="search" placeholder="Search a card to add" aria-label="Search a card that must be in the deck" autocomplete="off" spellcheck="false" value="${esc(AB.q2)}">${f2 ? `${f2.length ? abSizer(`${f2.length > 8 ? 'The first 8 cards' : 'Cards'} with this name`) : ''}<div class="ab-tiles" data-size="${abSize()}">${f2.slice(0, 8).filter(id => id !== AB.key && !p.lock[id]).map(id => abTile(id, 'ab-lock')).join('') || '<span class="sub">No card found.</span>'}</div>` : ''}</div>
     ${AB.fmt === 'eternal' ? `<div class="ab-opt"><b>Cards Marked !</b><div class="seg" role="group" aria-label="Cards marked !"><button data-a="ab-set" data-v="partial:0" aria-pressed="${!p.partial}">Leave Out</button><button data-a="ab-set" data-v="partial:1" aria-pressed="${p.partial}">Allow</button></div><span class="sub">A part of their effect does not run in Aeterna yet.</span></div>` : ''}
     <button class="btn sm" data-a="ab-reset"${changed ? '' : ' disabled'}>Reset Options</button></div>`;
   return `<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-a="ab-back">← Back</button><span class="grow"></span><div class="seg" role="group" aria-label="Deck format"><button data-a="ab-set" data-v="fmt:standard" aria-pressed="${AB.fmt === 'standard'}">Standard</button><button data-a="ab-set" data-v="fmt:eternal" aria-pressed="${AB.fmt === 'eternal'}">Eternal</button></div></div>
@@ -129,6 +148,7 @@ function abAct(a, v) {
   if (a === 'ab-key') { abFresh(); AB.key = v; AB.q = ''; AB.n = 24; }
   else if (a === 'ab-luck') { const L = abIdeas(AB.fmt).filter(id => id !== AB.key); abFresh(); AB.key = L[newSeed() % L.length] || ''; }
   else if (a === 'ab-moreids') AB.n += 24;
+  else if (a === 'ab-size') { AB_SIZE = ['s', 'm', 'l'].includes(v) ? v : ''; try { localStorage.setItem(AB_SIZE_KEY, AB_SIZE); } catch (e) { /* blocked: this visit only */ } }
   else if (a === 'ab-set') abSet(v);
   else if (a === 'ab-more') AB.more = !AB.more;
   else if (a === 'ab-reset') { const s = p.style; AB.prefs = AD_PREFS(); AB.prefs.style = s; abStore(); AB.list = []; AB.at = -1; }
@@ -144,7 +164,8 @@ function abAct(a, v) {
   renderAutoBuild();
 }
 if (typeof document !== 'undefined') {
-  let abT = 0;
-  document.addEventListener('input', e => { const t = /** @type {HTMLInputElement} */ (evT(e)); if (t.id !== 'ab-q' && t.id !== 'ab-q2') return; if (t.id === 'ab-q') { AB.q = t.value; AB.n = 24; } else AB.q2 = t.value; clearTimeout(abT); abT = window.setTimeout(renderAutoBuild, 180); });
+  let abT = 0, AB_COMP = false;
+  document.addEventListener('input', e => { const t = /** @type {HTMLInputElement} */ (evT(e)); if (t.id !== 'ab-q' && t.id !== 'ab-q2') return; if (t.id === 'ab-q') { AB.q = t.value; AB.n = 24; } else AB.q2 = t.value; clearTimeout(abT); const go = () => { if (AB_COMP) { abT = window.setTimeout(go, 300); return; } renderAutoBuild(); }; abT = window.setTimeout(go, 180); });
+  document.addEventListener('compositionstart', () => { AB_COMP = true; }); document.addEventListener('compositionend', () => { AB_COMP = false; });      // the page is not drawn again while a word is still being put together
   document.addEventListener('change', e => { const t = /** @type {HTMLSelectElement} */ (evT(e)); if (t.id === 'ab-famsel' && t.value) abAct('ab-fam', t.value); });
 }

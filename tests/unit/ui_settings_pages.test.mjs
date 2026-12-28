@@ -28,13 +28,13 @@ for (const screen of ['pc', 'phone']) {
     const r = await page.evaluate(() => ({
       head: document.querySelector('#view-settings .hdcard h2').textContent,
       menu: [...document.querySelectorAll('#set-menu [data-a="set-sec"]')].map(b => b.dataset.v),
-      ids: ['set-speed', 'set-sound', 'set-cpu', 'set-hist', 'set-msg', 'set-color', 'set-mode', 'set-mat'].filter(i => !document.getElementById(i)),
+      ids: ['set-speed', 'set-sound', 'set-hist', 'set-msg', 'set-color', 'set-mode', 'set-mat'].filter(i => !document.getElementById(i)),
       acts: ['set-reset', 'hist-clear', 'set-mat-clear'].filter(a => !document.querySelector(`#view-settings [data-a="${a}"]`)),
       cols: document.querySelectorAll('#set-color .sw').length,
       wide: document.documentElement.scrollWidth > innerWidth + 1,
     }));
     assert.equal(r.head, 'Settings');
-    assert.deepEqual(r.menu, ['appearance', 'game', 'sound', 'access', 'data', 'history']);
+    assert.deepEqual(r.menu, ['appearance', 'game', 'anim', 'sound', 'access', 'cards', 'data', 'history']);
     assert.deepEqual([r.ids, r.acts, r.cols, r.wide], [[], [], 9, false]);
     await page.click('#set-menu [data-v="access"]');
     assert.equal(await page.evaluate(() => document.querySelector('#set-menu [aria-current="true"]').dataset.v), 'access');
@@ -52,9 +52,9 @@ for (const screen of ['pc', 'phone']) {
       head: document.querySelector('#app-nav .seg [aria-pressed="true"]').dataset.v,
     }));
     assert.deepEqual(r, { t: { color: 'red', mode: 'light' }, mode: 'light', pressed: 'red', cpu: 'Blue', head: 'light' });
-    await page.click('#set-menu [data-v="game"]'); await page.selectOption('#set-speed', 'fast'); await page.selectOption('#set-cpu', 'defensive');
+    await page.click('#set-menu [data-v="anim"]'); await page.selectOption('#set-speed', 'fast');
     await page.click('#set-menu [data-v="sound"]'); await page.selectOption('#set-sound', 'on');
-    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem(BS.SET_KEY))).then(s => [s.speed, s.sound, s.cpuProfile]), ['fast', true, 'defensive']);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem(BS.SET_KEY))).then(s => [s.speed, s.sound]), ['fast', true]);
     assert.deepEqual(errors, []);
   });
 
@@ -86,10 +86,10 @@ for (const screen of ['pc', 'phone']) {
       assert.deepEqual(r, { h: true, back: true, wide: false }, v);
     }
     const miss = await page.evaluate(() => [...['in-cards', 'in-imgs', 'lib-deck', 'lib-msg', 'lib-imgcount'].filter(i => !document.getElementById(i)),
-      ...['lib-template', 'lib-cards-clear', 'lib-imgs-clear', 'lib-deck-import', 'lib-deck-export'].filter(a => !document.querySelector(`#set-s-data [data-a="${a}"]`))]);
+      ...['lib-template', 'lib-cards-clear', 'lib-imgs-clear', 'lib-deck-import', 'lib-deck-export'].filter(a => !document.querySelector(`#set-s-cards [data-a="${a}"]`))]);
     assert.deepEqual(miss, []);
     assert.equal(await page.evaluate(() => document.querySelectorAll('#view-library input[type="file"]').length), 0, 'importing moved to Settings (owner 2026-12-25)');
-    await page.evaluate(() => { BS.switchView('view-settings'); return 1; }); await page.click('[data-a="set-sec"][data-v="data"]');
+    await page.evaluate(() => { BS.switchView('view-settings'); return 1; }); await page.click('[data-a="set-sec"][data-v="cards"]');
     assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.set-imp .btn')].filter(b => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > innerWidth).map(b => b.textContent.trim())), [], 'no cut button');
     assert.match(await page.textContent('#lib-imgcount'), /card\(s\) known/);
     await page.click('[data-a="lib-deck-export"]');

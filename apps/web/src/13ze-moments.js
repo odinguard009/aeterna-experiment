@@ -5,7 +5,7 @@
 /* ---- opening screen ---- */
 function gateCards() {
   const d = resultData(), one = (k, id, deck) => (CARDS[id] ? `<figure class="gk ${k}"><span class="gk-c">${mkFace(CARDS[id])}${foilHTML(CARDS[id])}</span><figcaption><b>${esc(CARDS[id].name)}</b><span>${esc(deck || '')}</span></figcaption></figure>` : '');
-  const a = one('me', d.youKey || G.p.player.keySpirit, d.you), b = one('foe', d.foeKey, d.foe); return a || b ? `<div class="gate-vs">${a}${a && b ? '<b class="gk-vs" translate="no">VS</b>' : ''}${b}</div>` : '';
+  const a = one('me', d.youKey || G.p.player.keySpirit, SETTINGS.name && !G.watch ? `${pfName()} · ${d.you || 'Deck'}` : d.you), b = one('foe', d.foeKey, d.foe); return a || b ? `<div class="gate-vs">${a}${a && b ? '<b class="gk-vs" translate="no">VS</b>' : ''}${b}</div>` : '';
 }
 
 /* ---- badges: kept once earned, also when the match history is cleared ---- */

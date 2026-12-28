@@ -1,4 +1,4 @@
-// 2026-11-08 Stage 2: pay-your-own-cores validation (engine), the original SVG icon set, stacked dialog buttons, HEAD/TAIL coin faces,
+// 2026-11-08 Stage 2: pay-your-own-cores validation (engine), the original SVG icon set, stacked dialog buttons, coin faces,
 // the played-card queue and the 5 s effect timer bar.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,13 +39,13 @@ test('S2-03 dialog titles and buttons use the original SVG icons, not system emo
 });
 
 for (const [name, w, h] of [['pc', 1366, 768], ['phone', 390, 844]]) {
-  test(`S2-04 dialog buttons are one stacked column of equal width (${name}) and the coin faces are HEAD / TAIL drawings`, async () => {
+  test(`S2-04 dialog buttons are one stacked column of equal width (${name}) and the coin faces are two drawings`, async () => {
     const { ctx, page } = await open(w, h);
     await page.evaluate(() => { window.__mr = Math.random; Math.random = () => 0.37; window.__gr = window.__gr || crypto.getRandomValues; crypto.getRandomValues = a => { a[0] = 0x9e3779b9; return a; }; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
     await page.waitForFunction(() => document.querySelector('#action-modal.active #modal-actions .modal-btn'));
     const r = await page.evaluate(() => {
       const bs = [...document.querySelectorAll('#modal-actions .modal-btn')].map(b => b.getBoundingClientRect());
-      const mk = side => { const d = document.createElement('div'); d.className = 'coin-d coin-h'; document.body.appendChild(d); const bg = getComputedStyle(d, side).backgroundImage; d.remove(); return bg; };   // PF8 i: the HEAD / TAIL faces are the coin's two sides
+      const mk = side => { const d = document.createElement('div'); d.className = 'coin-d coin-h'; document.body.appendChild(d); const bg = getComputedStyle(d, side).backgroundImage; d.remove(); return bg; };   // PF8 i: the two faces are the coin's two sides
       return { n: bs.length, left: bs.map(b => Math.round(b.left)), w: bs.map(b => Math.round(b.width)), top: bs.map(b => Math.round(b.top)), h: mk('::before'), t: mk('::after'),
         title: document.getElementById('modal-card-title').innerHTML };
     });

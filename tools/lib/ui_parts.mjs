@@ -11,7 +11,7 @@ export function parts() {
   const out = {}, modal = document.querySelector('.modal-overlay.active, #zoom-overlay.active'), root = modal || document.body, keys = new Map(), last = new Map();
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width < 1 || r.height < 1 || s.visibility === 'hidden' || s.display === 'inline' ? null : r; };
   const KIND = '.card,.btn,.modal-box,.modal-btn,.opt,.sbox,.dbox,.arto,.flv,.band,.tag,.chip,.seg,.set-card,.setrow,.pop,.dtile,.tile2,.stepc,.kpi,.stat-pill,.slot,.fslot,.tcg-card,.ae-phead,.pl-deck,.rs-tile,h1,h2,h3,nav,header,footer,table,input,select';
-  const round = v => Math.round(v), shape = c => (c && c.startsWith('polygon') ? 'cut' + c.split(',').length : c === 'none' ? '' : c);
+  const round = v => Math.round(v), shape = c => (/^polygon\(50% 0[^,]*, 100% 50%, 50% 100%, 0[^,]* 50%\)$/.test(c || '') ? 'diamond' : c && c.startsWith('polygon') ? 'cut' + c.split(',').length : c === 'none' ? '' : c);
   for (const e of root.querySelectorAll('*')) {
     if (e.closest('svg,.cface,.sleeve,#ae-fx,#ae-idle,#ae-wx,.cv,[hidden],canvas,option,.ab-row') || !(/^[a-z][a-z-]*$/i.test(e.id) || e.matches(KIND))) continue; const r = vis(e); if (!r) continue;
     let p = e.parentElement; while (p && !keys.has(p)) p = p.parentElement; const pk = p ? keys.get(p) : '', kind = [...e.classList].filter(c => !/^(on|active|sel|cur|open|out|tall|done|playable|pickable|exhausted)$|\d/.test(c)).slice(0, 3).join('.');

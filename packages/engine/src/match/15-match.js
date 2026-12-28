@@ -50,12 +50,12 @@ async function startNewGame(opts) {
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }
     else {
-      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: HEAD shows a dragon head, TAIL a dragon tail"></div></div>Pick a side: HEAD or TAIL. The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
-      const heads = rng() < 0.5, won = (call === 'h') === heads;
+      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: one side is white, the other is black"></div></div>Pick a side: BLACK or WHITE. The winner chooses who goes first.', buttons: [{ label: 'BLACK', cls: 'primary', value: 't' }, { label: 'WHITE', cls: 'primary', value: 'h' }] });
+      const heads = rng() < 0.5, won = (call === 'h') === heads, side = heads ? 'WHITE' : 'BLACK';      // the answers stay h / t: old replays
       if (won) {
-        first = await ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${heads ? 'HEAD' : 'TAIL'}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });
+        first = await ask({ title: `Coin: ${side}. You win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${side}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });
         log(first === 'player' ? 'You won the coin toss and go first.' : 'You won the coin toss and go second.');
-      } else { first = 'opponent'; log(`Coin: ${heads ? 'HEAD' : 'TAIL'}. CPU won the toss and goes first.`); }
+      } else { first = 'opponent'; log(`Coin: ${side}. CPU won the toss and goes first.`); }
       io.view({ type: 'board' });
     }
     // setup: a Contract card may be added to the starting Hand (default: add it; the CPU always does)
