@@ -71,12 +71,13 @@ function shieldHit(owner, t, c) { if (c.ctx.shielded !== t) { c.ctx.shielded = t
 /* CORES_ANY_TO {match}: Toppa Awaken: any number of cores from your Field / Reserve to one of your matching Spirits / Nexuses */
 FX_ACTIONS.CORES_ANY_TO = { chk: a => kwKeys(a, ['match']) && hasMatch(a.match), txt: () => 'put any number of cores from your Field/Reserve to one of your matching cards',
   cands: (c, a) => fieldList(c.p).filter(x => !isGW(x) && fxMatch(CARDS[x.id], a.match, x)), from: (c, t) => fieldList(c.p).filter(x => x !== t && !isGW(x) && !coreLocked(x) && x.cores > 0),
-  can: (c, a) => FX_ACTIONS.CORES_ANY_TO.cands(c, a).some(t => c.p.reserve.n > 0 || FX_ACTIONS.CORES_ANY_TO.from(c, t).length > 0),
+  can: (c, a) => FX_ACTIONS.CORES_ANY_TO.cands(c, a).some(t => c.p.reserve.n > 0 || FX_ACTIONS.CORES_ANY_TO.from(c, t).length > 0 || !!awakenSoulAt(c, t, fieldList(c.p), true)),
   run: async (c, a) => { const X = FX_ACTIONS.CORES_ANY_TO, L = X.cands(c, a); c.ctx.did = false; if (!L.length) return; let k = 0;
     const t = L.length === 1 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the card that receives the cores (glowing).`); if (!t) return;
     if (c.p.cpu) k = Math.min(c.p.reserve.n, 2); else if (c.p.reserve.n) k = Number(await ask({ title: `✨ ${esc(CARDS[t.id].name)}`, peek: true, html: `How many cores from your Reserve (${c.p.reserve.n})?`, buttons: Array.from({ length: Math.min(c.p.reserve.n, 12) }, (_, i) => ({ label: String(i + 1), cls: 'primary', value: i + 1 })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key)) || 0;
     if (k) { coreEvN(c.p, 'reserve', t.uid, k, false); c.p.reserve.n -= k; t.cores += k; }
     if (!c.p.cpu && X.from(c, t).length) k += await takeCoresOf(c, () => X.from(c, t), { one: x => { coreEv(c.p, 'core', x.uid, t.uid, 0); t.cores++; } }, 'Cores from your Field');
+    { const sc = awakenSoulAt(c, t, fieldList(c.p), true); if (sc) k += await awakenSoul(c, t, sc); }
     c.ctx.did = k > 0; if (k) log(`${CARDS[c.src.id].name}: ${k} core${k === 1 ? '' : 's'} to ${CARDS[t.id].name}.`); checkDepletion(c.p); io.view({ type: 'board' }); } };
 /* CORE_ALLY_LIFE_TO_SELF: Crimson Awaken: one core of another Spirit of yours or of your Life to this Spirit */
 FX_ACTIONS.CORE_ALLY_LIFE_TO_SELF = { chk: a => kwKeys(a, []), txt: () => 'put a core from your Spirits/Life to this Spirit', from: c => c.p.spirits.filter(x => x !== c.src && !coreLocked(x) && (c.p.cpu ? spare(x) > 0 : x.cores > 0)), life: c => c.p.life > (c.p.cpu ? 3 : 1),

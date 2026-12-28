@@ -55122,21 +55122,121 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card is unaffected by opposing effects.",
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card.",
-   "[LV2] (When Attacks)",
-   "Destroy an opposing Cost 7 or less Spirit/Ultimate."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "CP",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self",
+    "raw": "This set card is unaffected by opposing effects."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "not": {
+        "haveOther": {
+         "name": [
+          "Ultraman",
+          "Emi"
+         ],
+         "notName": [
+          "Academy",
+          "Artemi",
+          "Demi",
+          "Gemini",
+          "Firemingbird",
+          "CleverMachineMiko",
+          "Kabutozemi",
+          "Mushazemi",
+          "Kala-Nemi",
+          "Onmyoyamasemi",
+          "The Alchemi",
+          "Remiliel",
+          "The Chemist"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "haveOther": {
+        "name": [
+         "Ultraman",
+         "Emi"
+        ],
+        "notName": [
+         "Academy",
+         "Artemi",
+         "Demi",
+         "Gemini",
+         "Firemingbird",
+         "CleverMachineMiko",
+         "Kabutozemi",
+         "Mushazemi",
+         "Kala-Nemi",
+         "Onmyoyamasemi",
+         "The Alchemi",
+         "Remiliel",
+         "The Chemist"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Cost 7 or less Spirit/Ultimate."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB32-CX01",
@@ -58240,15 +58340,62 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Dark Hour\" family card with a different name to this Spirit to the Hand. Discard any remaining cards. If your number of counters is an odd number or 13 or more, this effect can add +1 card to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Persona"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "rest": "trash",
+      "if": {
+       "not": {
+        "counterOddOr": 13
+       }
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "also": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "alsoMay": true,
+      "rest": "trash",
+      "if": {
+       "counterOddOr": 13
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Dark Hour\" family card with a different name to this Spirit to the Hand. Discard any remaining cards. If your number of counters is an odd number or 13 or more, this effect can add +1 card to the Hand."
+   }
   ]
  },
  {

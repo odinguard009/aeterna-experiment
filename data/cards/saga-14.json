@@ -32102,17 +32102,75 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards.",
-   "[LV2] (When Attacks)",
-   "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate"
+       ],
+       "costGe": 3
+      },
+      "orAll": {
+       "name": [
+        "S.P",
+        "Strike Gundam IWSP"
+       ],
+       "costGe": 3
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "match": {
+         "name": [
+          "Godzilla Amphibia"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
+   }
   ]
  },
  {
@@ -32693,16 +32751,8 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Godzilla\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, and draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
@@ -32710,7 +32760,66 @@
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Godzilla"
+   ],
+   "counterGe": 0,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1, and draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 5000,
+    "own": true,
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BP_NO_REMAIN",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
+   }
+  ]
  },
  {
   "id": "CB28-009",
@@ -36269,17 +36378,77 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards.",
-   "[LV2] Flash - {{Funnel|5000}} (Either Attack Step)",
-   "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Sleeves",
+        "NZ"
+       ],
+       "notName": [
+        "Jagd Doga ［Sleeves］"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "CHARGE_TURN",
+        "n": 5000,
+        "match": {
+         "family": [
+          "Sleeves",
+          "NZ"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 5000
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
+   }
   ]
  },
  {
@@ -37368,15 +37537,32 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Attack Step)",
-   "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_NO_REMAIN",
+    "to": "own",
+    "match": {
+     "family": [
+      "School"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
+   }
   ]
  },
  {
@@ -37717,17 +37903,98 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV!][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards.",
-   "[LV1][LV2]",
-   "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Darilbalde"
+         ]
+        },
+        {
+         "name": [
+          "Schwarzette"
+         ]
+        },
+        {
+         "name": [
+          "Duel"
+         ],
+         "notName": [
+          "Duel Blitz",
+          "Duel Gundam"
+         ]
+        }
+       ]
+      },
+      "each": [
+       {
+        "name": [
+         "Darilbalde"
+        ]
+       },
+       {
+        "name": [
+         "Schwarzette"
+        ]
+       },
+       {
+        "name": [
+         "Duel"
+        ],
+        "notName": [
+         "Duel Blitz",
+         "Duel Gundam"
+        ]
+       }
+      ],
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 4,
+      "anyType": true,
+      "match": {
+       "name": [
+        "Guel",
+        "Lauda"
+       ],
+       "notName": [
+        "Miguel"
+       ]
+      }
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
+   }
   ]
  },
  {

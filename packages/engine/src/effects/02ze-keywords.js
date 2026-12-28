@@ -68,12 +68,12 @@ FX_ACTIONS.ULT_TRIGGER = { chk: a => kwKeys(a, ['times', 'vs']) && (a.vs == null
   txt: a => `${a.times ? `Ultimate Trigger x${a.times}` : 'Ultimate Trigger'}: send ${a.times || 'the'} opposing decktop card${a.times ? 's' : ''} to the Trash; a lower cost than this card is a hit`,
   can: c => c.opp.deck.length > 0,
   run: async (c, a) => {
-    const cost = a.vs === 'counter' ? c.p.count : ccost(CARDS[c.src.id], c.src); c.ctx.utHit = false; c.ctx.utHits = 0; c.ctx.utCost = 0; c.ctx.did = false;
+    const cost = a.vs === 'counter' ? c.p.count : ccost(CARDS[c.src.id], c.src); c.ctx.utHit = false; c.ctx.utHits = 0; c.ctx.utCost = 0; c.ctx.did = false; let up = null;
     for (let i = 0; i < (a.times || 1) && !G.over; i++) {
       const x = c.opp.deck.shift(); if (!x) { log(`${_nmK(c)}: Ultimate Trigger - the opposing deck is empty, no hit.`); break; }
       c.opp.trash.push(x); turnNote(c.p, 'milled', c.src);
-      const k = CARDS[x.id], g = { utCard: x, utSrc: c.src, guard: { on: false } }; let hit = k.cost < cost; c.ctx.utCost = k.cost;
-      log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`); await triggerShow(c.p, x.id, cost, hit); io.view({ type: 'board' });
+      const k = CARDS[x.id], g = { utCard: x, utSrc: c.src, guard: { on: false } }; if (up === null) up = await utPlus(c, k); let hit = k.cost + up < cost; c.ctx.utCost = k.cost + up;
+      log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost + up}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`); await triggerShow(c.p, x.id, cost, hit); io.view({ type: 'board' });
       if (hit) { await reactNow(c.opp, 'OPP_UT_HIT', g); if (g.guard.on) { hit = false; log(`${k.name} is guarded: no hit.`); await triggerShow(c.p, x.id, cost, false, true); } }
       if (hit) { c.ctx.utHits++; c.ctx.utHit = c.ctx.did = true; }
     }

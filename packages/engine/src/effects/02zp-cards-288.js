@@ -194,3 +194,44 @@ FX_ACTIONS.SWAP_HAND_DECK = { chk: a => kwKeys(a, []), txt: () => 'swap a card f
   X.chk = a => br(a) ? kwKeys(a, ['all', 'match']) && kwKeys(a.match, ['type']) : chk(a); X.txt = a => br(a) ? "all your Braves in Spirit condition can't be blocked during this turn" : txt(a);
   X.can = (c, a) => br(a) ? L(c).length > 0 : can(c, a);
   X.run = async (c, a) => { if (!br(a)) return run(c, a); const T = L(c); turnAll(c, c.p.key, { sets: { noBlockTurn: 'turn' } }, { match: a.match }); for (const t of T) t.noBlockTurn = G.turnNo; c.ctx.did = T.length > 0; if (T.length) log(`${_pn(c)}: ${T.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); }; }
+
+/* ---- batch 4 ---- */
+/* conditions: haveOther {match} = such a card on your Field or in your Soul State besides this one; counterOddOr n = your counter is odd or n and more */
+const FX_COND19 = {
+  haveOther: { ok: hasMatch, is: (o, v, x) => fieldList(o).flatMap(s => [s, ...bravesOf(s)]).concat(o.soulState).some(s => !(x && x.selfInst === s) && fxMatch(CARDS[s.id], v, s)) },
+  counterOddOr: { ok: v => Number.isInteger(v) && v > 0, is: (o, v) => o.count % 2 === 1 || o.count >= v },
+};
+for (const k of Object.keys(FX_COND19)) { if (FX_COND_KEYS.has(k)) throw new Error('condition ' + k + ' exists already'); FX_COND_KEYS.add(k); } Object.assign(FX_COND2, FX_COND19);
+/* Awaken moves the Soul Core too (official Q&A BS31-008, BS33-008): a card that holds it is offered after the other cores. The CPU leaves it where it is */
+const awakenSoulAt = (c, to, L, reserve) => c.p.cpu || to.soul ? null : reserve && c.p.reserve.soul ? 'reserve' : L.find(x => x !== to && x.soul && !isUlt(x) && !isGW(x) && !coreLocked(x)) || null;
+async function awakenSoul(c, to, h) {
+  const p = c.p; if (h !== 'reserve' && (!fieldList(p).includes(h) || !h.soul)) return 0;
+  if (!await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: `Send the Soul Core from ${h === 'reserve' ? 'your Reserve' : esc(CARDS[h.id].name)} to ${esc(CARDS[to.id].name)} too?${soulCost(p, h)}`, buttons: [{ label: 'Send it', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key) || !soulTake(p, h)) return 0;
+  to.soul = true; log(`${CARDS[c.src.id].name}: the Soul Core is sent to ${CARDS[to.id].name}.`); return 1;
+}
+/* CHARGE_TURN {n, match}: "during this turn, increase the limit of your <match> Spirits' BP destruction effects by n" (read by chargeSum) */
+FX_ACTIONS.CHARGE_TURN = { chk: a => kwKeys(a, ['n', 'match']) && Number.isInteger(a.n) && a.n >= 1000 && a.n <= 30000 && hasMatch(a.match), txt: a => `during this turn, the limit of your matching Spirits' "BP destruction effects" is raised by ${a.n}`, can: () => true,
+  run: async (c, a) => { c.p.chargeTurn = (c.p.chargeTurn || []).filter(t => t.turn === G.turnNo).concat([{ turn: G.turnNo, kind: 'bp', n: a.n, match: Object.assign({ type: 'Spirit' }, a.match) }]); c.ctx.did = true; log(`${_pn(c)}: BP destruction limits +${a.n} this turn.`); } };
+/* STATIC BP_NO_REMAIN {to:'self'}: "Spirits/Braves can't remain on the Field with this Spirit's BP destruction effect", a side turned over by Rebirth included (official Q&A CB28-008).
+   STATIC BRAVE_NO_REMAIN {to:'own', match}: "when opposing Brave Spirits are destroyed by your <match> effects, Braves can't remain on the Field". braveStuck is read by shedOne (02aa) */
+STATIC_FLAGS.push('BP_NO_REMAIN', 'BRAVE_NO_REMAIN');
+STATIC_PARSE.BRAVE_NO_REMAIN = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and a "match"'; o.match = e.match; return null; };
+let fxNoRemain = false, braveStuck = false;
+{ const base = actRun1; actRun1 = async (c, a) => { const was = fxNoRemain; if (bpKill(a) && c.src && fieldList(c.p).includes(c.src) && flagActive(c.p, 'BP_NO_REMAIN', c.src)) fxNoRemain = true; try { return await base(c, a); } finally { fxNoRemain = was; } }; }
+const bravesFall = (q, src) => !!src && fieldList(q).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BRAVE_NO_REMAIN' && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[src.id], e.match, src) && fxIf(q, G.p[other(q.key)], e.if || {}, { selfInst: f })));
+/* STATIC UT_COST_PLUS {to:'self'}: "you can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger": asked once, when the first card lies open; the CPU never wants it (a higher cost hits less) */
+STATIC_FLAGS.push('UT_COST_PLUS');
+async function utPlus(c, k) {
+  const n = fieldList(c.p).filter(f => flagActive(c.p, 'UT_COST_PLUS', f)).length; if (!n || c.p.cpu) return 0;
+  return Number(await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}: Ultimate Trigger`, peek: true, wide: true, cards: [k.id], html: `${esc(k.name)} (cost ${k.cost}): raise the cost of the cards sent by this Ultimate Trigger?`, buttons: Array.from({ length: n + 1 }, (_, i) => ({ label: i ? `Cost +${i}` : 'Keep the cost', cls: i ? 'primary' : 'cancel', value: i })) }, c.p.key)) || 0;
+}
+/* trigger CORES_PUT (self:true = on this Spirit): "when cores are put on this Spirit via your effects". The Soul Core that such an effect puts on a Spirit fires SOUL_PLACED as well
+   (SOUL_CORE_TO_SELF does that itself) */
+FX_TRIGGERS.push('CORES_PUT'); FX_TRIGGER_TEXT.CORES_PUT = 'When your effects put cores on this Spirit';
+{ const base = runAct; runAct = async (c, a) => {
+  const cp = G && zoneHears(c.p, 'CORES_PUT'), sp = G && zoneHears(c.p, 'SOUL_PLACED') && !/"SOUL_CORE_TO_SELF"/.test(JSON.stringify(a)); if (!cp && !sp) return base(c, a);
+  const was = new Map(c.p.spirits.map(s => [s, { n: totalCores(s), soul: s.soul }])), r = await base(c, a); if (!G || G.over) return r;
+  const T = c.p.spirits.filter(s => was.has(s) && totalCores(s) > was.get(s).n), t = c.p.spirits.find(s => was.has(s) && s.soul && !was.get(s).soul);
+  if (cp && T.length) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'CORES_PUT', src: null, ctx: { subject: T[0], subjects: T } });
+  if (sp && t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'SOUL_PLACED', src: null, ctx: { subject: t } });
+  return r; }; }

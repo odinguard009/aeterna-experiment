@@ -625,6 +625,75 @@
   ]
  },
  {
+  "id": "CB26-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "green"
+    ],
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "You can put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
+   }
+  ]
+ },
+ {
   "id": "CB26-041",
   "fxComplete": true,
   "effects": [
@@ -1128,6 +1197,39 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB26-081",
+  "fxComplete": true,
+  "trashUnaffected": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick",
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "if": {
+      "hasContract": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB26-CX01",

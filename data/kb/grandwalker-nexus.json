@@ -3869,8 +3869,6 @@
    "deck_incomplete": [
     "SD45-001",
     "SD45-007",
-    "SD66-001",
-    "SD66-RV001",
     "BS69-018",
     "BS70-008",
     "BS70-012",
@@ -3944,8 +3942,6 @@
    "order_cards": [
     "SD45-001",
     "SD45-007",
-    "SD66-001",
-    "SD66-RV001",
     "BS73-002",
     "BS77-002"
    ]
@@ -11434,7 +11430,6 @@
     "BS66-038",
     "BS66-XV01",
     "SD66-004",
-    "SD66-RV003",
     "BS67-006",
     "SD69-RVX02",
     "BS75-007",
@@ -11469,7 +11464,6 @@
     "BS66-004",
     "BS66-XV01",
     "SD66-004",
-    "SD66-RV003",
     "BS67-006",
     "BS75-007"
    ]
@@ -15909,7 +15903,6 @@
     "BS66-038",
     "BS66-XV01",
     "SD66-004",
-    "SD66-RV003",
     "BS67-006",
     "BS67-049",
     "BS68-066",
@@ -20099,11 +20092,8 @@
     "BS66-012",
     "BS66-X01",
     "BS66-XV01",
-    "SD66-001",
     "SD66-004",
     "SD66-005",
-    "SD66-RV001",
-    "SD66-RV003",
     "SD66-X01",
     "BS67-006",
     "SD67-CP01",
@@ -22282,7 +22272,6 @@
     "BS67-061",
     "BS67-X06",
     "SD67-004",
-    "SD67-RV004",
     "BS69-055",
     "BS73-TCP05",
     "BS77-036",
@@ -22323,7 +22312,6 @@
     "BS67-061",
     "BS67-X06",
     "SD67-004",
-    "SD67-RV004",
     "BS69-055",
     "BS77-036",
     "BS77-041",
@@ -22839,7 +22827,6 @@
     "SD64-RV004",
     "SD64-RV006",
     "SD64-RV008",
-    "SD64-RV009",
     "SD64-RV010",
     "SD64-X01",
     "BS65-005",
@@ -22885,7 +22872,6 @@
     "SD64-RV004",
     "SD64-RV006",
     "SD64-RV008",
-    "SD64-RV009",
     "SD64-RV010",
     "SD64-X01",
     "BS65-005",
@@ -24846,7 +24832,7 @@
    "name": "Idol Activity!",
    "type": "Magic",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "PB44-RV006",
@@ -26397,7 +26383,7 @@
    "name": "Neo-Double Draw",
    "type": "Magic",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD64-RV010",
@@ -26465,7 +26451,7 @@
    "name": "DarkGoradon",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD66-RV002",
@@ -26479,7 +26465,7 @@
    "name": "DarkDinohound",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD66-RV004",
@@ -26531,7 +26517,7 @@
    "name": "Reiki",
    "type": "Spirit",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD67-RV005",
@@ -37136,14 +37122,14 @@
     "name": "Goradon 15th",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD66-RV001",
     "name": "DarkGoradon",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-001",
@@ -49338,7 +49324,7 @@
     "name": "DarkDinohound",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS67-006",
@@ -60222,7 +60208,7 @@
     "name": "Reiki",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS69-055",
@@ -60443,7 +60429,7 @@
     "name": "Neo-Double Draw",
     "type": "Magic",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD64-RV010",

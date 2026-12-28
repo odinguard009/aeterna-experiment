@@ -170,6 +170,65 @@
   ]
  },
  {
+  "id": "CB24-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "familyAll": [
+          "Kamen",
+          "Roaring Azure"
+         ],
+         "type": "Spirit",
+         "notExact": [
+          "Kamen Rider Drive Type Speed"
+         ]
+        },
+        {
+         "type": "Brave",
+         "name": [
+          "Tridoron"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB24-005",
   "fxComplete": true,
   "effects": [
@@ -1046,6 +1105,173 @@
    "count": 6,
    "bp": 5000
   }
+ },
+ {
+  "id": "CB24-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "summon",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by paying one cost to summon this card from your Hand, you Life wouldn't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfFighting": true
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfFighting": true
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "raw": "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
+   }
+  ]
+ },
+ {
+  "id": "CB24-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo",
+      "Acro Smasher"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": [
+         "Build",
+         "Cross-Z",
+         "Rogue",
+         "Smash"
+        ],
+        "notName": [
+         "Rebuild",
+         "PanzerBuild",
+         "Greaseticola",
+         "The Rogue Sha-Zoo",
+         "Acro Smasher"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
+   }
+  ]
  },
  {
   "id": "CB24-047",

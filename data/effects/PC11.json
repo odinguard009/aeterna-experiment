@@ -114,6 +114,126 @@
   ]
  },
  {
+  "id": "PC11-X01",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Godzilla"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "DISCARD_HAND",
+         "n": 2,
+         "match": {
+          "anyOf": [
+           {
+            "name": [
+             "Evangelion"
+            ],
+            "notName": [
+             "Evangelion Mark"
+            ]
+           },
+           {
+            "name": [
+             "Godzilla"
+            ],
+            "notName": [
+             "God Incarnate"
+            ]
+           }
+          ]
+         }
+        },
+        "then": [
+         {
+          "do": "LIFE_TO_RESERVE",
+          "n": 1
+         },
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, you can discard two \"Evangelion\"/\"Godzilla\" from your Hand, and when two cards are discarded, send an opposing Life to the Reserve, and this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "PC11-X03",
   "fxComplete": true,
   "alsoNamed": {

@@ -315,6 +315,107 @@
   }
  },
  {
+  "id": "CB27-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "match": {
+          "type": "Spirit",
+          "bpGe": 10000
+         }
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "onlyCards": true,
+      "match": {
+       "family": [
+        "NZ"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "CB27-X03",
   "fxComplete": true,
   "burst": {

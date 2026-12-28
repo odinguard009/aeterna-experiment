@@ -572,6 +572,61 @@
   }
  },
  {
+  "id": "CB33-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "rest": "trash",
+      "if": {
+       "not": {
+        "counterOddOr": 13
+       }
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "also": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "alsoMay": true,
+      "rest": "trash",
+      "if": {
+       "counterOddOr": 13
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Dark Hour\" family card with a different name to this Spirit to the Hand. Discard any remaining cards. If your number of counters is an odd number or 13 or more, this effect can add +1 card to the Hand."
+   }
+  ]
+ },
+ {
   "id": "CB33-045",
   "fxComplete": false,
   "residual": [

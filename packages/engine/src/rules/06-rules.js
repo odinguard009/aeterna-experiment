@@ -319,7 +319,12 @@ function leaveEvent(p, s, byOpp, byOppFx) {
   if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo).map(g => g.e), deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
-function removeSpirit(p, s, why, byOpponent) {
+function removeSpirit(p, s, why, byOpponent) {      // v710 around the removal: BP_NO_REMAIN / BRAVE_NO_REMAIN of the effect that destroys it (02zp)
+  if (why !== 'destroyed' || byOpponent === 'battle' || !G || !G.fxBy || G.fxBy === p.key || (!fxNoRemain && isUlt(s))) return removeSpirit0(p, s, why, byOpponent);
+  const was = braveStuck, wasN = s.noRemain; braveStuck = fxNoRemain || bravesFall(G.p[G.fxBy], G.fxSrc); if (fxNoRemain) s.noRemain = true;
+  try { return removeSpirit0(p, s, why, byOpponent); } finally { braveStuck = was; if (wasN) s.noRemain = wasN; else delete s.noRemain; }
+}
+function removeSpirit0(p, s, why, byOpponent) {
   if (why === 'destroyed' && p.spirits.includes(s) && !(G && G.fxUnprev && G.fxBy !== p.key) && (flagActive(p, 'NO_DESTROY', s) || gpShield(p, s, byOpponent))) { log(`${CARDS[s.id].name} cannot be destroyed.`); return 'safe'; }      // v353 STATIC NO_DESTROY (any cause, battle included)
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && (G.fxBy !== p.key || fxSafe(p, s)) && p.spirits.includes(s) && (flagActive(p, 'NO_DESTROY_OPP', s, unprevPred) || kindSafe(p, s, 'destroy'))) { log(`${CARDS[s.id].name} cannot be destroyed by opposing effects.`); return 'safe'; }      // v252 STATIC NO_DESTROY_OPP
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && !s.noRemain && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"

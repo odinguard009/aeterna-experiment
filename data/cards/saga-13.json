@@ -36049,17 +36049,66 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded.",
-   "[LV2] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Henshin!! Kamen Rider Drive"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "familyAll": [
+          "Kamen",
+          "Roaring Azure"
+         ],
+         "type": "Spirit",
+         "notExact": [
+          "Kamen Rider Drive Type Speed"
+         ]
+        },
+        {
+         "type": "Brave",
+         "name": [
+          "Tridoron"
+         ]
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
   ]
  },
  {
@@ -38603,18 +38652,104 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When your Life would be reduced by an opposing effect, by paying one cost to summon this card from your Hand, you Life wouldn't be reduced.",
-   "[LV1][LV2][LV3] (When Attacks/Blocks)",
-   "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced.",
-   "[LV2][LV3]",
-   "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "summon",
+      "payN": 1
+     }
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by paying one cost to summon this card from your Hand, you Life wouldn't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfFighting": true
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_BP_COMPARE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfFighting": true
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LIFE_LOCK_BATTLE"
+     }
+    ],
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "raw": "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
+   }
   ]
  },
  {
@@ -38707,16 +38842,77 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow.",
-   "[LV1][LV2] (When Summoned)",
-   "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "name": [
+      "Build",
+      "Cross-Z",
+      "Grease",
+      "Rogue",
+      "The AncientSwordsman Tigris"
+     ],
+     "notName": [
+      "Rebuild",
+      "PanzerBuild",
+      "Greaseticola",
+      "The Rogue Sha-Zoo",
+      "Acro Smasher"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": [
+         "Build",
+         "Cross-Z",
+         "Rogue",
+         "Smash"
+        ],
+        "notName": [
+         "Rebuild",
+         "PanzerBuild",
+         "Greaseticola",
+         "The Rogue Sha-Zoo",
+         "Acro Smasher"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
+   }
   ]
  },
  {
@@ -49448,18 +49644,76 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "You can put a core from the Void to this Spirit.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "The opponent exhausts two Spirits they control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "own",
+    "match": {
+     "family": [
+      "NEXT"
+     ],
+     "type": "Spirit"
+    },
+    "colors": [
+     "green"
+    ],
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "You can put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
+   }
   ]
  },
  {
@@ -51777,17 +52031,41 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card in the Trash is unaffected by any effects.",
-   "Flash",
-   "During this turn, give a Spirit you control +5000 BP. Also, including being in Soul State/pre-advent condition, if you control any \"NEXT\" family Contract Spirit, during this turn, your Life can only be reduced by one."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
-  ]
+  ],
+  "trashUnaffected": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick",
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "if": {
+      "hasContract": {
+       "family": [
+        "NEXT"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB26-CX01",
@@ -53856,20 +54134,109 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses.",
-   "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step)",
-   "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "X",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "match": {
+          "type": "Spirit",
+          "bpGe": 10000
+         }
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "onlyCards": true,
+      "match": {
+       "family": [
+        "NZ"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 12000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "types": [
+    "Spirit"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB27-X03",

@@ -220,6 +220,57 @@
   ]
  },
  {
+  "id": "SD67-RV004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1. Then, draw a card from your deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UT_COST_PLUS",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   }
+  ]
+ },
+ {
   "id": "SD67-RV005",
   "fxComplete": false,
   "effects": [

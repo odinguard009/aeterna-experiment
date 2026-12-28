@@ -102,7 +102,8 @@
   "OPP_ORACLE",
   "OPP_VOID_CORE",
   "SELF_REMOVED",
-  "CURSE_USED"
+  "CURSE_USED",
+  "CORES_PUT"
  ],
  "conditions": [
   "advented",
@@ -141,6 +142,7 @@
   "counterGe",
   "counterGeOpp",
   "counterIn",
+  "counterOddOr",
   "crushNamed",
   "crushedSpiritGe",
   "ctrl",
@@ -174,6 +176,7 @@
   "hasNameUnder",
   "hasSymbol",
   "haveAny",
+  "haveOther",
   "haveSoul",
   "idle",
   "killedBy",
@@ -474,7 +477,10 @@
   "REMAIN_SWAP",
   "SELF_REDUCTION",
   "LIFE_FX_ONE",
-  "IMMORTAL_FREE"
+  "IMMORTAL_FREE",
+  "BP_NO_REMAIN",
+  "BRAVE_NO_REMAIN",
+  "UT_COST_PLUS"
  ],
  "burstWhen": [
   "LIFE_DECREASE",
@@ -603,6 +609,7 @@
   "optional",
   "orRemoved",
   "other",
+  "own",
   "pay",
   "per",
   "perCores",
@@ -1129,7 +1136,6 @@
   "BY": {
    "fields": [
     "ask",
-    "bpLe",
     "cost",
     "costOnly",
     "pierce",
@@ -1212,7 +1218,6 @@
     "a",
     "b",
     "big",
-    "bpLe",
     "pierce",
     "pierceIf",
     "small"
@@ -1244,9 +1249,14 @@
     "pay"
    ]
   },
+  "CHARGE_TURN": {
+   "fields": [
+    "match",
+    "n"
+   ]
+  },
   "CHOOSE_ONE": {
    "fields": [
-    "bpLe",
     "onceOpt",
     "options",
     "pierce",
@@ -1384,7 +1394,6 @@
   },
   "DEPLETE_THEN": {
    "fields": [
-    "bpLe",
     "options",
     "pierce",
     "pierceIf",
@@ -1672,7 +1681,6 @@
   },
   "DISCARD_DESTROY_BP": {
    "fields": [
-    "bpLe",
     "match",
     "pierce",
     "pierceIf"
@@ -1816,10 +1824,7 @@
   },
   "EITHER_SIDE": {
    "fields": [
-    "bpLe",
     "n",
-    "pierce",
-    "pierceIf",
     "then",
     "upTo"
    ]
@@ -1911,7 +1916,6 @@
   },
   "EXHAUST_OWN_AS": {
    "fields": [
-    "bpLe",
     "match",
     "pierce",
     "pierceIf",
@@ -2918,7 +2922,6 @@
   "REUSE_FX": {
    "fields": [
     "action",
-    "bpLe",
     "pierce",
     "pierceIf"
    ]
@@ -3014,8 +3017,10 @@
     "all",
     "also",
     "alsoMay",
+    "back",
     "diffName",
     "discard",
+    "each",
     "eachName",
     "eachType",
     "match",
@@ -3276,7 +3281,6 @@
   },
   "SOUL_TO_NEXUS_THEN": {
    "fields": [
-    "bpLe",
     "match",
     "pierce",
     "pierceIf",
@@ -3431,7 +3435,6 @@
   },
   "SUPREMACY": {
    "fields": [
-    "bpLe",
     "lifeLe",
     "payN",
     "pierce",
@@ -3708,7 +3711,6 @@
   },
   "UP_TO_TIMES": {
    "fields": [
-    "bpLe",
     "n",
     "pierce",
     "pierceIf",
@@ -3717,6 +3719,7 @@
   },
   "USE_FLASH": {
    "fields": [
+    "main",
     "match",
     "pay"
    ]
@@ -3727,7 +3730,6 @@
   "USE_THIS": {
    "fields": [
     "back",
-    "bpLe",
     "free",
     "pierce",
     "pierceIf",

@@ -35797,18 +35797,62 @@
   "families": [
    "Idol"
   ],
-  "text": "Type: Song\n\nMain\nReveal five cards from your decktop. Besides \"Idol Activity!\", add an \"Idol\" family card among them to your Hand. Return any remaining \"Idol\" family cards to the decktop, and banish the rest.\n\nFlash\nDuring this turn, give an \"Idol\" family Spirit you control +2000 BP.",
+  "text": "Type: Song\n\nMain\nReveal five cards from your decktop. Besides \"Idol Activity!\", add two \"Idol\" family cards among them to your Hand. Return any remaining \"Idol\" family cards to the deckbottom, and banish the rest.\n\nFlash\nDuring this turn, give an \"Idol\" family Spirit you control +2000 BP.",
   "image": "PB44-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Type: Song",
-   "Main Reveal five cards from your decktop. Besides \"Idol Activity!\", add an \"Idol\" family card among them to your Hand. Return any remaining \"Idol\" family cards to the decktop, and banish the rest.",
-   "Flash During this turn, give an \"Idol\" family Spirit you control +2000 BP."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "PB",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 5,
+       "match": {
+        "family": [
+         "Idol"
+        ],
+        "notName": [
+         "Idol Activity!"
+        ]
+       },
+       "max": 2,
+       "back": {
+        "family": [
+         "Idol"
+        ]
+       },
+       "rest": "banish"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick",
+       "match": {
+        "family": [
+         "Idol"
+        ],
+        "type": "Spirit"
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "PB44-RV006",
@@ -38195,14 +38239,120 @@
   "image": "PC03-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as “Kaiju”.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate.",
-   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "PC",
+  "alsoNamed": {
+   "name": "Kaiju"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "ds",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "ds",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Kaiju",
+      "S-class Species",
+      "Seijin",
+      "Genegarg",
+      "Mefilas ［Alien］",
+      "DemonStar Stein-Goyle"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "alsoDepleted": true,
+    "bySrc": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "killedBy": {
+      "name": [
+       "Kaiju",
+       "S-class Species",
+       "Seijin",
+       "Genegarg",
+       "Mefilas ［Alien］",
+       "DemonStar Stein-Goyle"
+      ],
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
+   }
+  ]
  },
  {
   "id": "PC03-003",
@@ -41174,15 +41324,125 @@
   "image": "PC11-X01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "This card/Spirit is also treated as \"Godzilla\".",
-   "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing 30000 BP or less Spirit/Ultimate.",
-   "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it.",
-   "[LV2][LV3] (When Attacks) At the end of battle, you can discard two \"Evangelion\"/\"Godzilla\" from your Hand, and when two cards are discarded, send an opposing Life to the Reserve, and this Spirit refreshes."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "X",
+  "alsoNamed": {
+   "name": "Godzilla"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "You can destroy an opposing 30000 BP or less Spirit/Ultimate."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BY",
+        "ask": true,
+        "cost": {
+         "do": "DISCARD_HAND",
+         "n": 2,
+         "match": {
+          "anyOf": [
+           {
+            "name": [
+             "Evangelion"
+            ],
+            "notName": [
+             "Evangelion Mark"
+            ]
+           },
+           {
+            "name": [
+             "Godzilla"
+            ],
+            "notName": [
+             "God Incarnate"
+            ]
+           }
+          ]
+         }
+        },
+        "then": [
+         {
+          "do": "LIFE_TO_RESERVE",
+          "n": 1
+         },
+         {
+          "do": "REFRESH"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the end of battle, you can discard two \"Evangelion\"/\"Godzilla\" from your Hand, and when two cards are discarded, send an opposing Life to the Reserve, and this Spirit refreshes."
+   }
+  ]
  },
  {
   "id": "PC11-X02",
@@ -89319,50 +89579,95 @@
   "families": [
    "Incarnate"
   ],
-  "text": "Main\nDraw two cards. Also, if you control any Ultimate, draw a card.\n\nFlash\nDuring this turn, give a Spirit/Ultimate +1000 BP.",
+  "text": "Main\nDraw two cards. Then, if you control any Ultimate, or any \"Incarnate\" family Contract Spirit (including being in Soul State/pre-advent condition), destroy an opposing 3000 BP or less Spirit/Ultimate, and draw a card.\n\nFlash\nDuring this turn, give a Spirit/Ultimate you control +3000 BP.",
   "image": "SD64-RV009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "magic": {
    "timing": [
     "MAIN",
     "FLASH"
    ],
-   "effect": null,
-   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
-     "value": 0,
      "actions": [
       {
        "do": "DRAW",
        "n": 2
       },
       {
+       "do": "DESTROY",
+       "bpLe": 3000,
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       },
+       "if": {
+        "anyIf": [
+         {
+          "ctrl": {
+           "n": 1,
+           "type": "Ultimate"
+          }
+         },
+         {
+          "hasContract": {
+           "family": [
+            "Incarnate"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
        "do": "DRAW",
        "n": 1,
        "if": {
-        "ctrl": {
-         "n": 1,
-         "type": "Ultimate"
-        }
+        "anyIf": [
+         {
+          "ctrl": {
+           "n": 1,
+           "type": "Ultimate"
+          }
+         },
+         {
+          "hasContract": {
+           "family": [
+            "Incarnate"
+           ]
+          }
+         }
+        ]
        }
       }
      ]
     },
     "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 1000
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      }
+     ]
     }
    }
   },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  "effects": []
  },
  {
   "id": "SD64-RV010",
@@ -90240,15 +90545,55 @@
   "image": "SD66-001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost.",
-   "[LV1][LV2] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "main": true,
+      "match": {
+       "name": [
+        "Double Draw"
+       ]
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   }
   ]
  },
  {
@@ -90284,15 +90629,57 @@
   "image": "SD66-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit.",
-   "[LV1][LV2][LV3] (Your Attack Step) (Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
+   }
   ]
  },
  {
@@ -90959,17 +91346,59 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can send any number of cores from your Spirits to this Spirit.",
-   "[LV1][LV2][LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   },
+   {
+    "trigger": "CORES_PUT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "keyword": "~Awaken"
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
+   }
   ]
  },
  {
@@ -91069,19 +91498,73 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can put any number of cores from your Spirits onto this Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1. Then, you can draw a card.",
-   "[LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
-  ],
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can put any number of cores from your Spirits onto this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can draw a card."
+   },
+   {
+    "trigger": "SOUL_PLACED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
+   }
   ]
  },
  {
@@ -91923,17 +92406,56 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Your counter +1. Then, draw a card from your deckbottom.",
-   "[LV1][LV2][LV3]",
-   "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger.",
-   "[LV2][LV3] Holy Life (When Attacks)",
-   "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name).",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Text and effects corrected 2026-12 from the official page (an earlier import had copied the card of the same name). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1. Then, draw a card from your deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UT_COST_PLUS",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+   }
+  ]
  },
  {
   "id": "SD67-RV005",
