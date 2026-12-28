@@ -52694,12 +52694,6 @@
   "M_THEN",
   "T_MIRAGE_LIFE"
  ],
- "CB23-052": [
-  "A_CANT_ATTACK_BLOCK",
-  "K_BRAVE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
- ],
  "CB23-053": [
   "A_BP_PLUS",
   "C_OPP_TURN",
@@ -52738,9 +52732,6 @@
   "M_THEN",
   "S_CANT_PREVENT",
   "T_MIRAGE_LIFE"
- ],
- "CB23-060": [
-  "S_CANT_PREVENT"
  ],
  "CB23-061": [
   "C_ONCE",
@@ -53482,14 +53473,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "CB25-029": [
-  "A_BP_PLUS",
-  "A_CORE_TO_SELF",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "M_UNSTACKABLE",
-  "T_ATTACKS"
- ],
  "CB25-030": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -53726,12 +53709,6 @@
   "M_OPTIONAL",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "CB25-059": [
-  "A_COUNTER",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "S_UNAFFECTED"
  ],
  "CB25-060": [
   "C_LEVEL",
@@ -54360,15 +54337,6 @@
   "M_OPTIONAL",
   "S_UNAFFECTED",
   "T_ADVENT"
- ],
- "CB26-056": [
-  "A_VOID",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_ADVENT",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE",
-  "T_SUMMONED"
  ],
  "CB26-057": [
   "A_BOUNCE",
@@ -62428,12 +62396,6 @@
   "C_LEVEL",
   "M_IF_YOU_DO",
   "M_THEN",
-  "T_SUMMONED"
- ],
- "BSC43-021": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BURST",
   "T_SUMMONED"
  ],
  "BSC43-022": [

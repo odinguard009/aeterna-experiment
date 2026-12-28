@@ -1189,6 +1189,68 @@
   ]
  },
  {
+  "id": "CB26-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "other": true,
+    "optional": true,
+    "alsoAdvent": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "NEXT"
+     ]
+    },
+    "if": {
+     "viaAdvent": "any"
+    },
+    "actions": [
+     {
+      "do": "LOOK_SORT",
+      "n": 3
+     }
+    ],
+    "raw": "(Can't Stack) Besides onto this Spirit, when you Advent a \"NEXT\" family Spirit, you can look at the contents of three cards from your decktop. Return those cards to the decktop or deckbottom one by one."
+   }
+  ]
+ },
+ {
   "id": "CB26-068",
   "fxComplete": true,
   "effects": [

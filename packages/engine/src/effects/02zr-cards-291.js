@@ -91,3 +91,31 @@ FX_TRIGGERS.push('DREW_BY'); FX_TRIGGER_TEXT.DREW_BY = 'When you draw via your X
 /* card field removedCost: "this card in the Removed Zone is Cost N" for matches and payments (06c handCostSet, ccost) */
 const inRemoved = h => !!G && (G.p.player.removed.includes(h) || G.p.opponent.removed.includes(h));
 const remInst = h => CARDS[h.id].removedCost != null ? h : undefined, remCost = h => { const k = CARDS[h.id]; return k.removedCost != null && inRemoved(h) ? k.removedCost : k.cost; };
+/* ---- v717 ---- */
+/* STATIC CORE_PLUS {n}: "you gain +N cores in the Core Step" (drawPlusOf); Burst condition OPP_GRAND_SKILL; magic.once 'GAME' = "(Once per Game: Same Name)" */
+STATIC_FLAGS.push('CORE_PLUS');
+/* trashNamesGe {n, match}: "N or more differently named <match> cards in your Trash" */
+const FX_COND31 = { trashNamesGe: { ok: v => !!v && Number.isInteger(v.n) && v.n >= 1 && v.n <= 20 && hasMatch(v.match), is: (o, v) => new Set(o.trash.filter(t => fxMatch(CARDS[t.id], v.match, t)).map(nameOf)).size >= v.n } };
+Object.assign(FX_COND2, FX_COND31); FX_COND_KEYS.add('trashNamesGe');
+/* DESTROY_EVERY pure: "the effects of the destroyed Spirits can't activate; this can't be prevented by either player's effects". A Grandwalker Nexus that is treated as a Spirit is not reached (official Q&A CB23-060). */
+{ const X = FX_ACTIONS.DESTROY_EVERY, { chk, run, txt } = X, rest = a => (({ pure, ...r }) => r)(a);
+  X.chk = a => (a.pure == null || a.pure === true) && chk(rest(a)); X.txt = a => txt(rest(a)) + (a.pure ? "; their effects can't activate, and no effect prevents it" : '');
+  X.run = async (c, a) => { if (!a.pure) return run(c, a); const un = G.fxUnprev; G.fxUnprev = 'both'; c.ctx.did = false;
+    try { for (const q of [c.opp, c.p]) for (const s of q.spirits.filter(x => !isUlt(x) && !isGW(x) && fxMatch(CARDS[x.id], a.match || { costGe: 0 }, x) && (a.costLe == null || ccost(CARDS[x.id], x) <= a.costLe) && (a.bpLe == null || bpOf(x) <= a.bpLe) && (a.costIs == null || ccost(CARDS[x.id], x) === a.costIs))) {
+      s.noFx = true; if (removeSpirit(q, s, 'destroyed', q === c.opp) !== 'safe') c.ctx.did = true; if (q.spirits.includes(s)) s.noFx = false; } } finally { G.fxUnprev = un; }
+    checkDepletion(c.p); checkDepletion(c.opp); io.view({ type: 'board' }); }; }
+/* BOUNCE_OPP orBattling (kind 'any'): "either the opposing battling Spirit, or an opposing Nexus" */
+{ const X = FX_ACTIONS.BOUNCE_OPP, { chk, cands, txt } = X, rest = a => (({ orBattling, ...r }) => r)(a);
+  X.chk = a => (a.orBattling == null || (a.orBattling === true && a.kind === 'any')) && chk(rest(a)); X.txt = a => a.orBattling ? `return the opposing battling Spirit or an opposing Nexus to the ${a.to === 'hand' ? 'Hand' : 'bottom of the Deck'}` : txt(a);
+  X.cands = (c, a) => cands(c, a).filter(t => !a.orBattling || c.opp.nexus.includes(t) || ((t === G.attacker || t === G.blocker) && !isUlt(t))); }
+/* LOOK_SORT {n}: "you can look at N cards from your decktop and return them one by one to the decktop or deckbottom": only that player sees them, the log names none (official Q&A CB26-056) */
+FX_ACTIONS.LOOK_SORT = { chk: a => kwKeys(a, ['n']) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5, txt: a => `look at ${a.n} cards from your decktop and return each to the decktop or the deckbottom`, can: c => c.p.deck.length > 0,
+  run: async (c, a) => { const L = c.p.deck.slice(0, a.n); c.ctx.did = L.length > 0; if (!L.length || c.p.cpu) return;      // shortcut: the CPU keeps the order, it does not rate its next draws; upgrade with a CPU draw plan
+    let up = 0, down = 0; while (L.length) { const v = await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, wide: true, html: 'Only you see these cards. Return them one by one; the last one put on the decktop is drawn first.', cards: cardIds(L), buttons: L.flatMap((x, i) => [{ label: `${CARDS[x.id].name}: Decktop`, cls: 'primary', value: 't' + i }, { label: `${CARDS[x.id].name}: Deckbottom`, cls: 'purple', value: 'b' + i }]) }, c.p.key);
+      const i = Math.max(0, Math.min(L.length - 1, Number(String(v || 't0').slice(1)) || 0)), x = L.splice(i, 1)[0]; removeFrom(c.p.deck, x); if (String(v || 't0')[0] === 'b') { c.p.deck.push(x); down++; } else { c.p.deck.splice(0, 0, x); up++; } }
+    log(`${CARDS[c.src.id].name}: ${who(c.p)} looked at ${up + down} cards: ${up} to the decktop, ${down} to the deckbottom.`); io.view({ type: 'board' }); } };
+/* LOCK_BRAVED {name}: "during this turn, a Spirit (yours or the opponent's) that is braved to <name> can't attack/block" */
+FX_ACTIONS.LOCK_BRAVED = { chk: a => kwKeys(a, ['name']) && hasMatch({ name: a.name }), txt: a => `during this turn, one Spirit braved to "${a.name.join('/')}" can't attack/block`,
+  cands: (c, a) => [c.opp, c.p].flatMap(q => q.spirits.filter(s => !isUlt(s) && !s.noAB && (q === c.p || !fxImmune(q, s, c)) && bravesOf(s).some(b => fxMatch(CARDS[b.id], { name: a.name }, b)))), can: (c, a) => FX_ACTIONS.LOCK_BRAVED.cands(c, a).length > 0,
+  run: async (c, a) => { const L = FX_ACTIONS.LOCK_BRAVED.cands(c, a); c.ctx.did = false; if (!L.length) return; const t = L.length < 2 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => (+c.p.spirits.includes(x) - +c.p.spirits.includes(y)) || bpOf(y) - bpOf(x))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Spirit that can't attack/block this turn (glowing).`); if (!t) return;
+    t.noAB = true; t.noABTurn = G.turnNo; c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} can't attack/block during this turn.`); io.view({ type: 'board' }); } };

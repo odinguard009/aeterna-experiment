@@ -16,7 +16,7 @@ async function beginTurn(key) {
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
   else if (!noCore) {
     io.view({ type: 'core', side: key, kind: 'core', from: 'void', to: 'reserve' });   // v0.138.0: display cue, the old board still shows the core in the Void
-    takeFromVoid(p, 1); p.reserve.n++; log(`${who(p)} ${p.cpu ? 'adds' : 'add'} 1 core from the Void to the Reserve.`);   // Comprehensive Rules 7-3-2
+    const cn = 1 + drawPlusOf(p, 'CORE_PLUS'); takeFromVoid(p, cn); p.reserve.n += cn; log(`${who(p)} ${p.cpu ? 'adds' : 'add'} ${cn} core${cn > 1 ? 's' : ''} from the Void to the Reserve.`);   // Comprehensive Rules 7-3-2
     io.view({ type: 'board' });
   }
   await wait(450);

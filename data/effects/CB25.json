@@ -745,6 +745,62 @@
   }
  },
  {
+  "id": "CB25-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_PLUS",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 1,
+    "noStack": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "nexus": true,
+      "family": "Orb",
+      "other": true
+     }
+    },
+    "raw": "(Can't Stack) If you control another \"Orb\" family Spirit/Nexus, you gain +1 core in the Core Step."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfFighting": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_SELF"
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "any",
+        "orBattling": true
+       }
+      ]
+     }
+    ],
+    "raw": "By destroying this Spirit, return either an opposing battling Spirit, or an opposing Nexus to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "CB25-033",
   "fxComplete": true,
   "effects": [
@@ -1394,6 +1450,73 @@
    "You can summon a \"Michaelis\" and a Cost 3 or less \"School\" family Spirit card from your Hand, without paying the cost.",
    "During Brave Flash - (Either Attack Step)",
    "You can destroy every opposing 0 BP Spirit."
+  ]
+ },
+ {
+  "id": "CB25-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "REVEAL_PICK",
+        "n": 1,
+        "match": {
+         "name": [
+          "Nu Gundam",
+          "Amuro",
+          "Psycho-Frame"
+         ]
+        },
+        "rest": "bottom",
+        "seen": true
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "pickedMatch": {
+          "family": [
+           "LB"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By exhausting this Nexus, reveal a card from your decktop. If that's a “LB” family card, your counter +1. If that's “Nu Gundam”/“Amuro”/“Psycho-Frame”, add it to your Hand. Return any remaining card to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Amuro"
+     ],
+     "type": "Brave"
+    },
+    "raw": "All your “Amuro” Braves are unaffected by opposing effects."
+   }
   ]
  },
  {

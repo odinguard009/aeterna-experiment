@@ -226,6 +226,86 @@
   ]
  },
  {
+  "id": "BSC43-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_GRAND_SKILL"
+   },
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC43-023",
   "fxComplete": true,
   "overCount": {

@@ -36473,17 +36473,80 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "At the start of Either Attack Step, if you or the opponent controls any Spirit that is braved to \"Ikari Shinji\", you can discard this card from your Hand. When you've done so, during this turn, one of those Spirits can't attack/block.",
-   "Flash",
-   "Return a \"WILLE\" family Spirit card/Nexus card from the Trash to your Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Evangelion"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "LOCK_BRAVED",
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the start of Either Attack Step, if you or the opponent controls any Spirit that is braved to \"Ikari Shinji\", you can discard this card from your Hand. When you've done so, during this turn, one of those Spirits can't attack/block."
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "LOCK_BRAVED",
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the start of Either Attack Step, if you or the opponent controls any Spirit that is braved to \"Ikari Shinji\", you can discard this card from your Hand. When you've done so, during this turn, one of those Spirits can't attack/block."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "anyType": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Nexus"
+      ],
+      "family": [
+       "WILLE"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB23-053",
@@ -36805,17 +36868,48 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card can only be used if there are four or more differently-named “Angel” family cards in your Trash.",
-   "Flash",
-   "(Once per Game: Same Name) Destroy all Spirits without the “Angel” family, and the effects of the destroyed Spirits can't activate. This effect can't be prevented by either player's effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Evangelion"
-  ]
+  ],
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "once": "GAME",
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_EVERY",
+       "costLe": 30,
+       "pure": true,
+       "match": {
+        "type": "Spirit",
+        "notFamily": [
+         "Angel"
+        ]
+       }
+      }
+     ],
+     "if": {
+      "trashNamesGe": {
+       "n": 4,
+       "match": {
+        "family": [
+         "Angel"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "CB23-061",
@@ -45977,17 +46071,63 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Core Step)",
-   "(Can't Stack) If you control another \"Orb\" family Spirit/Nexus, you gain +1 core in the Core Step.",
-   "[LV2] Flash - (When Attacks/Blocks)",
-   "By destroying this Spirit, return either an opposing battling Spirit, or an opposing Nexus to the deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_PLUS",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 1,
+    "noStack": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "nexus": true,
+      "family": "Orb",
+      "other": true
+     }
+    },
+    "raw": "(Can't Stack) If you control another \"Orb\" family Spirit/Nexus, you gain +1 core in the Core Step."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "selfFighting": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_SELF"
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "any",
+        "orBattling": true
+       }
+      ]
+     }
+    ],
+    "raw": "By destroying this Spirit, return either an opposing battling Spirit, or an opposing Nexus to the deckbottom."
+   }
   ]
  },
  {
@@ -47758,17 +47898,74 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Main Step)",
-   "By exhausting this Nexus, reveal a card from your decktop. If that's a “LB” family card, your counter +1. If that's “Nu Gundam”/“Amuro”/“Psycho-Frame”, add it to your Hand. Return any remaining card to the deckbottom.",
-   "[LV2]",
-   "All your “Amuro” Braves are unaffected by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "REVEAL_PICK",
+        "n": 1,
+        "match": {
+         "name": [
+          "Nu Gundam",
+          "Amuro",
+          "Psycho-Frame"
+         ]
+        },
+        "rest": "bottom",
+        "seen": true
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "pickedMatch": {
+          "family": [
+           "LB"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By exhausting this Nexus, reveal a card from your decktop. If that's a “LB” family card, your counter +1. If that's “Nu Gundam”/“Amuro”/“Psycho-Frame”, add it to your Hand. Return any remaining card to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Amuro"
+     ],
+     "type": "Brave"
+    },
+    "raw": "All your “Amuro” Braves are unaffected by opposing effects."
+   }
   ]
  },
  {
@@ -52944,17 +53141,69 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Blocks)",
-   "Put a core from the Void to this Spirit.",
-   "[LV2]",
-   "(Can't Stack) Besides onto this Spirit, when you Advent a \"NEXT\" family Spirit, you can look at the contents of three cards from your decktop. Return those cards to the decktop or deckbottom one by one."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "other": true,
+    "optional": true,
+    "alsoAdvent": true,
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "NEXT"
+     ]
+    },
+    "if": {
+     "viaAdvent": "any"
+    },
+    "actions": [
+     {
+      "do": "LOOK_SORT",
+      "n": 3
+     }
+    ],
+    "raw": "(Can't Stack) Besides onto this Spirit, when you Advent a \"NEXT\" family Spirit, you can look at the contents of three cards from your decktop. Return those cards to the decktop or deckbottom one by one."
+   }
   ]
  },
  {

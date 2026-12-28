@@ -29494,17 +29494,85 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "{{Burst|After your Life is reduced}}",
-   "{{Burst|After the opposing Grand Skill resolves}}",
-   "Send three cores from an opposing Spirit to the Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "type": "Spirit"
+      },
+      "timesPer": {
+       "n": 2,
+       "per": {
+        "type": "Spirit",
+        "match": {
+         "type": "Spirit",
+         "team": "Absolutes"
+        }
+       }
+      }
+     }
+    ],
+    "raw": "For each two Absolutes Spirits you control, return an opposing Spirit to the deckbottom."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "also": {
+    "when": "OPP_GRAND_SKILL"
+   },
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC43-022",

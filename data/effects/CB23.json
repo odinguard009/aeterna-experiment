@@ -1122,6 +1122,78 @@
   ]
  },
  {
+  "id": "CB23-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "LOCK_BRAVED",
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the start of Either Attack Step, if you or the opponent controls any Spirit that is braved to \"Ikari Shinji\", you can discard this card from your Hand. When you've done so, during this turn, one of those Spirits can't attack/block."
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "zone": "hand",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_THIS_HAND"
+      },
+      "then": [
+       {
+        "do": "LOCK_BRAVED",
+        "name": [
+         "Ikari Shinji"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "At the start of Either Attack Step, if you or the opponent controls any Spirit that is braved to \"Ikari Shinji\", you can discard this card from your Hand. When you've done so, during this turn, one of those Spirits can't attack/block."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "anyType": true,
+     "match": {
+      "typeAny": [
+       "Spirit",
+       "Nexus"
+      ],
+      "family": [
+       "WILLE"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB23-056",
   "fxComplete": true,
   "effects": [],
@@ -1195,6 +1267,46 @@
        "to": "pick"
       }
      ]
+    }
+   }
+  }
+ },
+ {
+  "id": "CB23-060",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "once": "GAME",
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_EVERY",
+       "costLe": 30,
+       "pure": true,
+       "match": {
+        "type": "Spirit",
+        "notFamily": [
+         "Angel"
+        ]
+       }
+      }
+     ],
+     "if": {
+      "trashNamesGe": {
+       "n": 4,
+       "match": {
+        "family": [
+         "Angel"
+        ]
+       }
+      }
+     }
     }
    }
   }

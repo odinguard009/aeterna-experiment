@@ -119,7 +119,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP', 'CURSE_USED'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP', 'CURSE_USED', 'OPP_GRAND_SKILL'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }
@@ -250,8 +250,8 @@ function parseEffects(arr) {
         }
       }
       if (e.flag === 'CAMOU') { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 5) return { error: 'CAMOU needs a whole-number "n" (1-5)' }; o.n = e.n; }      // v158
-      if (e.flag === 'DRAW_PLUS') {                               // v0.181 extra cards in your Draw Step
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'DRAW_PLUS needs a whole-number "n" (1-3)' };
+      if (e.flag === 'DRAW_PLUS' || e.flag === 'CORE_PLUS') {                               // v0.181 extra cards in your Draw Step
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: e.flag + ' needs a whole-number "n" (1-3)' };
         o.n = e.n; if (e.noStack === true) o.noStack = true;      // v594 (Can't Stack)
       }
       if (e.flag === 'RUMBLE_PLUS') {                             // v210 "the number of cards specified by your Rumble gets +n"
