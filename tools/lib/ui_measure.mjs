@@ -81,6 +81,8 @@ export function measure() {
   /* dialogs (owner 2026-12-28): only the one main button leans; the label of a button stands in its middle; one scroller, not a scroller in a scroller */
   if (!modal) for (const e of all) { if (e.closest('#view-deckbuilder,#view-playmat,.pav,.av,.av-btn,.cf,[class^="ls-"],.g-core,.g-soul,.coin-d') || !vis(e)) continue; const cp = getComputedStyle(e).clipPath; if (!cp.startsWith('polygon') || e.matches('.btn.pri,.btn.yes,.nv')) continue;
     const P = points(cp, e.getBoundingClientRect()); if (P.length === 4 && P[0][0] > 3 && P[3][0] < 1 && P[0][1] < 1 && Math.abs(P[3][1] - P[1][1]) > 2) add('LEAN', e, 'only main buttons and page tabs lean'); }
+  /* Cancel, None, Pass and View Field stay in sight under a long list */
+  if (modal) for (const e of modal.querySelectorAll('#modal-actions .modal-btn:not(.cardbtn)')) { const r = vis(e); if (r && (r.bottom > H + 1 || r.top < 0)) add('REACH', e, `a button of the dialog lies ${Math.round(r.bottom - H)} px below the screen`); }
   const dlg = root.closest('.modal-overlay,#zoom-overlay') || document.querySelector('#pick-bar.active,#peek-bar.active');
   if (dlg) for (const e of dlg.querySelectorAll('*')) {
     if (e.closest('svg,.cface,.cf,.sleeve,.pav,[class^="ls-"],.g-core,.g-soul,.dk-fan,.coin-d') || !vis(e)) continue; const c = getComputedStyle(e), P = c.clipPath.startsWith('polygon') ? points(c.clipPath, e.getBoundingClientRect()) : null;

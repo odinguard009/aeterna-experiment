@@ -509,13 +509,13 @@
 "#modal-actions>button.modal-btn.blue":[110,44,254,60,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"]
 },
 "win-flash": {
-">div.modal-box.same":[390,688,0,156,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 16px|4px 0px 0px|0px|cut5||1"],
+">div.modal-box.same":[390,636,0,208,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 16px|4px 0px 0px|0px|cut5||1"],
 "#modal-card-title":[346,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[346,59,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[346,543,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[346,491,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[346,108,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[346,44,0,339,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[346,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[169,44,0,339,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[169,44,177,447,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-confirm": {
 ">div.modal-box.wide":[390,471,0,373,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 16px|4px 0px 0px|0px|cut5||1"],
@@ -530,10 +530,10 @@
 ">div.modal-box":[390,726,0,118,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 16px|4px 0px 0px|0px|cut5||1"],
 "#modal-card-title":[346,40,22,55,"block|15.68px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[346,20,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[346,761,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[346,709,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[346,125,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[346,44,0,540,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[346,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[169,44,0,405,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[169,44,177,529,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-detail": {
 ">div.modal-box.wide.same":[390,726,0,118,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 16px|4px 0px 0px|0px|cut5||1"],
@@ -1803,31 +1803,31 @@
 "#modal-actions>button.modal-btn.rs-sec.rs-half":[516,36,18,6,"block|11px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||4px 6px|0px|4px|||0.85"]
 },
 "win-order": {
-">div.modal-box.wide.same":[560,819,104,102,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,824,104,100,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,577,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,174,4,9,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,174,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn":[167,44,18,62,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.blue":[167,44,367,60,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"]
 },
 "win-order-set": {
-">div.modal-box.wide.same":[560,819,104,102,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,942,104,41,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,858,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,174,4,643,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,174,4,766,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn":[167,44,18,62,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.blue":[167,44,367,60,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"]
 },
 "win-flash": {
-">div.modal-box.same":[380,712,194,156,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.same":[380,660,194,182,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[336,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[336,59,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[336,565,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[336,513,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[336,130,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[336,44,0,339,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[336,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[164,44,0,339,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[164,44,172,469,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-confirm": {
 ">div.modal-box.wide":[560,398,104,313,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
@@ -1842,23 +1842,23 @@
 ">div.modal-box":[380,819,194,102,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[336,40,22,55,"block|15.68px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[336,20,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[336,761,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[336,709,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[336,125,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[336,44,0,540,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[336,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[164,44,0,496,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[164,44,172,621,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-detail": {
-">div.modal-box.wide.same":[560,593,104,215,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,763,104,131,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-card-desc":[516,451,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc":[516,620,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions":[552,70,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,10,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.cancel":[254,44,280,10,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
 },
 "win-detail-deck": {
-">div.modal-box.wide.same":[560,645,104,189,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,815,104,105,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-card-desc":[516,451,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc":[516,620,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions":[552,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||0.4"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||0.4"],
@@ -1982,13 +1982,13 @@
 "#modal-actions>button.modal-btn.cancel":[336,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
 },
 "win-avatar": {
-">div.modal-box.same.wide":[560,819,104,102,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.same.wide":[560,942,104,41,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,24,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,1094,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg":[516,1094,0,0,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg>label.btn.sm.ae-upl":[120,34,100,50,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#in-avatar":[120,34,0,0,"block|0px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||0"],
-"#modal-actions":[552,70,4,747,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,70,4,870,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary.cancel":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
 },
 "win-newdeck": {
@@ -2552,7 +2552,7 @@
 "#lib-lore-fs":[113,34,636,39,"flex|14px|400|rgb(238, 241, 245)|rgb(29, 34, 44)||0px|0px|0px|||1"],
 "#lib-lore":[462,617,286,45,"flex|14px|400|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px 8px 0px 0px|0px|0px|||1"],
 "#lib-lore-prev":[163,40,286,8,"flex|12.32px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 22px|0px|0px|||0.4"],
-"#lib-lore-next":[135,40,613,743,"flex|12.32px|700|rgb(4, 33, 27)|rgb(23, 184, 151)||0px 22px|0px|0px|cut4||1"],
+"#lib-lore-next":[135,40,465,743,"flex|12.32px|700|rgb(4, 33, 27)|rgb(23, 184, 151)||0px 22px|0px|0px|cut4||1"],
 "#peek-bar":[520,28,124,-39,"block|13px|400|rgb(238, 241, 245)|rgb(35, 41, 53)||12px 14px 10px|0px|0px 0px 6px 6px|||1"],
 "#pick-bar":[520,22,124,-29,"block|13px|400|rgb(238, 241, 245)|rgb(35, 41, 53)||12px 14px 10px|0px|0px 0px 6px 6px|||1"],
 "#mk-foot":[768,34,0,997,"flex|10.92px|400|rgb(201, 209, 220)|rgb(7, 9, 12)||0px 24px|0px|0px|||1"],
@@ -3170,19 +3170,19 @@
 "#modal-actions>button.modal-btn.rs-sec.rs-half":[516,36,18,6,"block|11px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||4px 6px|0px|4px|||0.85"]
 },
 "win-order": {
-">div.modal-box.wide.same":[560,576,360,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,662,360,29,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,577,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,174,4,400,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,174,4,486,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn":[167,44,18,62,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.blue":[167,44,367,60,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"]
 },
 "win-order-set": {
-">div.modal-box.wide.same":[560,576,360,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,662,360,29,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,858,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,174,4,400,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,174,4,486,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn":[167,44,18,62,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.blue":[167,44,367,60,"block|12px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||6px 4px|0px|4px|||1"]
@@ -3191,10 +3191,10 @@
 ">div.modal-box.same":[380,576,450,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[336,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[336,59,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[336,565,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[336,513,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[336,130,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[336,44,0,339,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[336,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[164,44,0,255,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[164,44,172,385,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-confirm": {
 ">div.modal-box.wide":[560,398,360,161,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
@@ -3209,33 +3209,33 @@
 ">div.modal-box":[380,576,450,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[336,40,22,55,"block|15.68px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[336,20,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[336,761,22,14,"grid|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-actions":[336,709,22,14,"flex|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.cardbtn":[336,125,0,0,"grid|13px|400|rgb(238, 241, 245)|rgb(22, 26, 34)||12px|1px|4px|||1"],
-"#modal-actions>button.modal-btn.cancel":[336,44,0,540,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
-"#modal-actions>button.modal-btn.blue":[336,44,0,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+"#modal-actions>button.modal-btn.cancel":[164,44,0,253,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.blue":[164,44,172,378,"block|13px|800|rgb(238, 241, 245)|rgb(22, 26, 34)||8px 12px|0px|4px|||1"]
 },
 "win-detail": {
-">div.modal-box.wide.same":[560,478,360,121,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,623,360,49,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-card-desc":[516,335,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc":[516,480,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions":[552,70,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,10,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.cancel":[254,44,280,10,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
 },
 "win-detail-deck": {
-">div.modal-box.wide.same":[560,530,360,95,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,615,360,53,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,25,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-card-desc":[516,335,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc":[516,420,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-actions":[552,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||0.4"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||0.4"],
 "#modal-actions>button.modal-btn.cancel":[254,44,280,62,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
 },
 "win-hand": {
-">div.modal-box.wide.same":[560,576,360,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide.same":[560,601,360,59,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,20,22,24,"block|15.68px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,412,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,122,4,452,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,62,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.cancel":[254,44,280,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
@@ -3322,10 +3322,10 @@
 "#modal-actions>button.modal-btn.primary":[336,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
 },
 "win-chapter": {
-">div.modal-box.wide":[560,576,360,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.wide":[560,662,360,29,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,24,22,55,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,496,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
-"#modal-actions":[552,122,4,452,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,122,4,538,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.blue":[254,44,18,62,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.cancel":[254,44,280,62,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
 "#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
@@ -3349,13 +3349,13 @@
 "#modal-actions>button.modal-btn.cancel":[336,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
 },
 "win-avatar": {
-">div.modal-box.same.wide":[560,576,360,72,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+">div.modal-box.same.wide":[560,662,360,29,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
 "#modal-card-title":[516,24,22,24,"block|18.9px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#modal-card-desc":[516,1094,22,8,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg":[516,1094,0,0,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
 "#av-dlg>label.btn.sm.ae-upl":[120,34,100,50,"flex|11.07px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 16px|0px|0px|||1"],
 "#in-avatar":[120,34,0,0,"block|0px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|||0"],
-"#modal-actions":[552,70,4,504,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions":[552,70,4,590,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary.cancel":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"]
 },
 "win-newdeck": {
@@ -3920,7 +3920,7 @@
 "#lib-lore-fs":[113,34,1148,29,"flex|14px|400|rgb(238, 241, 245)|rgb(29, 34, 44)||0px|0px|0px|||1"],
 "#lib-lore":[974,333,286,35,"flex|14px|400|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px 8px 0px 0px|0px|0px|||1"],
 "#lib-lore-prev":[163,40,286,8,"flex|12.32px|700|rgb(238, 241, 245)|rgb(29, 34, 44)||0px 22px|0px|0px|||0.4"],
-"#lib-lore-next":[135,40,1125,439,"flex|12.32px|700|rgb(4, 33, 27)|rgb(23, 184, 151)||0px 22px|0px|0px|cut4||1"],
+"#lib-lore-next":[135,40,975,439,"flex|12.32px|700|rgb(4, 33, 27)|rgb(23, 184, 151)||0px 22px|0px|0px|cut4||1"],
 "#peek-bar":[520,28,380,-39,"block|13px|400|rgb(238, 241, 245)|rgb(35, 41, 53)||12px 14px 10px|0px|0px 0px 6px 6px|||1"],
 "#pick-bar":[520,22,380,-29,"block|13px|400|rgb(238, 241, 245)|rgb(35, 41, 53)||12px 14px 10px|0px|0px 0px 6px 6px|||1"],
 "#mk-foot":[1280,34,0,693,"flex|10.92px|400|rgb(201, 209, 220)|rgb(7, 9, 12)||0px 24px|0px|0px|||1"],

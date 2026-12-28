@@ -2,7 +2,7 @@
 //   node tools/ui_audit.mjs [--shots DIR] [--only home,win-*] [--vp 390x844] [--json FILE]      exit 1 when a rule is broken
 // Rules: WIDE a box can be moved sideways although it is no row of cards; OUT text or a control leaves the screen; SPILL text leaves its panel; CUT text is cut without "...";
 //        LAP two controls or texts lie on each other; SLANT a leaning edge that is not 15 degrees; BACK a square ground shows behind a cut shape;
-//        in a dialog: LEAN a slanted shape that is not the main button; NEST a scroller in a scroller; CENTER a button label off the middle; TIGHT a label at the edge of its button.
+//        in a dialog: LEAN a slanted shape that is not the main button; NEST a scroller in a scroller; CENTER a button label off the middle; TIGHT a label at the edge of its button; REACH Cancel / Pass / View Field out of sight.
 import { getBrowser, closeBrowser, PRODUCT_URL } from '../tests/unit/lib/game.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SCREENS, VIEWPORTS, KNOWN, measure, reset } from './lib/ui_measure.mjs';
