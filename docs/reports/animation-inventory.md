@@ -20,7 +20,7 @@ CSS keyframes: 103
 | kc-in | mk-glue.css | 847 |
 | kc-in-r | mk-glue.css | 848 |
 | gate-call | mk-glue.css | 996 |
-| lob-light | mk-glue.css | 1068 |
+| lob-light | mk-glue.css | 1082 |
 | mk-foil | mockup.css | 125 |
 | mk-shake | mockup.css | 158 |
 | mk-pulse | mockup.css | 160 |
@@ -133,19 +133,19 @@ Functions in 13g-anim.js: 36
 | placeR | 67 |  |
 | aeFx | 68 |  |
 | aeBeam | 85 |  |
-| flyGem | 95 |  |
-| coreEnd | 111 |  |
-| isUid | 116 |  |
-| coreFly | 117 |  |
-| cfFlush | 123 |  |
-| coreFlows | 129 |  |
-| drawFly | 151 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
-| burstRect | 161 |  |
-| burstFlip | 162 |  |
-| cpuSide | 170 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
-| focusNew | 172 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
-| keyCut | 175 |  |
-| turnSlot | 180 |  |
-| keyCutShow | 181 |  |
-| animCues | 187 |  |
-| animPlay | 207 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |
+| flyGem | 94 |  |
+| coreEnd | 110 |  |
+| isUid | 115 |  |
+| coreFly | 116 |  |
+| cfFlush | 122 |  |
+| coreFlows | 128 |  |
+| drawFly | 150 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
+| burstRect | 160 |  |
+| burstFlip | 161 |  |
+| cpuSide | 169 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
+| focusNew | 171 | 13za-anchor.js: the row slides there when its turn comes; true: it had to move |
+| keyCut | 174 |  |
+| turnSlot | 179 |  |
+| keyCutShow | 180 |  |
+| animCues | 186 |  |
+| animPlay | 206 | Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match ca |

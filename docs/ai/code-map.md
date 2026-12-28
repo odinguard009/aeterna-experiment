@@ -251,7 +251,7 @@ ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTM
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (260 lines, ~6.4k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+## apps/web/src/13g-anim.js (259 lines, ~6.4k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
 spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, AE_WAIT, aeCut, anc, ancLast, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, isUid, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, turnSlot, keyCutShow, animCues, animPlay
 
 ## apps/web/src/13ga-fxart.js (4 lines, ~26.1k tokens)
@@ -260,8 +260,8 @@ FX_AT, FX_SHAPES, FX_BOOM
 ## apps/web/src/13gb-styles.js (31 lines, ~1.3k tokens) — ATTACK STYLES (v0.285.0, docs/ai/battle-fx-plan.md section 3): style -> [what the hit sounds and looks like, the families that attack this way].
 STRIKES, STRIKE_GENERAL, STRIKE_OF, strikeStyle, strikeHit
 
-## apps/web/src/13gc-strike.js (224 lines, ~12.2k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
-FXC, fxCol, TAU, fxRnd, CV, cvSize, cvFrame, cvPlay, FXS, fxLoad, fxHex, fxMasks, fxTint, fxWarm, spr, fxBoom, glow, ring, fxPath, fxLine, ribbon, poly, star, crescent, fxRim, fxFocus, fxAt, fxOut, fxImpact, fxPuff, HITS, jag, comet, STRIKE_DRAW, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, BLOW, blow, fxMove, strikeView, sideCol, aimShow, fallShow, lifeShow, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
+## apps/web/src/13gc-strike.js (213 lines, ~11.7k tokens) — STRIKE, SHIELD AND EXITS (v0.285.0, docs/ai/battle-fx-plan.md F2 and F3). The engine says who falls (record 'strike', rules/08c-pictures.js) before anything leaves
+FXC, fxCol, TAU, fxRnd, CV, cvSize, cvFrame, cvPlay, FXS, fxLoad, fxHex, fxMasks, fxTint, fxWarm, spr, fxBoom, glow, ring, fxPath, fxLine, ribbon, poly, star, crescent, fxRim, fxFocus, fxAt, fxOut, fxImpact, fxPuff, HITS, jag, comet, STRIKE_DRAW, guardDraw, fxShort, FIGHT, lifeSeen, lifeEl, strikeGeo, BLOW, blow, fxMove, strikeView, fallShow, lifeShow, WAY_TO, exitShow, STRIKE_ALT, strikeSnd, strikeSkip
 
 ## apps/web/src/13gd-enter.js (166 lines, ~8.1k tokens) — ENTRANCES (v0.285.0, docs/ai/battle-fx-plan.md F4, F5, F7): how a card comes onto the Field. Two layers in one step of the queue: the way it came (record `how` of
 TIERS, tierOf, TIER_MS, BIG, bigEnter, zoneRect, zoneOf, fxMix, smoke, sparks, oval, column, box, tierDraw, DROP, FALL, RISE, COME, SHAPE, adventDraw, ENTER, srcRect, cardGeo, cardDraw, flyIn, enterShow, fxShake, flipShow, dockShow, MAGIC_LIGHT, windowFx, GUARDED, guardShow, refreshWave, dropShow, triggerView, countShow, fxSnd, pileOf, pilesPlay, gemCrack
