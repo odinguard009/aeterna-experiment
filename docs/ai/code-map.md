@@ -224,8 +224,8 @@ cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_PO
 ## packages/engine/src/cpu/09d-cpu-lookahead.js (72 lines, ~1.2k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
 CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 
-## apps/web/src/10-modals.js (284 lines, ~6.5k tokens) — MODALS (promise based)
-modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
+## apps/web/src/10-modals.js (286 lines, ~6.5k tokens) — MODALS (promise based)
+camelBreak, modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
 
 ## apps/web/src/11-human.js (375 lines, ~10.2k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
 humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, descText, glossText, FX_TERM_RE, familyRowHTML, FX_JUNK, FX_HEAD, fxLevelRuns, effectLines, FX_CORE_RE, fxCoreIcon, fxMark, fxTerms, fxTermLinks, fxMark0, slashBreak, effectTextHTML, cardDetailHTML, residualHTML, ART_HEX, ART_CACHE, artMix, ART_SEQ, artOwnIds, cardArtSVG, phLong, cardFacePlaceholder, cardFaceHTML, cardStripHTML, mullCardHTML, openZoom, handButtons, HAND_INTENTS, runHandAction, humanCast, humanAttack, onNext, REB_SIDES, rebirthSideOf, DB_ART_ID, showCardDetail, openHandModal, openFieldModal
@@ -245,7 +245,7 @@ NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, 
 ## apps/web/src/13c-play.js (66 lines, ~2.3k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, randomDeckText, startRandomDeck, PLAY_MODE, playGo, renderPlay, playSet
 
-## apps/web/src/13d-pages.js (73 lines, ~1.2k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
+## apps/web/src/13d-pages.js (74 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
 ## apps/web/src/13e-host.js (85 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).

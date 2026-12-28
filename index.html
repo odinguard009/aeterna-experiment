@@ -2862,16 +2862,20 @@ html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}h
 html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
-html body .ae-ghost{letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
+html body .ae-ghost:not(#view-deckbuilder *){letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
 html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
-html .mk .card .set-card{padding-inline:0}.empty-note{opacity:1!important;color:var(--ae-text2);font-size:calc(13px*var(--t))}
+html .mk .card .set-card{padding-inline:0}.empty-note:not(#view-deckbuilder *,#view-playmat *){opacity:1;color:var(--ae-text2);font-size:calc(13px*var(--t))}
 .mk .dk-add{text-align:center}.mk .dk-add .sub{width:100%}
 html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap:4px;min-height:120px!important}html:not(.layout-pc) .mk #dk-list .dk-add>*{margin:0;flex:none}
-:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl{border-color:#7a4a00}
+:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note):not(#zoom-overlay *){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl:not(#zoom-overlay *){border-color:#7a4a00}
 #onl-deck{font-size:calc(13px*var(--t));color:var(--ae-text2)}
-@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){grid-column:1/-1}}
+.card-strip:has(>.mull-card:only-child) .nm{display:none}
 #modal-actions .modal-btn:not(.cardbtn){display:block;align-content:center;text-align:center}#modal-actions .modal-btn:not(.cardbtn)>svg{display:inline-block;vertical-align:-.18em;margin-right:.45em}
 #av-dlg .av-g{grid-template-columns:repeat(auto-fill,minmax(calc(84px*var(--t)),1fr))}#av-dlg .av-o{min-width:0;padding-inline:6px}#av-dlg .av-o>span:last-child{max-width:100%;overflow-wrap:anywhere}
+.mk .lorenav .loreser button:not(.on){background:var(--chip);color:var(--text)}.mk .lorenav .loreser button{border:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2)}
+#view-playmat .fc-main>.opp-hand-pill{--h:19}
+html:not(.layout-pc) .mk .howsteps .go{flex:0 0 100%}
 </style>
 </head>
 <body>
@@ -3041,36 +3045,36 @@ html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap
 
 <div id="view-online" class="app-view ae-view">
   <main class="ae-page play">
-    <header class="ae-phead"><div class="tx"><span class="ae-eyebrow">ONLINE</span><h1>ONLINE LOBBY</h1><p>Play through the Aeterna server. Online rooms play Standard.</p></div>
-      <button class="ae-ghost" data-a="go-play">◄ PLAY</button></header>
+    <header class="ae-phead"><div class="tx"><span class="ae-eyebrow">Online</span><h1>Online Lobby</h1><p>Play through the Aeterna server. Online rooms play Standard.</p></div>
+      <button class="ae-ghost" data-a="go-play">‹ Play</button></header>
     <section class="pl-deck" aria-label="Your deck">
       <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="3" width="10" height="15" rx="1.5" transform="rotate(12 14 10.5)"/><rect x="5" y="5" width="10" height="15" rx="1.5"/></svg></span>
       <span id="onl-deck" class="lobby-deck" role="status">Your deck: …</span>
-      <button class="ae-ghost" id="onl-rand" data-a="play-rand" aria-pressed="false">RANDOM LEGAL DECK</button>
-      <button class="ae-ghost" data-a="go-deck">EDIT DECK</button>
+      <button class="ae-ghost" id="onl-rand" data-a="play-rand" aria-pressed="false">Random Legal Deck</button>
+      <button class="ae-ghost" data-a="go-deck">Edit Deck</button>
     </section>
-    <section class="set-card" id="onl-account-card" aria-labelledby="onl-account-h"><h2 id="onl-account-h">ACCOUNT</h2><div id="onl-account" class="onl-account"></div></section>
-    <h2 class="ae-sec"><span>MATCH</span></h2>
-    <section class="set-card" id="onl-rejoin" aria-label="Match in progress" hidden><div class="srow"><div class="tx"><b>Match in progress</b><span>You left the page during an online match. Come back before the seat is given up.</span></div><button class="ae-ghost" data-a="onl-rejoin">REJOIN</button></div></section>
+    <section class="set-card" id="onl-account-card" aria-labelledby="onl-account-h"><h2 id="onl-account-h">Account</h2><div id="onl-account" class="onl-account"></div></section>
+    <h2 class="ae-sec"><span>Match</span></h2>
+    <section class="set-card" id="onl-rejoin" aria-label="Match in progress" hidden><div class="srow"><div class="tx"><b>Match in progress</b><span>You left the page during an online match. Come back before the seat is given up.</span></div><button class="ae-ghost" data-a="onl-rejoin">Rejoin</button></div></section>
     <div class="pl-modes">
-      <button class="menu-btn primary ae-mode" data-a="onl-find"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>FIND AN OPPONENT</b><span>Meet another player, or wait in an open room</span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="menu-btn ae-mode" data-a="onl-quick"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>PLAY THE BOT</b><span>A match against the server at any time</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="menu-btn primary ae-mode" data-a="onl-find"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>Find an Opponent</b><span>Meet another player, or wait in an open room</span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="menu-btn ae-mode" data-a="onl-quick"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>Play the Bot</b><span>A match against the server at any time</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
-    <section class="set-card" aria-labelledby="onl-rooms-h"><h2 id="onl-rooms-h">OPEN ROOMS</h2><div id="onl-rooms"><div class="empty-note">Loading…</div></div></section>
+    <section class="set-card" aria-labelledby="onl-rooms-h"><h2 id="onl-rooms-h">Open Rooms</h2><div id="onl-rooms"><div class="empty-note">Loading…</div></div></section>
     <section class="set-card" aria-labelledby="onl-friend-h">
-      <h2 id="onl-friend-h">PLAY A FRIEND</h2>
-      <div class="srow"><div class="tx"><b>Create a room</b><span>You get a room code to send to your friend. The match starts when they join.</span></div><span class="set-acts"><label class="onl-opt"><input type="checkbox" id="onl-open"> Show in Open Rooms</label><select id="onl-time" class="sel" aria-label="Time per decision"><option value="60">1 min per decision</option><option value="120" selected>2 min per decision</option><option value="300">5 min per decision</option></select><button class="ae-ghost" data-a="onl-friend-new">CREATE</button></span></div>
+      <h2 id="onl-friend-h">Play a Friend</h2>
+      <div class="srow"><div class="tx"><b>Create a room</b><span>You get a room code to send to your friend. The match starts when they join.</span></div><span class="set-acts"><label class="onl-opt"><input type="checkbox" id="onl-open"> Show in Open Rooms</label><select id="onl-time" class="sel" aria-label="Time per decision"><option value="60">1 min per decision</option><option value="120" selected>2 min per decision</option><option value="300">5 min per decision</option></select><button class="ae-ghost" data-a="onl-friend-new">Create</button></span></div>
       <div class="srow"><div class="tx"><b>Join a friend's room</b><span>Enter the code your friend sent you.</span></div>
-        <span class="set-acts"><input id="onl-friend-code" aria-label="Friend's room code" class="sel" maxlength="24" placeholder="e.g. LOCAL-AB12CD" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-friend-join">JOIN</button></span></div>
+        <span class="set-acts"><input id="onl-friend-code" aria-label="Friend's room code" class="sel" maxlength="24" placeholder="e.g. LOCAL-AB12CD" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-friend-join">Join</button></span></div>
     </section>
     <section class="set-card" aria-labelledby="onl-room-h">
-      <h2 id="onl-room-h">PRIVATE ROOM</h2>
+      <h2 id="onl-room-h">Private Room</h2>
       <div class="srow"><div class="tx"><b>Room code</b><span>Enter a code to join (or create) that room. Today every seat plays vs the server bot; the code keeps the room addressable and shareable.</span></div>
-        <span class="set-acts"><input id="onl-code" aria-label="Room code" class="sel" maxlength="16" placeholder="e.g. ABC123" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-join">JOIN</button></span></div>
-      <div class="srow"><div class="tx"><b>Server</b><span id="onl-server">Checking the server…</span></div><button class="ae-ghost" data-a="onl-reload">REFRESH</button></div>
+        <span class="set-acts"><input id="onl-code" aria-label="Room code" class="sel" maxlength="16" placeholder="e.g. ABC123" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-join">Join</button></span></div>
+      <div class="srow"><div class="tx"><b>Server</b><span id="onl-server">Checking the server…</span></div><button class="ae-ghost" data-a="onl-reload">Refresh</button></div>
     </section>
-    <section class="set-card" id="onl-decks-card" aria-labelledby="onl-decks-h" hidden><h2 id="onl-decks-h">DECKS IN YOUR ACCOUNT</h2><div id="onl-decks"></div></section>
-    <section class="set-card" id="onl-hist-card" aria-labelledby="onl-hist-h" hidden><h2 id="onl-hist-h">YOUR ONLINE MATCHES</h2><div id="onl-hist"></div></section>
+    <section class="set-card" id="onl-decks-card" aria-labelledby="onl-decks-h" hidden><h2 id="onl-decks-h">Decks in Your Account</h2><div id="onl-decks"></div></section>
+    <section class="set-card" id="onl-hist-card" aria-labelledby="onl-hist-h" hidden><h2 id="onl-hist-h">Your Online Matches</h2><div id="onl-hist"></div></section>
   </main>
 </div>
 
@@ -3603,8 +3607,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.288.0';
-const ENGINE_FP = '12e5f7664912';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.289.0';
+const ENGINE_FP = 'c4ff9abd9d7d';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 /* official Q&A (CB24-053 and 174 more): during the game "X［2］" has the card name "X" (only deck building keeps them apart); a year such as ［1954］ belongs to the name */
 const plainName = card => card.name.replace(/\s*［\d{1,2}］\s*$/, ''), nameOf = i => plainName(CARDS[i.id]);
@@ -17902,6 +17906,8 @@ async function cpuLookAttack(p) {
    --------------------------------------------------------------------- */
 /* v0.91.0 U5 (docs/DESIGN.md U5 checklist): every modal names its kind in a chip (CSS draws it from data-kind) and a yes/no prompt
    (one primary button, the rest cancel) paints its primary yellow, the only yellow of the UI; titles, values and data-mi stay as they were */
+/** a joined card name ("HeavenlyThunder") inside HTML breaks between its words; fields keep their text */
+const camelBreak = html => (/<(textarea|select|style)/i.test(html) ? html : String(html).replace(/(<[^>]*>)|([a-z])(?=[A-Z])/g, (x, tag, ch) => tag || ch + '<wbr>'));
 function modalKind(c) {
   const t = c.title || '', vis = (c.buttons || []).filter(b => !b.hidden);
   return /Flash Timing/.test(t) ? 'FLASH TIMING' : /^Pay for /.test(t) ? 'PAYMENT' : /VICTORY|DEFEAT|MATCH OVER/.test(t) ? 'RESULT'
@@ -17949,8 +17955,8 @@ const iconize = t => esc(t).replace(IC_RE, (m, k) => icoSVG(k));
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const title = String(c.title || ''), plain = title.replace(IC_RE, '').trim();
-  $('modal-card-title').innerHTML = iconize(title.replace(/([a-z])(?=[A-Z])/g, '$1\u200b')); $('modal-card-title').classList.toggle('long', plain.length > 34);
-  $('modal-card-desc').innerHTML = c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '';
+  $('modal-card-title').innerHTML = camelBreak(iconize(title)); $('modal-card-title').classList.toggle('long', plain.length > 34);
+  $('modal-card-desc').innerHTML = camelBreak(c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '');
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('same', plain.toUpperCase().includes(kind) || kind === 'CHOICE' || kind === 'INFO'); mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
@@ -18028,7 +18034,7 @@ function endPeek(silent) {
 function paintPeek() {
   if (!PEEK) return;
   const c = PEEK.cfg; PEEK.btns = (c.peekButtons ? c.peekButtons() : []);
-  $('peek-text').innerHTML = `<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`;
+  $('peek-text').innerHTML = camelBreak(`<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`);
   $('peek-btns').innerHTML = PEEK.btns.map((b, i) => `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-peekfn="${i}">${esc(titleCase(b.label))}</button>`).join('') + '<button class="modal-btn primary" data-peekfn="back">↩ Back to Dialog</button>';
 }
 function startPeek() {
@@ -18061,7 +18067,7 @@ function webPick(cfg) {
   clearPick(); matchOverlaysOff(false);
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
+    $('pick-text').innerHTML = camelBreak(pickIcon(String(cfg.text || '')));
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();
@@ -20016,7 +20022,8 @@ function setMsg(t, bad) { const m = $('set-msg'); if (!m) return; m.textContent 
 function setSection(id) {
   const s = $('set-s-' + id); if (!s) return;
   dqa('.set-body > section').forEach(x => { x.hidden = x !== s; });   // v0.137.0: one section at a time, like the mockup
-  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; if (on && b.parentElement) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - 24;      // phone: the chosen tab is in sight
+    b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 function renderSetPage() {
   const g = $('set-color');
@@ -21462,7 +21469,7 @@ function renderOnline(showing) {
   if (!ON.frame) {
     const wait = ON.pvp && !ON.connecting && !ON.lostAt;
     renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. ${ON.open ? 'Your room is in the list of open rooms.' : ''} Room code: ${ON.room}` : 'Waiting for the match…',
-      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">PLAY THE BOT INSTEAD</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">Copy Invite Link</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">Play the Bot Instead</button>' : ''}<button class="ae-ghost" data-a="oleave">Cancel</button></div>`);
     return;
   }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
@@ -21567,7 +21574,7 @@ function onlinePick(d) {
   clearOnlinePick();
   return new Promise(res => {
     ON.pick = { uids: new Set(d.uids || []), mark: d.mark, buttons: d.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(safePickHtml(d.text));
+    $('pick-text').innerHTML = camelBreak(pickIcon(safePickHtml(d.text)));
     $('pick-btns').innerHTML = (d.buttons || []).map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-a="opk" data-v="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     renderOnline();
@@ -22001,7 +22008,7 @@ function renderOnlineStatus(text, more = '') {
   const app = $('app'); if (!app) return;
   if (!app.querySelector('.os-wait')) {
     app.innerHTML = `<div class="online-status"><div class="os-box os-wait"><div class="ld-art">${gateArt()}<div class="bar indet"><i></i></div></div><div id="os-text" role="status"></div><div id="os-more"></div>
-      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">NEXT FACT</button></section></div></div>`;
+      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">Next Fact</button></section></div></div>`;
     onlineFact(0);
   }
   const t = $('os-text'), m = $('os-more'); if (t.textContent !== text) t.textContent = text; if (m.innerHTML !== more) m.innerHTML = more;
@@ -22050,11 +22057,11 @@ function onlAccountHTML() {
   }
   const msg = '<div id="onl-account-msg" class="lib-msg" role="status"></div>', privacy = '<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
   if (ONL_ACCOUNT) {
-    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>
+    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">Sign Out</button></div>
     <div class="srow"><div class="tx"><b>Player name</b><span>The name other players see. 1 to 24 characters.</span></div><span class="set-acts"><input id="onl-name" aria-label="Player name" class="sel" maxlength="24" value="${esc(ONL_ACCOUNT.displayName || '')}" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-rename">SAVE</button></span></div>
-    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account, your sign-ins and the decks saved in the account. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
+    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account, your sign-ins and the decks saved in the account. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">Delete</button></div>${msg}`;
   }
-  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">CONTINUE WITH GOOGLE</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>' : '');
+  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">Continue with Google</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">Continue with Discord</button>' : '');
   return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
     ${ONL_CFG.email ? '<div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button></div>' : ''}${msg}`;
 }
@@ -22150,13 +22157,13 @@ async function onlMine(msg) {
   try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(msg); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
   try {
     const list = (await onlGet('/api/matches')).matches;
-    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}:${esc(m.seat)}">REPLAY</button>` : ''}</div>`; }).join('')
+    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}:${esc(m.seat)}">Replay</button>` : ''}</div>`; }).join('')
       || '<div class="empty-note">No online match yet.</div>';
   } catch (e) { $('onl-hist').innerHTML = '<div class="empty-note">Your matches could not be loaded.</div>'; }
 }
 function onlDecksDraw(msg) {
-  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">SAVE TO ACCOUNT</button></div>`
-    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">COPY TO MY DECKS</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">DELETE</button></span></div>`).join('')
+  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">Save to Account</button></div>`
+    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">Copy to My Decks</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">Delete</button></span></div>`).join('')
     + `<div id="onl-decks-msg" class="lib-msg" role="status">${esc(msg || '')}</div>`;
 }
 const onlAsk = async (title, html, label) => (await modal({ uiOnly: true, title, html, buttons: [{ label: 'Cancel', cls: 'primary', value: null }, { label, cls: 'cancel', value: 'yes' }] })) === 'yes';
@@ -22211,7 +22218,7 @@ async function onlDelete() {
   ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.'; onlMine();
 }
 async function onlInvite(b) {
-  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
+  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'Link Copied'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
 }
 /* An invite link (#room=CODE) opens the lobby with the friend's code filled in; the player still presses JOIN. */
 setTimeout(() => {

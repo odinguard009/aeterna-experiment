@@ -17,6 +17,10 @@ const S = {
   auto: `${deck}openAutoBuild(K,'view-decks')`, 'auto-more': `${deck}openAutoBuild(K,'view-decks');AB.more=true;renderAutoBuild()`,
   'auto-result': `(async()=>{${deck}const F=Object.keys(BS.CARDS).find(k=>/HeavenlyThunderContract/.test(BS.CARDS[k].name))||K;openAutoBuild(F,'view-decks');AB.fmt='eternal';AB.key=F;await abBuild();const c=Object.assign({},AB.list[0]);AB.list.push(c);AB.at=1;AB.list[1].name='HeavenlyThunderContractor';renderAutoBuild();})()`,
   battle: `${board}fill()`, 'battle-zoom': `${board}fill();BS.openZoom(longOf('Spirit',1)[0])`, 'battle-log': `${board}fill();openLogModal()`,
+  /* the other faces of a page */
+  ...Object.fromEntries(['game', 'sound', 'access', 'data', 'history'].map(k => ['settings-' + k, `BS.switchView('view-settings');${click('set-sec', k)}`])),
+  ...Object.fromEntries(['tag', 'gauntlet', 'run', 'puzzle'].map(k => ['play-' + k, `${deck}BS.switchView('view-play');${click('play-mode', k)}`])), 'play-online': `${deck}BS.switchView('view-play');${click('play-opp', 'online')}`, 'play-watch': `${deck}BS.switchView('view-play');${click('play-opp', 'watch')}`,
+  'library-lore': `BS.switchView('view-library');${click('lib-tab', 'lore')}`, 'decks-menu': `${deck}BS.switchView('view-decks');${click('dk-more')}`,
   'win-choice': `${board}fill();BS.modal({title:'✨ '+BS.CARDS[longOf('Spirit',1)[0]].name,html:'Choose one of these effects. '.repeat(3),buttons:[{label:'Use the effect of '+BS.CARDS[longOf('Spirit',1)[0]].name,cls:'primary',value:1},{label:'Keep',cls:'cancel',value:0}],cards:longOf('Spirit',3)})&&0`,
   'win-pay': `${board}fill();BS.io.decide('player',{kind:'payment',card:longOf('Spirit',1)[0],cost:3,L:1})&&0`,
   'win-order': orderDlg(3), 'win-order-set': orderDlg(5, `document.querySelectorAll('.fxo-row')[1].click();document.querySelectorAll('.fxo-row')[0].click();document.querySelectorAll('.fxo-row [data-fno]')[1].click()`),
@@ -39,7 +43,8 @@ const S = {
 export const SCREENS = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, /** @type {any} */ (new Function(`return (${v.startsWith('(async') ? v : `(()=>{${v}})()`})`))]));
 
 /** faults of the frozen Deck Builder (owner 2026-11-29: its look stays), seen and left as they are */
-export const KNOWN = [/^SPILL builder .*\.ov > /, /^SPILL builder .*\.drow > \.st/, /^LAP builder #db-costs/];
+export const KNOWN = [/^SPILL builder .*\.ov > /, /^SPILL builder .*\.drow > \.st/, /^LAP builder #db-costs/,
+  /* an open menu lies over the page */ /^(LAP|SPILL) decks-menu \.dk-menu > /];
 /** runs inside the page: no window of the screen before is left open */
 export function reset() { const g = /** @type {any} */ (globalThis); g.clearPick(); g.BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); }
 /** runs inside the page: the rules */
@@ -50,7 +55,7 @@ export function measure() {
   const vis = e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return null; const s = getComputedStyle(e); return s.visibility === 'hidden' || Number(s.opacity) === 0 ? null : r; };
   const clipOf = e => { let p = e.parentElement; while (p && p !== document.body) { const s = getComputedStyle(p); if (/auto|scroll|hidden|clip/.test(s.overflowX + s.overflowY)) return p; p = p.parentElement; } return null; };
   const all = [...root.querySelectorAll('*')].filter(e => !e.closest('svg') && !e.closest('.cface,.sleeve,.ae-cv,#ae-fx,.cv,[hidden]')); const wide = e => { const s = getComputedStyle(e); return /auto|scroll/.test(s.overflowX); };
-  const row = e => e.closest('[data-scroll],.row.scroll,.hscroll,.card-strip,.field-row-wrapper,.hand-area,.db-chips,#play-decks,#set-menu');
+  const row = e => e.closest('[data-scroll],.row.scroll,.hscroll,.card-strip,#lib-lore-nav,.field-row-wrapper,.hand-area,.db-chips,#play-decks,#set-menu');
   for (const e of [root, document.scrollingElement, ...all]) if (e.scrollWidth > e.clientWidth + 1 && ((e === root && !/hidden|clip/.test(getComputedStyle(e).overflowX)) || e === document.scrollingElement || wide(e)) && !row(e) && !e.matches('input,select,textarea')) add('WIDE', e, `${e.scrollWidth} in ${e.clientWidth}`);
   const texts = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim()) continue; const e = n.parentElement; if (!e || getComputedStyle(e).webkitLineClamp !== 'none' || e.closest('svg,.cface,#ae-fx,[hidden],option,script,style,.sr,.vh,.visually-hidden')) continue; const b = vis(e); if (!b) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 1 && r.height > 1) texts.push({ e, r }); }

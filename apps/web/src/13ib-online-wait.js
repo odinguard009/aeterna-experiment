@@ -47,7 +47,7 @@ function renderOnlineStatus(text, more = '') {
   const app = $('app'); if (!app) return;
   if (!app.querySelector('.os-wait')) {
     app.innerHTML = `<div class="online-status"><div class="os-box os-wait"><div class="ld-art">${gateArt()}<div class="bar indet"><i></i></div></div><div id="os-text" role="status"></div><div id="os-more"></div>
-      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">NEXT FACT</button></section></div></div>`;
+      <section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p id="os-fact"></p><button class="ae-ghost" data-a="onl-fact">Next Fact</button></section></div></div>`;
     onlineFact(0);
   }
   const t = $('os-text'), m = $('os-more'); if (t.textContent !== text) t.textContent = text; if (m.innerHTML !== more) m.innerHTML = more;

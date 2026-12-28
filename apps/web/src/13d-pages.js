@@ -59,7 +59,8 @@ function setMsg(t, bad) { const m = $('set-msg'); if (!m) return; m.textContent 
 function setSection(id) {
   const s = $('set-s-' + id); if (!s) return;
   dqa('.set-body > section').forEach(x => { x.hidden = x !== s; });   // v0.137.0: one section at a time, like the mockup
-  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  dqa('#set-menu [data-a="set-sec"]').forEach(b => { const on = b.dataset.v === id; if (on && b.parentElement) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - 24;      // phone: the chosen tab is in sight
+    b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 // Appearance rows + the rest of the page state (called from renderSettings in 13-render.js)
 function renderSetPage() {

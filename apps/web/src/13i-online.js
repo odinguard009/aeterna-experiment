@@ -150,7 +150,7 @@ function renderOnline(showing) {
   if (!ON.frame) {
     const wait = ON.pvp && !ON.connecting && !ON.lostAt;
     renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. ${ON.open ? 'Your room is in the list of open rooms.' : ''} Room code: ${ON.room}` : 'Waiting for the match…',
-      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">PLAY THE BOT INSTEAD</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">Copy Invite Link</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">Play the Bot Instead</button>' : ''}<button class="ae-ghost" data-a="oleave">Cancel</button></div>`);
     return;
   }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
@@ -256,7 +256,7 @@ function onlinePick(d) {
   clearOnlinePick();
   return new Promise(res => {
     ON.pick = { uids: new Set(d.uids || []), mark: d.mark, buttons: d.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(safePickHtml(d.text));
+    $('pick-text').innerHTML = camelBreak(pickIcon(safePickHtml(d.text)));
     $('pick-btns').innerHTML = (d.buttons || []).map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-a="opk" data-v="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     renderOnline();

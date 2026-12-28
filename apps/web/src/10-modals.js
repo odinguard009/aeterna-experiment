@@ -3,6 +3,8 @@
    --------------------------------------------------------------------- */
 /* v0.91.0 U5 (docs/DESIGN.md U5 checklist): every modal names its kind in a chip (CSS draws it from data-kind) and a yes/no prompt
    (one primary button, the rest cancel) paints its primary yellow, the only yellow of the UI; titles, values and data-mi stay as they were */
+/** a joined card name ("HeavenlyThunder") inside HTML breaks between its words; fields keep their text */
+const camelBreak = html => (/<(textarea|select|style)/i.test(html) ? html : String(html).replace(/(<[^>]*>)|([a-z])(?=[A-Z])/g, (x, tag, ch) => tag || ch + '<wbr>'));
 function modalKind(c) {
   const t = c.title || '', vis = (c.buttons || []).filter(b => !b.hidden);
   return /Flash Timing/.test(t) ? 'FLASH TIMING' : /^Pay for /.test(t) ? 'PAYMENT' : /VICTORY|DEFEAT|MATCH OVER/.test(t) ? 'RESULT'
@@ -50,8 +52,8 @@ const iconize = t => esc(t).replace(IC_RE, (m, k) => icoSVG(k));
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const title = String(c.title || ''), plain = title.replace(IC_RE, '').trim();
-  $('modal-card-title').innerHTML = iconize(title.replace(/([a-z])(?=[A-Z])/g, '$1\u200b')); $('modal-card-title').classList.toggle('long', plain.length > 34);
-  $('modal-card-desc').innerHTML = c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '';
+  $('modal-card-title').innerHTML = camelBreak(iconize(title)); $('modal-card-title').classList.toggle('long', plain.length > 34);
+  $('modal-card-desc').innerHTML = camelBreak(c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '');
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('same', plain.toUpperCase().includes(kind) || kind === 'CHOICE' || kind === 'INFO'); mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
@@ -129,7 +131,7 @@ function endPeek(silent) {
 function paintPeek() {
   if (!PEEK) return;
   const c = PEEK.cfg; PEEK.btns = (c.peekButtons ? c.peekButtons() : []);
-  $('peek-text').innerHTML = `<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`;
+  $('peek-text').innerHTML = camelBreak(`<b>${esc(c.title)}</b>${c.peekHTML ? '<br>' + c.peekHTML() : '<br>Viewing the field.'}`);
   $('peek-btns').innerHTML = PEEK.btns.map((b, i) => `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-peekfn="${i}">${esc(titleCase(b.label))}</button>`).join('') + '<button class="modal-btn primary" data-peekfn="back">↩ Back to Dialog</button>';
 }
 function startPeek() {
@@ -162,7 +164,7 @@ function webPick(cfg) {
   clearPick(); matchOverlaysOff(false);
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
+    $('pick-text').innerHTML = camelBreak(pickIcon(String(cfg.text || '')));
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();

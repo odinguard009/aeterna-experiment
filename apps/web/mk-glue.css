@@ -1072,16 +1072,20 @@ html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}h
 html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
-html body .ae-ghost{letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
+html body .ae-ghost:not(#view-deckbuilder *){letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
 /* the same side space in every panel (it was 6 to 40 px, room for the cut corners that are gone) */
 html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
-html .mk .card .set-card{padding-inline:0}.empty-note{opacity:1!important;color:var(--ae-text2);font-size:calc(13px*var(--t))}
+html .mk .card .set-card{padding-inline:0}.empty-note:not(#view-deckbuilder *,#view-playmat *){opacity:1;color:var(--ae-text2);font-size:calc(13px*var(--t))}
 .mk .dk-add{text-align:center}.mk .dk-add .sub{width:100%}
 html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap:4px;min-height:120px!important}html:not(.layout-pc) .mk #dk-list .dk-add>*{margin:0;flex:none}
 /* light mode: dark amber where the text was yellow on a pale ground (contrast below 2 : 1) */
-:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl{border-color:#7a4a00}
+:root[data-mode="light"] :is(.fx-tag.fxt-mand,.fx-tpl,.fx-kw,.warn-note):not(#zoom-overlay *){color:#7a4a00}:root[data-mode="light"] .fx-tag.fxt-mand{background:#ffb84766}:root[data-mode="light"] .fx-tpl:not(#zoom-overlay *){border-color:#7a4a00}
 #onl-deck{font-size:calc(13px*var(--t));color:var(--ae-text2)}
-@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:not(.cards,.vlist),html #action-modal #modal-actions.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){grid-column:1/-1}}
+.card-strip:has(>.mull-card:only-child) .nm{display:none}
 /* a two-line label with an icon stands in the middle as one text; avatar names fit their box in larger text */
 #modal-actions .modal-btn:not(.cardbtn){display:block;align-content:center;text-align:center}#modal-actions .modal-btn:not(.cardbtn)>svg{display:inline-block;vertical-align:-.18em;margin-right:.45em}
 #av-dlg .av-g{grid-template-columns:repeat(auto-fill,minmax(calc(84px*var(--t)),1fr))}#av-dlg .av-o{min-width:0;padding-inline:6px}#av-dlg .av-o>span:last-child{max-width:100%;overflow-wrap:anywhere}
+.mk .lorenav .loreser button:not(.on){background:var(--chip);color:var(--text)}.mk .lorenav .loreser button{border:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2)}
+#view-playmat .fc-main>.opp-hand-pill{--h:19}   /* online board: the lean follows its height */
+html:not(.layout-pc) .mk .howsteps .go{flex:0 0 100%}   /* its own line on every phone (it fitted or not by one letter) */
