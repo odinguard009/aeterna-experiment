@@ -49,8 +49,6 @@ html[data-ts="small"] .mk { font-size: 13px; } html[data-ts="large"] .mk { font-
 .kbd-row { display: flex; align-items: center; gap: 12px; }
 .kbd-row kbd { flex: none; min-width: 112px; padding: 4px 10px; text-align: center; font: 800 .82em var(--f-num, inherit); background: var(--ae-panel2, #0001); box-shadow: inset 0 0 0 1px var(--ae-line2); clip-path: var(--par, none); }
 
-/* v0.146.0 audit: info buttons reach the 24 px minimum target size (WCAG 2.2) */
-.mk .inf{min-width:24px}
 /* v0.151.0 UI audit fixes (2026-10-27) */
 .mk .phonebar #pb-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:430px){.mk .phonebar{gap:6px;padding:0 10px}.mk .phonebar .brand .logo{display:none}}      /* 360 px phones: the title no longer runs into the colour diamond */
@@ -1117,3 +1115,11 @@ html.layout-pc .mk .lorebody>.row:last-child{padding-right:150px}   /* the Repor
 .cb-hit{display:flex;align-items:center;gap:10px;min-width:0;min-height:52px;padding:4px 8px;border:0;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:inherit;text-align:left;cursor:pointer}.cb-hit small{display:block;color:var(--dim)}.cb-hit>span:last-child{min-width:0;overflow-wrap:anywhere}
 .cb-pic{flex:none;width:44px;height:44px;background:#1b2736}.cb-hit:hover{box-shadow:inset 0 0 0 1px var(--you)}.cb-hit:focus-visible{outline:2px solid var(--you);outline-offset:2px}
 .cb-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0}.cb-row{display:flex;align-items:center;gap:8px;min-width:0}.cb-row>span{flex:0 0 88px;text-align:left}.cb-row .in{flex:1;min-width:0}.cb-acts{gap:8px;flex-wrap:wrap}
+/* Deck Builder: one bar "- i +" at the foot of a card. Always there on a phone and on a screen without a mouse, on hover with one (owner 2026-12-28). */
+html .mk .pgrid .tile .ov{inset:auto 5px 5px;gap:2px;justify-content:stretch}
+html .mk .pgrid .tile .ov button{flex:1;min-width:0;width:auto;height:32px;border-radius:0;clip-path:none;box-shadow:none}
+html .mk .pgrid .tile .ov button:hover{transform:none;filter:brightness(1.15)}
+html .mk .pgrid .tile .ov button:active{filter:brightness(.85)}
+.mk .pgrid .tile .alt-badge{bottom:42px}
+@container fr (max-width:700px){html .mk .pgrid .tile .ov{display:flex;opacity:1;transform:none;pointer-events:auto}}
+@media (hover:none){html .mk .pgrid .tile .ov{opacity:1;transform:none;pointer-events:auto}}

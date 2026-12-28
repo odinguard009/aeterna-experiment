@@ -26,7 +26,7 @@ if (!AV_FILTERS.some(f => f[0] === AV_FILTER)) AV_FILTER = 'none';
 /** The picture inside the frame. A picture that does not load leaves the letter visible. */
 function avatarInner(id = AVATAR) {
   const a = AVATARS.find(x => x[0] === id) || AVATARS[0];
-  const cb = id === 'chibi' ? CB_MINE && CB_MINE.look : (cbPreset(id) || [])[2]; if (cb) return `<i class="cb-i">${chibiSVG(cb)}</i>`;
+  const cb = id === 'chibi' ? CB_MINE && chibiSVG(CB_MINE.look) : cbPreset(id) && chibiArt(id.slice(3)); if (cb) return `<i class="cb-i">${cb}</i>`;
   if (id === 'own') return `<b>★</b>${AVPIC.url ? `<i style="background-image:url('${AVPIC.url}');background-size:cover;background-position:center"></i>` : ''}`;
   const src = cardImgSrc(a[0], true), [, name, cx, cy, w] = a, h = 983 / 675, pos = (c, k) => Math.max(0, Math.min(100, Math.round((c * k / w - .5) / (k / w - 1) * 1000) / 10));      // CSS background position of a window with its centre at c
   return `<b>${esc(name[0])}</b>${src ? `<i style="background-image:url('${src}');background-size:${Math.round(100 / w)}% auto;background-position:${pos(cx, 1)}% ${pos(cy, h)}%"></i>` : ''}`;
@@ -63,7 +63,7 @@ function avatarDialogHTML() {
   const cb = cbPreset(AVATAR), id = cb ? cb[0] : AVATAR === 'chibi' && CB_MINE ? CB_MINE.id : AVATAR, who = AVATAR === 'own' ? 'Your own picture' : AVATAR === 'chibi' ? 'Your own chibi' : (cb || AVATARS.find(a => a[0] === AVATAR) || AVATARS[0])[1], era = CBM.era || cbEraOf(AVATAR);
   return `<div id="av-dlg"><div class="av-top">${avatarHTML(84)}<div><b>${esc(who)}</b><span class="sub" translate="no">${esc(CARDS[id] ? CARDS[id].name : '')}</span>
     <label class="btn sm ae-upl"><span>Upload picture</span><input id="in-avatar" type="file" accept="image/*" aria-label="Upload your own profile picture"></label></div></div><div id="av-say" class="sub" role="status"></div>
-    <div class="sec">Chibi Key Spirits</div><div class="row cb-top"><select class="in" id="cb-era" aria-label="Anime series">${CHIBIS.map(([n]) => `<option${n === era ? ' selected' : ''}>${n}</option>`).join('')}</select><button type="button" class="btn sm" data-a="cb-open">Make Your Own</button></div>
+    <div class="sec">Chibi Key Spirits</div><div class="row cb-top"><select class="in" id="cb-era" aria-label="Chibi group">${CHIBIS.map(([n]) => `<option${n === era ? ' selected' : ''}>${n}</option>`).join('')}</select><button type="button" class="btn sm" data-a="cb-open">Make Your Own</button></div>
     <div class="av-g cb-g">${(CHIBIS.find(e => e[0] === era) || CHIBIS[0])[1].map(x => opt(AVATAR === 'cb:' + x[0], 'avatar', 'cb:' + x[0], x[1], pic('cb:' + x[0]))).join('')}</div>
     ${CB_MINE || AVPIC.url ? `<div class="sec">Your Own</div><div class="av-g">${CB_MINE ? opt(AVATAR === 'chibi', 'avatar', 'chibi', 'My chibi', pic('chibi')) : ''}${AVPIC.url ? opt(AVATAR === 'own', 'avatar', 'own', 'My picture', pic('own')) : ''}</div>` : ''}
     <div class="sec">Card Pictures</div><div class="av-g">${AVATARS.map(a => opt(AVATAR === a[0], 'avatar', a[0], a[1], pic(a[0]))).join('')}</div>
