@@ -187,17 +187,6 @@ function strikeView(ev, at0, card, turn) {
   for (const u of ev.foes.slice(1)) { const r = at0(u), R = r && ancLast(u, r), dn = ev.down.includes(u); if (R) cvPlay(BLOW, (x, ms) => { const q = strikeGeo(A(), R(), ca, card(u)); shieldAct(x, q, ms, dn); if (dn && ms > 400) HITS[strikeHit(strikeStyle(ca))](x, q, seg(ms, 400, BLOW)); }, { f }); }
   if (wins || lose) blow(cb, ca, B, A, { f: f * .8, lag: (lose ? 260 : 900) / .8, hitEl: el, big: false });      // the blocker strikes back in its own style; same BP: the two blows cross
 }
-/** who attacks whom: one arrow of light from edge to edge, never over the pictures, and a frame that closes on the target. a, b: getters */
-const sideCol = cpu => { const v = getComputedStyle(document.documentElement).getPropertyValue(cpu ? '--cpu' : '--you').trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : cpu ? '#ff5d6c' : '#3fd8b4'; };
-function aimShow(a, b, cpu, ms) {
-  const col = sideCol(cpu); fxWarm(col); cvPlay(ms, (x, t) => {
-    const A = a(), B = b(); if (!A || !B) return; const ax = A.x + A.w / 2, ay = A.y + A.h / 2, bx = B.x + B.w / 2, by = B.y + B.h / 2, an = Math.atan2(by - ay, bx - ax), C = Math.cos(an), S = Math.sin(an), D = Math.hypot(bx - ax, by - ay), out = R => Math.min(R.w / 2 / Math.max(.001, Math.abs(C)), R.h / 2 / Math.max(.001, Math.abs(S))) + 3;
-    const d0 = Math.min(out(A), D * .45), d1 = Math.max(d0 + 14, D - Math.min(out(B), D * .45)), p = t / ms, k = easeO(seg(p, .04, .4)), al = Math.min(1, p * 8) * (1 - seg(p, .84, 1)), w = Math.max(7, Math.min(13, A.w * .13)), at = d => [ax + C * d, ay + S * d], e = d0 + (d1 - d0) * k, P = []; for (let i = 0; i <= 10; i++) P.push(at(d0 + (e - w - d0) * i / 10));
-    x.save(); x.globalCompositeOperation = 'source-over'; ribbon(x, P, w * 1.7, '#05080f', al * .6); x.globalCompositeOperation = 'lighter'; ribbon(x, P, w, col, al); ribbon(x, P, w * .36, '#ffffff', al * .9); const q = seg(p, .4, .84), m = at(d0 + (e - d0) * ((q * 1.6) % 1)); if (q) spr(x, 'trace', m[0], m[1], w * 1.2, '#ffffff', al * Math.sin(((q * 1.6) % 1) * Math.PI), an + Math.PI / 2, w * 7); spr(x, 'soft', ...at(e - w), w * 4, col, al * .6); x.restore();
-    const h = at(e), H = (d, s) => [h[0] - C * d - S * s, h[1] - S * d + C * s]; x.globalAlpha = al; x.fillStyle = '#ffffff'; x.strokeStyle = col; x.lineWidth = 2; fxPath(x, [h, H(w * 2, w * 1.15), H(w * 1.35, 0), H(w * 2, -w * 1.15)]); x.closePath(); x.fill(); x.stroke();
-    const z = easeO(seg(p, .3, .52)); if (z) { const o = 14 * (1 - z) + 4, l = Math.min(B.w, B.h) * .24; for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const X = bx + sx * (B.w / 2 + o), Y = by + sy * (B.h / 2 + o); fxLine(x, [[X - sx * l, Y], [X, Y], [X, Y - sy * l]], 2.6, z < 1 ? '#ffffff' : col, al * z); } }
-  });
-}
 /** a card that is destroyed outside a strike or after it: it breaks apart in the light of its colour. o: the card of the last board, k: its place now */
 function fallShow(o, k) {
   const c = CARDS[o.id], r = k && k.x != null ? { x: k.x - o.r.w / 2, y: k.y - o.r.h / 2, w: o.r.w, h: o.r.h } : o.r, [c1, c2] = fxCol(c); fxWarm(c1, c2, '#ffffff');

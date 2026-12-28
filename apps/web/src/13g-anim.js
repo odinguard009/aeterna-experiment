@@ -86,7 +86,6 @@ function aeBeam(a, b, cpu, still, blk) {               // a, b: rect getters (an
   const place = d => { const A = a(), B = b(); if (!A || !B) return false;
     const x1 = A.x + A.w / 2, y1 = A.y + A.h / 2, dx = B.x + B.w / 2 - x1, dy = B.y + B.h / 2 - y1;
     placeR(d, { x: x1, y: y1 - 11, w: Math.hypot(dx, dy), h: 22 }); d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`); return true; };
-  if (!still) aimShow(a, b, cpu, 850);
   aeFx(`ae-a-beam${blk ? ' snd-block' : ''}${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
 }
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
