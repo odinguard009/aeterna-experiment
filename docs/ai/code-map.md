@@ -350,6 +350,9 @@ AE_KEEP, AE_DONE, fieldEls, uidOf, isSlide, slotOf, bodyOf, turnOf, OWN_MOVE, RU
 ## apps/web/src/13zb-pages.js (31 lines, ~1.3k tokens) — PAGES (v0.286.0, owner 2026-12-28): the movement and sound between pages and of the windows. The old page fades over 140 ms, lying over the new one, while the new one comes from the side it lies on (further in the menu, or deeper: from the
 PAGE_FX, PAGE_FLAT, pageFxOn, pageSnd, pageEnter, warmCards
 
+## apps/web/src/13zc-pages-more.js (78 lines, ~2.3k tokens) — PAGES, SECOND PART (v0.289.0, docs/ai/battle-fx-plan.md section 11): the tapped picture grows into the card page, a tile of the lobby grows into its page, the marker of a tab
+TAP, pageRun, pageGhost, cardGrow, tileGrow, TAB_ON, warnFx, canDismiss, RESULT_SEEN, resultPlay
+
 ## apps/web/src/14-images.js (355 lines, ~8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, libCount, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 

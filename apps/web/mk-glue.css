@@ -1081,3 +1081,7 @@ html.layout-pc .mk .dact .ab-in{grid-column:1/-1}
 .lob-bg{overflow:hidden}.lob-bg::after{content:"";position:absolute;left:-30%;top:-30%;width:90%;height:120%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--you) 20%,transparent),transparent);animation:lob-light 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes lob-light{to{transform:translate(90%,22%) scale(1.25)}}
 html.anim-off .lob-bg::after{animation:none}@media (prefers-reduced-motion:reduce){.lob-bg::after{animation:none}}
+/* v0.289.0 pages, second part (13zc-pages-more.js) */
+.pg-ghost{position:fixed;z-index:70;pointer-events:none;transform-origin:0 0;background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2))}#cp-tilt{z-index:1}
+.step-warn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.rs-dk-art{position:relative}.rs-light{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%)}

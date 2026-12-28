@@ -102,7 +102,7 @@ function artChoicesHTML(id, act, cur) {
 /** apply a choice of artChoicesHTML as the card's deck / battle art */
 function artPick(id, v) { if (v.startsWith('v:')) setArtV(id, v.slice(2)); else if (v.slice(2) === id) setArtOrig(id); else setArt(id, v.slice(2)); }
 const cpIds = id => { const l = typeof LIBV !== 'undefined' && LIBV.list.includes(id) ? LIBV.list : Object.keys(CARDS).filter(x => !CARDS[x].token && !x.startsWith('TRAIN-')).sort(DB_COLL.compare); return l; };
-function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = '', CP_VIEW = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); }
+function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = '', CP_VIEW = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); cardGrow(id); }
 function renderCardPage() {
   const el = $('cp-page'), front = CARDS[CP_ID]; if (!el || !front) return;
   const sideCard = rebirthSideOf(CP_ID), showB = !!sideCard && CP_SIDE === CP_ID, c = showB ? sideCard : front;      // Rebirth: the Side B button swaps the face, name, text and levels

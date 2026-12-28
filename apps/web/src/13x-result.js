@@ -56,7 +56,7 @@ function showGameOver() {
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
   const rid = randOf(), rd = rid ? PREBUILT.find(d => d.id === rid) : null;      // your own random deck is already in your list
   const have = !!rd && SLOTS.some((s, i) => sameDeck(dkCards(i), cleanDeck(rd.cards)));
-  setTimeout(resultFit, 0);
+  const g = G; setTimeout(() => { resultFit(); resultPlay(g); }, 0);
   return modal({
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),

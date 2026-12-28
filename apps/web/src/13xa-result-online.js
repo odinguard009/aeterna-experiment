@@ -27,7 +27,7 @@ async function onlineOver(summary) {
   if (!d.W) ON.report = d.port || { online: true, decks: d.decks };      // the bug icon and the game log send it along
   const list = (title, cards) => uiInfo(title, deckListHTML(Object.keys(cards).flatMap(id => Array(cards[id]).fill(id))));
   for (;;) {
-    setTimeout(resultFit, 0);
+    setTimeout(() => { resultFit(); resultPlay(o); }, 0);
     const v = await modal({ uiOnly: true, wide: true, title: d.W ? '🏁 MATCH OVER' : d.draw ? '🏁 MATCH OVER · DRAW' : d.won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(d),
       buttons: [again ? { label: 'Rematch', cls: 'primary', value: 'again' } : { label: 'Online Lobby', cls: 'primary', value: 'online' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
         { label: 'View Board', value: 'board' }, ...(d.port ? [{ label: 'Save Replay', value: 'replay' }] : []),      // the only place that has the replay of an online match
