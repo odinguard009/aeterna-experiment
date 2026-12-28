@@ -31698,7 +31698,8 @@
        "name": [
         "10th Diva"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can return a \"10th Diva\" from your Trash to the Hand."

@@ -433,7 +433,8 @@
        "name": [
         "Shirakaba Risa"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand.",
@@ -511,7 +512,8 @@
        "name": [
         "Daichi Nono"
        ]
-      }
+      },
+      "anyType": true
      }
     ],
     "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand.",

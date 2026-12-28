@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.290.0** (15,666 of 15,668 cards playable, 4,541 complete). Download `aeterna-v0.290.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.291.0** (15,666 of 15,668 cards playable, 4,541 complete). Download `aeterna-v0.291.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.291.0 | 2026-12-28 | 100 more complete cards from BS60 on (4,541); second Japanese reading and a 100-card sample |
 | v0.290.0 | 2026-12-28 | Back button that stays in the game, themed lists, your own decks for the CPU, player name, pixel art avatars from any card, "- i +" on every card of the Deck Builder |
 | v0.289.1 | 2026-12-28 | Online match with the same dialogs as a match against the CPU, choose the order of effects online; smoother result screen; light on card sleeves |
 | v0.289.0 | 2026-12-28 | Tidy rectangular dialogs and pages, your Key Card in the lobby, opening with both Key Cards, badges, best moment |

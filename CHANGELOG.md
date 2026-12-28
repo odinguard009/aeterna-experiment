@@ -4,6 +4,18 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.291.0
+- **100 more complete cards from BS60 on: 4,541 in all.** Among them "Blood Crystal" cards that answer a Spirit destroyed or depleted by your effects, "Azure Wave" and "Armored Beast" cards, cards that work from the Hand, the Trash or a set Mirage, and more collaboration cards (Gundam, Evangelion, Kamen Rider, TIGER & BUNNY, Godzilla). Every printed sentence of a new card is tested both ways.
+- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: CB24-031 can also set "Giff" as your Mirage, not only summon it. No other complete card has this mistake.
+- **A random sample of 100 older complete cards** found no wrong card. The search for one weak spot it showed found BS76-CP01, which could not return the Magic "Generator Flame"; it is fixed.
+- **Rules corrected on older cards:**
+  - Nexuses that "can't be destroyed by opposing effects" through another card are really safe now (BSC49-081);
+  - a Spirit depleted because its Soul Core paid for an Advent counts as depleted by the effect of the card that advents (official Q&A);
+  - "another Spirit/Nexus" in the condition of a constant effect never counts the card itself;
+  - a combined Brave that is unaffected by opposing effects can't be chosen by effects that destroy or return a Brave.
+- **Checks:** full tests and the regression run on GitHub. No page, colour or button changed.
+- Known simplification: with CB26-056 the CPU looks at the three cards and keeps their order.
+
 ## v0.290.0
 - **Back stays in the game, lists fit the theme, and avatars you make yourself.** No card and no rule changed.
   - **Back button:** the back button of a phone, of the browser and Backspace on a PC go to the page before. An open dialog or a large card closes first, a match asks before you concede, and on Home a message says that the next press leaves Aeterna.

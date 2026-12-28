@@ -5770,7 +5770,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "RETURN_TRASH",
@@ -5779,7 +5780,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "SEND_TOKEN",
@@ -5807,7 +5809,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "RETURN_TRASH",
@@ -5816,7 +5819,8 @@
         "Generator",
         "HermitDragon"
        ]
-      }
+      },
+      "anyType": true
      },
      {
       "do": "SEND_TOKEN",
