@@ -55,12 +55,13 @@ function sndLevels() { if (!SND.ac) return; const t = SND.ac.currentTime; SND.mu
 
 /* ---- effects ---- */
 const SND_OFTEN = ['core', 'turncard', 'card', 'draw', 'step', 'soul'];      // owner 2026-12-28: the sounds of every moved card and core stay in the background, a row of them fades
+const SND_UP = { 'go-star': 2, 'in-accel': 2 };      // measured 2026-12-28: 8 to 12 dB below the other sounds of their family
 /** play one effect now; the same one at most every 90 ms, six shards or gems of one moment are one sound */
 function snd(n, vol = 1) {
   if (SIM || !SETTINGS.sound) return; const t = performance.now(), gap = t - (SND.last[n] || -9999), often = SND_OFTEN.includes(n); if (gap < (often ? 150 : 90)) return; SND.last[n] = t; if (often && gap < 700) vol *= .6;
   if (!SND.ac || !SND.buf[n]) { if (SND.log) SND.log.push('(' + n + ')'); return; }      // the test log: in brackets = asked for, not ready
   if (SND.ac.state === 'suspended') SND.ac.resume();
-  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol; if (!/^(tap|win|lose|gate|key|turn|heart)$/.test(n)) s.playbackRate.value = .97 + (SND.ac.currentTime * 7.3 % 1) * .06;      /* never twice exactly the same */ s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
+  const s = SND.ac.createBufferSource(), g = SND.ac.createGain(); s.buffer = SND.buf[n]; g.gain.value = vol * (SND_UP[n] || 1); if (!/^(tap|win|lose|gate|key|turn|heart)$/.test(n)) s.playbackRate.value = .97 + (SND.ac.currentTime * 7.3 % 1) * .06;      /* never twice exactly the same */ s.connect(g); g.connect(SND.fx); s.start(); if (SND.log) SND.log.push(n);
   const c = SND.cur; if (c && /^(hit.*|destroy|burst|summon|turn|tier[56])$/.test(n)) { const a = SND.ac.currentTime, p = c.g.gain; p.cancelScheduledValues(a); p.setTargetAtTime((c.vol || 1) / 2, a, .02); p.setTargetAtTime(c.vol || 1, a + .3, .25); }      // the music steps back for a big hit
 }
 const SFX_OF = { card: 'draw', win: 'win', lose: 'lose' };

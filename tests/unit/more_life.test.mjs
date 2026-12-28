@@ -59,3 +59,17 @@ test('ML-08 a built-in playmat is chosen, kept and taken back; seasons and day p
     o.push([0, 2, 5, 6, 9, 11].map(seasonOf).join(), [3, 7, 12, 18, 22].map(dayPart).join()); lobbySky(new Date(2026, 3, 1, 12)); o.push(document.querySelectorAll('.lob-se').length); BS.SETTINGS.weather = 'on'; lobbySky(new Date(2026, 3, 1, 12)); o.push(document.querySelector('.lob-se').dataset.s); return o; });
   assert.deepEqual(r, ['grove', 'grove', '', false, '', 'snow,petal,spark,spark,leaf,snow', 'night,morning,day,evening,night', 0, 'petal']); await cx.close();
 });
+test('ML-09 the light on your sleeves: on the set Burst on PC, phone and landscape, on the deck pile of the PC, never on the Trash or the other side; it keeps its place in time when the board is drawn again; Reduced and Off have none', async () => {
+  for (const [vp, mob, want] of /** @type {any} */ ([[{ width: 1280, height: 760 }, false, 2], [{ width: 390, height: 780 }, true, 1], [{ width: 844, height: 390 }, true, 1]])) {
+    const { cx, page, errors } = await open(mob, vp);
+    const r = await page.evaluate(async () => { const G = match(), id = of(c => c.type === 'Spirit'), o = [], slv = () => document.getAnimations().filter(a => /** @type {any} */ (a).animationName === 'slv').filter(a => a.effect.target.getBoundingClientRect().width > 15), at = () => slv().map(a => Math.round(+a.currentTime));
+      G.p.player.burst = { id }; G.p.opponent.burst = { id }; G.p.player.trash.push(BS.mkInst(id)); BS.render(); await w(700); o.push(slv().length, slv().every(a => a.effect.target.closest('.side-you') && !a.effect.target.closest('.trash2')));
+      const t = at()[0]; for (let i = 0; i < 4; i++) { BS.render(); await w(100); } o.push(at()[0] >= t + 380); for (const m of ['reduced', 'off']) { BS.SETTINGS.anim = m; BS.render(); await w(60); o.push(slv().length); } return o; });
+    assert.deepEqual(r, [want, true, true, 0, 0], JSON.stringify(vp)); assert.deepEqual(errors, []); await cx.close();
+  }
+});
+test('ML-10 the CPU reacts to its own Burst, not to yours', async () => {
+  const { cx, page } = await open();
+  const r = await page.evaluate(async () => { const G = match(), o = [], id = of(c => c.type === 'Spirit'); for (const side of ['opponent', 'player']) { FEEL_AT = -1e6; BS.aeQueueReset(); webView({ type: 'burst', side, id }); await w(120); o.push(document.querySelectorAll('.ae-feel').length); document.querySelectorAll('.ae-feel').forEach(e => e.remove()); } return o; });
+  assert.deepEqual(r, [1, 0]); await cx.close();
+});

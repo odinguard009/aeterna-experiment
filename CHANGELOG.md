@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.289.1
+- **The online match looks and behaves like a match against the CPU.** No card and no rule changed.
+  - A choice of cards shows the cards with their text; before, an online match showed only a list of names. "View Field" is there too.
+  - The panels on a phone read Life, Reserve, Hand, Deck, Trash, Count, Void and Banished in full, with one core icon that keeps its size.
+  - The quiet life of the board (playmat light, weather, sleeve light) runs online; it never started there before.
+  - The NEXT button and the LOG button use the drawn icons; the NEXT arrow no longer covers its word. "BURST-MIR" is no longer cut with large text.
+- **Card sleeves have one slow light** on your set Burst and, on PC, on your Deck, with animations on Full. The motion of before was too small to see. No card moves.
+- **Sounds:** all 111 files were measured. None clips or is cut off at the end; two quiet effects (a star strike and Accel) play twice as strong.
+- **Checks:** every kind of question that an online server asks is now measured in seven screen sizes by an automatic test, with the longest card names. At a phone size with a processor slowed to a quarter, the opening and the result screen run as smoothly as in v0.288.0. Not checked: a real phone, and the sounds by ear.
+
 ## v0.289.0
 - **Tidy dialogs and pages, and a livelier game around the match.** No card and no rule changed.
 - **Owner review of the dialogs:** only main buttons lean now; dialogs, card rows, tags, fields, panels and second buttons are rectangles.

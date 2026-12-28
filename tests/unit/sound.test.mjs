@@ -84,3 +84,12 @@ test('SND7 browser: the lobby track is ready before the first press; where the b
   await page.waitForFunction(() => BS.SND.cur.src.length === 1, null, { timeout: 2000 }); await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 3000 });
   assert.deepEqual(errors, []); await cx.close();
 });
+test('SND-M browser: every sound file is sound: no clipping, no hard cut at the end, and an effect is heard next to the others (measured; nobody listens in a test)', async () => {
+  const { cx, page } = await open(), bad = [];
+  for (let i = 0; i < files.length; i += 20) bad.push(...await page.evaluate(async list => (await Promise.all(list.map(async ([n, s]) => {
+    const B = await new OfflineAudioContext(2, 44100, 44100).decodeAudioData(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), x = B.getChannelData(0), W = 2205, o = []; let pk = 0, clip = 0, loud = 0, end = 0;
+    for (let i = 0, e = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > pk) pk = a; if (a >= .999) clip++; e += a * a; if (i % W === W - 1) { loud = Math.max(loud, Math.sqrt(e / W)); e = 0; } if (i > x.length - 176) end = Math.max(end, a); }
+    if (clip > 3) o.push(n + ' clips'); if (end > pk * .05) o.push(n + ' is cut off'); if (loud * (SND_UP[n] || 1) < .04) o.push(n + ' is too quiet'); return o;
+  }))).flat(), files.slice(i, i + 20).map(f => [f, readFileSync(DIR + f + '.mp3').toString('base64')])));
+  assert.deepEqual(bad, []); await cx.close();
+});

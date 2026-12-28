@@ -37,15 +37,15 @@ function animAlive(prev, now) {
 /* idle particles: one quiet layer per match on the battle screen (Full only); removed when the setting or the screen changes */
 /** v0.285.1 weather (Settings, off by default): a few faint particles in the colour of the Nexus that is active, the turn player's newest one first */
 function weather(on) {
-  const old = $('ae-wx'), P = on && SETTINGS.weather === 'on' ? [G.p[G.active], G.p[G.active === 'player' ? 'opponent' : 'player']].map(p => p.nexus[p.nexus.length - 1]).find(Boolean) : null, c = P && CARDS[P.id], col = c ? (c.colors || [c.symbol])[0] : '';
+  const old = $('ae-wx'), g = ON.frame ? { active: ON.frame.a, p: ON.frame.p } : G, P = on && SETTINGS.weather === 'on' ? [g.p[g.active], g.p[g.active === 'player' ? 'opponent' : 'player']].map(p => p.nexus[p.nexus.length - 1]).find(Boolean) : null, c = P && CARDS[P.id], col = c ? (c.colors || [c.symbol])[0] : '';
   if (old && c && old.dataset.c === col) return; if (old) old.remove(); if (!c) return;
   const d = document.createElement('div'); d.id = 'ae-wx'; d.dataset.c = col; d.setAttribute('aria-hidden', 'true'); d.style.setProperty('--c', fxCol(c)[0]);
   d.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 61 + 7) % 100}%;--d:${11 + (i * 5) % 9}s;--w:-${(i * 3) % 17}s;--z:${3 + i % 4}px;--k:${(i * 29) % 90 - 45}px"></i>`).join(''); $('view-playmat').appendChild(d);
 }
 function aliveIdle() {
-  document.documentElement.classList.toggle('anim-off', !SIM && animMode() === 'off');      // Off: the looping glows stand still too
+  document.documentElement.classList.toggle('anim-off', !SIM && animMode() === 'off'); document.documentElement.classList.toggle('anim-full', !SIM && animMode() === 'full');      // Off: the looping glows stand still too
   const host = $('view-playmat'), old = $('ae-idle');
-  const on = !SIM && !!G && !G.over && animMode() === 'full' && host && host.classList.contains('active');
+  const on = !SIM && (ON.frame ? !ON.over : !!G && !G.over) && animMode() === 'full' && host && host.classList.contains('active');
   $('ae-fx').classList.toggle('fx-cv', animMode() === 'full'); if (on) fxLoad(); weather(on); if (!on) { if (old) old.remove(); return; }
   if (old) return;
   const d = document.createElement('div'); d.id = 'ae-idle'; d.setAttribute('aria-hidden', 'true');
