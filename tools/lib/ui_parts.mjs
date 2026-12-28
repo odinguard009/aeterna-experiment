@@ -3,7 +3,7 @@
 // (not to the page: a panel that grows does not report everything below it) and the styles that make its look. Baseline: tests/visual/parts.json.
 import { SCREENS } from './ui_measure.mjs';
 export const PART_VIEWS = [{ name: '390x844', w: 390, h: 844 }, { name: '768x1024', w: 768, h: 1024 }, { name: '1280x720', w: 1280, h: 720 }];
-/* a font in which every character is half as wide as it is high: letters of Windows and Linux differ by some percent, so lines broke elsewhere and parts seemed to move (2026-12-28) */
+/* a font in which every character is half as wide as it is high: letters of Windows and Linux differ by some percent, so lines broke elsewhere and parts seemed to move (2026-12-28). geometricPrecision: Linux otherwise rounds each letter to whole pixels (6.5 -> 6), Windows does not */
 const EVEN = 'AAEAAAAKAIAAAwAgT1MvMkWXQ8EAAAEoAAAAYGNtYXAAH7kUAAABkAAAAGRnbHlmERARDgAAAfwAAAA0aGVhZC+5ESIAAACsAAAANmhoZWEFegE4AAAA5AAAACRobXR4AjAAPAAAAYgAAAAGbG9jYQAaAA0AAAH0AAAABm1heHAABAAGAAABCAAAACBuYW1lXkZNewAAAjAAAABXcG9zdABIAAAAAAKIAAAAJgABAAAAAQAAy+u/ol8PPPUAAwPoAAAAAOdXZycAAAAA51dnJwA8AAABuAH0AAAAAwACAAAAAAAAAAEAAAOE/wYAAAH0ADwAPAG4AAEAAAAAAAAAAAAAAAAAAAABAAEAAAACAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwH0AZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACD//wOE/wYAAAOEAPoAAAAAAAAAAAAAAAAAAAAgAAAB9AA8ADwAAAAAAAMAAAADAAAAHAADAAEAAAAcAAMACgAAADwABAAgAAAABAAEAAEAAAAg//8AAAAg////4QABAAAAAAANAAAAAAAoAAAAAAAAAAIAAAAgAADX/wAAAAEAAOAAAAH//wAAAAEAAAANABoAAAABADwAAAG4AfQAAwAAMxEhETwBfAH0/gwAAAEAPAAAAbgB9AADAAAzESERPAF8AfT+DAAAAAAEADYAAQAAAAAAAQAEAAAAAQAAAAAAAgAHAAQAAwABBAkAAQAIAAsAAwABBAkAAgAOABNFdmVuUmVndWxhcgBFAHYAZQBuAFIAZQBnAHUAbABhAHIAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAEQAAA==';
 export const BASE = 'tests/visual/parts.json';
 /** runs inside the page */
@@ -33,7 +33,7 @@ export async function readParts(page, only) {
 export async function partsPage(browser, v, url) {
   const ctx = await browser.newContext({ viewport: { width: v.w, height: v.h }, isMobile: v.w < 700, hasTouch: v.w < 700, reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-12-28T10:00:00Z'));
   await page.addInitScript(() => { let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; }); await page.goto(url); await page.waitForFunction(() => !!window.BS); await page.evaluate(() => { BS.closeModal(null); });
-  await page.addStyleTag({ content: `@font-face{font-family:Even;src:url(data:font/ttf;base64,${EVEN})}*,*::before,*::after{animation:none!important;transition:none!important;font-family:Even!important}` }); if (!await page.evaluate(() => document.fonts.load('16px Even', 'aÉ★日').then(l => l.length > 0))) throw new Error('the measuring font did not load'); return { ctx, page };
+  await page.addStyleTag({ content: `@font-face{font-family:Even;font-weight:1 1000;src:url(data:font/ttf;base64,${EVEN})}*,*::before,*::after{animation:none!important;transition:none!important;font-family:Even!important;font-synthesis:none!important;text-rendering:geometricPrecision!important}` }); if (!await page.evaluate(() => document.fonts.load('16px Even', 'aÉ★日').then(l => l.length > 0))) throw new Error('the measuring font did not load'); return { ctx, page };
 }
 const STYLE = ['display', 'font size', 'font weight', 'text colour', 'background', 'background picture', 'padding', 'border', 'corner radius', 'shape', 'panel shape', 'opacity'];
 /** what is different, one line per part. A few pixels may differ between systems. */
