@@ -305,10 +305,13 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (56 lines, ~1.1k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugNote, bugFile, bugSend, reportDevice, reportId, reportOpen
 
+## apps/web/src/13pz-chibi.js (111 lines, ~6k tokens) — CHIBI AVATARS (owner 2026-12-28): small drawn versions of the Key Spirits of the anime casts, one for each colour in each era, and a maker that turns any card into one.
+CB_PARTS, CB_NAMES, CB_COLS, CHIBIS, cbMix, cbRead, cbText, chibiSVG, CB_FAM, chibiOf, CB_KEY, cbStored, CB_MINE, CBM, cbPreset, cbEraOf, chibiFind, cbHits, chibiMakerHTML, chibiPrompt, cbKeep, cbDraw, chibiAct
+
 ## apps/web/src/13q-progress.js (66 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
 RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, historyDialog, pfClean, pfNameHTML, pfNameEdit, renderProfilePage
 
-## apps/web/src/13qa-avatar.js (69 lines, ~2k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
+## apps/web/src/13qa-avatar.js (74 lines, ~2.3k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
 AVATARS, AV_FRAMES, AV_FILTERS, AVATAR_KEY, AVPIC, avStored, avStore, avId, AVATAR, avOpen, avatarInner, avatarCls, avatarHTML, avatarSync, avatarChanged, setAvatar, setAvatarLook, avatarUse, avatarUpload, avatarSay, avatarDialogHTML, avatarDialog
 
 ## apps/web/src/13r-learn.js (64 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
@@ -437,5 +440,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (415 lines, ~9.2k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (416 lines, ~9.3k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_MUSIC_MS, LOADER_TPL, showLoading, hideLoading, BOOT_PICS, toggleFullscreen, scenarioFromHash

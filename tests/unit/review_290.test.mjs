@@ -76,3 +76,25 @@ test('R290-12 the magnifier stands in the lower left corner of a card, on the ph
     assert.ok(r.length && r.every(Boolean), (mob ? 'phone ' : 'PC ') + r); await cx.close();
   }
 });
+
+test('R290-03a the chibi set has one Key Spirit for each of the six colors in each of the eight series, each card once and in its color', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(() => { const o = ['red', 'purple', 'green', 'white', 'yellow', 'blue'], bad = [], ids = [];
+    for (const [era, L] of BS.CHIBIS) { if (L.length !== 6) bad.push(era); L.forEach(([id, who, look], i) => { ids.push(id); const c = BS.CARDS[id]; if (!c || !(c.colors || [c.symbol]).includes(o[i]) || !who || BS.cbText(BS.cbRead(look)) !== look) bad.push(id + ' ' + (c && (c.colors || c.symbol))); }); }
+    return { eras: BS.CHIBIS.length, bad, dup: ids.length - new Set(ids).size, sick: ids.filter(id => /NaN|undefined/.test(BS.chibiSVG(BS.chibiOf(id)))) }; });
+  assert.deepEqual(r, { eras: 8, bad: [], dup: 0, sick: [] }); assert.deepEqual(errors, []); await cx.close();
+});
+test('R290-03b a chibi of any card: the same card always gives the same look, a search finds it, the parts can be changed and the result stays as the avatar', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(async () => {
+    const w = ms => new Promise(x => setTimeout(x, ms)), out = {}, q = s => document.querySelector(s); localStorage.removeItem('bse.avatar.chibi.v1');
+    BS.switchView('view-profile'); q('#pf-page [data-a="pf-avatars"]').click(); await w(60); q('#av-dlg [data-a="avatar"][data-v="cb:BS10-X04"]') ? 0 : (q('#cb-era').value = 'Brave', q('#cb-era').dispatchEvent(new Event('change', { bubbles: true })));
+    q('#av-dlg [data-v="cb:BS10-X04"]').click(); out.preset = BS.AVATAR; out.drawn = !!q('.av-me svg'); BS.setAvatar('cb:NOPE'); BS.setAvatar('chibi'); out.refused = BS.AVATAR;
+    q('[data-a="cb-open"]').click(); const i = q('#cb-q'); i.value = 'odin'; i.dispatchEvent(new Event('input', { bubbles: true })); out.word = /\bOdin/.test(q('.cb-hit').textContent); i.value = 'siegfried'; i.dispatchEvent(new Event('input', { bubbles: true })); const h = q('.cb-hit'); out.hit = /Siegfried/.test(h.textContent); const id = h.dataset.v; h.click();
+    out.same = BS.CBM.look === BS.chibiOf(id) && BS.chibiOf(id) === BS.chibiOf(id); out.head = BS.cbRead(BS.CBM.look).head; const s = q('#cb-main'); s.value = 'blue'; s.dispatchEvent(new Event('change', { bubbles: true })); out.main = BS.cbRead(BS.CBM.look).main;
+    out.prompt = /chibi/.test(BS.chibiPrompt()) && /Siegfried/.test(BS.chibiPrompt()); out.now = [BS.AVATAR, localStorage.getItem('bse.avatar.v1'), localStorage.getItem('bse.avatar.chibi.v1').split('|')[1] === id]; BS.closeModal(null); return out;
+  });
+  assert.deepEqual(r, { preset: 'cb:BS10-X04', drawn: true, refused: 'cb:BS10-X04', word: true, hit: true, same: true, head: 'dragon', main: 'blue', prompt: true, now: ['chibi', 'chibi', true] }); assert.deepEqual(errors, []); await cx.close();
+});
+test('R290-03c a stored look with foreign text draws a plain chibi and puts nothing else into the page', async () => {
+  const { cx, page, errors } = await open(true), r = await page.evaluate(() => { const t = '<img src=x>,toString,constructor,"onload=1,x,__proto__,toString'; return [BS.cbText(BS.cbRead(t)), /<img|onload|NaN|undefined/.test(BS.chibiSVG(t))]; });
+  assert.deepEqual(r, ['dragon,none,none,none,bright,red,yellow', false]); assert.deepEqual(errors, []); await cx.close();
+});
