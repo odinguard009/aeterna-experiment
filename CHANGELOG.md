@@ -6,8 +6,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.288.0
 - **100 more complete cards from BS60 on: 4,441 in all.** Among them the "Armored Beast" cards that swap between the Hand and the Removed Zone, cards that answer a core from the Void or a Curse, the Awaken cards of SD66 and more collaboration cards (Kamen Rider, Ultraman, Evangelion, Gundam, Godzilla, TIGER & BUNNY). Every printed sentence of a new card is tested both ways.
-- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: the Accel of BSC45-021 could destroy an Ultimate, its text names a Spirit. The same check over all complete cards found BSC42-081 (Flash).
-- **A random sample of 100 older complete cards** found one mistake: BS69-063 accepted any "Primordial" Nexus where its text asks for a "Primordial" Grandwalker Nexus. BS69-049 had the same gap. Both are fixed.
+- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: the Accel of BSC45-021 could destroy an Ultimate, its text names a Spirit. The same check over all complete cards found no other wrong card.
+- **A random sample of 100 older complete cards** found two mistakes: BS69-063 accepted any "Primordial" Nexus where its text asks for a "Primordial" Grandwalker Nexus (BS69-049 had the same gap), and SD29-CP02 kept its +2000 BP after its Soul Core had left. All three are fixed; no other card has either mistake.
 - **Rules corrected on older cards:**
   - a revealed card that matches must be added to the Hand; it may only be declined where the text says "can add", "up to" or names a price (official Q&A);
   - cards that one effect discards leave the Hand together, so a Hand protection with a Hand limit is judged on the Hand before the discard;

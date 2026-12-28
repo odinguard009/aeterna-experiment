@@ -2336,6 +2336,51 @@
   }
  },
  {
+  "id": "CB24-CP02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 2,
+      "voidPerDepleted": true
+     }
+    ],
+    "raw": "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "to": "own",
+    "match": {
+     "family": [
+      "Kamen",
+      "Enemy"
+     ],
+     "type": "Spirit"
+    },
+    "mode": "attacking",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
+   }
+  ]
+ },
+ {
   "id": "CB24-CP06",
   "fxComplete": false,
   "residual": [

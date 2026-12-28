@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.241.0 | 2026-11-29 | Play a friend: two human players in one online room (Aegis parity P1). The lobby has a PLAY A FRIEND card: CREATE makes a room code to send, JOIN take... |
 | v0.240.0 | 2026-11-29 | Two human seats (Aegis parity P0): every prompt goes to the seat it concerns. Found by running red vs mitra seed 6 with both seats non-CPU: the paymen... |
 | v0.239.0 | 2026-11-15 | PF9 UI fixes from the owner's phone screenshots: one animation at a time, cues that stay on their card, Field order, readable effect text, family and... |
-| v0.238.0 | 2026-11-15 | Rules audit rows, one trigger pool for both players, 21 Imagine Braves complete. Complete 3,213 -> 3,234 (+21), playable 15,548 / 15,550. |
 
 ## Architecture
 ```mermaid

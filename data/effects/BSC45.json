@@ -680,7 +680,8 @@
       "coresLe": 1
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Purple Core) (Six-Color Core))}} Destroy a Spirit with one core or less on it. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Purple Core) (Six-Color Core))}} Destroy a Spirit with one core or less on it. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "LEAVES",

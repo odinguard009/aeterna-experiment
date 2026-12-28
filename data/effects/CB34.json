@@ -854,19 +854,64 @@
  },
  {
   "id": "CB34-034",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Zero-One\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, Then, you can put a core from the Void to any of your Spirits.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero-One"
+   ],
+   "counterGe": 0,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1, Then, you can put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_SWAP",
+      "match": {
+       "family": [
+        "Kamen"
+       ]
+      }
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
+   }
+  ]
  },
  {
   "id": "CB34-035",
@@ -1753,6 +1798,44 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) The opposing Burst can't activate."
+   }
+  ]
+ },
+ {
+  "id": "CB34-RV010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kuuga"
+     ],
+     "type": "Spirit"
+    },
+    "all": true,
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "Once per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "Increase the number of cards you draw by +1."
    }
   ]
  },

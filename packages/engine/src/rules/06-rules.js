@@ -521,11 +521,6 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   const t = magicTargets(p, inst, ctx);
   return !(t && !t.length);
 }
-function magicText(card) {
-  const m = card.magic; if (!m) return card.desc;
-  if (m.by) return Object.entries(m.by).map(([k, b]) => `[${k === 'MAIN' ? 'Main' : 'Flash'}] ${MAGIC_FX[b.effect].text(b.value, b)}`).join(' ');
-  return `${m.timing.map(x => '[' + (x === 'MAIN' ? 'Main' : 'Flash') + ']').join('')} ${m.effect ? MAGIC_FX[m.effect].text(m.value, m) : card.desc}`;
-}
 /* v392 STATIC MAGIC_WALL {colors} ("{{iw|Red/Purple}} (Opposing Turn) When the opponent uses a Red/Purple Magic effect, by exhausting this Spirit, negate that effect"; Ice Wall):
    called by castMagic after the cost is paid and before the effect; a refreshed Spirit of the other player (on that player's own opponent's turn only) is exhausted to cancel the effect (the Magic card still goes to the Trash).
    Not applied to a Magic cast from the Burst. The CPU always negates; a human is asked. */

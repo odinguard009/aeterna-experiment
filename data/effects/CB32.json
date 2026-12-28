@@ -1164,6 +1164,82 @@
   ]
  },
  {
+  "id": "CB32-049",
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 1,
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ],
+      "match": {
+       "name": [
+        "Kaiju",
+        "S-class Species",
+        "Seijin",
+        "Genegarg",
+        "Mefilas ［Alien］",
+        "DemonStar Stein-Goyle",
+        "Zetton"
+       ],
+       "color": [
+        "red",
+        "purple"
+       ]
+      },
+      "pay": true,
+      "noCharge": true,
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kaiju",
+      "S-class Species",
+      "Seijin",
+      "Genegarg",
+      "Mefilas ［Alien］",
+      "DemonStar Stein-Goyle",
+      "Belial",
+      "Zetton"
+     ],
+     "type": "Spirit"
+    },
+    "lv": [
+     1
+    ],
+    "raw": "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "CB32-053",
   "fxComplete": true,
   "trashTrigger": {
@@ -1200,6 +1276,41 @@
      "n": 3,
      "if": {
       "counterGe": 8
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "CB32-054",
+  "fxComplete": true,
+  "handCost": {
+   "n": 5,
+   "if": {
+    "controlName": "Ultraman Arc"
+   }
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 20000
+    },
+    {
+     "do": "OPP_MAGIC_LIFE_TAX_TURN",
+     "if": {
+      "ownCtrlMatch": {
+       "name": [
+        "Ultraman Arc"
+       ],
+       "hasBrave": true
+      }
      }
     }
    ]

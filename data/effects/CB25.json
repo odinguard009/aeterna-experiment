@@ -102,6 +102,86 @@
   ]
  },
  {
+  "id": "CB25-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Nu Gundam"
+       ]
+      },
+      "pay": true,
+      "may": true,
+      "from": "soulOrUnder"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "attackStep": true
+      }
+     }
+    ],
+    "raw": "You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "match": {
+       "family": [
+        "LB"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "other": true
+     }
+    ],
+    "raw": "Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "match": {
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "CB25-007",
   "fxComplete": true,
   "burst": {

@@ -52840,13 +52840,6 @@
   "T_ATTACKS",
   "T_START_ATTACK"
  ],
- "CB23-041": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
- ],
  "CB23-043": [
   "A_DRAW",
   "A_RETURN_TRASH",
@@ -53444,13 +53437,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "CB24-CP02": [
-  "A_NO_BURST",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "T_SUMMONED"
- ],
  "CB24-CP03": [
   "A_BP_PLUS",
   "A_CORE_TO_SELF",
@@ -53617,19 +53603,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_MIRAGE_LIFE",
-  "T_SUMMONED"
- ],
- "CB25-005": [
-  "A_DESTROY_BP",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "C_ONCE",
-  "F_OTHER_NOSTACK",
-  "K_BURST",
-  "M_OPTIONAL",
-  "M_THEN",
   "T_SUMMONED"
  ],
  "CB25-006": [
@@ -59983,17 +59956,6 @@
   "M_OPTIONAL",
   "T_ADVENT"
  ],
- "CB30-046": [
-  "A_COUNTER",
-  "A_DISCARD_HAND",
-  "A_EXHAUST",
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "CB30-047": [
   "A_COUNTER",
   "A_REVEAL_DECK",
@@ -65541,12 +65503,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "CB32-049": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "S_NO_RETURN",
-  "T_MIRAGE_LIFE"
- ],
  "CB32-050": [
   "A_DISCARD_HAND",
   "A_REVEAL_ADD",
@@ -65573,13 +65529,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "S_UNAFFECTED"
- ],
- "CB32-054": [
-  "C_CONTROL",
-  "K_ACCEL",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "M_UP_TO"
  ],
  "CB32-055": [
   "A_RETURN_TRASH",
@@ -66940,17 +66889,6 @@
   "M_THEN",
   "T_ADVENT"
  ],
- "CB34-034": [
-  "A_COUNTER",
-  "A_VOID",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS"
- ],
  "CB34-036": [
   "A_CORE_TO_SELF",
   "A_EXHAUST",
@@ -67352,11 +67290,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "CB34-RV010": [
-  "A_DISCARD_HAND",
-  "A_EXHAUST",
-  "C_LEVEL"
  ],
  "CB34-RV012": [
   "C_CONTROL",
@@ -78670,17 +78603,6 @@
   "T_ALLY_SUMMONED",
   "T_MIRAGE_LIFE"
  ],
- "PB39-CX01": [
-  "A_COUNTER",
-  "A_END_ATTACK",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_ADVENT",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS"
- ],
  "PB39-RV002": [
   "A_BP_MINUS",
   "A_DESTROY_BP",
@@ -86170,7 +86092,6 @@
   "M_OPTIONAL",
   "M_UNSTACKABLE"
  ],
- "SD65-RV001": [],
  "SD65-RV002": [],
  "SD65-RV003": [
   "A_SOUL_STATE",
