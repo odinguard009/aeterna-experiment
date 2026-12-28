@@ -3,7 +3,7 @@
    - order: several effects trigger at the same time; the human turn player taps them in the order they resolve (numbered badges),
      answers optional ones Yes / No, and resolves. Answer = {order:[i], yes:[i], skip:[i]} (05b-decide.js choice record, field order).
    - confirm: one own effect asks before it resolves: optional = Yes / No, mandatory = Resolve.
-   Every row is one fixed-size panel: effect text left (the printed paragraph when it can be found; scrolls past three lines),
+   Every row is one panel, as tall as its text: effect text left (the printed paragraph when it can be found),
    card picture right (tap = card info), the zone and an Optional / Mandatory tag.
    --------------------------------------------------------------------- */
 /** the printed text of one effect of a card, found by its trigger or timing word ("When Summoned", "Flash"; n = the n-th one of
@@ -27,7 +27,7 @@ function fxPanelHTML(it, extra) {
   const text = para && !bare ? para : `[${it.trg}] ${it.desc}`;          // a keyword line alone ("(Legacy)") says nothing: the engine wording instead
   return `<div class="fxp${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.attr ? ' ' + extra.attr : ''}>
     ${extra && extra.badge != null ? `<span class="fxp-n">${extra.badge}</span>` : ''}
-    <div class="fxp-l"><div class="fxp-h"><b>${esc(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
+    <div class="fxp-l"><div class="fxp-h"><b>${nameHTML(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
       <div class="fxp-t">${esc(text)}</div>${extra && extra.foot ? extra.foot : ''}</div>
     ${card ? `<span class="fxp-art" data-cbzoom="${esc(it.id)}" title="Card info">${cardFaceHTML(card, false)}</span>` : ''}</div>`;
 }

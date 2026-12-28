@@ -267,23 +267,18 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .modal-box[data-kind="RESULT"] .modal-title { font-size: 26px; font-style: italic; letter-spacing: .08em; }
   .modal-desc { font-size: calc(12px*var(--t)); color: var(--ae-text2); margin-bottom: 14px; line-height: 1.45; }
   .modal-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .modal-btn { flex: 1 1 140px; min-height: 40px; background: var(--ae-chip); color: var(--ae-text); border: 0; box-shadow: inset 0 0 0 1px var(--ae-line2); padding: 6px 18px; border-radius: 0; font-size: calc(12.5px*var(--t)); font-weight: 900; letter-spacing: .06em; cursor: pointer; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); touch-action: manipulation; }
+  .modal-btn { flex: 1 1 140px; min-height: 40px; background: var(--ae-chip); color: var(--ae-text); border: 0; box-shadow: inset 0 0 0 1px var(--ae-line2); padding: 6px 18px; border-radius: 0; font-size: calc(12.5px*var(--t)); font-weight: 900; letter-spacing: .06em; cursor: pointer; touch-action: manipulation; }
   .modal-btn:not(:disabled):hover { filter: brightness(1.15); } .modal-btn:focus-visible { outline: 2px solid var(--ae-text); outline-offset: -4px; }
-  .modal-btn.primary { background: var(--you); color: var(--you-ink); box-shadow: 0 0 18px var(--you-soft); } .modal-btn.yes { background: #ffd447; color: #1b1600; }
-  .modal-btn.blue { box-shadow: inset 0 -3px 0 #3aa0ff, inset 0 0 0 1px var(--ae-line2); }
+  .modal-btn.primary { background: var(--you); color: var(--you-ink); box-shadow: 0 0 18px var(--you-soft); }
   .modal-btn.purple { box-shadow: inset 0 -3px 0 var(--ae-soulstate), inset 0 0 0 1px var(--ae-line2); }
 
   .modal-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  /* v0.205.2: the Flash list reads top to bottom (one choice per line, Cancel last), like the reference sites */
-  html #action-modal #modal-actions.vlist { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 6px; }
-  html #action-modal #modal-actions.vlist .modal-btn { flex: none; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; }
-  html #action-modal #modal-actions.vlist .modal-btn.cancel { margin-top: 6px; text-align: center; }
 
   .glossary-pill { display: inline-block; background: rgba(229,169,60,0.2); color: var(--accent-text, var(--accent)); border: 1px solid var(--accent); border-radius: 3px; padding: 1px 4px; font-size: calc(8px*var(--t)); font-weight: bold; margin: 1px; cursor: pointer; }
-  .pay-row { display: flex; align-items: center; gap: 6px; font-size: calc(10px*var(--t)); margin: 4px 0; text-align: left; color: var(--text-main); }
+  .pay-row { display: flex; align-items: center; gap: 8px; font-size: calc(12.5px*var(--t)); margin: 8px 0; text-align: left; color: var(--text-main); }
   .pay-row .l { flex: 1; }
   .pay-btn { width: 40px; height: 36px; padding: 3px; background: var(--ae-chip); color: var(--ae-text); border: 1px solid var(--border-line); border-radius: 4px; font-weight: bold; cursor: pointer; }
-  .warn-note { font-size: calc(8.5px*var(--t)); color: #f2994a; margin-top: 4px; }
+  .warn-note { font-size: calc(12px*var(--t)); color: #f2994a; margin-top: 4px; }
   #log-drawer { position: fixed; z-index: 8000; right: 0; top: 40px; bottom: 0; width: 300px; max-width: 92vw; background: rgba(8,14,20,.97); border-left: 1px solid var(--accent); display: none; flex-direction: column; }
   #log-drawer.open { display: flex; }
   #log-drawer .ld-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--border-line); color: var(--accent-text, var(--accent)); font-weight: bold; font-size: calc(11px*var(--t)); }
@@ -629,8 +624,6 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   @media (max-height: 560px) and (orientation: landscape) {
     /* dialogs: the buttons flow in rows, so they no longer cover what the dialog asks */
     html #action-modal .modal-box { max-height: 96vh; padding-top: 10px; }
-    html #action-modal #modal-actions { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: stretch; gap: 4px; padding-block: 6px; max-height: 46vh; overflow-y: auto; }
-    html #action-modal #modal-actions .modal-btn { flex: 1 1 130px; width: auto; min-height: 34px; margin-top: 0; text-align: center; justify-content: center; }
     html #action-modal .modal-desc { margin-bottom: 8px; }
     html #action-modal .modal-box[data-kind="RESULT"] #modal-actions { position: static; max-height: none; overflow: visible; }
     html #view-playmat .mobile-stats-bar { grid-template-columns: repeat(8, minmax(max-content, 1fr)); }
@@ -1018,7 +1011,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html, body { font-family: var(--f-text); }
   button, .modal-title, .turn-title, .ba-title, .step-chip, .ae-step, .ae-turn, .set-menu button, .db-chip, .zone-label { font-family: var(--f-display); }
   .tcg-card .cost, .tcg-card .bp, .stat-pill, .db-topcount, .opp-hand-pill, .ae-a-bp, .qty-badge, .stack-badge { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
-  .modal-btn, .btn-nav-small, .pay-btn, .db-chip, .db-row-btn, .opp-hand-pill, .db-topcount, .sel-badge, .stat-pill, #err-notice button, .sel, .db-search, .inline-next-btn {
+  .modal-btn.primary:not(.tall), .btn-nav-small, .db-chip, .db-row-btn, .opp-hand-pill, .db-topcount, .sel-badge, .stat-pill, #err-notice button, .sel, .db-search, .inline-next-btn {
     border-radius: 0; clip-path: var(--par); padding-inline: calc(var(--sk) + 4px); }
   .modal-btn { min-height: var(--btn-h); } .btn-nav-small, .db-chip, .sel, .db-search { min-height: var(--btn-h-s); }
   .inline-next-btn { width: 64px; height: 44px; border: 0; }
@@ -1167,7 +1160,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   @media (max-width: 420px) {   .ae-tools { gap: 4px; } }
   
      /* the colour pop-up keeps a Dark / Light switch */
-  .bug-box, .bug-box label { text-align: left; } .bug-box .modal-title, .bug-box .bug-note { text-align: center; }
+  .bug-box, .bug-box label { text-align: left; } 
 
 /* v0.137.0 Learning hints line under the match log */
 .step-hint{align-self:center;max-width:min(100%,860px);box-sizing:border-box;padding:3px 14px;font-size:calc(12px*var(--t));color:var(--text-main);background:var(--you-soft,rgba(80,160,255,.16));border-left:3px solid var(--you,#4aa3ff);border-radius:3px;text-align:center}

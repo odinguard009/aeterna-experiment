@@ -42,7 +42,7 @@ function descText(raw) {
   return t.replace(/\{\{([^{}|]+)((?:\|[^{}]*)?)\}\}/g, (m, n, a) => {
     n = n.trim(); if (n === '!') return '';
     const nm = TPL_NAMES[n.toLowerCase()] || n.charAt(0).toUpperCase() + n.slice(1);
-    const args = a.split('|').slice(1).map(x => x.trim().replace(/^\((.*)\)$/, '$1').replace(/\s*\(\)$/, '').trim()).filter(x => x && x !== '!');
+    const args = a.split('|').slice(1).map(x => x.trim().replace(/^\((.*)\)$/, '$1').replace(/\s*\(\)$/, '').trim()).filter((x, i) => x && x !== '!' && !(i === 0 && /^burst$/i.test(n) && /^(s|con)$/i.test(x)));      // {{Burst|s|...}}: s / con only picks the picture of the wiki
     if (/^(advent2|rb)$/i.test(n) && args.length) return '⟦' + args[0] + (args.length > 1 ? ': ' + args.slice(1).join(' · ') : '') + '⟧';   // the keyword name is the first argument
     if (n.toLowerCase() === 'tk' && args.length === 1) return '⟦' + (TPL_NAMES[args[0].toLowerCase()] || args[0]) + '⟧';   // {{tk|Mani}} reads Manifest
     if (n.toLowerCase() === 'tk' && args.length > 1) return '⟦' + args[0] + '⟧ ' + args.slice(1).join(' ');     // {{tk|Ultimate Trigger|[LV4][LV5] (When Attacks)}}: the name is the marker, the level tag stays plain text (a level tag inside a marker split the line)
@@ -140,7 +140,7 @@ function cardDetailHTML(card, noArt) {
   const art = noArt ? '' : `<div class="art-thumb" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<span class="zoom-ic">${icoSVG('🔍')}</span></div>`;
   const fam = `<div class="cd-fam" style="font-size:calc(8.5px*var(--t));margin-top:3px;"><b>Family:</b> ${(card.families || []).length ? card.families.map(f => esc(f)).join(', ') : 'None'}</div>`;
   return `${noArt ? '' : '<div class="cd-split"><div class="cd-scroll">'}<div class="cd-info" style="border:2px solid ${col};border-radius:6px;padding:8px;text-align:left;margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><b>${esc(card.name)}</b>
+      <div class="cd-top"><b>${nameHTML(card.name)}</b>
         <span class="cd-cost" style="background:${col};color:${['yellow', 'white'].includes(card.symbol) ? '#141922' : '#fff'};">Cost ${card.cost}</span></div>
       <div style="font-size:calc(8.5px*var(--t));color:var(--text-muted);margin-top:3px;">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))} · ${card.symbols} symbol${card.symbols === 1 ? '' : 's'} · Reduction: ${esc(red)}</div>
       ${fam}

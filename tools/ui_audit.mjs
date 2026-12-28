@@ -1,10 +1,11 @@
 // UI audit (owner 2026-12-28): every page and window with the longest names, on several screen sizes and text sizes. It measures, it does not compare pictures.
-//   node tools/ui_audit.mjs [--shots DIR] [--only home,learn] [--vp 390x844] [--json FILE]      exit 1 when a rule is broken
+//   node tools/ui_audit.mjs [--shots DIR] [--only home,win-*] [--vp 390x844] [--json FILE]      exit 1 when a rule is broken
 // Rules: WIDE a box can be moved sideways although it is no row of cards; OUT text or a control leaves the screen; SPILL text leaves its panel; CUT text is cut without "...";
-//        LAP two controls or texts lie on each other; SLANT a leaning edge that is not 15 degrees; BACK a square ground shows behind a cut shape.
+//        LAP two controls or texts lie on each other; SLANT a leaning edge that is not 15 degrees; BACK a square ground shows behind a cut shape;
+//        in a dialog: LEAN a slanted shape that is not the main button; NEST a scroller in a scroller; CENTER a button label off the middle; TIGHT a label at the edge of its button.
 import { getBrowser, closeBrowser, PRODUCT_URL } from '../tests/unit/lib/game.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { SCREENS, VIEWPORTS, KNOWN, measure } from './lib/ui_measure.mjs';
+import { SCREENS, VIEWPORTS, KNOWN, measure, reset } from './lib/ui_measure.mjs';
 
 const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const only = (arg('only') || '').split(',').filter(Boolean), vps = (arg('vp') || '').split(',').filter(Boolean), dir = arg('shots');
@@ -17,9 +18,9 @@ async function lane() {
     const ctx = await b.newContext({ viewport: { width: v.w, height: v.h }, isMobile: v.w < 900, hasTouch: v.w < 900 }), p = await ctx.newPage(); let name = 'start';
     p.on('pageerror', e => out.push({ vp: v.name, screen: name, rule: 'ERROR', what: e.message.slice(0, 160) }));
     await p.goto(PRODUCT_URL); await p.waitForFunction(() => !!window.BS); await p.evaluate(t => { BS.closeModal(null); if (t) document.documentElement.dataset.ts = t; }, v.text || '');
-    for (const [n, act] of Object.entries(SCREENS)) { if (only.length && !only.includes(n)) continue; name = n;
+    for (const [n, act] of Object.entries(SCREENS)) { if (only.length && !only.some(o => (o.endsWith('*') ? n.startsWith(o.slice(0, -1)) : o === n))) continue; name = n;
       try {
-        await p.evaluate(() => { BS.closeModal(null); document.querySelectorAll('.modal-overlay.active,#zoom-overlay.active').forEach(e => e.classList.remove('active')); }); await p.evaluate(act); await p.waitForTimeout(350);
+        await p.evaluate(reset); await p.evaluate(act); await p.waitForTimeout(350);
         for (const f of await p.evaluate(measure)) out.push({ vp: v.name, screen: n, ...f });
         if (dir) await p.screenshot({ path: `${dir}/${n}-${v.name}.png` });
       } catch (e) { out.push({ vp: v.name, screen: n, rule: 'ERROR', what: String(e.message).slice(0, 200) }); }
