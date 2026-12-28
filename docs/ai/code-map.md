@@ -95,7 +95,7 @@ fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, _h
 ## packages/engine/src/effects/02v-effects-lane-k.js (582 lines, ~14.5k tokens)
 coresFromSpirits, onlySpirits, canPursuit
 
-## packages/engine/src/effects/02w-effects-indra.js (347 lines, ~8.3k tokens)
+## packages/engine/src/effects/02w-effects-indra.js (347 lines, ~8.4k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonFits, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, RB_ATK, rbKey, rebirthUsed, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
 ## packages/engine/src/effects/02x-effects-soul-magic.js (520 lines, ~13.6k tokens)
@@ -113,7 +113,7 @@ advHandCands, reducedCost, canPlaceN, CHARGE_KINDS, chargeSum, bpTotal, chargeAc
 ## packages/engine/src/effects/02zb-generic-2.js (513 lines, ~14.8k tokens)
 turnNote, turnNoted, fxLeft, FX_COND2, cond2Ok, cond2Is, turnGrantAdd, turnGrantsOn, millOppPlus, rumbleBonus, TARGET_FILTERS, TARGET_MARKS, yesNo, summonFxDone, bp0Scan, refreshedEv, bpPerN, INVOKE_COSTS2, invokeCost2, payInvokeCost2, cpuCostOK2, taxCoreCands, blockTaxStatic, taxMagicCands, payTaxMagic, payTaxCore, legacyExFor, EITHER_OPS, eitherOwn, payBlockTax, freeRedSyms, clashGiven, instKeyword, NO_NEXUS, notNexus, alsoNamed, alsoNamed1, deckGuard
 
-## packages/engine/src/effects/02zc-generic-3.js (414 lines, ~13.9k tokens)
+## packages/engine/src/effects/02zc-generic-3.js (413 lines, ~13.8k tokens)
 zoneHas, zoneHears, banishInstead, banishSummonOffer, FROM_KINDS, KIND_ONLY, fromKind, kindSafe, UNDER_FROM, underZone, lvCompare, crushPlus, magicOnceKey, STATIC_PARSE, showUpStatics, showUpReady, showUpCards, cpuShowUp, lifeSafeCores, FX_NAMED_RE, fxNamed, noBlockSpec, noBlockHit, noBlockLv, nxLockBusy, nexusLocked, withMirage, burstLocked, allyAtkT, costPlusTurn, sumAlso, cardSyms, noColNow, cadvBurst, PIERCE_KIND, pierceFlag, atkCostLocked, destroyedSilent, nexusLeaves, LEFT_TRG, justLeft, returnBy
 
 ## packages/engine/src/effects/02zd-generic-4.js (69 lines, ~1.9k tokens)

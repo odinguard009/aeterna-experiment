@@ -476,40 +476,40 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| BANISH_OWN_TRASH | 311 | match, n |  |
+| BANISH_OWN_TRASH | 310 | match, n |  |
 | BOUNCE_BRAVE | 102 |  |  |
-| CANT_ATTACK_ALL | 380 | costGe |  |
-| COST_PLUS_TURN | 307 | match, n |  |
-| COUNTER_PAY | 246 | n | 02zk-keywords-6.js |
+| CANT_ATTACK_ALL | 379 | costGe |  |
+| COST_PLUS_TURN | 306 | match, n |  |
+| COUNTER_PAY | 245 | n | 02zk-keywords-6.js |
 | DESTROY_NEXUS_ANY | 55 | n, noFx, oneSide | 02zp-cards-288.js |
-| DISCARD_THIS_MIRAGE | 233 |  |  |
-| EXHAUST_EACH_LV | 225 |  |  |
-| LIFE_LOCK_BATTLE | 143 |  |  |
-| LV_COMPARE | 122 | turn |  |
+| DISCARD_THIS_MIRAGE | 232 |  |  |
+| EXHAUST_EACH_LV | 224 |  |  |
+| LIFE_LOCK_BATTLE | 142 |  |  |
+| LV_COMPARE | 121 | turn |  |
 | MAGIC_BANISH | 69 |  |  |
-| MAGIC_TO_HAND | 141 |  |  |
-| MILL_OR_DESTROY | 387 | costLe |  |
-| NEXUS_OFF | 383 |  |  |
-| NO_BLOCK_TURN | 266 | all, lvIn, match, onlyLv |  |
-| NO_BURST_TURN | 240 |  |  |
-| ONCE | 125 | key, sameName, then |  |
-| OPP_CORES_PER_TRASH | 227 | match, per |  |
+| MAGIC_TO_HAND | 140 |  |  |
+| MILL_OR_DESTROY | 386 | costLe |  |
+| NEXUS_OFF | 382 |  |  |
+| NO_BLOCK_TURN | 265 | all, lvIn, match, onlyLv |  |
+| NO_BURST_TURN | 239 |  |  |
+| ONCE | 124 | key, sameName, then |  |
+| OPP_CORES_PER_TRASH | 226 | match, per |  |
 | OPP_DESTROYS_NEXUS | 48 |  |  |
-| OPP_NO_END_ATTACK_TURN | 237 | battle |  |
+| OPP_NO_END_ATTACK_TURN | 236 | battle |  |
 | PEEK_OPP_BURST | 94 |  |  |
-| REVEALED_TO_HAND | 138 |  |  |
-| REVEAL_OPP_TOP | 243 |  |  |
-| REVEAL_SET_MIRAGE | 319 | match, n, orAdd, orHand, rest, swap | 02zp-cards-288.js |
-| SELF_CORES_TO_TRASH | 219 | n |  |
-| SELF_TO_MIRAGE | 334 |  |  |
+| REVEALED_TO_HAND | 137 |  |  |
+| REVEAL_OPP_TOP | 242 |  |  |
+| REVEAL_SET_MIRAGE | 318 | match, n, orAdd, orHand, rest, swap | 02zp-cards-288.js |
+| SELF_CORES_TO_TRASH | 218 | n |  |
+| SELF_TO_MIRAGE | 333 |  |  |
 | SELF_TO_REMOVED | 44 |  | 02zp-cards-288.js |
-| SHOW_UP | 181 | match, stage | 02zm-keywords-8.js |
-| SUBJECT_BOOST | 221 | n, symbols, unblockable |  |
-| SUBJECT_COST_BATTLE | 275 | n |  |
+| SHOW_UP | 180 | match, stage | 02zm-keywords-8.js |
+| SUBJECT_BOOST | 220 | n, symbols, unblockable |  |
+| SUBJECT_COST_BATTLE | 274 | n |  |
 | SUMMON_THIS | 34 | countKeep, free, gw, mark, n, payN, reduce, reduceAll (+2) | 02ze-keywords.js, 02zh-keywords-3.js, 02zk-keywords-6.js, 02zl-keywords-7.js (+2) |
-| TRASH_CORE_TO_COUNT | 235 |  |  |
-| TRASH_SOUL_TO_HAND | 223 | match |  |
-| TREAT_COLORLESS | 351 |  |  |
+| TRASH_CORE_TO_COUNT | 234 |  |  |
+| TRASH_SOUL_TO_HAND | 222 | match |  |
+| TREAT_COLORLESS | 350 |  |  |
 
 ## effects/02zd-generic-4.js (3)
 

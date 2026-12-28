@@ -109,9 +109,8 @@ FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'ma
     c.opp.hand.push(b); handUp(c.opp, 1); c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} returns to the Hand.`); checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 /* OPP_HAND_DISCARD_LOOK match: "look at the entire opposing Hand and discard a <match> card from among them" */
-{ const X = FX_ACTIONS.OPP_HAND_DISCARD_LOOK, chk = X.chk, run = X.run, txt = X.txt;
-  X.chk = a => (a.match == null || hasMatch(a.match)) && chk(Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'match'))); X.txt = a => a.match ? txt(a).replace(/cards? from/, m => 'matching ' + m) : txt(a);
-  X.run = async (c, a) => { if (!a.match) return run(c, a); const o = c.opp, skip = o.hand.filter(h => !fxMatch(CARDS[h.id], a.match)); o.hand = o.hand.filter(h => !skip.includes(h)); try { await run(c, a); } finally { o.hand.push(...skip); } }; }
+{ const X = FX_ACTIONS.OPP_HAND_DISCARD_LOOK, chk = X.chk, txt = X.txt;
+  X.chk = a => (a.match == null || hasMatch(a.match)) && chk(Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'match'))); X.txt = a => a.match ? txt(a).replace(/cards? from/, m => 'matching ' + m) : txt(a); }
 /* REVEAL_PICK nPer {per, max}: "for each <per>, reveal a card from your decktop (up to N)" */
 { const X = FX_ACTIONS.REVEAL_PICK, chk = X.chk, run = X.run, can = X.can, num = (c, a) => Math.min(a.nPer.max, perCount(c.p, a.nPer.per, c.opp, c.ctx)), rest = a => { const q = Object.assign({}, a); delete q.nPer; return q; };
   X.chk = a => a.nPer ? perOk(a.nPer.per) && Number.isInteger(a.nPer.max) && a.nPer.max <= 10 && chk(rest(a)) : chk(a);

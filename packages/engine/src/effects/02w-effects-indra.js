@@ -195,7 +195,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const o = c.opp; let k = 0;
       for (let j = 0; j < a.n; j++) {
-        const L = o.hand.filter(x => !handSafe(x, o, c)); if (!L.length) break;
+        const L = o.hand.filter(x => !handSafe(x, o, c) && (!a.match || fxMatch(CARDS[x.id], a.match, x))); if (!L.length) break;
         const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, `Look at the opposing Hand and choose a card to discard (${j + 1}/${a.n}).`, false);
         removeFrom(o.hand, d); o.trash.push(d); k++;
         log(`${_pn(c)}: ${poss(o)} ${CARDS[d.id].name} is discarded from the Hand.`);

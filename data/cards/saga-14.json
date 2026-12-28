@@ -31305,7 +31305,10 @@
       {
        "do": "DESTROY_EVERY",
        "bpLe": 3000,
-       "drawEach": true
+       "drawEach": true,
+       "match": {
+        "type": "Spirit"
+       }
       }
      ]
     }
