@@ -5031,7 +5031,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash -\n(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of your Brave Spirit's battle, send an opposing Life to their Reserve.",
+  "text": "GWrule\n\nCore Charge: (Astral Dragon/Astral Soul/Astral Deity/Galaxian/Worldswalker & Cost 3 or more) (Brave)\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash -\n(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of your Brave Spirit's battle, send an opposing Life to their Reserve.",
   "image": null,
   "block": "48",
   "saga": 10,
@@ -5077,7 +5077,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit.",
+  "text": "GWrule\n\nCore Charge: (Armed Machine/Astral Soul/Astral Deity/Galaxian/Worldswalker & Cost 3 or more) (Brave)\n◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit.",
   "image": "The Moonlight Barone.jpg",
   "block": "48",
   "saga": 10,
@@ -5528,7 +5528,7 @@
    "Grandwalker",
    "Hindida"
   ],
-  "text": "Core Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red.\n\n{{gp|2}} [LV1][LV2] Flash - (Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|2}} [LV2] Flash - (Either Attack Step)\n(Send two cores from this Nexus to the Void) Summon a \"Creation\" family card from your Hand/Removed Zone.",
+  "text": "Core Charge: (Ancient Dragon/Celeste/Avatar & Cost 3 or more) (Red & God Arms & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red.\n\n{{gp|2}} [LV1][LV2] Flash - (Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|2}} [LV2] Flash - (Either Attack Step)\n(Send two cores from this Nexus to the Void) Summon a \"Creation\" family card from your Hand/Removed Zone.",
   "image": null,
   "block": "48",
   "saga": 10,
@@ -5703,7 +5703,7 @@
    "Grandwalker",
    "Hindida"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Purple.\n\n{{gp|2}} [LV1][LV2] Flash - (Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] Flash - (Either Attack Step)\nOnce per turn, by putting a card from your Hand face-down onto the Removed Zone, destroy an opposing Spirit/Ultimate with three or less cores on it.",
+  "text": "GPGWrule\n\nCore Charge: (Death Dragon/Celeste/Avatar & Cost 3 or more) (Purple & God Arms & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Purple.\n\n{{gp|2}} [LV1][LV2] Flash - (Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] Flash - (Either Attack Step)\nOnce per turn, by putting a card from your Hand face-down onto the Removed Zone, destroy an opposing Spirit/Ultimate with three or less cores on it.",
   "image": null,
   "block": "48",
   "saga": 10,
@@ -5881,7 +5881,7 @@
    "Grandwalker",
    "Olym"
   ],
-  "text": "Core Charge:\n◆When you Summon/Advent a target Spirit, or use a target Magic, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Yellow.\n\n{{gs|6}} [LV1][LV2] (Start of Your Attack Step)\n(Send six cores from this Nexus to the Void) During this turn, an opposing Spirit/Ultimate can't activate its effects, and is unaffected by any other effects. Also, at the start of this Step, it attacks the opponent even if exhausted, and at the end of the battle, returns to the deckbottom.\n\nGrand Field [LV2] (Either Attack Step)\nThe cost of every Yellow Magic card in your Hand gets -1.",
+  "text": "Core Charge: (Fairy/Celeste/Avatar & Cost 3 or more) (Fairy & Magic)\n◆When you Summon/Advent a target Spirit, or use a target Magic, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Yellow.\n\n{{gs|6}} [LV1][LV2] (Start of Your Attack Step)\n(Send six cores from this Nexus to the Void) During this turn, an opposing Spirit/Ultimate can't activate its effects, and is unaffected by any other effects. Also, at the start of this Step, it attacks the opponent even if exhausted, and at the end of the battle, returns to the deckbottom.\n\nGrand Field [LV2] (Either Attack Step)\nThe cost of every Yellow Magic card in your Hand gets -1.",
   "image": null,
   "block": "48",
   "saga": 10,
@@ -5997,7 +5997,7 @@
    "Galaxian",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n{{gs|5}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send five cores from this Nexus to the Void)  For each Cost 5 or more \"Galaxian\" family Spirit you control, return an opposing Spirit/Ultimate to the deckbottom.\n\nGrand Field [LV2] (Either Attack Step)\nWhen your Life is reduced, for each Life reduced, you can pay one cost to summon a Cost 5 or more \"Galaxian\" family Spirit card from your Hand/Removed Zone.",
+  "text": "GWrule\n\nCore Charge: (Astral Deity/Galaxian/Astral Soul & Cost 3 or more)\n◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n{{gs|5}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send five cores from this Nexus to the Void)  For each Cost 5 or more \"Galaxian\" family Spirit you control, return an opposing Spirit/Ultimate to the deckbottom.\n\nGrand Field [LV2] (Either Attack Step)\nWhen your Life is reduced, for each Life reduced, you can pay one cost to summon a Cost 5 or more \"Galaxian\" family Spirit card from your Hand/Removed Zone.",
   "image": null,
   "block": "48",
   "saga": 10,
@@ -11582,7 +11582,7 @@
    "Grandwalker",
    "Olym"
   ],
-  "text": "Core Charge:\n◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Green.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Return an opposing exhausted Spirit/Ultimate to the Hand.\n\nGrand Field [LV2] (Your Attack Step)\nYou can attack simultaneously with two \"Shellman\" family Spirits, each with at most two symbols. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time).",
+  "text": "Core Charge: (Parasite/Shellman/Celeste/Avatar & Cost 3 or more)\n◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Green.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Return an opposing exhausted Spirit/Ultimate to the Hand.\n\nGrand Field [LV2] (Your Attack Step)\nYou can attack simultaneously with two \"Shellman\" family Spirits, each with at most two symbols. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time).",
   "image": null,
   "block": "49",
   "saga": 10,
@@ -11625,7 +11625,7 @@
    "Grandwalker",
    "Hindida"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name,you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as White.\n\n{{gp|2}} [LV1][LV2] Flash - (Opposing Attack Step)\n(Send two cores from this Nexus to the Void) During this battle, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|3}} [LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
+  "text": "GPGWrule\n\nCore Charge: (Armored Dragon/Celeste/Avatar & Cost 3 or more) (White & God Arms & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name,you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as White.\n\n{{gp|2}} [LV1][LV2] Flash - (Opposing Attack Step)\n(Send two cores from this Nexus to the Void) During this battle, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|3}} [LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
   "image": null,
   "block": "49",
   "saga": 10,
@@ -11807,7 +11807,7 @@
    "Grandwalker",
    "Amahara"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red/Blue.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.\n\nGrand Field [LV2] (Your Attack Step)\nThe opponent can't end the Attack Step via effects. Also, at the end of your \"Terra Dragon\"/\"Ocean Emperor\" family Spirit's blocked battle, send an opposing Life to the Reserve.",
+  "text": "GWrule\n\nCore Charge: (Terra Dragon/Ocean Emperor/Celeste/Avatar & Cost 3 or more)\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red/Blue.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.\n\nGrand Field [LV2] (Your Attack Step)\nThe opponent can't end the Attack Step via effects. Also, at the end of your \"Terra Dragon\"/\"Ocean Emperor\" family Spirit's blocked battle, send an opposing Life to the Reserve.",
   "image": null,
   "block": "49",
   "saga": 10,
@@ -11915,7 +11915,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Destroy an opposing 6000 BP or less Spirit/Ultimate. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] Flash - (Your Attack Step)\nWhile your \"Ancient Dragon\" family Spirit is attacking, by exhausting this Nexus, negate the effect of every opposing White Magic/Accel effect that is currently in effect, except for on-Field effects.",
+  "text": "GWrule\n\nCore Charge: (Ancient Dragon/Celeste/Avatar & Cost 3 or more) (Saga/Exalted Sword & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) Destroy an opposing 6000 BP or less Spirit/Ultimate. Or, destroy an opposing Nexus.\n\nGrand Field [LV2] Flash - (Your Attack Step)\nWhile your \"Ancient Dragon\" family Spirit is attacking, by exhausting this Nexus, negate the effect of every opposing White Magic/Accel effect that is currently in effect, except for on-Field effects.",
   "image": null,
   "block": "49",
   "saga": 10,
@@ -16472,7 +16472,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gp|3}} [LV1][LV2] Flash - (Your Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|3}} [LV2] Flash - (Your Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Besides any exactly-named \"The SoaringGrandwalker Alex\", refresh a Grandphosis state Grandwalker Nexus you control.",
+  "text": "GPGWrule\n\nCore Charge: (Cost 3 or more)\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n{{gp|3}} [LV1][LV2] Flash - (Your Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\n{{gs|3}} [LV2] Flash - (Your Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Besides any exactly-named \"The SoaringGrandwalker Alex\", refresh a Grandphosis state Grandwalker Nexus you control.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -17726,7 +17726,7 @@
    "Grandwalker",
    "Egyt"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red.\n\n{{gs|3}} [LV1][LV2] Flash\n(Send three cores from this Nexus to the Void) Destroy two opposing 3000 BP or less Spirits/Ultimates.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your Hand is increased by an effect, you can summon a Cost 4 or more \"Terra Dragon\" family Spirit card from your Hand, treating all reduction symbols as fulfilled.",
+  "text": "GWrule\n\nCore Charge: (Terra Dragon/Celeste/Avatar & Cost 3 or more)\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Red.\n\n{{gs|3}} [LV1][LV2] Flash\n(Send three cores from this Nexus to the Void) Destroy two opposing 3000 BP or less Spirits/Ultimates.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your Hand is increased by an effect, you can summon a Cost 4 or more \"Terra Dragon\" family Spirit card from your Hand, treating all reduction symbols as fulfilled.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -17775,7 +17775,7 @@
    "Grandwalker",
    "Amahara"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Purple/Yellow.\n\n{{gs|6}} [LV1][LV2] Flash - (Your Attack Step)\n(Once per turn, send six cores from this Nexus to the Void) Summon any number of \"Evil Shadow\"/\"Youkai\" family cards from your Trash, up to a total of Cost 4, without paying the cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2] (Your Turn)\nWhen Spirits are summoned via your effects, you can send a core from any opposing Spirit/Ultimate to their Reserve.",
+  "text": "GWrule\n\nCore Charge: (Evil Shadow/Youkai/Celeste/Avatar & Cost 0 or 3 or more)\n◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as Purple/Yellow.\n\n{{gs|6}} [LV1][LV2] Flash - (Your Attack Step)\n(Once per turn, send six cores from this Nexus to the Void) Summon any number of \"Evil Shadow\"/\"Youkai\" family cards from your Trash, up to a total of Cost 4, without paying the cost. This effect doesn't trigger Core Charge.\n\nGrand Field [LV2] (Your Turn)\nWhen Spirits are summoned via your effects, you can send a core from any opposing Spirit/Ultimate to their Reserve.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -17835,7 +17835,7 @@
    "Grandwalker",
    "Hindida"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as White.\n\n{{gp|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Turn)\nThis Nexus and all your originally Cost 6 or more \"Armored Dragon\" family Spirits gain an extra White symbol.",
+  "text": "GPGWrule\n\nCore Charge: (Armored Dragon/Celeste/Avatar & Cost 3 or more) (White & God Arms & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' symbol is also treated as White.\n\n{{gp|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Turn)\nThis Nexus and all your originally Cost 6 or more \"Armored Dragon\" family Spirits gain an extra White symbol.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -18016,7 +18016,7 @@
    "Grandwalker",
    "Olym"
   ],
-  "text": "Core Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1]\nThis Nexus' symbol is also treated as Blue.\n\n{{gs|3}} [LV1] Flash - (Either Attack Step)\n (Once per turn, send three cores from this Nexus to the Void) Refresh an \"Artificial Soldier\" family Spirit you control. During this battle, a Cost 10 or more Spirit refreshed by this effect can't be blocked.\n\nGrand Field [LV1]\nWhile there are three or more \"Artificial Soldier\" family cards in your Trash, (When Summoned) effects of Spirits/Ultimates can't activate.",
+  "text": "Core Charge: (Artificial Soldier/Celeste/Avatar & Cost 3 or more) (Saga Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1]\nThis Nexus' symbol is also treated as Blue.\n\n{{gs|3}} [LV1] Flash - (Either Attack Step)\n (Once per turn, send three cores from this Nexus to the Void) Refresh an \"Artificial Soldier\" family Spirit you control. During this battle, a Cost 10 or more Spirit refreshed by this effect can't be blocked.\n\nGrand Field [LV1]\nWhile there are three or more \"Artificial Soldier\" family cards in your Trash, (When Summoned) effects of Spirits/Ultimates can't activate.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -18126,7 +18126,7 @@
    "Olym",
    "Uru"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2] (When Deployed)\nSend every core from an opposing Grandwalker Nexus to the Void.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Grandwalker Nexus in Grandphosis state.\n\nGrand Field [LV2] (Either End Step)\nDiscard random cards from the opposing Hand until it only has four cards.",
+  "text": "GWrule\n\nCore Charge: (Worldswalker/Avatar & Cost 4 or more) (Olym/Uru & Nexus)\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2] (When Deployed)\nSend every core from an opposing Grandwalker Nexus to the Void.\n\n{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)\n(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Grandwalker Nexus in Grandphosis state.\n\nGrand Field [LV2] (Either End Step)\nDiscard random cards from the opposing Hand until it only has four cards.",
   "image": null,
   "block": "50",
   "saga": 10,
@@ -24217,7 +24217,7 @@
    "Grandwalker",
    "Amahara"
   ],
-  "text": "GWrule\n\nCore Charge:\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put one core from the void onto this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n[LV1][LV2]\nThe symbols of all your \"Amahara\" family Grandwalker Nexuses are also treated as Red/White.\n\nGrand Field [LV1][LV2] (Opposing Attack Step)\nWhen the opponent would reduce your Life, by sending three cores from this Nexus to the Void, your Life isn't reduced. This effect can only be used once per turn.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"War Dragon\"/\"Clever Machine\" family Spirit has removed an opposing Spirit/Ultimate from the Field, you can send an opposing Life to the Reserve. This effect doesn't stack.",
+  "text": "GWrule\n\nCore Charge: (War Dragon/Clever Machine/Vassal/Lord/Celeste/Avatar & Cost 3 or more) (Amahara & Nexus)\n◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put one core from the void onto this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put one core from the Void onto this Nexus.\n\n[LV1][LV2]\nThe symbols of all your \"Amahara\" family Grandwalker Nexuses are also treated as Red/White.\n\nGrand Field [LV1][LV2] (Opposing Attack Step)\nWhen the opponent would reduce your Life, by sending three cores from this Nexus to the Void, your Life isn't reduced. This effect can only be used once per turn.\n\nGrand Field [LV2] (Your Attack Step)\nWhen your \"War Dragon\"/\"Clever Machine\" family Spirit has removed an opposing Spirit/Ultimate from the Field, you can send an opposing Life to the Reserve. This effect doesn't stack.",
   "image": "Grandwalker Amaterasu.png",
   "block": "51",
   "saga": 10,
@@ -24258,7 +24258,7 @@
    "Grandwalker",
    "Olym"
   ],
-  "text": "Core Charge:\n◆When you summon/advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1]\nThis Nexus' symbol is also treated as Purple.\n\nGrand Field [LV1]\nThe LV1 cost of your \"Nether\" Spirits becomes 0, and non-\"Nether\" cards can't be returned from your Trash to the Hand.\n\n{{gs|6}} [LV1] Flash - (Either Attack Step)\n(Send six cores from this Nexus to the Void) Destroy an opposing exhausted Spirit. When this effect destroys a blocking target, treat that target as not having blocked.",
+  "text": "Core Charge: (Zombie/Celeste/Avatar & Cost 3 or more) (Exalted Sword/God Arms & Brave)\n◆When you summon/advent a target Spirit/Brave, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1]\nThis Nexus' symbol is also treated as Purple.\n\nGrand Field [LV1]\nThe LV1 cost of your \"Nether\" Spirits becomes 0, and non-\"Nether\" cards can't be returned from your Trash to the Hand.\n\n{{gs|6}} [LV1] Flash - (Either Attack Step)\n(Send six cores from this Nexus to the Void) Destroy an opposing exhausted Spirit. When this effect destroys a blocking target, treat that target as not having blocked.",
   "image": null,
   "block": "51",
   "saga": 10,
@@ -24301,7 +24301,7 @@
    "Grandwalker",
    "Hindida"
   ],
-  "text": "GPGWrule\n\nCore Charge:\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' color is also treated as Red, and its symbol is also treated as Green.\n\n{{gp|2}} [LV1][LV2] (Start of Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of a battle, by sending three cores from this Nexus to the Void, refresh either this Nexus or an \"Imp\" family Spirit you control.",
+  "text": "GPGWrule\n\nCore Charge: (Imp/Celeste/Avatar & Cost 3 or more) (Green & Exalted Sword/God Arms & Brave)\n◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.\n\n[LV1][LV2]\nThis Nexus' color is also treated as Red, and its symbol is also treated as Green.\n\n{{gp|2}} [LV1][LV2] (Start of Your Attack Step)\n(Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.\n\nGrand Field [LV2] (Your Attack Step)\nAt the end of a battle, by sending three cores from this Nexus to the Void, refresh either this Nexus or an \"Imp\" family Spirit you control.",
   "image": null,
   "block": "51",
   "saga": 10,
@@ -24462,7 +24462,7 @@
    "Grandwalker",
    "Uru"
   ],
-  "text": "Core Charge:\n◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nAdd one of the cards sent to Trash by this Nexus' Core Charge to the Hand.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) If you control two or less Grandwalker Nexuses, deploy a Grandwalker Nexus card from your Trash, without paying the cost.\n\nGrand Field [LV2]\nThis Nexus' symbol is also treated as Red/Purple/Green/White/Yellow/Blue/Ultimate.",
+  "text": "Core Charge: (Cost 3 or more) (Ultimate)\n◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus.\n◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.\n\n[LV1][LV2]\nAdd one of the cards sent to Trash by this Nexus' Core Charge to the Hand.\n\n{{gs|3}} [LV1][LV2] (Your Main Step)\n(Once per turn, send three cores from this Nexus to the Void) If you control two or less Grandwalker Nexuses, deploy a Grandwalker Nexus card from your Trash, without paying the cost.\n\nGrand Field [LV2]\nThis Nexus' symbol is also treated as Red/Purple/Green/White/Yellow/Blue/Ultimate.",
   "image": null,
   "block": "51",
   "saga": 10,
