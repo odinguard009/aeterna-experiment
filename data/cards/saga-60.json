@@ -5531,7 +5531,7 @@
      {
       "do": "VOID_TO_CARD",
       "n": 2,
-      "to": "anySpiritOrNexus",
+      "to": "anyCard",
       "match": {
        "family": [
         "Compass"

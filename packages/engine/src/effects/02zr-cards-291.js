@@ -36,3 +36,6 @@ const symZeroSelf = (p, s) => fxEntries(s).some(({ e }) => e.trigger === 'STATIC
 { const X = FX_ACTIONS.VOID_TO_CARD, { chk, txt, can, run } = X, rest = a => (({ perOppExhausted, ...r }) => r)(a), k = c => c.opp.spirits.filter(s => s.exhausted).length;
   X.chk = a => (a.perOppExhausted == null || a.perOppExhausted === true) && chk(rest(a)); X.txt = a => txt(rest(a)) + (a.perOppExhausted ? ' for each exhausted opposing Spirit / Ultimate' : '');
   X.can = (c, a) => a && a.perOppExhausted ? k(c) > 0 && can(c, rest(a)) : can(c, a); X.run = async (c, a) => { if (!a.perOppExhausted) return run(c, a); const n = k(c); if (!n) { c.ctx.did = false; return; } await run(c, { ...rest(a), n: a.n * n }); }; }
+/* condition ctrlSoulUnder {match}: such a card on your Field, in your Soul State or under a card of your Field ("including being in Soul State / pre-Advent condition") */
+const FX_COND29 = { ctrlSoulUnder: { ok: hasMatch, is: (o, v) => { const F = fieldList(o); return F.concat(o.soulState, ...F.map(f => f.under || [])).some(f => fxMatch(CARDS[f.id], v, f)); } } };
+Object.assign(FX_COND2, FX_COND29); FX_COND_KEYS.add('ctrlSoulUnder');

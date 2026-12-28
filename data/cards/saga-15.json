@@ -44643,20 +44643,13 @@
      3
     ],
     "if": {
-     "anyIf": [
-      {
-       "ctrlOrSoul": {
-        "name": [
-         "Flamme Sandria"
-        ],
-        "contract": true,
-        "type": "Spirit"
-       }
-      },
-      {
-       "hasNameUnder": "Flamme Sandria"
-      }
-     ]
+     "ctrlSoulUnder": {
+      "name": [
+       "Flamme Sandria"
+      ],
+      "contract": true,
+      "type": "Spirit"
+     }
     },
     "actions": [
      {

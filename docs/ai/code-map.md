@@ -104,7 +104,7 @@ magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, 
 ## packages/engine/src/effects/02y-effects-khaos.js (457 lines, ~15k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (374 lines, ~11.3k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (374 lines, ~11.4k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeDealt, lifeEachLeft, lifeEachLeft0, nexusGuarded, magicDiscount, cfam, ccolors, _csym, csymbols, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/effects/02za-generic-1.js (127 lines, ~3.7k tokens)
@@ -158,8 +158,8 @@ voidCoreHeard, selfRemovedEv, curseUsed, zoneStatic, lifeCostLeft, lifeCostUse, 
 ## packages/engine/src/effects/02zq-cards-290.js (129 lines, ~4.9k tokens)
 revealedOne, nowBurst, FX_COND20, maniMirage, trashSummon, remainCore, handTaxCands, payHandTax, reductionAs
 
-## packages/engine/src/effects/02zr-cards-291.js (38 lines, ~1.2k tokens)
-holyUsed, symZeroSelf
+## packages/engine/src/effects/02zr-cards-291.js (41 lines, ~1.3k tokens)
+holyUsed, symZeroSelf, FX_COND29
 
 ## packages/engine/src/core/03-imported-cards.js (281 lines, ~10.6k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens

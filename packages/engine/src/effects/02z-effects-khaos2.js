@@ -94,9 +94,9 @@ function lifeEachLeft0(D, s, fx) {
   for (const f of fieldList(D)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH' && (!e.lv || e.lv.includes(lvNo(f))) && (!fx || e.fx) && (e.symbolsGe == null || csymbols(CARDS[s.id], s) >= e.symbolsGe)) left = Math.min(left, Math.max(0, 1 - d.atk - (e.fx ? d.fx : 0)));
   return left;
 }
-/* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). */
+/* v528 STATIC NEXUS_SAFE_OPP {match}: "your <match> Nexuses can't be destroyed by opposing effects" (read by nexusShielded, 02w). NO_DESTROY_OPP that names Nexuses does the same and knows "if" (BSC49-081). */
 STATIC_FLAGS.push('NEXUS_SAFE_OPP');
-const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && (!!mirageStatic(p, 'NEXUS_SAFE_OPP', n) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && !e.zone && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match))));
+const nexusGuarded = (p, n) => !!G && !!G.fxBy && G.fxBy !== p.key && p.nexus.includes(n) && (!!mirageStatic(p, 'NEXUS_SAFE_OPP', n) || flagActive(p, 'NO_DESTROY_OPP', n) || fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NEXUS_SAFE_OPP' && !e.zone && (!e.lv || e.lv.includes(lvNo(f))) && fxMatch(CARDS[n.id], e.match))));
 /* v528 STATIC MAGIC_COST_EXHAUST {n, match}: "(Your Turn) when you would use a <match> Magic card, by exhausting this Nexus, treat as up to n costs being paid" (BS74-074 LV2). House reading: while the Nexus is refreshed on your turn the matching Magic costs n less (read by summonDiscountOf, 06); MAGIC_RELIEF_EXHAUST on MAGIC_USED then exhausts it. */
 STATIC_FLAGS.push('MAGIC_COST_EXHAUST');
 function magicDiscount(p, card) {
