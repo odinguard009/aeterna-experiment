@@ -85,7 +85,7 @@ function stayCores(p, b, need) {
 function shedOne(p, s, b, zone) {
   dropBrave(s, b);
   if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
-  const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k, p) : -1, have = p.reserve.n + (p.cpu ? 0 : fieldList(p).reduce((n, f) => n + Math.max(0, Math.min(freeCores(f), spare(f))), 0));
+  const k = CARDS[b.id], need = !braveStuck && k.levels && k.levels.length ? minCores(k, p) : -1, have = p.reserve.n + (p.cpu ? 0 : fieldList(p).reduce((n, f) => n + Math.max(0, Math.min(freeCores(f), spare(f))), 0));
   if (need >= 0 && have >= need && G && !G.over) {
     stayCores(p, b, need); b.exhausted = !!s.lostEx; b.how = 'apart'; p.spirits.push(b);      // it keeps the state of the combined card
     if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack

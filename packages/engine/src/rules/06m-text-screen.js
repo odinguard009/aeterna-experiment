@@ -4,7 +4,7 @@
    copies: a printed deck-copy rule that maxCopies does not follow. verb: "deploy this" on a Spirit / "summon this" on a Nexus.
    burst: the printed Burst condition names another event than the card's burst.when (PF6.2: a Burst fires only on its printed event). */
 const burstWhenOf = p => /opposing life/.test(p) ? 'LIFE_ANY' : /your life is (?:reduced|decreased)/.test(p) ? 'LIFE_DECREASE' : /attacks/.test(p) ? 'OPP_ATTACK'
-  : /hand increases/.test(p) ? 'OPP_HAND_UP' : /summoned\/advent/.test(p) ? 'OPP_SUMMON_ADV_FX' : /when summoned/.test(p) ? 'OPP_SUMMON_FX'
+  : /hand increases/.test(p) ? 'OPP_HAND_UP' : /summoned\/advent|when summoned\)\/\(when advent/.test(p) ? 'OPP_SUMMON_ADV_FX' : /when summoned/.test(p) ? 'OPP_SUMMON_FX'
   : /destroyed/.test(p) && /depleted|removed/.test(p) ? 'ALLY_LOST' : /destroyed/.test(p) ? 'ALLY_DESTROYED' : null;
 const NUM_WORD = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 function textDataScreen() {
@@ -39,4 +39,9 @@ function payTrashUse(p, card) {      // v671 the printed price of a use from the
   if (tu.onceGame) (p.onceGame = p.onceGame || {})['trashuse:' + plainName(card)] = true;
   const n = tu.gwToVoid && trashUseNexus(p, tu); if (!n) return;
   n.cores -= tu.gwToVoid; p.void += tu.gwToVoid; nexusVoided(p, n.uid); log(`${who(p)} ${p.cpu ? 'sends' : 'send'} ${tu.gwToVoid} core${tu.gwToVoid === 1 ? '' : 's'} from ${CARDS[n.id].name} to the Void.`);
+}
+function magicText(card) {
+  const m = card.magic; if (!m) return card.desc;
+  if (m.by) return Object.entries(m.by).map(([k, b]) => `[${k === 'MAIN' ? 'Main' : 'Flash'}] ${MAGIC_FX[b.effect].text(b.value, b)}`).join(' ');
+  return `${m.timing.map(x => '[' + (x === 'MAIN' ? 'Main' : 'Flash') + ']').join('')} ${m.effect ? MAGIC_FX[m.effect].text(m.value, m) : card.desc}`;
 }

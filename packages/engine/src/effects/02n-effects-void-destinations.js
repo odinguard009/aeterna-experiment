@@ -77,10 +77,10 @@
 
 /* v639 oppLifeToVoid (shared with SOUL_DRIVE_VOID) and action OPP_LIFE_TO_VOID {n}: "send N opposing Lives to the Void" (BS60-X08; after the Life guard; a sealed Soul Core in the Life goes to the Trash instead). */
 async function oppLifeToVoid(c, n, nm) {
-  let m = Math.min(n, c.opp.life, lifeLim(c.opp)); if (!m) return 0;
+  let m = Math.min(n, c.opp.life, lifeLim(c.opp), lifeEachLeft(c.opp, c.src, true)); if (!m) return 0;
   m = await lifeGuardFx(c.opp, m, Math.min(n, lifeLim(c.opp))); if (!m) return 0;
   const soul = c.opp.lifeSoul && m >= c.opp.life, k = m - (soul ? 1 : 0);
-  if (k > 0) { coreEvN(c.opp, 'life', 'void', k, false); c.opp.life -= k; lifeLimUse(c.opp, k); c.opp.void += k; lifeWentDown(c.opp); }
+  if (k > 0) { coreEvN(c.opp, 'life', 'void', k, false); c.opp.life -= k; lifeLimUse(c.opp, k); lifeDealt(c.src, k, true); lifeCostUse(c.opp, c.src, k); c.opp.void += k; lifeWentDown(c.opp); }
   if (soul) lifeTake(c.opp, 1, 'trash');
   log(`${nm}: ${m} opposing Life${m === 1 ? ' is' : 's are'} sent to the Void.`); io.view({ type: 'board' });
   if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return m; }

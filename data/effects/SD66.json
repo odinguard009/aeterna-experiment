@@ -1,24 +1,106 @@
 [
  {
   "id": "SD66-001",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost.",
-   "[LV1][LV2] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "main": true,
+      "match": {
+       "name": [
+        "Double Draw"
+       ]
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   }
   ]
  },
  {
   "id": "SD66-002",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit.",
-   "[LV1][LV2][LV3] (Your Attack Step) (Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   },
+   {
+    "trigger": "LV_BECOMES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
+   }
   ]
  },
  {
@@ -392,15 +474,57 @@
  },
  {
   "id": "SD66-RV001",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can send any number of cores from your Spirits to this Spirit.",
-   "[LV1][LV2][LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
+   },
+   {
+    "trigger": "CORES_PUT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "keyword": "~Awaken"
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
+   }
   ]
  },
  {
@@ -430,17 +554,71 @@
  },
  {
   "id": "SD66-RV003",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can put any number of cores from your Spirits onto this Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1. Then, you can draw a card.",
-   "[LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
-  ],
+  "fxComplete": true,
   "mechanics": [
    "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "raw": "You can put any number of cores from your Spirits onto this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can draw a card."
+   },
+   {
+    "trigger": "SOUL_PLACED",
+    "lv": [
+     3
+    ],
+    "self": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
+   }
   ]
  },
  {

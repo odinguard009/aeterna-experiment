@@ -27,19 +27,79 @@
  },
  {
   "id": "PB39-CX01",
-  "fxComplete": false,
-  "residual": [
-   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step)",
-   "While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks)",
-   "Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 3000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "soul",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Your Attack Step) While your \"Pentan\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "family": [
+        "Song Bird"
+       ]
+      },
+      "costLeCounters": true,
+      "allowBrave": true,
+      "rest": "hand",
+      "may": true
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counter +2. Then, you can reveal a card from your decktop. If that's a \"Song Bird\" family card with a cost equal or inferior to your number of counters, you can summon it without paying the cost. Add any remaining card to the Hand."
+   }
+  ]
  },
  {
   "id": "PB39-RV001",

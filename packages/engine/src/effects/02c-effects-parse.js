@@ -6,7 +6,7 @@ async function summonFree(p, inst, opts) {           // summon/deploy without pa
   const card = CARDS[inst.id];
   if (freeSummonLocked(p, inst)) { log(`${card.name}: its original cost must be paid to be summoned.`); return summonPaid(p, inst, { ...opts, costN: card.cost }); }
   trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;  // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
-  inst.howBy = FX_CUR && FX_CUR.src ? FX_CUR.src.uid : null; inst.how = opts && opts.manifest ? 'manifest' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : cameFrom(p, inst) || (inst.viaDeck ? 'deck' : 'free');
+  inst.noCharge = p.noChargeNow === true; inst.howBy = FX_CUR && FX_CUR.src ? FX_CUR.src.uid : null; inst.how = opts && opts.manifest ? 'manifest' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : cameFrom(p, inst) || (inst.viaDeck ? 'deck' : 'free');
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;  // a Burst card that is summoned leaves the resolving zone
   inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;  // v201 Shamanism summon mark
   inst.showBy = (opts && opts.showBy) || null; inst.viaKind = opts && opts.manifest ? 'mani' : inst.showBy ? 'show' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = !!(opts && opts.exhausted); inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
@@ -120,7 +120,7 @@ function parseBurst(b) {
   if (b.thenMain === true) o.thenMain = true;             // v0.47 Dana Draw: "Then, by paying the cost, activate the Main effect of this card"
   if (b.also != null) {                                   // v0.47 Dana Draw: "When your Scalostle Brave is summoned, if ..., you can immediately activate this set card"
     const x = b.also;
-    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
+    if (!x || !['BRAVE_SUMMONED', 'ALLY_ATTACK', 'SOUL_PLACED', 'OPP_REMOVED', 'ALLY_LEAVES', 'ALLY_CADVENT', 'COUNTER_UP', 'OPP_COUNTER_UP'].includes(x.when) || (x.match != null && !hasMatch(x.match))) return { error: 'burst "also": {"when","match","if"}' };
     o.also = { when: x.when, match: x.match || null };
     if (x.if != null) { const c = parseCond(x.if); if (c.error) return { error: 'burst.also: ' + c.error }; o.also.if = c.cond; }
   }
@@ -148,7 +148,7 @@ function parseEffects(arr) {
     if (e.flag === 'REMAIN_MILL_OPP' && Number.isInteger(e.n)) o.n = e.n;
     if (e.trigger === 'STATIC' && e.flag != null) {
       if (!STATIC_FLAGS.includes(e.flag)) return { error: `STATIC "flag" must be one of ${STATIC_FLAGS.join(', ')}` };
-      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field' || (e.zone === 'removed' && e.flag === 'UNAFFECTED' && e.to === 'own')) o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH' && e.flag !== 'CORE_CAP') return { error: 'STATIC "to":"opp" is not read for this flag' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
+      o.flag = e.flag; if (e.zone === 'mirage' || e.zone === 'field' || (e.zone === 'soul' && e.flag === 'NO_END_ATTACK') || (e.zone === 'removed' && e.flag === 'UNAFFECTED' && e.to === 'own')) o.zone = e.zone; if (e.attackingOnly) o.attackingOnly = true; if (e.to === 'opp' && e.flag !== 'CANT_ATTACK' && e.flag !== 'CANT_BLOCK' && e.flag !== 'FX_SUMMON_EXHAUSTED' && e.flag !== 'SUMMON_EXHAUSTED' && e.flag !== 'OPP_DESTROY_NO_FX' && e.flag !== 'NO_REFRESH' && e.flag !== 'CORE_CAP') return { error: 'STATIC "to":"opp" is not read for this flag' }; o.to = e.to === 'own' || e.to === 'all' || e.to === 'opp' ? e.to : 'self'; if (e.braved === true) { o.braved = true; if (e.braveSide) o.braveSide = e.braveSide; } if (e.nexusBrave) o.nexusBrave = true;      // v0.60 [When Braved] static effects
       if (e.zone === 'removed' && e.cards === true) o.cards = true;
       if (e.flag === 'UNAFFECTED' && e.exceptOwn === true) o.exceptOwn = true;      // v566 unaffected by every effect except its own (own side too)
       if (e.spiritFx === true && e.flag === 'NO_END_ATTACK') o.spiritFx = true;      // v623 "can't end the Attack Step via Spirit effects"
@@ -167,7 +167,7 @@ function parseEffects(arr) {
       if (e.flag === 'CHARGE') {                                  // v250 Charge
         if (!['cores', 'mill', 'bp', 'bpMinus', 'exhaust', 'refresh'].includes(e.kind)) return { error: 'CHARGE "kind" must be cores, mill, bp, bpMinus, exhaust or refresh' };
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 30000) return { error: 'CHARGE needs a whole-number "n"' };
-        o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true; if (e.perCounter === true) o.perCounter = true;      // v615
+        o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true; if (e.perCounter === true) o.perCounter = true; if (e.own === true) o.own = true;      // v615, v710 own: only the effects of this very card
         if (e.match != null) { if (!hasMatch(e.match)) return { error: 'CHARGE "match" must be a match (the card whose effect it is)' }; o.match = e.match; }      // v704
       }
       if (e.flag === 'FREE_REDUCTION' && e.noStack === true) o.noStack = true;
@@ -339,7 +339,7 @@ function parseEffects(arr) {
       if (e.braved === true) o.braved = true; if (e.braveSide != null) { if (!e.braved || (e.braveSide !== 'L' && e.braveSide !== 'R')) return { error: '"braveSide" is L or R on a braved effect' }; o.braveSide = e.braveSide; }      // Imagine Brave side effects (06b-brave.js)
       if (typeof e.subjBraved === 'string' && e.subjBraved && e.trigger === 'ALLY_ATTACKS') o.subjBraved = e.subjBraved;   // v0.45: "when your <family> Brave Spirit attacks" (Agateram Unleash)                      // [During Brave]: only while a Brave is combined with this Spirit (v0.37)
       if (e.anyLeave === true && e.trigger === 'ALLY_NEXUS_DESTROYED') o.anyLeave = true; if (e.noBurst === true) o.noBurst = true; else if (e.noBurst != null) { const r = parseCond(e.noBurst); if (r.error) return r; o.noBurst = r.cond; }      // v669 "if <cond>, the opposing Burst can't activate via this effect"
-      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.once && e.oncePer === 'step') o.oncePer = 'step'; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && (e.trigger === 'SUMMONED' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'OPP_SUMMONED')) o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_UNBLOCKED' || e.trigger === 'ALLY_BATTLE_END' || e.trigger === 'ALLY_DESTROYS')) o.self = true; if (e.nexusBrave === true) o.nexusBrave = true;
+      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.once && e.oncePer === 'step') o.oncePer = 'step'; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && (e.trigger === 'SUMMONED' || e.trigger === 'ALLY_SUMMONED' || e.trigger === 'OPP_SUMMONED')) o.alsoAdvent = true; if (e.self && (e.trigger === 'LV_BECOMES' || e.trigger === 'CORES_PUT' || e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_UNBLOCKED' || e.trigger === 'ALLY_BATTLE_END' || e.trigger === 'ALLY_DESTROYS')) o.self = true; if (e.nexusBrave === true) o.nexusBrave = true;
       if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$|EXHAUSTED_FX$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true; if (e.anyCause === true && e.trigger === 'OWN_DISCARD') o.anyCause = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
       if (e.costLeCounters === true) o.costLeCounters = true; if (e.notBurstMani === true && e.trigger === 'OPP_SUMMONED') o.notBurstMani = true;
@@ -352,7 +352,7 @@ function parseEffects(arr) {
       if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any', 'all'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
       if (e.trigger === 'OPP_DESTROYED_FX' || e.trigger === 'EXHAUSTED_FX') {      // v0.196 "When opposing Spirits are destroyed by your effect"
-        if (e.zeroBp === true) o.zeroBp = true;
+        if (e.zeroBp === true) o.zeroBp = true; if (e.anySide === true) o.anySide = true;
         if (e.bySrc != null) { const b = e.bySrc; if (!b || typeof b !== 'object' || (b.type != null && !['Spirit', 'Magic'].includes(b.type)) || (b.family != null && !(Array.isArray(b.family) && b.family.length && b.family.length <= 4 && b.family.every(x => typeof x === 'string'))) || (b.type == null && b.family == null && b.self !== true)) return { error: '"bySrc" must look like {"type":"Spirit","family":["X"]}' }; o.bySrc = { type: b.type, family: b.family, self: b.self === true || undefined }; }
       }
       if (e.zone === 'hand' && (e.trigger === 'ACTIVATE' || zoneHas('hand', e.trigger))) o.zone = 'hand';

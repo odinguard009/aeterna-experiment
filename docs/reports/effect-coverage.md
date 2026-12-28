@@ -5,7 +5,7 @@
 | Tag | Kind | Meaning | Engine | Status | Cards |
 |---|---|---|---|---|---|
 | T_SUMMONED | trigger | (When Summoned) | SUMMONED | wired | 4525 |
-| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5369 |
+| T_ATTACKS | trigger | (When Attacks) | ATTACKS | wired | 5370 |
 | T_ALLY_ATTACKS | trigger | When your X attacks | ALLY_ATTACKS | wired | 430 |
 | T_ALLY_BLOCKED | trigger | When your X is blocked | ALLY_BLOCKED | wired | 159 |
 | T_ALLY_SUMMONED | trigger | When your target Spirit is summoned (Neo-Core Charge) | ALLY_SUMMONED | wired | 441 |
@@ -22,7 +22,7 @@
 | T_ACTIVATE | trigger | [Main] / (Flash) activated abilities | ACTIVATE | wired | 154 |
 | A_DRAW | action | Draw N cards | DRAW | wired | 496 |
 | A_COUNTER | action | Your counter +N | COUNTER | wired | 531 |
-| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 488 |
+| A_DESTROY_BP | action | Destroy an opposing Spirit with BP N or less | DESTROY | wired | 490 |
 | A_DESTROY_NEXUS | action | Destroy an opposing Nexus | DESTROY nexus:true | wired | 122 |
 | A_BOUNCE | action | Return an opposing Spirit/Nexus to the Hand | BOUNCE_OPP | wired | 228 |
 | A_BANISH | action | Banish | MAGIC_FX BANISH_BP_LE / BANISH_DESTROYED | partial | 257 |
@@ -31,7 +31,7 @@
 | A_CORE_TO_SELF | action | +1 core to this card | CORE_TO_SELF | wired | 371 |
 | A_TRASH_TO_RESERVE | action | Cores from the Trash to cards/Reserve | TRASH_CORES_TO | wired | 951 |
 | A_VOID | action | Cores to/from the Void | VOID_TO_RESERVE / VOID_TO_CARD / VOID_TO_TRASH / NEXUS_CORES_TO_VOID | wired | 3001 |
-| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 612 |
+| A_SOUL_STATE | action | Enter / leave Soul State | SOUL_ENTER / SOUL_SUMMON / SOUL_RETURN | wired | 613 |
 | A_SUMMON_FREE | action | Summon/deploy without paying the cost | SUMMON_HAND / SUMMON_SELF / SUMMON_FREE | wired | 2716 |
 | A_SUMMON_PAID | action | Summon/deploy by paying the cost (cost reduction applies) | SUMMON_HAND / SOUL_SUMMON with pay:true; Revive | wired | 0 |
 | A_RETURN_TRASH | action | Return a card from the Trash to the Hand | RETURN_TRASH | wired | 582 |
@@ -80,9 +80,9 @@
 | T_BLOCKS | trigger | (When Blocks): this Spirit blocks | BLOCKS; ATTACKS with alsoBlocks:true | wired | 253 |
 | T_DESTROYED | trigger | (When Destroyed) | DESTROYED | partial | 656 |
 | M_OPTIONAL | modifier | 'You can' = optional; 'You do' = mandatory | optional:true | wired | 6684 |
-| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2010 |
+| M_BY_DOING | modifier | 'By doing X, do Y': X is a requirement | BY {cost, then, ask} | wired | 2011 |
 | M_IF_YOU_DO | modifier | 'You can X. If you do / When you've done so, Y' | if:{prev:true} | wired | 1300 |
-| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2058 |
+| M_THEN | modifier | 'Then': the next part resolves even if the previous part could not | default (no if) | wired | 2059 |
 | M_UP_TO | modifier | 'Up to X' can be 0 | human may stop / choose 0 | wired | 911 |
 | M_UNSTACKABLE | modifier | (Can't Stack): same effect cannot activate more than once at the same timing | noStack (effect field) | wired | 339 |
 | M_REPLACEMENT | modifier | 'Instead' = replacement effect | (Soul State 'instead' only) | partial | 536 |

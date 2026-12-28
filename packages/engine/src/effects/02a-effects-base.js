@@ -20,16 +20,17 @@ const BR_IDX = 200, GRANT_IDX = 300, CA_IDX = 400;
 /* fxEntries(f): the live effects of a card: 02zf */
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED')) || zoneHears(G.p[other(p.key)], 'OPP_KILLED');
+let HAND_AT = null;      // {p, n}: the Hand of p as it was when the running action began (handSafe, 02e)
 let REV_BY = null;      // the colours of the effect that is revealing cards from the deck: card field revealAs (02zl)
 function fxMatch(card, m, inst) {
   if (REV_BY && card && card.revealAs && REV_BY.includes(card.revealAs.color)) { const was = REV_BY; REV_BY = null; try { return fxMatch(card, m, inst) || fxMatch(Object.assign({}, card, { type: card.revealAs.type, families: card.revealAs.families }), m, inst); } finally { REV_BY = was; } }
   if (REV_BY && card && card.deckCost != null && card.cost !== card.deckCost) return fxMatch(Object.assign({}, card, { cost: card.deckCost }), m);      // "the cost of this face-up card in your deck"
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.contractAdvented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.notFamily && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.contractAdvented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker && !m.soulBurst)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && [].concat(m.notName).some(n => n[0] === '=' ? card.name === n.slice(1) : card.name.toLowerCase().includes(n.toLowerCase()))) return false;      // "=Name": that exact name ([Name])
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest || m.contractAdvented != null) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.notFamily || m.grandwalker || m.heavy || m.hasEx || m.viaDeckTurn || m.exact || m.contract || m.notExact || m.lvIn || m.manifest || m.soulBurst || m.contractAdvented != null) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && ccolors(card, inst).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => ccolors(card, inst).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
@@ -97,7 +98,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.soulGe != null && !(owner.soulState.length >= c.soulGe)) return false;
   if (c.oppHandGe != null && !(opp.hand.length >= c.oppHandGe)) return false;
   if (c.handLeOpp != null && (owner.hand.length <= opp.hand.length) !== c.handLeOpp) return false;
-  if (c.handLe != null && !(owner.hand.length <= c.handLe)) return false;      // v0.166 "If your Hand is five or less"
+  if (c.handLe != null && !((HAND_AT && HAND_AT.p === owner ? HAND_AT.n : owner.hand.length) <= c.handLe)) return false;      // v0.166 "If your Hand is five or less"
   if (c.handGe != null && !(owner.hand.length >= c.handGe)) return false;
   if (c.voidGe != null && !(owner.void >= c.voidGe)) return false;
   if (c.controlName != null && ![].concat(c.controlName).some(n => fieldList(owner).some(f => condName(f).includes(String(n).toLowerCase())))) return false;
@@ -230,7 +231,7 @@ const ctrlCount = (owner, q, ctx) => owner.spirits.concat(q.nexus ? owner.nexus 
   if (q.soul && !f.soul) return false;      // v552 "a Spirit with a Soul Core on it"
   if (q.keyword && !cardHasKeyword(k, q.keyword)) return false;      // v0.150 "a Spirit with Evolution"
   return (q.type === 'Both' || (q.type === 'Ultimate') === u) && (!q.colors || q.colors.some(x => ccolors(k, f).includes(x)))
-    && (q.costIn == null || q.costIn.includes(ccost(k, f))) && (q.costGe == null || ccost(k, f) >= q.costGe) && (q.costLe == null || ccost(k, f) <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || csymbols(k, f) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && !(q.notName && k.name.includes(q.notName)) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
+    && (q.costIn == null || q.costIn.includes(ccost(k, f))) && (q.costGe == null || ccost(k, f) >= q.costGe) && (q.costLe == null || ccost(k, f) <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || csymbols(k, f) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && !(q.notName && [].concat(q.notName).some(n => k.name.includes(n))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
 const spiritCount = q => q.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').length;      // v0.77 fewerSpirits
 /* v0.72 "for each X you control": cards on the owner's Field matching per {type: 'Spirit'|'Nexus', colors, family, name (part of the name)}; the source itself counts */
 const PER_TYPES = ['Spirit', 'Nexus', 'Hand', 'NexusBrave', 'Counter', 'NameAll', 'SpiritNexus', 'Milled', 'EventN', 'Destroyed', 'VoidSent'];      // v264 'Hand': cards in the Hand (side 'opp' = the opposing Hand), no other filter
@@ -283,7 +284,7 @@ function flagActiveField(owner, flag, subject, pred) {
   for (const side of [owner, opp]) for (const src of fieldMagOn(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || e.zone === 'removed' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
+      if (e.trigger !== 'STATIC' || e.flag !== flag || e.zone === 'mirage' || e.zone === 'removed' || e.zone === 'soul' || (e.zone === 'field') !== !!(side.fieldMag || []).includes(src) || (pred && !pred(e, src))) continue;      // zone mirage: only while set as Mirage (flagActive)
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if ((e.lv && !e.lv.includes(L)) || (e.returnBy && !returnBy(e))) continue;
       if ((e.oc && !ocActive(src)) || (e.attackingOnly && subject !== G.attacker)) continue;
@@ -403,7 +404,7 @@ function activeLowAtk() {
   return lim;
 }
 function lowAtkLocked(p, s) { const lim = activeLowAtk(); return !!lim && !!G && CARDS[s.id].cost <= lim && G.lowAtkTurn === G.turnNo; }
-function takeFromVoid(p, n) { if (n <= 0) return 0; if (p.void < n) { p.made += n - p.void; p.void = n; } p.void -= n; return n; }
+function takeFromVoid(p, n) { if (n <= 0) return 0; if (p.void < n) { p.made += n - p.void; p.void = n; } p.void -= n; voidCoreHeard(); return n; }
 async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is the plain pick; tenmaRedirect (02w) is SD57-X02
   const t = await fxPickRaw(c, cands, text);
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;

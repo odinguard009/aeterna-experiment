@@ -1,5 +1,120 @@
 [
  {
+  "id": "PC03-002",
+  "fxComplete": true,
+  "alsoNamed": {
+   "name": "Kaiju"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "ds",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "ds",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "name": [
+      "Kaiju",
+      "S-class Species",
+      "Seijin",
+      "Genegarg",
+      "Mefilas ［Alien］",
+      "DemonStar Stein-Goyle"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "alsoDepleted": true,
+    "bySrc": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "killedBy": {
+      "name": [
+       "Kaiju",
+       "S-class Species",
+       "Seijin",
+       "Genegarg",
+       "Mefilas ［Alien］",
+       "DemonStar Stein-Goyle"
+      ],
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "PC03-005",
   "fxComplete": true,
   "handCost": {

@@ -88,7 +88,7 @@ async function doBattleInner(attKey, att) {
     const better = foes.filter(b => ab <= pow.get(b)); await strikeShow(A, att, foes, { down: foes.filter(b => ab >= pow.get(b) && !safe(b, att)).map(b => b.uid), fall: better.length > 0 && !safe(att, better[0]), direct: !!atkT }); newWave(); for (const b of foes) if (ab >= pow.get(b) && !safe(b, att)) removeSpirit(D, b, 'destroyed', 'battle');            // v0.73 'battle' = by the opponent, not by an opposing effect
     if (better.length && !safe(att, better[0])) removeSpirit(A, att, 'destroyed', 'battle');
     for (const blk of foes) { const bb = pow.get(blk);
-    if (G.evQ) { if (ab >= bb && !D.spirits.includes(blk)) G.evQ.push({ type: 'DESTROYS', key: A.key, inst: att }); if (ab <= bb && !A.spirits.includes(att)) G.evQ.push({ type: 'DESTROYS', key: D.key, inst: blk }); }      // ALLY_DESTROYS: the attacker or the blocker, only when the other one really left
+    if (G.evQ) { if (ab >= bb && !D.spirits.includes(blk)) G.evQ.push({ type: 'DESTROYS', key: A.key, inst: att, vic: blk }); if (ab <= bb && !A.spirits.includes(att)) G.evQ.push({ type: 'DESTROYS', key: D.key, inst: blk, vic: att }); }      // ALLY_DESTROYS: the attacker or the blocker, only when the other one really left
     if (ab > bb && blk.winBounce && blk.winBounce.battleNo === G.battleNo) await runActions({ p: D, opp: A, src: blk, ctx: {} }, { actions: [{ do: 'BOUNCE_OPP', bpLe: blk.winBounce.bpLe, kind: 'spirit', to: 'hand' }] });      // v225
     if (ab !== bb && G.evQ && !(ab > bb ? safe(blk, att) : safe(att, blk))) G.evQ.push(ab > bb ? { type: 'BATTLE_WIN', key: A.key, inst: att, att: true, vic: blk.id } : { type: 'BATTLE_WIN', key: D.key, inst: blk, att: false, vic: att.id }); }   // v0.55 (When Battles): only the opposing Spirit destroyed (CR 8-1-6-2)
     if (tw) await twinLife(A, D, att, tw, foes.filter(b => ab >= pow.get(b) && !D.spirits.includes(b)).length, lvA); if (G.over) return;
@@ -107,7 +107,7 @@ async function doBattleInner(attKey, att) {
       && (!e.lv || e.lv.includes(L)) && (!e.to || e.to !== 'self' || f === att) && (!e.oc || ocActive(f)) && (!e.match || fxMatch(CARDS[att.id], e.match, att))
       && fxIf(A, oppp, e.if || {}, { selfInst: f })) n += e.n; }
     return n; })();
-  const hit = shield || bedSave ? 0 : Math.min(attackSymbols(att) + lifePlus, lifeLim(D), Math.min(att.lifeCapTurn && att.lifeCapTurn.turn === G.turnNo ? att.lifeCapTurn.cap : 99, D.lifeCapAll === G.turnNo ? 1 : 99, lifeEachLeft(D, att))), dmg = await barrierGuard(D, hit); lifeDealt(att, dmg);      // v196 LIFE_CAP_ONE: "your Life can only be reduced by one by that"
+  const hit = shield || bedSave ? 0 : Math.min(attackSymbols(att) + lifePlus, lifeLim(D), Math.min(att.lifeCapTurn && att.lifeCapTurn.turn === G.turnNo ? att.lifeCapTurn.cap : 99, D.lifeCapAll === G.turnNo ? 1 : 99, lifeEachLeft(D, att))), dmg = await barrierGuard(D, hit); lifeDealt(att, dmg); lifeCostUse(D, att, dmg);      // v196 LIFE_CAP_ONE: "your Life can only be reduced by one by that"
   if (shield) log(`${CARDS[att.id].name}'s attack can't reduce ${poss(D)} Life.`);
   await strikeShow(A, att, [], { life: dmg, last: dmg > 0 && D.life - dmg <= 0, guard: dmg === 0 });
   await lifeTakeAsk(D, dmg, flagActive(A, 'LIFE_CORE_TO_TRASH', att) ? 'trash' : 'reserve');                    // v191 LIFE_CORE_TO_TRASH: "sent to the Trash instead of the Reserve"
@@ -243,10 +243,10 @@ function sameMoment(ev) {
     case 'DIED': return [f(me, 'ALLY_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp, byOppFx: fx })].concat([G.p.player, G.p.opponent].map(q => f(q, 'SPIRIT_DIED', null, { wv: ev.wv, subject: i, byBattle: !!ev.byBattle })));
     case 'LOST': return [f(me, 'ALLY_LOST', null, { wv: ev.wv, subject: i, depl: !!ev.depl, byOpp: !!ev.byOpp, byOppFx: fx })];
     case 'OPP_DIED': return [f(foe, 'OPP_DIED', i, { wv: ev.wv, subject: i, bp: ev.bp })];
-    case 'FXKILL': return [f(me, 'OPP_DESTROYED_FX', null, { wv: ev.wv, bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: i })];
+    case 'FXKILL': return [f(me, 'OPP_DESTROYED_FX', null, { wv: ev.wv, own: !!ev.own, bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: i })];
     case 'NEXUS_DIED': return [f(me, 'ALLY_NEXUS_DESTROYED', i, { wv: ev.wv, subject: i, left: !!ev.left, byBattle: !!ev.byBattle, byOppFx: !!ev.byOppFx })];
     case 'BATTLE_WIN': { const c = () => ({ subject: i, attacking: !!ev.att, victimId: ev.vic }); return [f(me, 'BATTLE_WIN', i, c()), f(me, 'ALLY_BATTLE_WIN', null, c())]; }
-    case 'DESTROYS': return [f(me, 'ALLY_DESTROYS', null, { attacker: i, subject: i })];
+    case 'DESTROYS': return [f(me, 'ALLY_DESTROYS', null, { attacker: i, subject: i, victim: ev.vic })];
     default: return null;
   }
 }
@@ -282,7 +282,7 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'OPP_BP0') {
       await fireFx(G.p[other(ev.key)], 'OPP_BP0', null, { subject: ev.inst });      // 02zb
     } else if (ev.type === 'FXKILL') {
-      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { wv: ev.wv, bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: ev.inst });
+      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { wv: ev.wv, own: !!ev.own, bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl, victim: ev.inst });
     } else if (ev.type === 'DIED') {
       await fireFx(G.p[ev.key], 'ALLY_DIED', null, { wv: ev.wv, subject: ev.inst, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp, byOppFx: !!ev.inst.leftByFx });
       await fireFxBoth([G.p.player, G.p.opponent].map(q => ({ owner: q, trigger: 'SPIRIT_DIED', src: null, ctx: { wv: ev.wv, subject: ev.inst, byBattle: !!ev.byBattle } })));      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"
@@ -315,7 +315,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVES') await fireFx(G.p[ev.key], 'LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: !!ev.byOppFx });
     else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards
-    else if (ev.type === 'DESTROYS') await fireFx(G.p[ev.key], 'ALLY_DESTROYS', null, { attacker: ev.inst, subject: ev.inst });
+    else if (ev.type === 'DESTROYS') await fireFx(G.p[ev.key], 'ALLY_DESTROYS', null, { attacker: ev.inst, subject: ev.inst, victim: ev.vic });
     releaseStandby(false);                               // v0.57.0: a card whose leave triggers have all resolved leaves Standby
   }
   if (G && G.over) { G.burstQ.length = 0; releaseStandby(true); G.evQ.length = 0; }

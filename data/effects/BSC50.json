@@ -156,6 +156,58 @@
   ]
  },
  {
+  "id": "BSC50-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "This Spirit's color and symbol are also treated as Red."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "haveAny": {
+      "name": [
+       "Barone"
+      ],
+      "notName": [
+       "Baronet"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_DECK"
+     }
+    ],
+    "raw": "If you control any \"Barone\", by exhausting this Spirit, swap a card from your Hand with a card from your decktop or deckbottom."
+   }
+  ]
+ },
+ {
   "id": "BSC50-014",
   "fxComplete": true,
   "effects": [
@@ -507,12 +559,42 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave {{Ua|Red/Green/White}}",
-   "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects.",
-   "During Brave",
-   "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "braved": true,
+    "raw": "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
+   },
+   {
+    "trigger": "LEAVES",
+    "braved": true,
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "type": "Brave"
+      }
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
+   }
   ]
  },
  {
@@ -642,6 +724,59 @@
    "(Can't Stack) When your \"SunDragonDeity\" is summoned, you can return this card from the Trash to your Hand.",
    "During Brave (When Attacks)",
    "Discard two cards from the opposing decktop. Also, if this Spirit is \"SunDragonDeity\", during this battle, cards from the Hand/Removed Zone/Trash that share the same color as the discarded card can't be used by the opponent."
+  ]
+ },
+ {
+  "id": "BSC50-031",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Bashin Dan"
+    ],
+    "notName": [
+     "Grandwalker Bashin Dan"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Brave"
+    },
+    "color": "red",
+    "n": 1,
+    "raw": "Give every \"Devotee\" family Brave card in your Hand/Removed Zone an extra (Red Core) reduction symbol."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "You draw +1 card."
+   }
   ]
  },
  {

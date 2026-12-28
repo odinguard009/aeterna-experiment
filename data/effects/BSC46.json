@@ -84,20 +84,72 @@
  },
  {
   "id": "BSC46-010",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Flamme Sandria\" & C4 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Team: Twilight Gothic]",
-   "[LV1][LV2] (Your Attack Step)",
-   "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Flamme Sandria"
+   ],
+   "counterGe": 4,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Witch Quartet"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Witch Quartet"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus",
+       "Ultimate"
+      ],
+      "max": 3,
+      "diffStage": true
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "BSC46-016",

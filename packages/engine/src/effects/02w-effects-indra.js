@@ -3,7 +3,7 @@
    the Spirit's own symbols count as exactly n symbols of `color` (BS75-046 Shimavajdra LV2/3). Edits the symbol list effCost passes to reductionOf. */
 function symFixedOnSummon(p, card, syms) {
   for (const src of p.spirits) for (const e of CARDS[src.id].effects || []) {
-    if (e.trigger !== 'STATIC' || e.flag !== 'SYM_FIXED_ON_SUMMON' || (e.lv && !e.lv.includes(lvNo(src))) || !fxMatch(card, e.match)) continue;
+    if (e.trigger !== 'STATIC' || e.flag !== 'SYM_FIXED_ON_SUMMON' || (e.lv && !e.lv.includes(lvNo(src))) || !fxMatch(card, e.match) || !fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: src })) continue;
     for (const a of symbolAttrs(CARDS[src.id])) { const i = syms.findIndex(x => x.join() === a.join()); if (i >= 0) syms.splice(i, 1); }
     for (let k = 0; k < e.n; k++) syms.push([e.color]);
   }
@@ -195,7 +195,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const o = c.opp; let k = 0;
       for (let j = 0; j < a.n; j++) {
-        const L = o.hand.filter(x => !handSafe(x, o, c)); if (!L.length) break;
+        const L = o.hand.filter(x => !handSafe(x, o, c) && (!a.match || fxMatch(CARDS[x.id], a.match, x))); if (!L.length) break;
         const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, `Look at the opposing Hand and choose a card to discard (${j + 1}/${a.n}).`, false);
         removeFrom(o.hand, d); o.trash.push(d); k++;
         log(`${_pn(c)}: ${poss(o)} ${CARDS[d.id].name} is discarded from the Hand.`);

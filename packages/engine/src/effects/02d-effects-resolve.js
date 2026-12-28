@@ -17,12 +17,12 @@ let runAct = async function (c, a) {
   c.ctx.did = true; newWave();
   const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; if (!by) G.rbFx = null; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true || c.ctx.noPrevent === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
   for (const s of G.p[other(c.p.key)].spirits) s.lvWas = lvIndex(s);      // the level before this effect: a card depleted by it leaves from that level (official Q&A of BS57-048)
-  const cw = coreWatchBegin(), hs = c.p.hand.slice();
+  const cw = coreWatchBegin(), hs = c.p.hand.slice(), ha = G.handAt; G.handAt = { player: G.p.player.hand.length, opponent: G.p.opponent.hand.length };
   a = disperse(c, a); const kg = await kageAll(c, a); if (kg) G.kageOnly = kg;
   try { await actRun(c, a);
     for (let k = 1; k < tp && !G.over; k++) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }
     if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { newWave(); if (!actCan(c, a)) break; await actRun(c, a); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
-  } finally { if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
+  } finally { G.handAt = ha; if (kg) G.kageOnly = null; G.fxBy = by; G.fxSrc = bySrc; G.fxUnprev = un; }
   await coreWatchEnd(cw); await ownDiscardCheck(c, hs);
   return c.ctx.did !== false;
 };
@@ -70,7 +70,7 @@ function collectFx(ev) {
   if (trigger === 'ADVENT') { const card = CARDS[src.id]; if (card.effects) card.effects.forEach((e, idx) => { if ((e.trigger === 'ADVENT' && e.zone !== 'trash') || (e.trigger === 'SUMMONED' && e.alsoAdvent)) add(e.trigger, src, e, idx); }); ctx.subject = src; }
   else if (trigger === 'SUMMONED' && ctx.noSelfFx) { /* v0.180: the summoned card's own (When Summoned) effects do not activate */ }
   else if (trigger === 'ATTACKS' && src && blocksAsAtkOn(owner, src)) { collect('ATTACKS', src); for (let k = blocksAsAtkOn(owner, src); k > 0; k--) collect('BLOCKS', src); }      // v218
-  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE') { collect(trigger, src); if (src.deadBrave && (trigger === 'DESTROYED' || trigger === 'LEAVES')) src.deadBrave.forEach((e, j) => { if (e.trigger === trigger) add(trigger, src, e, BR_IDX + j); }); }
+  else if (trigger === 'SUMMONED' || trigger === 'REBORN' || trigger === 'REFRESHED' || trigger === 'ATTACKS' || trigger === 'MANIFEST' || trigger === 'DESTROYED' || trigger === 'LEAVES' || trigger === 'BATTLE_WIN' || trigger === 'TRIBUTED' || trigger === 'NEXUS_EXHAUST' || trigger === 'ADVENT_SOURCE' || trigger === 'SELF_REMOVED') { collect(trigger, src); if (src.deadBrave && (trigger === 'DESTROYED' || trigger === 'LEAVES')) src.deadBrave.forEach((e, j) => { if (e.trigger === trigger) add(trigger, src, e, BR_IDX + j); }); }
   else if (trigger === 'BLOCKS') { for (const { e, idx } of fxEntries(src)) { if (e.trigger === 'BLOCKS' || (e.trigger === 'ATTACKS' && e.alsoBlocks)) add('BLOCKS', src, e, idx); } }
   else if (trigger === 'MIRAGE_OWN_LIFE' || trigger === 'MIRAGE_OPP_LIFE' || trigger === 'MIRAGE_SET') { if (owner.mirage) collect(trigger, owner.mirage); }
   else for (const f of fieldList(owner).concat(justLeft(owner, opp, trigger, ctx))) collect(trigger, f);
@@ -103,7 +103,7 @@ function fxValid(it) {
   if (ctx.wv && f.wvUsed && f.wvUsed[idx] === ctx.wv && !e.each && WAVE_TRG.has(trg)) return false;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
   const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', fromSoul = e.zone === 'soul', dead = trg === 'DESTROYED' || trg === 'LEAVES'; let gone = false;
-  if (isMir ? !(owner.mirage === f && f.mirage) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(e.zone === 'field' && (owner.fieldMag || []).includes(f)) && !(trg === 'REBORN' && fieldList(owner).some(h => bravesOf(h).includes(f))) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
+  if (isMir ? !(owner.mirage === f && f.mirage) : trg === 'SELF_REMOVED' ? !owner.removed.includes(f) : fromSoul ? !owner.soulState.includes(f) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f) && !(e.zone === 'field' && (owner.fieldMag || []).includes(f)) && !(trg === 'REBORN' && fieldList(owner).some(h => bravesOf(h).includes(f))) && !(gone = !e.zone && justLeft(owner, opp, trg, ctx).includes(f))) return false;
   if (fromHand && handFlashLocked(owner, CARDS[f.id])) return false;
   if (!isMir && !fromHand && !fromTrash && !fromSoul && e.lv && !e.lv.includes(dead || gone ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || gone || !ocActive(f))) return false;
@@ -112,6 +112,7 @@ function fxValid(it) {
   if ((trg === 'OPP_BLOCKER_LOST' || (trg === 'ADVENT_SOURCE' && e.match) || trg === 'ALLY_ATTACKS' || trg === 'OPP_ATTACKS' || trg === 'ALLY_DESTROYS' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BLOCKS' || trg === 'ALLY_SUMMONED' || trg === 'ALLY_REBORN' || trg === 'ALLY_SUMMON_FX' || trg === 'OPP_REFRESHED' || trg === 'OPP_BP0' || trg === 'SPIRIT_DIED' || (trg === 'ALLY_LIFE_HIT' && (ctx.lifeFx !== 'any' || e.match)) || trg === 'ALLY_LOST' || trg === 'ALLY_DIED' || trg === 'SOUL_PLACED' || trg === 'ALLY_BATTLE_WIN' || trg === 'ALLY_BATTLE_END' || trg === 'BP_REACHED' || trg === 'MAGIC_USED' || trg === 'FLASH_RESOLVED' || trg === 'OPP_MAGIC_USED' || trg === 'AMPLIFY' || trg === 'ALLY_LEAVES' || (trg === 'ADVENT' && fromTrash)) && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;
   if ((trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && isUlt(ctx.victimId && { id: ctx.victimId }) && !/Ultimate[^.\n]*destroyed/i.test(CARDS[f.id].desc || '')) return false;      // "only the opposing Spirit is destroyed"
   if (trg === 'OPP_DESTROYED_FX' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test(CARDS[f.id].desc || '')) return false;
+  if (trg === 'ALLY_DESTROYS' && isUlt(ctx.victim) && !/destroy[^.\n]*Ultimate|Ultimate[^.\n]*destroy/i.test([f, ...bravesOf(f)].map(x => CARDS[x.id].desc || '').join('\n'))) return false;      // the same for a battle: "destroys an opposing Spirit"
   if (/^ALLY_/.test(trg) && subj && notForUlt(f, subj, e.spiritOnly)) return false;      // v0.264.2 "when your ... Spirit attacks" is not set off by your Ultimate
   if (trg === 'OWN_DISCARD' && ctx.oppFx && !e.anyCause) return false;
   if ((trg === 'COUNTER_UP' || trg === 'OWN_DISCARD' || trg === 'OPP_MILLED' || trg === 'OPP_BANISHED') && e.match && !(ctx.by && fxMatch(CARDS[ctx.by.id], e.match))) return false;      // v485 "via your <X>'s effect"
@@ -122,6 +123,7 @@ function fxValid(it) {
     if (e.match.bpLe != null && !(ctx.bp != null ? ctx.bp <= e.match.bpLe : (subj && bpOf(subj) <= e.match.bpLe))) return false;
   }
   if (e.subjBraved && !(subj && subj.brave && [subj, ...bravesOf(subj)].some(x => (CARDS[x.id].families || []).includes(e.subjBraved)))) return false;
+  if (e.self && subj !== f && ['LV_BECOMES', 'CORES_PUT'].includes(trg) && !(ctx.subjects || []).includes(f)) return false;
   if (e.self && subj !== f && (trg === 'BP_REACHED' || trg === 'EXHAUSTED_FX' || trg === 'SOUL_PLACED' || trg === 'ALLY_LIFE_HIT' || trg === 'ALLY_BLOCKED' || trg === 'ALLY_UNBLOCKED' || trg === 'ALLY_BATTLE_END' || trg === 'ALLY_DESTROYS')) return false;
   if (e.other && subj === f) return false;
   if (e.diffName && subj && nameOf(subj) === nameOf(f)) return false;      // v0.197
@@ -131,6 +133,7 @@ function fxValid(it) {
   if (e.viaHoly && !ctx.holyLife) return false;      // v578 "Holy Life"-named effects only
   if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || ccost(CARDS[subj.id], subj) <= owner.count) && !(e.notBurstMani && subj.viaKind))) return false;      // v515 costLeCounters: cost <= your counters
   if (trg === 'ALLY_SUMMONED' && subj === f && CARDS[f.id].type === 'Nexus' && (e.actions || []).some(x => x.do === 'CORE_TO_SELF')) return false;      // PF1: a Nexus' Core Charge does not answer its own deploy (the deploy charge is its own effect)
+  if (trg === 'ALLY_SUMMONED' && subj && subj.noCharge && fxMatch(CARDS[f.id], { grandwalker: true }) && (e.actions || []).some(x => ['CORE_TO_SELF', 'ORACLE_CORE', 'CORE_OR_COUNTER'].includes(x.do))) return false;      // SUMMON_HAND noCharge
   if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && [e.match, ...(e.match.anyOf || [])].some(x => x.type === 'Brave' || (x.typeAny || []).includes('Brave')))) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
   if (ctx.lifeFx && (trg === 'ALLY_LIFE_HIT' ? e.lifeFx !== ctx.lifeFx : trg === 'OWN_LIFE_HIT' && e.byAttack)) return false;      // v670
   if (trg === 'OWN_LIFE_HIT' && e.match && !(ctx.attacker && fxMatch(CARDS[ctx.attacker.id], e.match))) return false;      // v0.177 "by opposing Spirits / Ultimates"
@@ -139,7 +142,7 @@ function fxValid(it) {
   if (trg === 'EXHAUSTED_FX' && e.heavyOnly && !ctx.heavy) return false;
   if (trg === 'ALLY_LEAVES' && !ctx.byOppFx && !(e.if && e.if.byOpp)) return false;      // 'due to an opposing effect' does not hear a battle loss
   if (trg === 'OPP_DESTROYED_FX' || trg === 'EXHAUSTED_FX') {      // v0.196 zeroBp: the destroyed Spirit had 0 BP; bySrc {type, family}: the destroying effect's own card
-    if ((e.zeroBp && ctx.bp !== 0) || (ctx.depl && !e.alsoDepleted)) return false;
+    if ((ctx.own && !e.anySide) || (e.zeroBp && ctx.bp !== 0) || (ctx.depl && !e.alsoDepleted)) return false;
     const sc = ctx.fxSrc && CARDS[ctx.fxSrc.id];
     if (e.bySrc && e.bySrc.self && ctx.fxSrc !== f) return false;      // v559 bySrc.self: destroyed by this very card's effect
     if (e.bySrc && !e.bySrc.self && !(sc && (!e.bySrc.type || sc.type === e.bySrc.type) && (!e.bySrc.family || (sc.families || []).some(x => e.bySrc.family.includes(x))))) return false;
@@ -225,7 +228,7 @@ async function resolvePool(pending) {
     const nb0 = G.noBurst; if (e.noBurst === true) G.noBurst = 'both'; else if (e.noBurst && fxIf(owner, opp, e.noBurst, c.ctx)) G.noBurst = opp.key;
     const bm0 = G.burstMute; if ((trg === 'SUMMONED' || trg === 'ADVENT') && !isUlt(f) && flagActive(owner, 'SUMMON_FX_MUTE', f)) G.burstMute = opp.key;
     G.resolving = (G.resolving || 0) + 1;
-    try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); } finally { G.resolving--; }
+    try { await runActions(c, e, trigger === 'ADVENT' ? 'SUMMONED' : trg); if (trg === 'LEAVES' && cardHasKeyword(card, 'True-Curse')) curseUsed(owner, f); } finally { G.resolving--; }
     if (trg === 'SUMMONED') summonFxDone(owner, f);
     io.view({ type: 'board' }); await wait(350);
     if (trg === 'SUMMONED' && (trigger === 'SUMMONED' || trigger === 'ADVENT') && !G.over) await maybeBurst(opp, trigger === 'ADVENT' ? 'OPP_ADVENT_FX' : 'OPP_SUMMON_FX', { summoned: f });   // v0.71: an Advent's (When Summoned) effect only answers the "/Advents" condition
@@ -272,7 +275,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
 /* PF5.5 SEAL-48: a Sealed human chooses which Life core leaves (p.49, Soul Core FAQ Q3); the CPU keeps normal cores first.
    shortcut: the sync Life loss of leaveHook (02s REMAIN_LIFE, called from the sync leave path) keeps normal cores first; upgrade with the async leave paths (BRAVE-LEAVE); oppLifeToVoid (02n) needs no choice (the Soul Core never goes to the Void, Soul Core FAQ p. 65) and keep the default, upgrade when they turn async. */
 async function lifeTakeAsk(p, m, dest) {
-  const by = G.fxBy && G.fxBy !== p.key ? G.fxSrc : null; if (by) { m = Math.min(m, lifeEachLeft(p, by, true)); lifeDealt(by, m, true); }      // "only by one per opposing Spirit per turn" (LIFE_CAP_EACH)
+  const by = G.fxBy && G.fxBy !== p.key ? G.fxSrc : null; if (by) { m = Math.min(m, lifeEachLeft(p, by, true)); lifeDealt(by, m, true); lifeCostUse(p, by, m); }      // "only by one per opposing Spirit per turn" (LIFE_CAP_EACH)
   let soulFirst = false;
   if (p && !p.cpu && p.lifeSoul && Math.min(m, p.life) > 0 && Math.min(m, p.life) < p.life)
     soulFirst = await ask({ title: '🔒 Sealed: Life core', html: `Your Life is reduced by ${Math.min(m, p.life)}. Which core leaves first? The Seal ends when the Soul Core leaves.`,

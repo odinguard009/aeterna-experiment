@@ -377,10 +377,52 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}} During Set (Your Attack Step) The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead.",
-   "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "LIFE_CORE_TO_TRASH",
+    "to": "own",
+    "match": {
+     "family": [
+      "Darkling"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nyx"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+   }
   ]
  },
  {
@@ -929,7 +971,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -996,7 +1039,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -2411,6 +2455,55 @@
    "(Once per Turn: Same Name) Heavy exhaust an opposing Spirit/Ultimate.",
    "Then, if you control any \"Contractor Ra-Harakhti\", and it's the Attack Step, you can set this card, without paying the cost."
   ]
+ },
+ {
+  "id": "BS72-081",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Artemis"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    },
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Artemis",
+      "gw": true
+     },
+     "then": [
+      {
+       "do": "DISCARD_FIELD_MAGIC",
+       "costLe": 99,
+       "to": "deckBottom"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS72-082",

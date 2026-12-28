@@ -196,16 +196,73 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.",
-   "During Set Flash - (Your Attack Step) If you control any \"The UltraBladeEmperorDragon Gladi-Bladra\", you can summon this Mirage. When you've done so, draw a card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2,
+   "reduction": {
+    "red": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "ADVENT_HAND",
+      "match": {
+       "family": [
+        "Blade Contract"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "hasNameAny": "The UltraBladeEmperorDragon Gladi-Bladra"
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "If you control any \"The UltraBladeEmperorDragon Gladi-Bladra\", you can summon this Mirage. When you've done so, draw a card."
+   }
+  ]
  },
  {
   "id": "BS68-003",
@@ -3320,15 +3377,80 @@
   "mechanics": [
    "Accel"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 3 ()}}",
-   "Put a core from the Void to your Trash.",
-   "After this effect resolves, put this card onto your Removed Zone.",
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 1
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (White Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card onto your Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Athena"
+          ],
+          "grandwalker": true
+         }
+        },
+        {
+         "do": "CORE_TO_NEXUS",
+         "n": 1,
+         "match": {
+          "name": [
+           "Contractor Athena"
+          ],
+          "grandwalker": true
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 3,
+         "match": {
+          "type": "Spirit",
+          "color": "white",
+          "family": [
+           "Devotee",
+           "Concluser"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control."
+   }
+  ]
  },
  {
   "id": "BS68-044",
@@ -7525,16 +7647,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand.",
-   "{{mirage|Cost 3 ()}}",
-   "During Set",
-   "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000.",
-   "[LV1][LV2] (When Attacks)",
-   "You can draw two cards."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_KILLED",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "killedBy": {
+      "color": "red"
+     },
+     "controlName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true,
+    "raw": "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "You can draw two cards."
+   }
+  ]
  },
  {
   "id": "BS69-011",
@@ -10393,10 +10559,11 @@
      3
     ],
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial",
-      "soul": true
+     "ctrlOrSoul": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "optional": true,
@@ -10729,14 +10896,120 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   }
+  ]
  },
  {
   "id": "BS69-055",
@@ -11334,9 +11607,11 @@
     "trigger": "STATIC",
     "flag": "SET_NO_DISCARD",
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     }
    },
@@ -11347,9 +11622,11 @@
     ],
     "once": true,
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "actions": [
@@ -14739,16 +15016,66 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Destroy up to two Nexuses you or the opponent controls, and for each target destroyed, send up to one core, besides , from your Trash to your \"Primordial\" family Spirits. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Either Attack Step) Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "raw": "Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY_NEXUS_ANY",
+     "n": 2,
+     "oneSide": true
+    },
+    {
+     "do": "TRASH_CORES_TO",
+     "n": 1,
+     "match": {
+      "family": [
+       "Primordial"
+      ],
+      "type": "Spirit"
+     },
+     "onlyCards": true,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Destroyed"
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-011",
@@ -15373,16 +15700,50 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Hera\" & C3 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "When this card would be banished, you can summon it instead of banishing it.",
-   "[LV1][LV2] (When Summoned)",
-   "You can draw two cards.",
-   "Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "manifest": {
+   "name": "Contractor Hera",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "match": {
+        "name": [
+         "Doll",
+         "Emperordol",
+         "Todorl",
+         "Salvador"
+        ],
+        "notName": "Dollar"
+       }
+      },
+      "may": true
+     }
+    ],
+    "raw": "You can draw two cards. Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
+   }
+  ]
  },
  {
   "id": "BS70-022",
@@ -15545,16 +15906,35 @@
   "image": "BS70-024.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "When this card would be banished, you can summon it as Cost 5 instead of banishing it.",
-   "[LV2][LV3] (When Attacks) (Once per Turn: Same Name) Send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, draw three cards."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "banishTo": {
+   "to": "summon",
+   "cost": 5
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "drawDepl": 3
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, draw three cards."
+   }
+  ]
  },
  {
   "id": "BS70-025",
@@ -15660,6 +16040,22 @@
   "saga": 15,
   "effects": [
    {
+    "trigger": "SELF_REMOVED",
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Dan"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -15672,15 +16068,30 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Gekiha"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses.",
-   "[LV2] (Your Attack Step) While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
@@ -16619,6 +17030,22 @@
   "saga": 15,
   "effects": [
    {
+    "trigger": "SELF_REMOVED",
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Dan"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+   },
+   {
     "trigger": "STATIC",
     "flag": "BLOCK_EXHAUSTED",
     "to": "self",
@@ -16630,15 +17057,41 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "This Spirit can block while exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Gekiha"
+     ]
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "Give every \"Gekiha\" family Spirit you control: \"{{ua|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses.",
-   "[LV2][LV3] Give every \"Gekiha\" family Spirit you control: \"{{ua|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
@@ -17030,16 +17483,78 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Tezcatlipoca\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone.",
-   "After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "manifest": {
+   "name": "Contractor Tezcatlipoca",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal",
+      "field"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave"
+      ],
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "selfRemovedZone": true
+       }
+      }
+     }
+    ],
+    "raw": "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone. After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+   }
+  ]
  },
  {
   "id": "BS70-047",
@@ -21318,16 +21833,51 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
-   "[LV2] (Your Attack Step) When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "CURSE_USED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "hasNameAny": "Petit Bat"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2
+     }
+    ],
+    "raw": "When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
+   }
+  ]
  },
  {
   "id": "BS71-014",
@@ -29371,7 +29921,8 @@
        "name": [
         "Rias"
        ]
-      }
+      },
+      "addMay": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Among them, you can add every \"Diva\" family \"Rias\" to the Hand. Return any remaining cards to the decktop or the deckbottom only."
@@ -33440,15 +33991,59 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Draw a card. Then, if you control any \"Contractor Kukulkan\", your counter +1.",
-   "[LV1][LV2][LV3] (Your Main Step)",
-   "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "controlName": "Contractor Kukulkan"
+      }
+     }
+    ],
+    "raw": "Draw a card. Then, if you control any \"Contractor Kukulkan\", your counter +1."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+   }
+  ]
  },
  {
   "id": "BSC44-002",
@@ -33782,16 +34377,84 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, your counter +1.",
-   "[LV1][LV2] (When Summoned)",
-   "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit.",
-   "[LV2] {{uha|White/Blue}}",
-   "This Spirit is unaffected by opposing White/Blue effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, your counter +1."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Armored Beast"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "raw": "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "raw": "This Spirit is unaffected by opposing White/Blue effects."
+   }
+  ]
  },
  {
   "id": "BSC44-008",
@@ -33825,14 +34488,60 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit/Ultimate to the Hand.",
-   "[LV1][LV2] (When Summoned)",
-   "You can return an opposing Spirit/Ultimate to the Hand. If you have six counters or more, this effect returns +1 Spirit/Ultimate to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit/Ultimate to the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true,
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "You can return an opposing Spirit/Ultimate to the Hand. If you have six counters or more, this effect returns +1 Spirit/Ultimate to the Hand."
+   }
+  ]
  },
  {
   "id": "BSC44-009",
@@ -34331,20 +35040,109 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}}",
-   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
-   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
-   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
-   "{{cs|2}} [LV1][LV2] Flash",
-   "(Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone.",
-   "Contract Field [LV2]",
-   "While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "Contract X",
-  "contract": true
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Armored Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ],
+    "raw": "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}} ◆When your target Spirit is summoned, you can +1 core to this Nexus."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Armored Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
+      }
+     }
+    ],
+    "raw": "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "asFamily": "Armored Beast"
+     }
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash (Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "LIFE_FX_ONE",
+    "to": "self",
+    "if": {
+     "nexusAll": {
+      "name": [
+       "Tezcatlipoca"
+      ]
+     }
+    },
+    "raw": "Contract Field [LV2] While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC44-CX04",
@@ -35961,17 +36759,80 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "keyword": "~Clash",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "bySrc": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "killedBy": {
+      "keyword": "~Clash",
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC45-011",
@@ -36727,15 +37588,49 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Purple Core) (Purple Core) (Six-Color Core))}}",
-   "Destroy a Spirit with one core or less on it. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] True-Curse (Your Turn)",
-   "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 2,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "coresLe": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Purple Core) (Six-Color Core))}} Destroy a Spirit with one core or less on it. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   }
+  ]
  },
  {
   "id": "BSC45-022",
@@ -39523,13 +40418,41 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Main Step)",
-   "By exhausting this Spirit, put a card from your Hand onto your Removed Zone. When you've done so, draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "HAND_TO_REMOVED",
+      "match": {
+       "costGe": 0
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By exhausting this Spirit, put a card from your Hand onto your Removed Zone. When you've done so, draw a card."
+   }
+  ]
  },
  {
   "id": "BSC45-063",
@@ -40822,17 +41745,78 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] Crush (When Attacks)",
-   "Discard a number of cards equal to this Spirit's level from opposing decktop.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "crushNamed": true,
+     "milledMatch": {
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "crushNamed": true,
+     "milledMatch": {
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC45-081",
@@ -42918,22 +43902,74 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Flamme Sandria\" & C4 or more|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[Team: Twilight Gothic]",
-   "[LV1][LV2] (Your Attack Step)",
-   "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "M",
   "overCount": {
    "count": 6,
    "bp": 6000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Flamme Sandria"
+   ],
+   "counterGe": 4,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Witch Quartet"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Witch Quartet\" is attacking, the opponent can't end the Attack Step via effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Witch Quartet"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus",
+       "Ultimate"
+      ],
+      "max": 3,
+      "diffStage": true
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) Once per turn, you can summon up to three \"Witch Quartet\" with different Stage Names from your Hand, without paying the cost."
+   }
+  ]
  },
  {
   "id": "BSC46-011",
@@ -53542,18 +54578,83 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 3 ( (Red Core) (Purple Core))}}",
-   "During Set Flash - (Your Attack Step)",
-   "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge.",
-   "[LV1]",
-   "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Ultraman"
+  ],
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 1,
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Ultimate",
+       "Brave"
+      ],
+      "match": {
+       "name": [
+        "Kaiju",
+        "S-class Species",
+        "Seijin",
+        "Genegarg",
+        "Mefilas ［Alien］",
+        "DemonStar Stein-Goyle",
+        "Zetton"
+       ],
+       "color": [
+        "red",
+        "purple"
+       ]
+      },
+      "pay": true,
+      "noCharge": true,
+      "from": "handOrTrash"
+     }
+    ],
+    "raw": "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kaiju",
+      "S-class Species",
+      "Seijin",
+      "Genegarg",
+      "Mefilas ［Alien］",
+      "DemonStar Stein-Goyle",
+      "Belial",
+      "Zetton"
+     ],
+     "type": "Spirit"
+    },
+    "lv": [
+     1
+    ],
+    "raw": "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
   ]
  },
  {
@@ -53767,17 +54868,43 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "While you control any \"Ultraman Arc\", this card in Hand becomes Cost 5.",
-   "Flash",
-   "Destroy any number of opposing Spirits/Ultimates up to 20000 BP. Also, if you control any braved \"Ultraman Arc\", during this turn, unless the opponent sends one of their Lives to the Reserve, they can't use Magic cards/Accel."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "handCost": {
+   "n": 5,
+   "if": {
+    "controlName": "Ultraman Arc"
+   }
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 20000
+    },
+    {
+     "do": "OPP_MAGIC_LIFE_TAX_TURN",
+     "if": {
+      "ownCtrlMatch": {
+       "name": [
+        "Ultraman Arc"
+       ],
+       "hasBrave": true
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB32-055",
@@ -54092,21 +55219,121 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This set card is unaffected by opposing effects.",
-   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned)",
-   "Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card.",
-   "[LV2] (When Attacks)",
-   "Destroy an opposing Cost 7 or less Spirit/Ultimate."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "CP",
   "collab": [
    "Ultraman"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "to": "self",
+    "raw": "This set card is unaffected by opposing effects."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "not": {
+        "haveOther": {
+         "name": [
+          "Ultraman",
+          "Emi"
+         ],
+         "notName": [
+          "Academy",
+          "Artemi",
+          "Demi",
+          "Gemini",
+          "Firemingbird",
+          "CleverMachineMiko",
+          "Kabutozemi",
+          "Mushazemi",
+          "Kala-Nemi",
+          "Onmyoyamasemi",
+          "The Alchemi",
+          "Remiliel",
+          "The Chemist"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "haveOther": {
+        "name": [
+         "Ultraman",
+         "Emi"
+        ],
+        "notName": [
+         "Academy",
+         "Artemi",
+         "Demi",
+         "Gemini",
+         "Firemingbird",
+         "CleverMachineMiko",
+         "Kabutozemi",
+         "Mushazemi",
+         "Kala-Nemi",
+         "Onmyoyamasemi",
+         "The Alchemi",
+         "Remiliel",
+         "The Chemist"
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
+      }
+     }
+    ],
+    "raw": "Destroy an opposing Cost 7 or less Spirit/Ultimate."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "CB32-CX01",
@@ -57210,15 +58437,62 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Dark Hour\" family card with a different name to this Spirit to the Hand. Discard any remaining cards. If your number of counters is an odd number or 13 or more, this effect can add +1 card to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Persona"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "rest": "trash",
+      "if": {
+       "not": {
+        "counterOddOr": 13
+       }
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "diffName": true,
+      "also": {
+       "family": [
+        "Dark Hour"
+       ]
+      },
+      "alsoMay": true,
+      "rest": "trash",
+      "if": {
+       "counterOddOr": 13
+      }
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a \"Dark Hour\" family card with a different name to this Spirit to the Hand. Discard any remaining cards. If your number of counters is an odd number or 13 or more, this effect can add +1 card to the Hand."
+   }
   ]
  },
  {
@@ -61924,16 +63198,8 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Zero-One\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, Then, you can put a core from the Void to any of your Spirits.",
-   "During OC & During Advent [LV1][LV2] (When Attacks)",
-   "You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
@@ -61941,7 +63207,60 @@
   "overCount": {
    "count": 2,
    "bp": 3000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Zero-One"
+   ],
+   "counterGe": 0,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1, Then, you can put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "optional": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_SWAP",
+      "match": {
+       "family": [
+        "Kamen"
+       ]
+      }
+     }
+    ],
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can reveal a card from your decktop. You can switch that card with a \"Kamen\" family card from your Hand. Return the revealed card to either the decktop or deckbottom."
+   }
+  ]
  },
  {
   "id": "CB34-035",
@@ -64924,24 +66243,52 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2]\nWhen your \"Kuuga\"-named Spirits are destroyed by opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.\n\n[LV2] (Your Draw Step)\nIncrease the number of cards you draw by +1.",
+  "text": "[LV1][LV2]\nOnce per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.\n\n[LV2] (Your Draw Step)\nIncrease the number of cards you draw by +1.",
   "image": "CB34-RV010.png",
   "block": "11",
   "saga": 15,
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "When your \"Kuuga\"-named Spirits are destroyed by opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted.",
-   "[LV2] (Your Draw Step)",
-   "Increase the number of cards you draw by +1."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DISCARD",
+    "to": "own",
+    "match": {
+     "name": [
+      "Kuuga"
+     ],
+     "type": "Spirit"
+    },
+    "all": true,
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "raw": "Once per turn, when your \"Kuuga\"-named Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, all those Spirits remain on the Field, exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "Increase the number of cards you draw by +1."
+   }
   ]
  },
  {

@@ -199,7 +199,7 @@ function noBlockActive(D) {
 }
 /* v0.40: STATIC EXTRA_REDUCTION of your Field cards ("all your Thunderive cards gain an extra yellow reduction symbol"): extra slots for the card being paid */
 function extraReduction(p, card) {
-  const out = []; if (!G) return out; const opp = G.p[other(p.key)];
+  if (!G) return []; const out = selfReduction(p, card), opp = G.p[other(p.key)];
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
@@ -319,7 +319,12 @@ function leaveEvent(p, s, byOpp, byOppFx) {
   if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo).map(g => g.e), deadFx(s)).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
-function removeSpirit(p, s, why, byOpponent) {
+function removeSpirit(p, s, why, byOpponent) {      // v710 around the removal: BP_NO_REMAIN / BRAVE_NO_REMAIN of the effect that destroys it (02zp)
+  if (why !== 'destroyed' || byOpponent === 'battle' || !G || !G.fxBy || G.fxBy === p.key || (!fxNoRemain && isUlt(s))) return removeSpirit0(p, s, why, byOpponent);
+  const was = braveStuck, wasN = s.noRemain; braveStuck = fxNoRemain || bravesFall(G.p[G.fxBy], G.fxSrc); if (fxNoRemain) s.noRemain = true;
+  try { return removeSpirit0(p, s, why, byOpponent); } finally { braveStuck = was; if (wasN) s.noRemain = wasN; else delete s.noRemain; }
+}
+function removeSpirit0(p, s, why, byOpponent) {
   if (why === 'destroyed' && p.spirits.includes(s) && !(G && G.fxUnprev && G.fxBy !== p.key) && (flagActive(p, 'NO_DESTROY', s) || gpShield(p, s, byOpponent))) { log(`${CARDS[s.id].name} cannot be destroyed.`); return 'safe'; }      // v353 STATIC NO_DESTROY (any cause, battle included)
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && (G.fxBy !== p.key || fxSafe(p, s)) && p.spirits.includes(s) && (flagActive(p, 'NO_DESTROY_OPP', s, unprevPred) || kindSafe(p, s, 'destroy'))) { log(`${CARDS[s.id].name} cannot be destroyed by opposing effects.`); return 'safe'; }      // v252 STATIC NO_DESTROY_OPP
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && !s.noRemain && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
@@ -340,6 +345,7 @@ function removeSpirit(p, s, why, byOpponent) {
   if (G) G.leaveWhy = why; if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p, s)) evPush({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) evPush({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192
+  if (why === 'destroyed' && byOpponent !== 'battle' && G && G.evQ && G.fxBy === p.key && zoneHears(p, 'OPP_DESTROYED_FX')) evPush({ type: 'FXKILL', own: true, key: p.key, bp: bpAt, src: G.fxSrc || null, inst: s });      // v710 anySide: "destroys Spirits you or the opponent controls"
   if (kill) evPush({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted', inst: s });
   s.lostLv = lv < 0 && why === 'depleted' && s.lvWas != null && G && G.fxBy && G.fxBy !== p.key ? s.lvWas : lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
@@ -421,7 +427,7 @@ function summon(p, inst, plan, opts) {
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
-  inst.how = opts && opts.hs ? 'highSpeed' : cameFrom(p, inst);
+  inst.how = opts && opts.hs ? 'highSpeed' : cameFrom(p, inst); inst.noCharge = p.noChargeNow === true;
   inst.fromTrash = p.trash.includes(inst); removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, minCores(card, p)) ? plan.place : null;      // Manual placement, checked against the state before the payment
   if (card.costAlt && card.costAlt.once && !(opts && opts.costN != null) && costAltActive(p, card)) (p.onceUsed = p.onceUsed || {})['costalt:' + plainName(card)] = G.turnNo;      // (Once per Turn: Same Name)
@@ -515,11 +521,6 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   const t = magicTargets(p, inst, ctx);
   return !(t && !t.length);
 }
-function magicText(card) {
-  const m = card.magic; if (!m) return card.desc;
-  if (m.by) return Object.entries(m.by).map(([k, b]) => `[${k === 'MAIN' ? 'Main' : 'Flash'}] ${MAGIC_FX[b.effect].text(b.value, b)}`).join(' ');
-  return `${m.timing.map(x => '[' + (x === 'MAIN' ? 'Main' : 'Flash') + ']').join('')} ${m.effect ? MAGIC_FX[m.effect].text(m.value, m) : card.desc}`;
-}
 /* v392 STATIC MAGIC_WALL {colors} ("{{iw|Red/Purple}} (Opposing Turn) When the opponent uses a Red/Purple Magic effect, by exhausting this Spirit, negate that effect"; Ice Wall):
    called by castMagic after the cost is paid and before the effect; a refreshed Spirit of the other player (on that player's own opponent's turn only) is exhausted to cancel the effect (the Magic card still goes to the Trash).
    Not applied to a Magic cast from the Burst. The CPU always negates; a human is asked. */
@@ -538,6 +539,7 @@ async function magicWallNegate(p, opp, inst) {
   return true;
 }
 async function castMagic(p, ch) {                         // ch = { inst, target, plan }
+  if (p.limbo !== ch.inst) lifeTaxPay(p, ch.inst); if (G.over) return;
   if (!ch.free) magicTaxPay(p);      // v550 MAGIC_SOUL_TAX_TURN
   const inst = ch.inst, fromTrash = magicFromTrash(p, inst), card = (inst.chgZone = p.trash.includes(inst) ? 'trash' : p.removed.includes(inst) ? 'removed' : 'hand', CARDS[inst.id]), m = magicFxAt(p, inst, ch.ctx), free = !!ch.free, sm = !free && soulMagicPick(p, card, ch), alt = !sm && !free && costAltActive(p, card), c = free ? 0 : effCostM(p, card), opp = G.p[other(p.key)];
   if (!sm && !free) legacyPay(p, inst);

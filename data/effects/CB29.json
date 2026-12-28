@@ -1,5 +1,75 @@
 [
  {
+  "id": "CB29-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Sleeves",
+        "NZ"
+       ],
+       "notName": [
+        "Jagd Doga ［Sleeves］"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "CHARGE_TURN",
+        "n": 5000,
+        "match": {
+         "family": [
+          "Sleeves",
+          "NZ"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 5000
+     }
+    ],
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
+   }
+  ]
+ },
+ {
   "id": "CB29-002",
   "fxComplete": false,
   "residual": [
@@ -242,6 +312,139 @@
   ]
  },
  {
+  "id": "CB29-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gaia",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Eternal",
+        "Waltfeld",
+        "Lacus",
+        "Korax",
+        "Paradrax"
+       ],
+       "notName": [
+        "Eternal Deity",
+        "EternalHero",
+        "Eternal Snow",
+        "Eternal Glacier",
+        "Eternal Bonds"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gaia",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Eternal",
+        "Waltfeld",
+        "Lacus",
+        "Korax",
+        "Paradrax"
+       ],
+       "notName": [
+        "Eternal Deity",
+        "EternalHero",
+        "Eternal Snow",
+        "Eternal Glacier",
+        "Eternal Bonds"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Eternal"
+     ],
+     "notName": [
+      "Eternal Deity",
+      "EternalHero",
+      "Eternal Snow",
+      "Eternal Glacier",
+      "Eternal Bonds"
+     ]
+    },
+    "raw": "Your \"Eternal\" Nexuses are unaffected by opposing effects."
+   }
+  ]
+ },
+ {
+  "id": "CB29-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BRAVE_NO_REMAIN",
+    "to": "own",
+    "match": {
+     "family": [
+      "School"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
+   }
+  ]
+ },
+ {
   "id": "CB29-019",
   "fxComplete": true,
   "effects": [
@@ -356,6 +559,97 @@
    "count": 1,
    "bp": 4000
   }
+ },
+ {
+  "id": "CB29-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Darilbalde"
+         ]
+        },
+        {
+         "name": [
+          "Schwarzette"
+         ]
+        },
+        {
+         "name": [
+          "Duel"
+         ],
+         "notName": [
+          "Duel Blitz",
+          "Duel Gundam"
+         ]
+        }
+       ]
+      },
+      "each": [
+       {
+        "name": [
+         "Darilbalde"
+        ]
+       },
+       {
+        "name": [
+         "Schwarzette"
+        ]
+       },
+       {
+        "name": [
+         "Duel"
+        ],
+        "notName": [
+         "Duel Blitz",
+         "Duel Gundam"
+        ]
+       }
+      ],
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 4,
+      "anyType": true,
+      "match": {
+       "name": [
+        "Guel",
+        "Lauda"
+       ],
+       "notName": [
+        "Miguel"
+       ]
+      }
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
+   }
+  ]
  },
  {
   "id": "CB29-028",

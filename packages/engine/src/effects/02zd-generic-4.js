@@ -40,9 +40,9 @@ function lifeFxCap(D, m) {
   D.fxLifeT = G.turnNo; D.fxLifeN = used + n; return n;
 }
 /* STATIC NO_ATTACK_LIFE with "match": the attacks of these Spirits/Ultimates take no Life from either player; zone 'mirage' for a set Mirage. unblock: also Spirits that can't be blocked */
-STATIC_PARSE.NO_ATTACK_LIFE = (e, o) => { if (e.match == null) return null; o.match = e.match; return hasMatch(e.match) ? null : 'NO_ATTACK_LIFE "match" is empty'; };
+STATIC_PARSE.NO_ATTACK_LIFE = (e, o) => { if (e.match == null) return null; if (e.unblock === true) o.unblock = true; o.match = e.match; return hasMatch(e.match) ? null : 'NO_ATTACK_LIFE "match" is empty'; };
 const attackLifeOff = att => !!G && ['player', 'opponent'].some(k => { const o = G.p[k]; return fieldList(o).concat(o.mirage || []).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'NO_ATTACK_LIFE' && e.match && (e.zone === 'mirage') === (f === o.mirage)
-  && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(o, G.p[other(k)], e.if, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att))); });
+  && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(o, G.p[other(k)], e.if, { selfInst: f }) && (fxMatch(CARDS[att.id], e.match, att) || (e.unblock && !isUlt(att) && cantBeBlocked(att))))); });
 /* BP_MINUS zeroRefresh: "if it has 0 BP, destroy it and refresh this Spirit" */
 { const X = FX_ACTIONS.BP_MINUS, chk = X.chk, run = X.run, txt = X.txt, rest = a => { const q = Object.assign({}, a); delete q.zeroRefresh; return q; };
   X.chk = a => a.zeroRefresh ? a.zeroRefresh === true && a.zeroDestroy === true && !a.battle && chk(rest(a)) : chk(a);

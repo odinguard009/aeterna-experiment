@@ -154,15 +154,14 @@ test('K-1101 BS69-063 Brontes: Lv2 attack with a Primordial Grandwalker Nexus dr
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
     const any = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && BS.CARDS[k].cost <= 7 && BS.CARDS[k].cost > 0 && BS.CARDS[k].levels[0].bp > 0);
-    const gw = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Nexus' && (BS.CARDS[k].families || []).includes('Primordial') && BS.CARDS[k].grandwalker);
-    const a = BS.mkInst('BS69-063'); a.cores = 3; P.spirits = [a]; P.nexus = gw ? [BS.mkInst(gw)] : [BS.mkInst('BS69-068')]; P.hand = [BS.mkInst('BS69-068')];
+    const a = BS.mkInst('BS69-063'); a.cores = 3; P.spirits = [a]; P.nexus = [BS.mkInst('BS69-CX01')]; P.hand = [BS.mkInst('BS69-068')];
     P.deck = [BS.mkInst('BS69-072'), BS.mkInst('BS69-078'), BS.mkInst(any)];
     G.attacker = a; await BS.fireFx(P, 'ATTACKS', a, { attacker: a, subject: a });
     const handAfter = P.hand.length, nx = P.nexus.length;
     P.spirits = []; O.spirits = [1,2,3,4,5].map(() => { const s = BS.mkInst(any); s.cores = 1; return s; }); P.burst = BS.mkInst('BS69-063'); P.reserve.n = 8; G.active = O.key; P.life = 5;
     await BS.maybeBurst(P, 'LIFE_DECREASE', {});
     return { handAfter, nx, oppLeft: O.spirits.length, onField: P.spirits.some(s => s.id === 'BS69-063'), partial: BS.CARDS['BS69-063'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.oppLeft, 1, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.handAfter, 2, JSON.stringify(r));
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.oppLeft, 1, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.handAfter, 3, JSON.stringify(r));      // Gaia herself draws one when another "Primordial" Nexus is deployed
 });
 
 test('K-1102 BS69-026 Priapus: a Blade Beast summoned in the Attack Step lets it be summoned from Hand for one cost (+1 counter); Lv1 summon exhausts', async () => {

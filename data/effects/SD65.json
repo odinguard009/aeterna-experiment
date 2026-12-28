@@ -32,7 +32,7 @@
  },
  {
   "id": "SD65-RV001",
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -46,28 +46,55 @@
       "options": [
        [
         {
-         "do": "DESTROY",
-         "bpLe": 5000
+         "do": "VOID_TO_SELF",
+         "n": 1
         }
        ],
        [
         {
-         "do": "VOID_TO_SELF",
-         "n": 1
+         "do": "DESTROY",
+         "bpLe": 7000,
+         "match": {
+          "type": "Spirit"
+         }
         }
        ]
       ]
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate."
+    "raw": "Put a core from the Void to this Ultimate, or destroy an opposing 7000 BP or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_CORES_TO_TRASH",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "anySpirit",
+        "match": {
+         "type": "Ultimate"
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "By sending two cores from this Ultimate to the Trash, put a core from the Void to one of your Ultimates."
    }
   ],
   "summonIf": {
    "lifeGe": 2
-  },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  }
  },
  {
   "id": "SD65-RV002",

@@ -484,7 +484,7 @@ function alsoNamed1(card, inst) {
    STATIC DECK_LOCK_ON_MILL {match} (BS75-062): "when the opponent would activate any Deck-discarding effect, by sending your Soul Core to a <match> Nexus, cards can't be discarded from either deck this turn".
    `o` = the player whose Deck would be discarded. The CPU answers when its Deck is getting thin. */
 async function deckGuard(o) {
-  if (deckDiscardLocked()) return true;
+  if (deckDiscardLocked() || zoneStatic(o, 'DECK_SAFE')) return true;
   const opp = G.p[other(o.key)];
   for (const f of fieldList(o)) for (const { e } of fxEntries(f)) {
     if (e.trigger !== 'STATIC' || e.flag !== 'DECK_LOCK_ON_MILL' || (e.lv && !e.lv.includes(lvNo(f)))) continue;

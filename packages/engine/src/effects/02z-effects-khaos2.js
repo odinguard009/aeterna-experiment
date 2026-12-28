@@ -87,7 +87,8 @@ FX_ACTIONS.BED_REMOVED_REDRAW = { chk: a => Number.isInteger(a.n) && a.n >= 1 &&
    inst.lifeDealt {t, atk, fx}: the Life that card has taken this turn. */
 STATIC_FLAGS.push('LIFE_CAP_EACH');
 function lifeDealt(s, n, fx) { if (!s || !n) return; if (!s.lifeDealt || s.lifeDealt.t !== G.turnNo) s.lifeDealt = { t: G.turnNo, atk: 0, fx: 0 }; s.lifeDealt[fx ? 'fx' : 'atk'] += n; }
-function lifeEachLeft(D, s, fx) {
+function lifeEachLeft(D, s, fx) { return Math.min(lifeCostLeft(D, s), lifeEachLeft0(D, s, fx)); }
+function lifeEachLeft0(D, s, fx) {
   if (!s || G.step !== 5 || G.active === D.key || !['Spirit', 'Ultimate'].includes(CARDS[s.id].type)) return 99;
   const d = s.lifeDealt && s.lifeDealt.t === G.turnNo ? s.lifeDealt : { atk: 0, fx: 0 }; let left = 99;
   for (const f of fieldList(D)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_EACH' && (!e.lv || e.lv.includes(lvNo(f))) && (!fx || e.fx) && (e.symbolsGe == null || csymbols(CARDS[s.id], s) >= e.symbolsGe)) left = Math.min(left, Math.max(0, 1 - d.atk - (e.fx ? d.fx : 0)));

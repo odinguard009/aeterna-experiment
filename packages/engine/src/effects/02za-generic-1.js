@@ -52,22 +52,25 @@ FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k
 const reducedCost = k => Math.max(0, k.cost - Object.values(k.reduction || {}).reduce((x, y) => x + y, 0));      // "treating all reduction symbols as fulfilled"
 const canPlaceN = (p, inst, n) => { const k = CARDS[inst.id]; return summonOK(p, k) && n + minCores(k, p) <= coresAvailable(p) && (!k.tribute || tributeList(p, k).length > 0); };
 /* v250 Charge: STATIC CHARGE { kind, n, noUlt? } raises the numbers of the owner's matching effects (cores = core removal, mill = opposing-deck discard, bp = BP destruction limit, exhaust = opponent-targeting exhaustion). Sums over the owner's Field. */
-const CHARGE_KINDS = { OPP_CORES_TO_RESERVE: 'cores', MILL_OPP: 'mill', DESTROY: 'bp', EXHAUST_OPP: 'exhaust', BP_MINUS: 'bpMinus', REFRESH_SPIRIT: 'refresh' };
+const CHARGE_KINDS = { OPP_CORES_TO_RESERVE: 'cores', MILL_OPP: 'mill', DESTROY: 'bp', DESTROY_EVERY: 'bp', DESTROY_ANY: 'bp', DESTROY_BOTH: 'bp', DESTROY_TOTAL: 'bp', EXHAUST_OPP: 'exhaust', BP_MINUS: 'bpMinus', REFRESH_SPIRIT: 'refresh' };
 function chargeSum(owner, kind, srcCard) {
   if (!G || !owner) return 0; let n = 0;
   for (const src of fieldList(owner).concat(owner.mirage ? [owner.mirage] : [])) { const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (FX_CUR && FX_CUR.burst && FX_CUR.src === src) || (e.lv && !e.lv.includes(L)) || (e.match && !(srcCard && fxMatch(CARDS[srcCard.id], e.match, srcCard))) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate') || (e.if && !fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: src }))) continue;      // v616 if
+      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (FX_CUR && FX_CUR.burst && FX_CUR.src === src) || (e.lv && !e.lv.includes(L)) || (e.match && !(srcCard && fxMatch(CARDS[srcCard.id], e.match, srcCard))) || (e.oc && !ocActive(src)) || (e.own && src !== srcCard) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate') || (e.if && !fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: src }))) continue;      // v616 if
       n += e.perCounter ? e.n * (owner.count || 0) : e.n;      // v615 perCounter: "+N for each of your counters"
     } }
+  for (const t of owner.chargeTurn || []) if (t.turn === G.turnNo && t.kind === kind && srcCard && fxMatch(CARDS[srcCard.id], t.match, srcCard)) n += t.n;      // v710 CHARGE_TURN
   return n;
 }
+/* a "BP destruction effect" names its limit in numbers: "N BP or less" (one, any, every) or "a total of N BP" (official Q&A SD10-X02, BS32-009, CB29-001), never "this Spirit's BP" or a cost */
+const bpTotal = a => a.do === 'DESTROY_TOTAL' && a.total != null && !a.byCost && !a.selfCost, bpKill = a => CHARGE_KINDS[a.do] === 'bp' && (a.bpLe != null || bpTotal(a));
 function chargeAction(c, a) {
-  const kind = CHARGE_KINDS[a.do]; if (!kind || (kind === 'bp' && a.bpLe == null)) return a;
+  const kind = CHARGE_KINDS[a.do]; if (!kind || (kind === 'bp' && !bpKill(a))) return a;
   const n = chargeSum(c.p, kind, c.src); if (!n) return a;
   const b = Object.assign({}, a);
   if (kind === 'cores') { if (b.total != null) b.total += n; else if (b.each != null) b.each += n; else return a; }
-  else if (kind === 'bp') b.bpLe += n; else if (kind === 'refresh') { if (b.self || b.perN || b.perBp) return a; b.count = (b.count || 1) + n; } else if (kind === 'bpMinus') b.n = Math.min(30000, b.n + n); else b.n += n;
+  else if (kind === 'bp') b[bpTotal(a) ? 'total' : 'bpLe'] += n; else if (kind === 'refresh') { if (b.self || b.perN || b.perBp) return a; b.count = (b.count || 1) + n; } else if (kind === 'bpMinus') b.n = Math.min(30000, b.n + n); else b.n += n;
   return b;
 }
 /* has this action a target: checked with the same raised numbers as it runs with */
@@ -94,7 +97,7 @@ async function bottomOrder(c, run) {
   return r;
 }
 async function actRun(c, a) { return bottomOrder(c, () => actRun1(c, a)); }
-async function actRun1(c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } }
+let actRun1 = async function (c, a) { const was = PIERCE, un = G.fxUnprev; PIERCE = pierceOf(c, a); if (PIERCE && typeof PIERCE.by === 'string') G.fxUnprev = true; try { return await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { PIERCE = was; if (!was) G.fxUnprev = un; } };
 /* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,

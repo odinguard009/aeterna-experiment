@@ -1,5 +1,73 @@
 [
  {
+  "id": "CB28-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Godzilla"
+       ],
+       "notName": [
+        "God Incarnate"
+       ],
+       "costGe": 3
+      },
+      "orAll": {
+       "name": [
+        "S.P",
+        "Strike Gundam IWSP"
+       ],
+       "costGe": 3
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SELF_TO_BOTTOM"
+      },
+      "then": [
+       {
+        "do": "SUMMON_HAND",
+        "match": {
+         "name": [
+          "Godzilla Amphibia"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "CB28-003",
   "fxComplete": true,
   "effects": [
@@ -303,19 +371,70 @@
  },
  {
   "id": "CB28-008",
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|\"Godzilla\"|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1, and draw a card.",
-   "During OC [LV1][LV2] (When Attacks)",
-   "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 3,
    "bp": 4000
-  }
+  },
+  "contractAdvent": {
+   "family": "*",
+   "name": [
+    "Godzilla"
+   ],
+   "counterGe": 0,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "Your counter +1, and draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 5000,
+    "own": true,
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BP_NO_REMAIN",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "oc": true,
+    "if": {
+     "selfAttacking": true
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
+   }
+  ]
  },
  {
   "id": "CB28-010",

@@ -978,16 +978,58 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 3 ()}} During Set (Your Attack Step) The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead.",
-   "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "purple": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "LIFE_CORE_TO_TRASH",
+    "to": "own",
+    "match": {
+     "family": [
+      "Darkling"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nyx"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+   }
+  ]
  },
  {
   "id": "BS72-017",
@@ -2147,7 +2189,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -2214,7 +2257,8 @@
         "Imagine",
         "Olym"
        ]
-      }
+      },
+      "alsoMay": true
      },
      {
       "do": "COUNTER",
@@ -5091,15 +5135,53 @@
   "image": "BS72-081.png",
   "block": "72",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by the effect of your \"Artemis\" Grandwalker Nexus, you can add it to the Hand.",
-   "When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "Flash",
-   "Return an opposing Spirit/Ultimate to the deckbottom.",
-   "Also, by sending a core from any of your \"Artemis\" Grandwalker Nexus to the Void, return a Magic card on the opposing Field to the deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Artemis"
+    ],
+    "grandwalker": true
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    },
+    {
+     "do": "BY",
+     "ask": true,
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 1,
+      "name": "Artemis",
+      "gw": true
+     },
+     "then": [
+      {
+       "do": "DISCARD_FIELD_MAGIC",
+       "costLe": 99,
+       "to": "deckBottom"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS72-082",
@@ -8885,16 +8967,45 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\"|(Your Turn)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Summoned)",
-   "You can put a core from the Void to your Trash.",
-   "[LV2]",
-   "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "manifest": {
+   "name": "Contractor Artemis",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "You can put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_SWAP",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "familyAll": [
+      "Concluser",
+      "Machine Beast"
+     ],
+     "type": "Spirit"
+    },
+    "raw": "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
+   }
+  ]
  },
  {
   "id": "BS73-035",
@@ -9643,7 +9754,8 @@
         "Nexus",
         "Magic"
        ]
-      }
+      },
+      "alsoMay": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Devotee\" family Yellow Rebirth card, or a \"Prismwing\" family Spirit card with Mani to the Hand. Discard any remaining cards."
@@ -15993,17 +16105,73 @@
   "mechanics": [
    "War Catalyze"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1.",
-   "Then, you can reveal three cards from your decktop.",
-   "Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand.",
-   "Discard any remaining cards.",
-   "[LV2] {{W Catl|Green}} (When Attacks)",
-   "By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Houryokuin Kanetsugu"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "soulBurst": true,
+         "color": "green"
+        },
+        {
+         "family": [
+          "Shellman"
+         ]
+        }
+       ]
+      },
+      "rest": "trash",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_OR_GW_TO_TRASH"
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "soulBurst": true,
+        "colors": [
+         "green"
+        ]
+       }
+      ]
+     }
+    ],
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+   }
+  ]
  },
  {
   "id": "BS74-032",
@@ -30786,15 +30954,66 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom.",
-   "[LV2]",
-   "While your Hand is five or less, your Hand is unaffected by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Chronos"
+         ]
+        },
+        {
+         "family": [
+          "Chrownos"
+         ],
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
+        }
+       ]
+      },
+      "toTrash": {
+       "match": {
+        "family": [
+         "Chrownos"
+        ]
+       },
+       "n": 2
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "handLe": 5
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC47-010",
@@ -34394,15 +34613,110 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards.",
-   "[LV1][LV2][LV3] Crush (When Attacks)",
-   "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rv",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Gunjou Souun"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "name": [
+          "LotusMonarch",
+          "WisdomKing",
+          "Douji"
+         ],
+         "notName": [
+          "The BlueSeas Douji"
+         ]
+        },
+        {
+         "color": "blue",
+         "soulBurst": true
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rv",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Gunjou Souun"
+       ]
+      },
+      "also": {
+       "anyOf": [
+        {
+         "name": [
+          "LotusMonarch",
+          "WisdomKing",
+          "Douji"
+         ],
+         "notName": [
+          "The BlueSeas Douji"
+         ]
+        },
+        {
+         "color": "blue",
+         "soulBurst": true
+        }
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Gunjou Souun\", and a \"LotusMonarch\"/\"WisdomKing\"/\"Douji\", or Blue Soul Burst card, besides any \"The BlueSeas Douji\", to the Hand. Discard any remaining cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
+   }
+  ]
  },
  {
   "id": "BSC48-025",
@@ -38543,14 +38857,49 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per turn : Same name) When opposing Spirits are depleted by your \"Dark Snake\" family effect, you can summon this card from the Trash.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "trash",
+    "alsoDepleted": true,
+    "bySrc": {
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "byDepletion": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Once per turn : Same name) When opposing Spirits are depleted by your \"Dark Snake\" family effect, you can summon this card from the Trash."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "You can draw a card."
+   }
+  ]
  },
  {
   "id": "BSC49-013",
@@ -38586,15 +38935,34 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Immortality|Cost 2/4/6}} (Either Attack Step)",
-   "You can summon this card from the Trash when your Cost 2/4/6 Spirit is destroyed.",
-   "[LV1][LV2]",
-   "(Once per Turn: Same Name) When summoning cards via your \"Immortality\"-named effects, you can summon it, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     2,
+     4,
+     6
+    ],
+    "raw": "{{Immortality|Cost 2/4/6}} (Either Attack Step) You can summon this card from the Trash when your Cost 2/4/6 Spirit is destroyed."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTAL_FREE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "raw": "(Once per Turn: Same Name) When summoning cards via your \"Immortality\"-named effects, you can summon it, without paying the cost."
+   }
+  ]
  },
  {
   "id": "BSC49-014",
@@ -40533,16 +40901,51 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card, you can also reduce the cost with symbols of cards in your Trash.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can draw two cards from the deckbottom.",
-   "[LV1][LV2][LV3] (Your Main Step)",
-   "When you're summoning any Spirit card/Brave card, this Spirit's symbol is fixed as three Yellow symbols."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "trashSymbols": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "You can draw two cards from the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_FIXED_ON_SUMMON",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    },
+    "color": "yellow",
+    "n": 3,
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "raw": "When you're summoning any Spirit card/Brave card, this Spirit's symbol is fixed as three Yellow symbols."
+   }
+  ]
  },
  {
   "id": "BSC49-042",
@@ -42485,15 +42888,46 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can draw three cards. When you've done so, discard two cards from your Hand.",
-   "During Brave",
-   "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can draw three cards. When you've done so, discard two cards from your Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "braved": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Astral Soul",
+      "Galaxian"
+     ]
+    },
+    "raw": "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+   }
+  ]
  },
  {
   "id": "BSC49-074",
@@ -45155,15 +45589,57 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red.",
-   "[LV1][LV2] Flash -",
-   "If you control any \"Barone\", by exhausting this Spirit, swap a card from your Hand with a card from your decktop or deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "This Spirit's color and symbol are also treated as Red."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "haveAny": {
+      "name": [
+       "Barone"
+      ],
+      "notName": [
+       "Baronet"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SWAP_HAND_DECK"
+     }
+    ],
+    "raw": "If you control any \"Barone\", by exhausting this Spirit, swap a card from your Hand with a card from your decktop or deckbottom."
+   }
+  ]
  },
  {
   "id": "BSC50-011",
@@ -46065,15 +46541,45 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "During Brave {{Ua|Red/Green/White}}",
-   "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects.",
-   "During Brave",
-   "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "braved": true,
+    "raw": "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
+   },
+   {
+    "trigger": "LEAVES",
+    "braved": true,
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "type": "Brave"
+      }
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
+   }
+  ]
  },
  {
   "id": "BSC50-026",
@@ -46385,16 +46891,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck by the effect of your \"Bashin Dan\", you can add it to the Hand. When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "[LV1][LV2]",
-   "Give every \"Devotee\" family Brave card in your Hand/Removed Zone an extra (Red Core) reduction symbol.",
-   "[LV2] (Your Draw Step)",
-   "You draw +1 card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Bashin Dan"
+    ],
+    "notName": [
+     "Grandwalker Bashin Dan"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_REDUCTION",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Brave"
+    },
+    "color": "red",
+    "n": 1,
+    "raw": "Give every \"Devotee\" family Brave card in your Hand/Removed Zone an extra (Red Core) reduction symbol."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "raw": "You draw +1 card."
+   }
+  ]
  },
  {
   "id": "BSC50-032",

@@ -687,6 +687,59 @@
   ]
  },
  {
+  "id": "BSC42-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 6,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 2,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (Purple Core) (Purple Core) (Six-Color Core))}} Destroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     }
+    ],
+    "raw": "You can draw three cards."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_ANY_CORES"
+     }
+    ],
+    "raw": "Discard any number of cards from your Hand, and for each card discarded, send a core from one opposing Spirit to the Trash."
+   }
+  ]
+ },
+ {
   "id": "BSC42-025",
   "fxComplete": true,
   "effects": [
@@ -708,6 +761,22 @@
   ],
   "mechanics": [
    "Accel"
+  ]
+ },
+ {
+  "id": "BSC42-026",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SELF_REDUCTION",
+    "color": "all",
+    "if": {
+     "anyLifeLe": 3
+    },
+    "raw": "While your Life or the opposing Life is at three or less, this card gains a (Six-Color Core) reduction symbol."
+   }
   ]
  },
  {
@@ -797,6 +866,37 @@
      }
     ],
     "optional": true
+   }
+  ]
+ },
+ {
+  "id": "BSC42-030",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrRemoved",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Jade Thunder",
+        "Parasite"
+       ]
+      },
+      "pay": true,
+      "many": true,
+      "fullCost": true
+     }
+    ],
+    "raw": "You can summon any number of \"Jade Thunder\"/\"Parasite\" family Spirit cards from your Hand/Removed Zone by paying their original costs."
    }
   ]
  },
@@ -1843,6 +1943,49 @@
   ]
  },
  {
+  "id": "BSC42-073",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 3
+     }
+    ],
+    "raw": "Draw three cards, then discard three cards from your Hand."
+   }
+  ],
+  "burst": {
+   "when": "ALLY_LOST",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DEPLOY_TRASH",
+     "match": {
+      "type": "Nexus"
+     },
+     "many": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC42-076",
   "fxComplete": true,
   "effects": [
@@ -2021,7 +2164,10 @@
       {
        "do": "DESTROY_EVERY",
        "bpLe": 3000,
-       "drawEach": true
+       "drawEach": true,
+       "match": {
+        "type": "Spirit"
+       }
       }
      ]
     }

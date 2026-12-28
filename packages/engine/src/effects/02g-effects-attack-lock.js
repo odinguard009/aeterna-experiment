@@ -35,7 +35,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* reveal n cards from the top of your Deck and add up to `add` matching cards to the Hand, discarding the rest (Manevajra: three cards, one "Contractor Indra" or "Thunderive" card;
      with moreIf true (eight counters or more) reveal +1 and add +1) */
-  REVEAL_ADD: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.add) && a.add >= 1 && a.add <= 3 && hasMatch(a.match) && (a.match2 == null || hasMatch(a.match2)) && (a.match3 == null || (hasMatch(a.match3) && !!a.match2)) && (a.perMatch == null || hasMatch(a.perMatch)) && (a.moreIf == null || (typeof a.moreIf === 'object' && !parseCond(a.moreIf).error)) && (a.moreRevealOnly == null || (a.moreRevealOnly === true && a.moreIf != null)),
+  REVEAL_ADD: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.add) && a.add >= 1 && a.add <= 3 && hasMatch(a.match) && (a.match2 == null || hasMatch(a.match2)) && (a.match3 == null || (hasMatch(a.match3) && !!a.match2)) && (a.addMay == null || a.addMay === true) && (a.alsoMay == null || (a.alsoMay === true && !!a.match2)) && (a.perMatch == null || hasMatch(a.perMatch)) && (a.moreIf == null || (typeof a.moreIf === 'object' && !parseCond(a.moreIf).error)) && (a.moreRevealOnly == null || (a.moreRevealOnly === true && a.moreIf != null)),
     txt: a => `reveal ${a.n} cards from the top of your Deck, add ${a.add === 1 ? 'one matching card' : a.add + ' matching cards'} to the Hand, discard the rest${a.moreIf ? '; if the bonus condition holds reveal +1 and add +1 card' : ''}`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
@@ -48,7 +48,7 @@ Object.assign(FX_ACTIONS, {
       while (kinds.length) {      // v446 match2: one card of each kind; v0.287 the kind with the fewest cards first, so a card of two kinds does not take the place of another
         if (a.match2) kinds.sort((x, y) => left(x) - left(y)); const m = kinds.shift();
         const L = c.p.revealed.filter(x => fxMatch(CARDS[x.id], m)); if (!L.length) { if (a.match2) continue; break; }
-        const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', true);
+        const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed card to add to your Hand.', !!(a.addMay || (a.alsoMay && m === a.match2)));
         if (!t) { if (a.match2) continue; break; } removeFrom(c.p.revealed, t); c.p.hand.push(t); got++; log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`);
       }
       if (got) handUp(c.p, got);

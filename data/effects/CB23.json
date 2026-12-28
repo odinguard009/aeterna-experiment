@@ -43,6 +43,65 @@
   ]
  },
  {
+  "id": "CB23-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "WILLE"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "discardedSelf": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) During either Attack Step, when this card is discarded from the Hand by your \"WILLE\" family effect, you can draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can return it to the Hand."
+   }
+  ]
+ },
+ {
   "id": "CB23-003",
   "fxComplete": true,
   "effects": [
@@ -281,6 +340,61 @@
      "noSoul": true
     },
     "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+   }
+  ]
+ },
+ {
+  "id": "CB23-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "oppHand",
+      "one": true,
+      "noSoul": true
+     }
+    ],
+    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "oppHand",
+      "one": true,
+      "noSoul": true
+     }
+    ],
+    "raw": "For each card in the opposing Hand, besides (Soul Core), send a core from a single opposing Spirit to the Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "fightingOnly": true,
+    "from": {
+     "noSoul": true
+    },
+    "raw": "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
    }
   ]
  },
@@ -702,6 +816,69 @@
    "Treat this Spirit as having (Soul Core) on it.",
    "During Brave (When Attacks)",
    "Exhaust an opposing Spirit. Then, while braved to an “Evangelion\", put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB23-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Spirit",
+       "Brave",
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Ikari Shinji",
+        "Aida Kensuke"
+       ]
+      },
+      "from": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can summon/deploy an “Ikari Shinji”/“Aida Kensuke” from your Hand, without paying the cost. When you've done so, draw a card."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BRAVE_HAND",
+      "match": {
+       "name": [
+        "Ikari Shinji"
+       ]
+      }
+     }
+    ],
+    "raw": "Once per turn, you can summon an \"Ikari Shinji\" Brave card from your Hand to directly brave it to your Spirit."
+   }
   ]
  },
  {

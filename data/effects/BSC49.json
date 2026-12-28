@@ -384,6 +384,79 @@
   ]
  },
  {
+  "id": "BSC49-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "zone": "trash",
+    "alsoDepleted": true,
+    "bySrc": {
+     "family": [
+      "Dark Snake"
+     ]
+    },
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "byDepletion": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_THIS"
+     }
+    ],
+    "raw": "(Once per turn : Same name) When opposing Spirits are depleted by your \"Dark Snake\" family effect, you can summon this card from the Trash."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "You can draw a card."
+   }
+  ]
+ },
+ {
+  "id": "BSC49-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     2,
+     4,
+     6
+    ],
+    "raw": "{{Immortality|Cost 2/4/6}} (Either Attack Step) You can summon this card from the Trash when your Cost 2/4/6 Spirit is destroyed."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTAL_FREE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "raw": "(Once per Turn: Same Name) When summoning cards via your \"Immortality\"-named effects, you can summon it, without paying the cost."
+   }
+  ]
+ },
+ {
   "id": "BSC49-015",
   "fxComplete": true,
   "effects": [
@@ -1129,6 +1202,52 @@
      "attackStep": true,
      "oppTurn": false
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC49-041",
+  "fxComplete": true,
+  "trashSymbols": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ],
+    "raw": "You can draw two cards from the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_FIXED_ON_SUMMON",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "typeAny": [
+      "Spirit",
+      "Brave"
+     ]
+    },
+    "color": "yellow",
+    "n": 3,
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "raw": "When you're summoning any Spirit card/Brave card, this Spirit's symbol is fixed as three Yellow symbols."
    }
   ]
  },
@@ -2019,12 +2138,43 @@
     }
    ]
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can draw three cards. When you've done so, discard two cards from your Hand.",
-   "During Brave",
-   "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can draw three cards. When you've done so, discard two cards from your Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_FX_MUTE",
+    "to": "own",
+    "braved": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Astral Soul",
+      "Galaxian"
+     ]
+    },
+    "raw": "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+   }
   ]
  },
  {

@@ -414,10 +414,45 @@
   "mechanics": [
    "True-Curse"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
-   "[LV2] (Your Attack Step) When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "CURSE_USED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "hasNameAny": "Petit Bat"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2
+     }
+    ],
+    "raw": "When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
+   }
   ]
  },
  {

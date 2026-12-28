@@ -13,7 +13,7 @@ const trashSafe = (t, c) => {
   if (!c || !c.p || !G) return false;
   const own = G.p.player.trash.includes(t) ? G.p.player : G.p.opponent.trash.includes(t) ? G.p.opponent : null;
   if (!own || c.p === own) return false;
-  return !!d.trashOpp || (own.trashSafeTurn === G.turnNo && !!own.trashSafeFam && (d.families || []).includes(own.trashSafeFam));
+  return !!d.trashOpp || (own.trashSafeTurn === G.turnNo && !!own.trashSafeFam && (d.families || []).includes(own.trashSafeFam)) || zoneStatic(own, 'TRASH_SAFE', d);
 };
 /* v0.106.0: this used to be a bare loop. The action table is now split over 02b and 02q-02t,
    so the parts that load after this one call wrapImmunity() again once they have added their

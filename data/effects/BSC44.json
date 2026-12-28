@@ -1,5 +1,59 @@
 [
  {
+  "id": "BSC44-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "controlName": "Contractor Kukulkan"
+      }
+     }
+    ],
+    "raw": "Draw a card. Then, if you control any \"Contractor Kukulkan\", your counter +1."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "actions": [
+     {
+      "do": "SOUL_TO_COUNT"
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+   }
+  ]
+ },
+ {
   "id": "BSC44-004",
   "fxComplete": true,
   "effects": [
@@ -90,6 +144,140 @@
      }
     ],
     "raw": "[LV2] (When Attacks) If you control any \"Ares\" Grandwalker Nexus, your counter +1. Then, once per turn, if you have six counters or more, refresh this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC44-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, your counter +1."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "match": {
+        "family": [
+         "Armored Beast"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "self"
+       }
+      ]
+     }
+    ],
+    "raw": "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "raw": "This Spirit is unaffected by opposing White/Blue effects."
+   }
+  ]
+ },
+ {
+  "id": "BSC44-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit/Ultimate to the Hand."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "may": true,
+      "if": {
+       "prev": true,
+       "counterGe": 6
+      }
+     }
+    ],
+    "raw": "You can return an opposing Spirit/Ultimate to the Hand. If you have six counters or more, this effect returns +1 Spirit/Ultimate to the Hand."
    }
   ]
  },
@@ -248,18 +436,107 @@
  },
  {
   "id": "BSC44-CX03",
-  "fxComplete": false,
-  "residual": [
-   "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}}",
-   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
-   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
-   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
-   "{{cs|2}} [LV1][LV2] Flash",
-   "(Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone.",
-   "Contract Field [LV2]",
-   "While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
-  ],
-  "contract": true
+  "fxComplete": true,
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Armored Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ],
+    "raw": "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}} ◆When your target Spirit is summoned, you can +1 core to this Nexus."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Armored Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
+      }
+     }
+    ],
+    "raw": "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "SWAP_HAND_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "asFamily": "Armored Beast"
+     }
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash (Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "LIFE_FX_ONE",
+    "to": "self",
+    "if": {
+     "nexusAll": {
+      "name": [
+       "Tezcatlipoca"
+      ]
+     }
+    },
+    "raw": "Contract Field [LV2] While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC44-CX04",

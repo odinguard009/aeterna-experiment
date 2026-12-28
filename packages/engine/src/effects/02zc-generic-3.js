@@ -1,13 +1,13 @@
 /* Generic triggers, conditions and actions added for the BS60+ card input of v0.278.0 (schema 672). */
 /* Which triggers an effect with zone 'hand' / 'trash' may have: read by the parser (02c) and by collectFx (02d). A function, so that it works while the parts load. */
 function zoneHas(zone, trigger) {
-  if (zone === 'soul') return trigger === 'SHOWED_UP' || ['COUNTER_UP', 'ACTIVATE', 'OPP_MILLED', 'OPP_BANISHED', 'ALLY_SUMMONED'].includes(trigger);      // v673 a Contract card that works in the Soul State
-  const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_MILLED', 'OPP_BANISHED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
+  if (zone === 'soul') return trigger === 'SHOWED_UP' || ['STATIC', 'COUNTER_UP', 'ACTIVATE', 'OPP_MILLED', 'OPP_BANISHED', 'ALLY_SUMMONED'].includes(trigger);      // v673 a Contract card that works in the Soul State
+  const both = ['ALLY_BLOCKED', 'ALLY_NEXUS_DESTROYED', 'OPP_HAND_UP', 'START_MAIN', 'ALLY_BATTLE_END', 'COUNTER_UP', 'ALLY_ATTACKS', 'ALLY_BLOCKS', 'ALLY_UNBLOCKED', 'ALLY_SUMMONED', 'ALLY_LIFE_HIT', 'OWN_LIFE_HIT', 'SPIRIT_DIED', 'ALLY_DIED', 'ALLY_LOST', 'ALLY_LEAVES', 'OPP_DIED', 'OPP_DESTROYED_FX', 'OPP_KILLED', 'OPP_MILLED', 'OPP_BANISHED', 'EXHAUSTED_FX', 'MAGIC_USED', 'ALLY_DESTROYS'];
   return both.includes(trigger) || (zone === 'hand' ? ['ACCEL_USED', 'SILVER_WHEEL', 'NEXUS_SOUL', 'LIFE_GUARD', 'OPP_ATTACKS', 'OPP_UT_HIT', 'OPP_FREE_SUMMON'] : ['ADVENT', 'NEXUS_DOWN', 'OPP_ORACLE', 'SHOWED_UP', 'START_ATTACK', 'END_STEP', 'LIFE_GUARD', 'ACTIVATE', 'OPP_UT_HIT', 'OWN_DISCARD']).includes(trigger);
 }
 /* a card of p can react to this trigger: on the Field, or in the Hand / Trash with that zone */
 const zoneHears = (p, trigger, s) => fieldList(p).concat(s || []).some(f => fxEntries(f).some(({ e }) => (e.trigger === trigger || (trigger === 'OPP_DIED' && e.trigger === 'OPP_KILLED')) && !e.zone))
-  || [['hand', p.hand], ['trash', p.trash], ['soul', p.soulState], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => e.trigger === trigger && e.zone === z)));
+  || [['hand', p.hand], ['trash', p.trash], ['soul', p.soulState], ['mirage', p.mirage && p.mirage.mirage ? [p.mirage] : []]].some(([z, L]) => L.some(h => (CARDS[h.id].effects || []).some(e => (e.trigger === trigger || (trigger === 'OPP_DIED' && e.trigger === 'OPP_KILLED')) && e.zone === z)));
 
 FX_TRIGGERS.push('OPP_MILLED');
 /* ALLY_UNBLOCKED {self|match|other}: "when it isn't blocked": no block was declared against your attack; before the Life is reduced, so symbols gained here count (also when the Life can't be reduced). */
@@ -109,9 +109,8 @@ FX_ACTIONS.BOUNCE_BRAVE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'ma
     c.opp.hand.push(b); handUp(c.opp, 1); c.ctx.did = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} returns to the Hand.`); checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 /* OPP_HAND_DISCARD_LOOK match: "look at the entire opposing Hand and discard a <match> card from among them" */
-{ const X = FX_ACTIONS.OPP_HAND_DISCARD_LOOK, chk = X.chk, run = X.run, txt = X.txt;
-  X.chk = a => (a.match == null || hasMatch(a.match)) && chk(Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'match'))); X.txt = a => a.match ? txt(a).replace(/cards? from/, m => 'matching ' + m) : txt(a);
-  X.run = async (c, a) => { if (!a.match) return run(c, a); const o = c.opp, skip = o.hand.filter(h => !fxMatch(CARDS[h.id], a.match)); o.hand = o.hand.filter(h => !skip.includes(h)); try { await run(c, a); } finally { o.hand.push(...skip); } }; }
+{ const X = FX_ACTIONS.OPP_HAND_DISCARD_LOOK, chk = X.chk, txt = X.txt;
+  X.chk = a => (a.match == null || hasMatch(a.match)) && chk(Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'match'))); X.txt = a => a.match ? txt(a).replace(/cards? from/, m => 'matching ' + m) : txt(a); }
 /* REVEAL_PICK nPer {per, max}: "for each <per>, reveal a card from your decktop (up to N)" */
 { const X = FX_ACTIONS.REVEAL_PICK, chk = X.chk, run = X.run, can = X.can, num = (c, a) => Math.min(a.nPer.max, perCount(c.p, a.nPer.per, c.opp, c.ctx)), rest = a => { const q = Object.assign({}, a); delete q.nPer; return q; };
   X.chk = a => a.nPer ? perOk(a.nPer.per) && Number.isInteger(a.nPer.max) && a.nPer.max <= 10 && chk(rest(a)) : chk(a);

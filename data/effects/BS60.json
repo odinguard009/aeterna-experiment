@@ -4935,17 +4935,67 @@
  },
  {
   "id": "BS60-CX01",
-  "fxComplete": false,
-  "residual": [
-   "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects.",
-   "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
-  ],
+  "fxComplete": true,
   "overCount": {
    "count": 2,
    "bp": 4000
   },
   "contract": true,
-  "caSoul": true
+  "caSoul": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FX_PIERCE",
+    "to": "own",
+    "kind": [
+     "bpDestroy"
+    ],
+    "by": {
+     "color": [
+      "white"
+     ]
+    },
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "if": {
+     "attackStep": true
+    },
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "oppNoNexus": true
+     }
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (When Attacks) Your counters +2, and you draw a card. The opponent can't activate Nexus effects due to this draw."
+   }
+  ]
  },
  {
   "id": "BS60-CX02",

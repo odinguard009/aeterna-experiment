@@ -1427,14 +1427,43 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash -  {{Mani|\"Contractor Artemis\"|(Your Turn)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2] (When Summoned)",
-   "You can put a core from the Void to your Trash.",
-   "[LV2]",
-   "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Artemis",
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "You can put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_SWAP",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "familyAll": [
+      "Concluser",
+      "Machine Beast"
+     ],
+     "type": "Spirit"
+    },
+    "raw": "When your \"Concluser\" & \"Machine Beast\" family Spirits would leave the Field due to opposing effects, by destroying this Spirit, one of those targets remains on the Field, exhausted."
+   }
   ]
  },
  {
@@ -1827,7 +1856,8 @@
         "Nexus",
         "Magic"
        ]
-      }
+      },
+      "alsoMay": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Devotee\" family Yellow Rebirth card, or a \"Prismwing\" family Spirit card with Mani to the Hand. Discard any remaining cards."

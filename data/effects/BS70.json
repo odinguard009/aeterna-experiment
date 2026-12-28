@@ -495,11 +495,61 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Destroy up to two Nexuses you or the opponent controls, and for each target destroyed, send up to one core, besides , from your Trash to your \"Primordial\" family Spirits. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] (Either Attack Step) Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
-  ]
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "raw": "Your \"Primordial\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "types": [
+    "Spirit",
+    "Nexus"
+   ],
+   "actions": [
+    {
+     "do": "DESTROY_NEXUS_ANY",
+     "n": 2,
+     "oneSide": true
+    },
+    {
+     "do": "TRASH_CORES_TO",
+     "n": 1,
+     "match": {
+      "family": [
+       "Primordial"
+      ],
+      "type": "Spirit"
+     },
+     "onlyCards": true,
+     "timesPer": {
+      "n": 1,
+      "per": {
+       "type": "Destroyed"
+      }
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BS70-011",
@@ -736,14 +786,48 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Hera\" & C3 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "When this card would be banished, you can summon it instead of banishing it.",
-   "[LV1][LV2] (When Summoned)",
-   "You can draw two cards.",
-   "Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Hera",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "banishTo": {
+   "to": "summon"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "match": {
+        "name": [
+         "Doll",
+         "Emperordol",
+         "Todorl",
+         "Salvador"
+        ],
+        "notName": "Dollar"
+       }
+      },
+      "may": true
+     }
+    ],
+    "raw": "You can draw two cards. Then, for each \"Doll\" you control, you can send one core from any opposing Spirits/Ultimates to the Reserve."
+   }
   ]
  },
  {
@@ -807,6 +891,33 @@
   ]
  },
  {
+  "id": "BS70-024",
+  "fxComplete": true,
+  "banishTo": {
+   "to": "summon",
+   "cost": 5
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3,
+      "drawDepl": 3
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) Send three cores from any opposing Spirits/Ultimates to the Reserve, and when depletes, draw three cards."
+   }
+  ]
+ },
+ {
   "id": "BS70-025",
   "fxComplete": true,
   "effects": [
@@ -853,6 +964,22 @@
   "id": "BS70-026",
   "effects": [
    {
+    "trigger": "SELF_REMOVED",
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Dan"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+   },
+   {
     "trigger": "SUMMONED",
     "lv": [
      1,
@@ -865,14 +992,29 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Gekiha"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "raw": "While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses.",
-   "[LV2] (Your Attack Step) While your \"Gekiha\" family Spirit is attacking, the opponent can't activate Burst effects."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS70-027",
@@ -1335,6 +1477,22 @@
   "id": "BS70-040",
   "effects": [
    {
+    "trigger": "SELF_REMOVED",
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Dan"
+       ],
+       "grandwalker": true
+      }
+     }
+    ],
+    "raw": "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses."
+   },
+   {
     "trigger": "STATIC",
     "flag": "BLOCK_EXHAUSTED",
     "to": "self",
@@ -1346,14 +1504,40 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "This Spirit can block while exhausted."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Gekiha"
+     ]
+    },
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "raw": "Give every \"Gekiha\" family Spirit you control: \"{{ua|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When this card is put onto your Removed Zone via your effect, +1 core to one of your \"Contractor Dan\" Grandwalker Nexuses.",
-   "[LV2][LV3] Give every \"Gekiha\" family Spirit you control: \"{{ua|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS70-041",
@@ -1547,14 +1731,76 @@
   "mechanics": [
    "Manifest"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Tezcatlipoca\" & C5 or more|(Either Attack Step)}}",
-   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone.",
-   "After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Tezcatlipoca",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "SELF_REMOVED",
+    "if": {
+     "remVia": [
+      "swap",
+      "reveal",
+      "field"
+     ],
+     "remBy": {
+      "family": [
+       "Armored Beast"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OWN_FIELD_TO_REMOVED",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "removed",
+      "match": {
+       "family": [
+        "Armored Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave"
+      ],
+      "pay": true,
+      "payN": 1,
+      "may": true,
+      "if": {
+       "not": {
+        "selfRemovedZone": true
+       }
+      }
+     }
+    ],
+    "raw": "You can put an \"Armored Beast\" family Spirit you control to the Removed Zone. After this effect resolves, you can pay one cost to summon an \"Armored Beast\" family Spirit card/Brave card from your Removed Zone."
+   }
   ]
  },
  {
@@ -2429,6 +2675,43 @@
    "During this battle, when opposing Spirits/Ultimates would leave the Field, (Once per Turn: Same Name) put a core from the Void to your Life.",
    "Then, put this card onto your Field."
   ]
+ },
+ {
+  "id": "BS70-CP02",
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Dan"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 12000
+    },
+    {
+     "do": "LIFE_LIMIT",
+     "costGe": 4,
+     "if": {
+      "hasNameAny": "Contractor Dan"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS70-CX01",

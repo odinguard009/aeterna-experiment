@@ -272,6 +272,81 @@
   ]
  },
  {
+  "id": "BSC45-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "keyword": "~Clash",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "bySrc": {
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "killedBy": {
+      "keyword": "~Clash",
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When your Spirits with \"Clash\"-named effects destroy any opposing Spirit, this Spirit can refresh."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC45-011",
   "fxComplete": true,
   "burst": {
@@ -581,6 +656,50 @@
      ],
      "type": "Spirit"
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC45-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 2,
+     "all": 1
+    },
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "coresLe": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Purple Core) (Six-Color Core))}} Destroy a Spirit with one core or less on it. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -1709,6 +1828,42 @@
   ]
  },
  {
+  "id": "BSC45-062",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "HAND_TO_REMOVED",
+      "match": {
+       "costGe": 0
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "By exhausting this Spirit, put a card from your Hand onto your Removed Zone. When you've done so, draw a card."
+   }
+  ]
+ },
+ {
   "id": "BSC45-063",
   "fxComplete": true,
   "effects": [
@@ -2262,6 +2417,79 @@
     "optional": true
    }
   ]
+ },
+ {
+  "id": "BSC45-080",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "OPP_MILLED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "crushNamed": true,
+     "milledMatch": {
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+   },
+   {
+    "trigger": "OPP_BANISHED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "crushNamed": true,
+     "milledMatch": {
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ],
+    "raw": "When any Spirit card is discarded/banished by your \"Crush\"-named effects, destroy an opposing Spirit/Ultimate with the lowest cost."
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC45-081",

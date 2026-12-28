@@ -129,14 +129,17 @@ async function takeCoresOf(c, L, put, what) {      // the human names the cards 
   return moved;
 }
 FX_ACTIONS.AWAKEN = { chk: a => kwKeys(a, []), txt: () => 'send any number of cores from your other Spirits to this Spirit',
-  can: c => fieldList(c.p).includes(c.src) && awakenFrom(c).some(x => !c.p.cpu || spare(x) > 0),
+  can: c => fieldList(c.p).includes(c.src) && (awakenFrom(c).some(x => !c.p.cpu || spare(x) > 0) || !!awakenSoulAt(c, c.src, c.p.spirits)),
   run: async c => {
     const sp = x => Math.min(spare(x), x.cores), F = awakenFrom(c), max = F.reduce((t, x) => t + sp(x), 0), put = { one: x => { coreEv(c.p, 'core', x.uid, c.src.uid, 0); c.src.cores++; } }; /** @type {any} */ let n = max; let moved = 0;
-    if (!F.length || (c.p.cpu && !max)) { c.ctx.did = false; return; }
-    if (!c.p.cpu) { const opts = [1, 2, 3, max].filter((v, i, r) => v > 0 && v <= max && r.indexOf(v) === i);
+    const sc = awakenSoulAt(c, c.src, c.p.spirits);
+    if ((!F.length && !sc) || (c.p.cpu && !max)) { c.ctx.did = false; return; }
+    if (!c.p.cpu && !F.length) n = 0;
+    else if (!c.p.cpu) { const opts = [1, 2, 3, max].filter((v, i, r) => v > 0 && v <= max && r.indexOf(v) === i);
       n = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit? (Quick numbers leave every Spirit on the Field.)', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All spare (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'Choose the Spirits', cls: 'purple', value: 'pick' }, { label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key); }
     if (n === 'pick') moved = await takeCoresOf(c, () => awakenFrom(c), put, 'Awaken');
     else for (const x of F.slice().sort((p, q) => sp(q) - sp(p))) while (moved < (Number(n) || 0) && sp(x) > 0) { coreEv(c.p, 'core', x.uid, c.src.uid, moved); x.cores--; c.src.cores++; moved++; }
+    if (sc) moved += await awakenSoul(c, c.src, sc);
     c.ctx.did = moved > 0; if (!moved) return;
     log(`${CARDS[c.src.id].name}: Awaken, ${moved} core${moved === 1 ? '' : 's'} sent from other Spirits.`); coresSent(c.p, c.src, moved); checkDepletion(c.p); io.view({ type: 'board' }); } };
 /* STATIC ACCEL_COST {colors, cost, reduction} to own: "treat every <colour> Accel in your Hand as Cost N" (its own reduction symbols, nothing else of the card changes) */
@@ -225,7 +228,7 @@ FX_TRIGGERS.push('OPP_KILLED', 'LV_BECOMES', 'BATTLE_OVER'); Object.assign(FX_TR
 /* trigger LV_BECOMES: one of your Spirits is LV2 or LV3 after your effect and had another level before (up or down: official Q&A BS66-001) */
 { const base = runAct; runAct = async (c, a) => {
   if (!G || !zoneHears(c.p, 'LV_BECOMES')) return base(c, a); const was = new Map(c.p.spirits.map(s => [s, lvNo(s)])), r = await base(c, a); if (!G || G.over) return r;
-  const t = c.p.spirits.find(s => was.has(s) && CARDS[s.id].type === 'Spirit' && lvNo(s) !== was.get(s) && [2, 3].includes(lvNo(s))); if (t) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'LV_BECOMES', src: null, ctx: { subject: t, awaken: isAwakenFx(c, a) } }); return r; }; }
+  const T = c.p.spirits.filter(s => was.has(s) && CARDS[s.id].type === 'Spirit' && lvNo(s) !== was.get(s) && [2, 3].includes(lvNo(s))); if (T.length) G.evQ.push({ type: 'FX', key: c.p.key, trig: 'LV_BECOMES', src: null, ctx: { subject: T[0], subjects: T, awaken: isAwakenFx(c, a) } }); return r; }; }
 /* STATIC SOUL_OWN_DEPLETED {match} to own: "your <match> depleted by your effects can enter the Soul State" (02aa soulInstead). STATIC OUGI_FREE to own: "your Dark Ougi - Hell / Heaven activate ignoring their conditions" (fieldOnly) */
 STATIC_FLAGS.push('SOUL_OWN_DEPLETED', 'OUGI_FREE'); STATIC_PARSE.SOUL_OWN_DEPLETED = (e, o) => { if (e.to !== 'own' || !hasMatch(e.match)) return 'needs to:"own" and a "match"'; o.match = e.match; return null; }; STATIC_PARSE.OUGI_FREE = e => e.to === 'own' ? null : 'needs to:"own"';
 { const X = FX_COND2.fieldOnly, is = X.is; X.is = (o, v, x) => (v.with !== 'field' && !!x && !!x.selfInst && CARDS[x.selfInst.id].type === 'Spirit' && flagActive(o, 'OUGI_FREE', x.selfInst)) || is(o, v, x); }

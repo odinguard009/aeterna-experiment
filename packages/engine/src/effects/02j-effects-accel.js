@@ -17,7 +17,7 @@ const accelMainStep = p => !!G && !G.over && G.active === p.key && (G.step === 4
 function accelOK(p, inst, idx, timing) {
   if (!G || G.over || !p.hand.includes(inst)) return false;
   const e = (CARDS[inst.id].effects || [])[idx]; if (!e || e.trigger !== 'ACCEL') return false;
-  if ((p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) || magAccOut(p, inst)) return false;      // v498 BS69-NX01
+  if ((p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) || magAccOut(p, inst) || lifeTaxHit(p, inst)) return false;      // v498 BS69-NX01
   if (cardUseLocked(p, CARDS[inst.id]) || (noHand(p) && p.hand.includes(inst)) || (timing === 'FLASH' && flashCostLocked(CARDS[inst.id]))) return false;      // v584 OPP_CARD_LOCK_TURN, v580 FLASH_COST_LOCK
   if (timing === 'FLASH' ? !e.timing.includes('FLASH') : (e.flashOnly || !accelMainStep(p))) return false;
   if (accelHandLock(p) || (e.once && usedThisTurn(p, inst, idx, e))) return false;
@@ -35,7 +35,7 @@ const accelLabel = (p, x) => `⚡ Accel: ${CARDS[x.inst.id].name} (Pay ${accelCo
 async function useAccel(p, inst, idx, plan, timing) {
   if (!accelOK(p, inst, idx, timing || (accelMainStep(p) ? 'MAIN' : 'FLASH'))) return false;
   const card = CARDS[inst.id], e = card.effects[idx], c = accelCost(p, e, inst), opp = G.p[other(p.key)];
-  removeFrom(p.hand, inst);
+  lifeTaxPay(p, inst); if (G.over) return true; removeFrom(p.hand, inst);
   const had = reserveTotal(p); payCost(p, c, plan); const full = had - reserveTotal(p) >= c;
   if (e.once) markUsed(p, inst, idx, e);
   log(`${who(p)} ${p.cpu ? 'uses' : 'use'} the Accel effect of ${card.name} (paid ${c}): ${fxDescribe(e)}.`);
@@ -59,12 +59,14 @@ async function summonFromRemoved(p, inst) {
   return ok;
 }
 /* v0.183 Immortality: when your Spirit is destroyed in an Attack Step, an Immortality Spirit card in your Trash whose printed Cost / family matches can be summoned by paying its cost */
-const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && (canPlacePaid(p, x) || immortalMirage(p, x))); };
+const immortalCands = (p, dead) => { const k = CARDS[dead.id]; return p.trash.filter(x => (isSpiritForm(CARDS[x.id]) || CARDS[x.id].type === 'Nexus') && (CARDS[x.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'IMMORTALITY' && (e.match ? fxMatch(k, e.match, dead) : e.costIn ? e.costIn.includes(k.cost) : (k.families || []).includes(e.family))) && (canPlacePaid(p, x) || immortalMirage(p, x) || (!!immortalFree(p) && canPlaceFree(p, x)))); };
 async function immortalOffer(p, dead) {
   const L = immortalCands(p, dead); if (!L.length) return;
   const pick = await chooseCard({ p }, L, 'Immortality', `Pay the cost to summon an Immortality Spirit card from your Trash (${CARDS[dead.id].name} was destroyed).`, true);
   if (!pick || await immortalSet(p, pick)) return;
   log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[pick.id].name} from the Trash (Immortality).`);
+  const f = immortalFree(p); if (f && canPlaceFree(p, pick) && (p.cpu || !canPlacePaid(p, pick) || await ask({ title: `✨ ${esc(CARDS[f.id].name)}`, peek: true, html: 'Summon it without paying the cost? (Once per turn)', buttons: [{ label: 'Do not pay', cls: 'primary', value: true }, { label: 'Pay the cost', cls: 'blue', value: false }] }, p.key) !== false)) {
+    (p.onceUsed = p.onceUsed || {})['immortalfree:' + plainName(CARDS[f.id])] = G.turnNo; await summonFree(p, pick); return; }
   await summonPaid(p, pick);
 }
 /* human */

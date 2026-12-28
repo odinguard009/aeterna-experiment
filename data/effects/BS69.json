@@ -492,14 +492,58 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand.",
-   "{{mirage|Cost 3 ()}}",
-   "During Set",
-   "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000.",
-   "[LV1][LV2] (When Attacks)",
-   "You can draw two cards."
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "reduction": {
+    "red": 2
+   }
+  },
+  "effects": [
+   {
+    "trigger": "OPP_KILLED",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "killedBy": {
+      "color": "red"
+     },
+     "controlName": "Contractor Apollon"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true,
+    "raw": "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "You can draw two cards."
+   }
   ]
  },
  {
@@ -1971,10 +2015,11 @@
      3
     ],
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial",
-      "soul": true
+     "ctrlOrSoul": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "optional": true,
@@ -2131,12 +2176,118 @@
   "mechanics": [
    "Ultra Holy Life"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
-   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
-   "[LV2][LV3] (Either Attack Step)",
-   "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_UNBLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "lathe",
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Puppet Beast"
+       ]
+      },
+      "types": [
+       "Spirit",
+       "Brave",
+       "Ultimate"
+      ],
+      "pay": true,
+      "reduceAll": true
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+   }
   ]
  },
  {
@@ -2438,9 +2589,11 @@
     "trigger": "STATIC",
     "flag": "SET_NO_DISCARD",
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     }
    },
@@ -2451,9 +2604,11 @@
     ],
     "once": true,
     "if": {
-     "nexusGe": {
-      "n": 1,
-      "family": "Primordial"
+     "ownCtrlMatch": {
+      "familyAll": [
+       "Primordial",
+       "Grandwalker"
+      ]
      }
     },
     "actions": [

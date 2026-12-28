@@ -288,44 +288,89 @@
  },
  {
   "id": "SD64-RV009",
-  "fxComplete": false,
+  "fxComplete": true,
   "magic": {
    "timing": [
     "MAIN",
     "FLASH"
    ],
-   "effect": null,
-   "value": 0,
    "by": {
     "MAIN": {
      "effect": "ACTIONS",
-     "value": 0,
      "actions": [
       {
        "do": "DRAW",
        "n": 2
       },
       {
+       "do": "DESTROY",
+       "bpLe": 3000,
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       },
+       "if": {
+        "anyIf": [
+         {
+          "ctrl": {
+           "n": 1,
+           "type": "Ultimate"
+          }
+         },
+         {
+          "hasContract": {
+           "family": [
+            "Incarnate"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
        "do": "DRAW",
        "n": 1,
        "if": {
-        "ctrl": {
-         "n": 1,
-         "type": "Ultimate"
-        }
+        "anyIf": [
+         {
+          "ctrl": {
+           "n": 1,
+           "type": "Ultimate"
+          }
+         },
+         {
+          "hasContract": {
+           "family": [
+            "Incarnate"
+           ]
+          }
+         }
+        ]
        }
       }
      ]
     },
     "FLASH": {
-     "effect": "BP_PLUS",
-     "value": 1000
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Ultimate"
+        ]
+       }
+      }
+     ]
     }
    }
   },
-  "residual": [
-   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
-  ]
+  "effects": []
  },
  {
   "id": "SD64-RV010",
