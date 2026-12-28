@@ -1086,19 +1086,38 @@
       },
       "then": [
        {
-        "do": "SUMMON_HAND",
-        "match": {
-         "name": [
-          "Giff"
+        "do": "CHOOSE_ONE",
+        "options": [
+         [
+          {
+           "do": "SUMMON_HAND",
+           "match": {
+            "name": [
+             "Giff"
+            ],
+            "exact": true
+           },
+           "types": [
+            "Spirit",
+            "Nexus",
+            "Ultimate"
+           ],
+           "from": "handOrTrash"
+          }
          ],
-         "exact": true
-        },
-        "types": [
-         "Spirit",
-         "Nexus",
-         "Ultimate"
-        ],
-        "from": "handOrTrash"
+         [
+          {
+           "do": "MIRAGE_SET_TRASH",
+           "match": {
+            "name": [
+             "Giff"
+            ],
+            "exact": true
+           },
+           "from": "handOrTrash"
+          }
+         ]
+        ]
        }
       ]
      }

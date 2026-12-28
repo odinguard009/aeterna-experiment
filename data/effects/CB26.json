@@ -1229,7 +1229,6 @@
     ],
     "noStack": true,
     "other": true,
-    "optional": true,
     "alsoAdvent": true,
     "match": {
      "type": "Spirit",
