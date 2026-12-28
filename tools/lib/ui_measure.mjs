@@ -78,6 +78,8 @@ export function measure() {
   const isBtn = e => e.matches('button,.btn,[role=button]') && (e.matches('#set-menu .opt,.dk-menu .opt,.drow .pm') || !e.matches(PLAIN));
   for (const e of document.querySelectorAll('body *')) { if (e.closest('svg,.cface,.cf,.sleeve,.ae-cv,#ae-fx,.coin-d,[hidden]')) continue; const r = vis(e); if (!r || r.height < 12 || r.width < 12) continue; const s = getComputedStyle(e), b = isBtn(e), P = s.clipPath.startsWith('polygon') ? points(s.clipPath, r) : [];
     const f = P[0], l = P[P.length - 1], para = P.length === 4 && !P.some(z => z.some(Number.isNaN)) && Math.abs(f[1]) < 1 && l[0] < 1 && Math.abs(P[1][1]) < 1 && f[0] > 1 && f[0] < r.width * .45, skew = /^matrix\(/.test(s.transform) && Math.abs(Number(s.transform.slice(7).split(',')[2])) > .05 && Math.abs(Number(s.transform.slice(7).split(',')[1])) < .02;
+    /* the diamond buttons (owner 2026-12-28: "already good"): top bar icons and NEXT */
+    if (b && e.matches('.ibtn:not(.sq),.inline-next-btn')) { if (!(P.length === 4 && Math.abs(P[0][0] - r.width / 2) < 1 && Math.abs(P[1][1] - r.height / 2) < 1)) add('SLANT', e, 'a diamond button that is no diamond'); continue; }
     if (!b && (para || skew)) add('LEAN', e, 'only buttons lean'); if (!b) continue; if (e.closest('.ae-head') && r.right > innerWidth + 1) add('OUT', e, `${Math.round(r.right)} of ${innerWidth}`); if (!para || skew) { add('SLANT', e, 'a button without the button shape'); continue; }
     const deg = Math.atan2(f[0], l[1]) * 180 / Math.PI; if (Math.abs(deg - 6) > 1.6) add('SLANT', e, `${deg.toFixed(1)} degrees, ${Math.round(r.height)} px high`); }
   /* Cancel, None, Pass and View Field stay in sight under a long list */

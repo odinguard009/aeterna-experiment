@@ -64,7 +64,7 @@ Rules that follow:
 ## Guards of the look and the animations (owner 2026-12-28)
 "Each part has its own key, so what is changed or added elsewhere leaves the old parts as they are." Three tests in the CI set:
 - `tests/unit/ui_parts.test.mjs`: every element with an id and every kind of panel or button has a print (size, distance to the part before it, look) in `tests/visual/parts.json`, for 21 screens on 3 sizes. A failure names the part. Unwanted: scope the CSS to your own part (`#id .class`, never a bare `.card` or `h2`). Wanted: `node tools/ui_parts.mjs --write home,library` with only the screens you meant to change, in the same commit, and look at the diff of that file.
-- `tests/unit/ui_layout_rules.test.mjs`: longest names on 7 sizes: nothing wider than the screen, no text outside its panel, one button shape (6 degrees, and nothing else leans), no two controls on each other. `node tools/ui_audit.mjs --shots DIR` gives the pictures. A new page or window goes into `SCREENS` of `tools/lib/ui_measure.mjs`.
+- `tests/unit/ui_layout_rules.test.mjs`: longest names on 7 sizes: nothing wider than the screen, no text outside its panel, one button shape (6 degrees, the diamond icons and NEXT excepted, and nothing else leans), no two controls on each other. `node tools/ui_audit.mjs --shots DIR` gives the pictures. A new page or window goes into `SCREENS` of `tools/lib/ui_measure.mjs`.
 - `tests/unit/anim_contract.test.mjs`: each step of the animation queue starts after the one before it, everything booked is shown, a tap leaves nothing behind. A new cue waits with `aeIn` (never a bare `setTimeout`) and takes its place with `aeGroup` + `aeSlot`.
 
 ## Visual check (before every UI release)

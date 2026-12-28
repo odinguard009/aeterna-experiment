@@ -17,7 +17,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - **Deck Builder on a phone:** the minimize button closes the deck sheet down to its bar in one more tap; before, it stopped halfway.
   - **Match:** the magnifier of a card is in its lower left corner. The coin shows the Battle Spirits mark, black on the white side and white on the black side, and you choose Black or White.
   - The Key Card picture on Home is gone. The buttons of a long dialog cover its lower edge completely.
-  - **One button shape:** every button on every page and in every dialog is the same parallelogram with a small lean of 6 degrees and a thin outline. Everything that is no button is a rectangle: cards, panels, rows, tags, counters, fields and avatars. This includes the Deck Builder and replaces the mix of rectangles and stronger slants of v0.289.0.
+  - **One button shape:** every button on every page and in every dialog is the same parallelogram with a small lean of 6 degrees and a thin outline. Everything that is no button is a rectangle: cards, panels, rows, tags, counters, fields and avatars. The diamond buttons stay as they were: the icons of the top bar and NEXT on the battle page. This includes the Deck Builder and replaces the mix of rectangles and stronger slants of v0.289.0.
   - "Your Hand 8" on the PC board stays on one line. With the largest text on a phone the Concede button is no longer cut at the edge.
 - **Checks:** tests for each point, with screenshots of the PC and the phone layout. Not checked: a real phone. Chrome on Android may skip pages that were opened without a tap when you press back.
 

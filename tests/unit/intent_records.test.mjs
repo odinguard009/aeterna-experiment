@@ -76,7 +76,8 @@ test('I84-05 browser: intents run at once on a test board; in a real match the b
     const t0 = Date.now(); let sent = 0, ok = 0;
     while (Date.now() - t0 < 60000 && BS.G && !BS.G.over && BS.G.turnNo < 4) {
       await sleep(30);
-      if (MODAL) { const b = (MODAL.cfg.buttons || []).find(x => !x.dis && !x.hidden); closeModal(b ? b.value : null); continue; }
+      if (MODAL) { const L = (MODAL.cfg.buttons || []).filter(x => !x.dis && !x.hidden), b = L.find(x => x.value === 'ok') || L[0];      // 'ok' first: "Auto" of the payment dialog only fills in the numbers
+        closeModal(b ? b.value : null); continue; }
       if (PICK) { PICK.res([...PICK.uids][0]); continue; }
       if (!BS.seatLoopOpen('player') || !BS.humanCan()) continue;
       const g = BS.G, p = g.p.player;

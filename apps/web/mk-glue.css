@@ -1111,25 +1111,26 @@ html .mk .pgrid .tile .ov button:active{filter:brightness(.85)}
 
 /* ONE BUTTON SHAPE (owner 2026-12-28, third review: a mix of rectangles and parallelograms is tiring to look at): every button, on every page and in every dialog, is the same
    parallelogram with a small lean (6 degrees) and a thin outline; everything that is no button (cards, panels, rows, fields, tags, counters, switches) is a rectangle.
+   The DIAMOND buttons stay diamonds (owner, same day): the icons of the top bar (.ibtn without .sq: your colour, full screen, history, bug, settings) and NEXT on the battle page.
    A clip-path cannot read the height of its element, so --h names it (px); 10-modals.js gives the real height of a dialog button. --bl is the colour of the outline, drawn as two
    lines above and below (shadow) and two leaning lines (gradients). A new button: use one of these classes, or add its class to both lists. Revert: this block and its commit. */
 :root{--slant:.105}
-html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.inline-next-btn,.ae-mode):not(#_#_#_){
+html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn.sq,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.ae-mode):not(#_#_#_){
   --ct:calc(var(--h,40)*var(--slant)*1px);--ln:var(--bl,var(--line2,var(--ae-line2)));clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%);border-radius:0!important;border-width:0;outline-offset:-4px;
   box-shadow:inset 0 1px 0 var(--ln),inset 0 -1px 0 var(--ln);background-repeat:no-repeat;background-size:calc(2*var(--ct)) 200%;background-position:calc(-.5*var(--ct)) 50%,right calc(-.5*var(--ct)) top 50%;
   background-image:linear-gradient(to bottom right,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px)),linear-gradient(to top left,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px))}
 /* the ring of the keyboard lies inside: the shape cuts what is outside */
-html body :is(.ae-btn,.cp-min,.inline-next-btn):focus-visible:not(#_#_#_){outline:2px solid var(--ae-text)}
+html body :is(.ae-btn,.cp-min):focus-visible:not(#_#_#_){outline:2px solid var(--ae-text)}
 html.layout-mobile #view-playmat .ae-head{--t:1}
 /* the filled ones need no outline; chosen and pointed-at ones have it in your colour */
-html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.colb,.nv,.tabbar button,.step-chip.active,.inline-next-btn,.btn-nav-small.dng,.fxo-yn button.on,.ae-mode.primary){--bl:#0000}
+html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.nv,.tabbar button,.step-chip.active,.btn-nav-small.dng,.fxo-yn button.on,.ae-mode.primary){--bl:#0000}
 html body :is(.chip.on,.chip[aria-pressed="true"],.cbtn.on,.cp-chip.on,#set-menu .opt.on,.btn:not(.pri,.yes,.dng):hover,.chip:hover,.modal-btn:not(.primary,.danger,.cardbtn):hover,.ae-ghost:hover,.dk-menu .opt:hover,.pay-btn:hover){--bl:var(--you)}
 /* heights */
-html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body .ibtn{--h:38}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .inline-next-btn{--h:56}html body .ae-mode{--h:62}html[data-ts="larger"] .ae-mode{--h:80}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
+html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .ae-mode{--h:62}html[data-ts="larger"] .ae-mode{--h:80}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
 /* a segmented control is a row of buttons */
 html .mk .seg:not(#_#_){background:none;border:0;box-shadow:none;clip-path:none;overflow:visible;gap:2px;border-radius:0}html .mk .seg button:not(#_#_){margin:0;padding-inline:14px;text-align:center;justify-content:center}html .mk .seg button:not([aria-pressed="true"]):not(#_#_){background-color:var(--chip)}
 html .mk .pgrid .tile .ov{background:#0b0f16e6}
-/* the step pills and NEXT: upright letters, the shape of the other buttons */
+/* the step pills: upright letters, the shape of the other buttons */
 #view-playmat .step-chip.step-chip{transform:none;font-style:normal}#view-playmat .step-chip.step-chip.active{transform:scale(1.12)}
 /* no button, no lean */
 html .mk :is(.tag,.vc,.kbd,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.bar,.split,.pbar,.ddi,.toast,.drow,.kbd-row kbd,.pcol,.plate,.plate .lb):not(#set-menu .opt,.dk-menu .opt,#_#_),
