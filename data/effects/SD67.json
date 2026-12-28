@@ -240,7 +240,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, draw a card from your deckbottom."
+    "raw": "Your counter +1. Then, draw a card from your deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -250,7 +250,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "You can give +1 to the cost of all cards sent to the Trash by your Ultimate Trigger."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -265,7 +266,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+    "raw": "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ]
  },

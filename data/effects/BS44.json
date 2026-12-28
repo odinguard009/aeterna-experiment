@@ -389,7 +389,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -713,7 +714,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) When you add core from the Void via Core Charge or an effect, once per turn, this Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",
@@ -825,8 +827,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal the top card of your deck. If it is a Yellow card, add it to the Hand. Return any remaining card to either the decktop only or the deckbottom only."
+    "optional": true
    },
    {
     "trigger": "ALLY_SUMMONED",

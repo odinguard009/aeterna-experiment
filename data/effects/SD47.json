@@ -27,8 +27,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, return an opposing exhausted Spirit to the Hand."
+    ]
    }
   ]
  },
@@ -54,8 +53,7 @@
      1,
      2
     ],
-    "optional": true,
-    "raw": "[LV1][LV2] {{Seal|Mystery Seal}} (When Summoned) You can exchange one of your Life cores for (Soul Core) on your Reserve."
+    "optional": true
    },
    {
     "trigger": "STATIC",

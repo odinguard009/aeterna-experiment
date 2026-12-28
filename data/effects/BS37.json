@@ -1317,8 +1317,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -1341,8 +1340,7 @@
     "optional": true,
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -1377,8 +1375,7 @@
     "optional": true,
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    }
    }
   ]
  },

@@ -12509,8 +12509,7 @@
       "do": "TRASH_CORES_BACK",
       "summon": true
      }
-    ],
-    "raw": "Flash- Violent High Speed (Either Attack Step) When there are five or more cores in your Trash, by putting all cores from your Trash to your Field/Reserve in any way you like, summon this Spirit card from your Hand, without paying the cost."
+    ]
    }
   ]
  },
@@ -20065,8 +20064,7 @@
      2,
      3
     ],
-    "alsoBlocks": true,
-    "raw": "[LV2][LV3] (When Attacks/Blocks) By sending one of your Lives to this Spirit, during this turn, every Spirit you control gains +5000 BP."
+    "alsoBlocks": true
    },
    {
     "trigger": "BURST_USED",
@@ -20078,8 +20076,7 @@
     ],
     "lv": [
      3
-    ],
-    "raw": "[LV3] (After Your Burst Activates) Refresh this Spirit."
+    ]
    }
   ]
  },

@@ -1431,8 +1431,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
+    ]
    },
    {
     "trigger": "START_ATTACK",
@@ -1453,8 +1452,7 @@
     "optional": true,
     "if": {
      "selfSoul": true
-    },
-    "raw": "[LV1][LV2][LV3] {{twt|Purple}} (Start of Your Attack Step) If (Soul Core) on this Spirit, you can stack a Purple card from your Hand onto this Spirit via Advent."
+    }
    },
    {
     "trigger": "STATIC",
@@ -1770,8 +1768,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (Either Attack Step) Each Purple Accel in your Hand is treated as Cost 2 ( (Purple Core))."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1815,8 +1812,7 @@
       "color": "purple",
       "with": "removed"
      }
-    },
-    "raw": "[LV2][LV3] deh (When Attacks) When your Field and Removed Zone is Purple cards only & 10 cards or more, send two opposing Lives to the Void, and put two cores from the Void to your Life."
+    }
    }
   ]
  },
@@ -1876,8 +1872,7 @@
      1,
      2,
      3
-    ],
-    "raw": "During Advent [LV2][LV3] Flash - Twinkle Revolution (When Attacks) By discarding four \"Ancient Dragon\"/\"Magician\" family Spirit cards with the same cost from your Hand/Removed Zone, until the next activation of Twinkle Revolution, the opponent switch their order of (Refresh Step) and (Attack Step)."
+    ]
    },
    {
     "trigger": "ADVENT",
@@ -1899,8 +1894,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) By activating an Accel from your Hand/Field without paying the cost, refresh this Spirit."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1937,8 +1931,7 @@
        }
       ]
      }
-    ],
-    "raw": "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    ]
    }
   ]
  },

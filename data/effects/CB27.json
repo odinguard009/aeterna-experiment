@@ -44,7 +44,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "DESTROYED",
@@ -71,7 +72,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "You can reveal three cards from your decktop. Besides \"Guel's Dilanza\", add a \"Suletta\"/\"Miorine\"/\"Guel\" among them to your Hand. Return the remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -87,7 +89,7 @@
       "may": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
+    "raw": "During this turn, you can give an opposing Spirit -3000 BP, and destroy it when its BP reaches 0."
    }
   ]
  },
@@ -120,7 +122,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom."
+    "raw": "Draw a card from the deckbottom. Then, while braved to \"Sophie\", return an opposing Nexus to the deckbottom."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -141,7 +143,7 @@
       "may": true
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
+    "raw": "When your \"Gundam\" attacks, during this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP is brought to 0."
    }
   ]
  },
@@ -172,7 +174,8 @@
       },
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, when you used Armed Intervention, you can put a core from the Void to any of your \"CB\" family Spirits."
    },
    {
     "trigger": "ACTIVATE",
@@ -196,7 +199,8 @@
       },
       "mark": "armed"
      }
-    ]
+    ],
+    "raw": "Flash - {{Arm Int|Cost 1 ( (Blue Core))}} (Opposing Attack Step) (Once per Game: Same Name) You can summon this card from your Hand at Cost 1 ( (Blue Core))."
    }
   ],
   "mirage": {
@@ -361,7 +365,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
+    "raw": "You can destroy an opposing 10000 BP or more Spirit, or an opposing Nexus, and when destroys, besides (Soul Core), send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -396,7 +400,7 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. Also, by paying one cost, draw a card."
    }
   ],
   "burst": {

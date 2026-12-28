@@ -14,8 +14,7 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus."
+    ]
    },
    {
     "trigger": "START_ATTACK",
@@ -34,8 +33,7 @@
        "color": "red"
       }
      }
-    ],
-    "raw": "[LV2] {{digiv|Red}} (Start of Your Attack Step) By returning this Spirit to the Hand, summon a Red \"Champion\" family Spirit card from the Hand, without paying the cost."
+    ]
    }
   ]
  },
@@ -91,8 +89,7 @@
        "color": "purple"
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] {{spdigiv|Purple}} (When Attacks) By returning this Spirit to the Hand, summon a Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
+    ]
    }
   ]
  }

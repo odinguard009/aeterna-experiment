@@ -202,8 +202,7 @@
       ],
       "mark": "sonic"
      }
-    ],
-    "raw": "Flash - Sound Speed (Either Attack Step) You can summon this card from the Hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexuses and sending the cores to the Void."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1264,8 +1263,7 @@
       "do": "SUMMON_THIS",
       "soul": true
      }
-    ],
-    "raw": "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1289,8 +1287,7 @@
      2,
      3
     ],
-    "alsoBlocks": true,
-    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
+    "alsoBlocks": true
    }
   ]
  },

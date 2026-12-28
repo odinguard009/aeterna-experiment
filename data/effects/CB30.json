@@ -95,8 +95,7 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -122,8 +121,7 @@
       "rest": "trash",
       "may": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
+    ]
    }
   ]
  },
@@ -996,8 +994,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to this Spirit."
+    ]
    }
   ]
  },
@@ -1609,7 +1606,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards."
+    "raw": "Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -1624,7 +1621,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "When your \"Kamen\" & \"Creator\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of those Spirits remains on the Field, exhausted."
    }
   ]
  },

@@ -62,7 +62,7 @@
       ]
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate, or destroy an opposing 7000 BP or less Spirit."
+    "raw": "Put a core from the Void to this Ultimate, or destroy an opposing 7000 BP or less Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -89,7 +89,7 @@
       ]
      }
     ],
-    "raw": "[LV4] (When Attacks) By sending two cores from this Ultimate to the Trash, put a core from the Void to one of your Ultimates."
+    "raw": "By sending two cores from this Ultimate to the Trash, put a core from the Void to one of your Ultimates."
    }
   ],
   "summonIf": {

@@ -132,7 +132,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+    "raw": "You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
    },
    {
     "trigger": "SUMMONED",
@@ -162,7 +162,7 @@
       "other": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon one of your \"Nu Gundam\" that is in Soul State/pre-advent condition. Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
+    "raw": "Then, if it's the Attack Step, draw a card, and (Once per Turn: Same Name), you can send the (Soul Core) from your Trash to another \"LB\" family Spirit/Nexus you control."
    }
   ],
   "burst": {
@@ -265,8 +265,7 @@
      1,
      2
     ],
-    "optional": true,
-    "raw": "[LV1][LV2] (When Summoned) You can return a \"Char\" Brave card/Nexus card, or a Cost 5 or more Spirit card with Funnel from your Trash to the Hand."
+    "optional": true
    },
    {
     "trigger": "ACTIVATE",
@@ -299,8 +298,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2] Flash - {{Funnel|5000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. Also, by paying one cost, draw a card."
+    ]
    }
   ]
  },
@@ -479,7 +477,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
    },
    {
     "trigger": "ATTACKS",
@@ -505,7 +504,7 @@
       }
      }
     ],
-    "raw": "During Brave [LV2][LV3] (When Attacks/Blocks) Send two cores from the opposing Field to the Reserve."
+    "raw": "Discard two cards from your decktop, and for each \"Tekkadan\" family card discarded, destroy an opposing Spirit with three cores or less on it."
    },
    {
     "trigger": "ATTACKS",
@@ -522,7 +521,7 @@
       "nexus": true
      }
     ],
-    "raw": "During Brave [LV2][LV3] (When Attacks/Blocks) Send two cores from the opposing Field to the Reserve."
+    "raw": "Send two cores from the opposing Field to the Reserve."
    }
   ],
   "contractAdvent": {
@@ -553,7 +552,8 @@
     },
     "if": {
      "oppTurn": true
-    }
+    },
+    "raw": "If you control three or more “Flash” family Spirits/Braves/Nexuses, the opponent can't draw via Brave/Nexus effects."
    }
   ]
  },
@@ -838,8 +838,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Discard an opposing Burst. Then, if the opponent has a Burst set, return an opposing Nexus to the deckbottom."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1276,7 +1275,8 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "raw": "This Brave in Spirit condition can't attack/block."
    },
    {
     "trigger": "STATIC",
@@ -1284,7 +1284,8 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "raw": "This Brave in Spirit condition can't attack/block."
    },
    {
     "trigger": "STATIC",
@@ -1298,7 +1299,8 @@
        "Chuchu's"
       ]
      }
-    }
+    },
+    "raw": "While braved to \"Chuchu's\", while your Hand is five or less, your Hand is unaffected by opposing effects."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1321,7 +1323,7 @@
       "spread": true
      }
     ],
-    "raw": "During Brave (Your Attack Step) When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
+    "raw": "When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
    }
   ]
  },

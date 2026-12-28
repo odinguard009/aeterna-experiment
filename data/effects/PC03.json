@@ -23,7 +23,8 @@
       "symbolsLe": 1,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -42,7 +43,8 @@
       "symbolsLe": 1,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "Once per turn, you can destroy an opposing one-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate."
    },
    {
     "trigger": "ALLY_DESTROYS",
@@ -72,7 +74,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -106,7 +109,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your “Kaiju”/“S-class Species”/“Seijin” depletes/destroys opposing Spirits, you can send an opposing Life to the Reserve."
    }
   ]
  },

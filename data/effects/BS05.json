@@ -273,8 +273,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (When Battles) Gain 1 core in your Reserve."
+    ]
    }
   ],
   "fxComplete": true

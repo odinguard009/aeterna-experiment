@@ -426,8 +426,7 @@
        }
       ]
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) This Spirit gains +5000 BP. Also, you can target and attack an opposing Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1026,8 +1025,7 @@
       "total": 2,
       "nexus": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Send two cores from the opposing Field to the Reserve."
+    ]
    }
   ]
  },
@@ -1486,7 +1484,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, put a core from the Void to your Reserve."
    },
    {
     "trigger": "SUMMONED",
@@ -1509,7 +1508,8 @@
       "all": true,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) You can reveal two cards from your decktop. Put every \"Armored Beast\" family card among them to your Removed Zone. Discard any remaining cards."
    },
    {
     "trigger": "ACTIVATE",
@@ -1538,7 +1538,7 @@
       "pay": true
      }
     ],
-    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
+    "raw": "Once per turn, you can summon an \"Armored Beast\" family Spirit card from your Removed Zone."
    }
   ]
  },
@@ -1663,7 +1663,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
+    "raw": "Once per turn, you can swap a card from Hand with an “Armored Beast” family card on your Removed Zone. When you've done so, this Spirit refreshes."
    }
   ],
   "burst": {
@@ -1956,7 +1956,8 @@
       "The PartnerShark Shack"
      ]
     },
-    "also": "GrandseaPirate"
+    "also": "GrandseaPirate",
+    "raw": "All your “The PartnerShark Shack” are also treated as “GrandseaPirate”."
    },
    {
     "trigger": "ATTACKS",
@@ -1973,7 +1974,7 @@
       "battle": true
      }
     ],
-    "raw": "[LV2] (When Attacks) Discard two cards from the opposing decktop. Also, this Spirit's symbol is fixed as 0."
+    "raw": "Discard two cards from the opposing decktop. Also, this Spirit's symbol is fixed as 0."
    }
   ]
  },
@@ -2518,7 +2519,7 @@
       "n": 1
      }
     ],
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
+    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -2538,7 +2539,7 @@
       "n": 1
      }
     ],
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Flash - (Your Turn) Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
+    "raw": "(Can't Stack) When your Spirits with AFO are summoned, your counter +1."
    },
    {
     "trigger": "ACTIVATE",
@@ -2575,7 +2576,7 @@
       "may": true
      }
     ],
-    "raw": "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your Spirits with AFO are summoned, your counter +1."
+    "raw": "Once per turn, you can return an \"Azure Wave\" family Spirit card from your Trash to the Hand. Then, you can summon a Cost 3 or less Spirit card with AFO from your Hand, without paying the cost."
    }
   ]
  },
@@ -2648,7 +2649,8 @@
        "Spirit"
       ]
      }
-    ]
+    ],
+    "raw": "When this card is put onto the Removed Zone from the Field, or via switching in places/revealing by your \"Armored Beast\" family effect, you can summon a Cost 4 or less Spirit card from your Removed Zone, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -2671,7 +2673,8 @@
        "god": 1
       }
      }
-    ]
+    ],
+    "raw": "Flash - You can summon this card from the Removed Zone at Cost 5."
    },
    {
     "trigger": "SUMMONED",
@@ -2686,7 +2689,8 @@
       "to": "deckBottom",
       "kind": "any"
      }
-    ]
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -2701,7 +2705,8 @@
       "to": "deckBottom",
       "kind": "any"
      }
-    ]
+    ],
+    "raw": "Return an opposing Spirit/Ultimate/Nexus to the deckbottom."
    },
    {
     "trigger": "LEAVES",
@@ -2717,7 +2722,8 @@
      {
       "do": "SELF_TO_REMOVED"
      }
-    ]
+    ],
+    "raw": "When this Spirit would leave the Field due to opposing effects, you can put it onto your Removed Zone."
    }
   ]
  },

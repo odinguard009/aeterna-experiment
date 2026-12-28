@@ -48,8 +48,7 @@
        ]
       }
      ]
-    },
-    "raw": "[LV1][LV2][LV3] Duet Part While (Soul Core) is on this Spirit, your \"Riolu Tida\" and \"Rias Urovorun\" can't be destroyed by opposing effects."
+    }
    }
   ]
  },
@@ -153,8 +152,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Love Me Zone (When Attacks/Blocks) All your \"Kamishiro Karen\"/\"Asuka Mirai\" are unaffected by opposing effects. Also, once per turn, you can refresh a \"Kamishiro Karen\" you control."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -271,8 +269,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) The opponent can't end the Attack Step via effects. At the end of battle, by sending (Soul Core) from this Spirit to the Trash, send up to two opposing Lives to the Trash."
+    ]
    }
   ]
  },
@@ -332,8 +329,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Friendshipower (When Attacks) For every two \"Idol\" family Spirits you control, this Spirit gains an extra Yellow symbol. Also, if you control any \"Minato Mio\", discard an opposing Burst."
+    ]
    }
   ]
  }

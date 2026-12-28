@@ -54,7 +54,8 @@
      ],
      "grandwalker": true,
      "type": "Nexus"
-    }
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -68,7 +69,8 @@
      ],
      "grandwalker": true,
      "type": "Nexus"
-    }
+    },
+    "raw": "[LV2] All your \"Contractor Zeus\" Grandwalker Nexuses can't be destroyed, nor have their cores brought to less than two by opposing effects."
    }
   ],
   "trashTrigger": {
@@ -397,7 +399,8 @@
       "n": 1,
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1-2-3](When Manifests/Attacks) You can send three cores from an opposing Grandwalker Nexus to the Void. Then, your counter can +1."
    },
    {
     "trigger": "ATTACKS",
@@ -418,7 +421,8 @@
       "n": 1,
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1-2-3](When Manifests/Attacks) You can send three cores from an opposing Grandwalker Nexus to the Void. Then, your counter can +1."
    },
    {
     "trigger": "STATIC",
@@ -436,7 +440,8 @@
     },
     "if": {
      "sealed": true
-    }
+    },
+    "raw": "[LV2-3] During Seal: the number of cards revealed by the \"Bombardment\"-named effects of your \"Z\" becomes three."
    }
   ],
   "manifest": {
@@ -534,7 +539,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -569,7 +575,8 @@
       "n": 1,
       "ask": true
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    }
   ],
   "fxComplete": true,
@@ -745,7 +752,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2](When Manifests/Attacks) You can destroy up to two opposing 10000 BP or less Spirits/Ultimates."
    },
    {
     "trigger": "ATTACKS",
@@ -767,7 +775,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2](When Manifests/Attacks) You can destroy up to two opposing 10000 BP or less Spirits/Ultimates."
    },
    {
     "trigger": "STATIC",
@@ -788,7 +797,8 @@
       "Z"
      ]
     },
-    "byField": true
+    "byField": true,
+    "raw": "[LV2] The effects of opposing Spirits/Nexuses destroyed by your \"Zeus\"/\"Z\" can't activate."
    }
   ],
   "manifest": {
@@ -2949,7 +2959,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2-3] (When Manifests/Attacks) Once per turn, you can draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -2966,7 +2977,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Parvati\"|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -3402,7 +3414,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
    },
    {
     "trigger": "ATTACKS",
@@ -3427,7 +3440,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "If you control any \"Contractor Huracan\", draw a card, then discard a card from your Hand. When this effect discards any \"Roaring Azure\" family card, your counter +1."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -4311,8 +4325,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) You can return an opposing LV1 Spirit to the deckbottom. Double Drive Then, while this Brave is braved to \"Imaginate\", or \"God-King\" family Spirits on the left and right, by sending a core from your Life to this Spirit, during this battle, the effects of every opposing Grandwalker Nexus can't activate."
+    "braved": true
    }
   ]
  },
@@ -5576,8 +5589,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1-2-3] {{D Assault|2}} (When Attacks) Up to twice per turn, you can send a total of three cards from your Hand and decktop to the Trash. When you've done so, this Spirit can refresh, and during this battle, you can increase the LV cost of an opposing Spirit/Nexus by +3."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -5595,8 +5607,7 @@
     "if": {
      "advented": true,
      "trashSameGe": 4
-    },
-    "raw": "[LV1-2-3] {{D Assault|2}} (When Attacks) Up to twice per turn, you can send a total of three cards from your Hand and decktop to the Trash. When you've done so, this Spirit can refresh, and during this battle, you can increase the LV cost of an opposing Spirit/Nexus by +3."
+    }
    }
   ]
  },
@@ -6315,8 +6326,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "(Flash) CONTRACT ADVENT Crimson Contract & C2 or more (Either Attack Step): by sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [During Advent][LV1-2](Flash) Crimson Awaken (Either Attack Step): once per turn, you can send a core from your Spirit/Life to this Spirit. When done, send up to three cores, besides Soul Core, from your Trash to your \"Crimson\". Over Count Condition: 4 Counters or more (OC4+): +5000 BP. [During OC & Advent][LV2](When Attacks) You can destroy an opposing Nexus, or an opposing Spirit/Ultimate with the highest BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -6764,8 +6774,7 @@
     ],
     "if": {
      "sealed": true
-    },
-    "raw": "{{Seal|During Seal}} [LV1-2-3] Grand Twinkle Soar (When Attacks) By paying two costs, refresh this Spirit. When you've done so, during this battle, all your Spirits gain +5000 BP, and the opponent can't move any cores, besides (Soul Core), from their Field/Grandwalker Nexuses/Trash."
+    }
    },
    {
     "trigger": "STATIC",
@@ -7108,8 +7117,7 @@
      3
     ],
     "once": true,
-    "sameName": true,
-    "raw": "[LV1-2-3] {{Seal|Imaginate Seal}} (When Summoned) (Once per Turn: Same Name) You can send the (Soul Core) from your Field/Reserve to your Life. When you've done so, you can put a core from the Void to your Trash."
+    "sameName": true
    },
    {
     "trigger": "STATIC",
@@ -7460,8 +7468,7 @@
     ],
     "lv": [
      1
-    ],
-    "raw": "[LV1] (When Summoned) You can banish all cards from the opposing Trash, and when banished, you can send six cores from any opposing Grandwalker Nexuses to the Void."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -7482,8 +7489,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) The opponent can't activate Burst effects. Double Drive While this Brave is braved to \"Gale Contract\"/\"God-King\" family Spirits on the left and right, if your counter is six or more, the opponent can't use cards from their Hand."
+    "braved": true
    }
   ]
  },

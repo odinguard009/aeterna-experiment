@@ -318,7 +318,8 @@
        "keyword": "~Curse"
       }
      }
-    }
+    },
+    "raw": "While there is any cards with \"Curse\"-named effects in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects."
    },
    {
     "trigger": "LEAVES",
@@ -334,7 +335,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -361,7 +362,8 @@
       "do": "SUMMON_THIS",
       "payN": 1
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your Spirits with \"Curse\"-named effects are destroyed by the opponent, you can summon this card from the Hand by paying one cost."
    },
    {
     "trigger": "SUMMONED",
@@ -375,7 +377,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "raw": "Draw a card."
    },
    {
     "trigger": "LEAVES",
@@ -391,7 +393,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": true
@@ -436,7 +438,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -462,7 +465,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -470,7 +474,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -478,7 +483,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
    }
   ]
  },
@@ -534,8 +540,7 @@
        "keyword": "~Curse"
       }
      }
-    ],
-    "raw": "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -625,7 +630,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them."
    },
    {
     "trigger": "ATTACKS",
@@ -641,7 +647,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    },
    {
     "trigger": "LEAVES",
@@ -1507,7 +1514,7 @@
       "n": "lv"
      }
     ],
-    "raw": "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "OPP_MILLED",
@@ -1528,7 +1535,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
    },
    {
     "trigger": "OPP_BANISHED",
@@ -1549,7 +1557,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
    }
   ]
  },
@@ -1636,7 +1645,7 @@
      1,
      2
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -1661,7 +1670,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "During OC [LV1][LV2] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when any card with Burst effects is discarded, destroy an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -1944,7 +1953,7 @@
       "with": "hand"
      }
     ],
-    "raw": "[LV1] (When Summoned) Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
+    "raw": "Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
    }
   ]
  },
@@ -2067,7 +2076,8 @@
     },
     "if": {
      "attackStep": true
-    }
+    },
+    "raw": "Neither player's Life can be reduced by the attacks of 5000 BP or less Spirits, 8000 BP or less Ultimates, and \"can't be blocked\" Spirits."
    },
    {
     "trigger": "STATIC",
@@ -2078,7 +2088,8 @@
     ],
     "if": {
      "handLe": 5
-    }
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
    }
   ]
  },
@@ -2289,8 +2300,7 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ],
-    "raw": "Flash - {{Ultra Contract Advent|\"The Zero Partner, Wiz\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition, send your (Soul Core) to this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -2322,8 +2332,7 @@
     "oc": true,
     "if": {
      "advented": true
-    },
-    "raw": "During OC & During Advent [LV1][LV2][LV3] (When Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. When you've done so, this Spirit can refresh. While braved to a Brave, this \"return to deck\" effect can't be prevented by opposing effects."
+    }
    }
   ]
  },
@@ -2688,7 +2697,8 @@
       "purple",
       "green"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/Green effects."
    },
    {
     "trigger": "STATIC",
@@ -2706,7 +2716,8 @@
       "yellow",
       "blue"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    },
    {
     "trigger": "STATIC",
@@ -2730,7 +2741,8 @@
       "yellow",
       "blue"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    }
   ],
   "fxComplete": true
@@ -2894,7 +2906,8 @@
      {
       "do": "OPP_NO_HAND_MAGIC"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
    },
    {
     "trigger": "ALLY_ATTACKS",

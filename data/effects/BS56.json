@@ -1099,8 +1099,7 @@
     ],
     "once": true,
     "onceGame": true,
-    "onceKey": "kw-cbreak",
-    "raw": "[LV1][LV2][LV3] {{cb|4}} (When Attacks) (Once per Game: Count Break) You can -4 counters. When you've done so, return every opposing Nexus to the decktop, and for each Nexus returned, send an opposing Life to the Reserve."
+    "onceKey": "kw-cbreak"
    },
    {
     "trigger": "ATTACKS",
@@ -1137,8 +1136,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Return two opposing Spirits/Ultimates to the deckbottom. Or, discard an opposing Burst."
+    ]
    }
   ]
  },

@@ -36,8 +36,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Kitaouji Sakura\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
+    ]
    }
   ]
  },
@@ -58,8 +57,7 @@
       "n": 12000,
       "zeroDestroy": true
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -12000 BP, and destroy it if it is brought to 0 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -82,8 +80,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, send an opposing Life to the Reserve."
+    ]
    }
   ]
  },
@@ -106,8 +103,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 7000 BP or less Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -147,8 +143,7 @@
        ]
       ]
      }
-    ],
-    "raw": "[LV3] Moon On The Stage (When Attacks) You can Advent a \"Kanzaki Mizuki\" from your Hand onto this Spirit. Or, you can put a \"Stage Style\" family \"Kanzaki Mizuki\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
+    ]
    }
   ]
  },

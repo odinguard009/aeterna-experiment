@@ -29,8 +29,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -51,8 +50,7 @@
     ],
     "lv": [
      3
-    ],
-    "raw": "[LV3] Constellation Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, set this Spirit as Burst."
+    ]
    }
   ]
  },
@@ -101,8 +99,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) During this turn, give three opposing Spirits -10000 BP, and destroy them when they are brought to 0 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -126,8 +123,7 @@
      3
     ],
     "once": true,
-    "sameName": true,
-    "raw": "[LV3] Fever Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, draw three cards. This effect can only be used once per turn."
+    "sameName": true
    }
   ]
  },
@@ -155,8 +151,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, if you control any \"Nikaidou Yuzu\", return an opposing Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -186,8 +181,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Star Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, for each Spirit with Star Appeal written on them you control, send one core from any opposing Spirits to the Reserve."
+    ]
    }
   ]
  }

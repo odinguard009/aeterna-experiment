@@ -27,8 +27,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] On Stage (Your Attack Step) Instead of attacking with this Spirit, by returning this Spirit to the deckbottom, summon one \"Stage Style\" family \"Kasane\" from your Hand/Removed Zone without paying the cost, and draw a card."
+    ]
    }
   ]
  },
@@ -64,8 +63,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If you have any Song Magic card on your Field, also, put a core from the Void to this Spirit."
+    ]
    }
   ]
  },
@@ -100,8 +98,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2] {{myu|1}} (When Attacks) By arranging one of your refreshed \"Diva\" family Spirits to the right side of this Spirit, once per turn, refresh this Spirit."
+    ]
    }
   ]
  },
@@ -263,8 +260,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV2][LV3] (Your Attack Step) When your Shiny Hearts Spirit attacks, for each Brave on that Spirit, return an opposing Spirit to the deckbottom."
+    }
    }
   ]
  }

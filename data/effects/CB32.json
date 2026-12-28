@@ -271,7 +271,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, once per turn, you can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -295,7 +296,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - {{Contract Advent|\"Ultraman Arc\"|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -456,7 +458,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus, and draw a card."
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Nexus, and draw a card."
    }
   ]
  },
@@ -716,8 +718,7 @@
       "targets": 1,
       "each": 2
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve."
+    ]
    }
   ]
  },
@@ -1212,7 +1213,7 @@
       "from": "handOrTrash"
      }
     ],
-    "raw": "{{mirage|Cost 3 ( (Red Core) (Purple Core))}} During Set Flash - (Your Attack Step) Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge."
+    "raw": "Once per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge."
    },
    {
     "trigger": "STATIC",
@@ -1233,7 +1234,8 @@
     },
     "lv": [
      1
-    ]
+    ],
+    "raw": "Your \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects."
    }
   ]
  },
@@ -1365,7 +1367,8 @@
    {
     "trigger": "STATIC",
     "flag": "SET_UNAFFECTED",
-    "to": "self"
+    "to": "self",
+    "raw": "This set card is unaffected by opposing effects."
    },
    {
     "trigger": "SUMMONED",
@@ -1435,7 +1438,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card."
+    "raw": "Draw three cards, then discard two cards from your Hand. Including being in Soul State, if you control another \"Ultraman\"/\"Emi\", this effect discards -1 card."
    },
    {
     "trigger": "ATTACKS",
@@ -1454,7 +1457,7 @@
       }
      }
     ],
-    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 7 or less Spirit/Ultimate."
+    "raw": "Destroy an opposing Cost 7 or less Spirit/Ultimate."
    }
   ],
   "burst": {

@@ -26,7 +26,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost."
+    "raw": "(Once per Turn: Same Name) You can immediately use the Main effect of a \"Double Draw\" from your Hand, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -45,7 +45,8 @@
      {
       "do": "AWAKEN"
      }
-    ]
+    ],
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
    }
   ]
  },
@@ -75,7 +76,7 @@
       "do": "AWAKEN"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Your Attack Step) (Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
    },
    {
     "trigger": "LV_BECOMES",
@@ -97,7 +98,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When this Spirit becomes LV2/LV3 via your effects, you can destroy an opposing Nexus."
    }
   ]
  },
@@ -397,8 +399,7 @@
       }
      }
     ],
-    "zone": "soul",
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
+    "zone": "soul"
    },
    {
     "trigger": "ACTIVATE",
@@ -447,8 +448,7 @@
      1,
      2
     ],
-    "caSrc": true,
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) Once per turn, when your Spirits become LV2/LV3 via your \"Awaken\"-named effects, you can draw a card."
+    "caSrc": true
    },
    {
     "trigger": "LV_BECOMES",
@@ -498,7 +498,7 @@
       "do": "AWAKEN"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Either Attack Step) (Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
+    "raw": "You can send any number of cores from your Spirits to this Spirit."
    },
    {
     "trigger": "CORES_PUT",
@@ -522,7 +522,8 @@
        "keyword": "~Awaken"
       }
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When cores are sent to this Spirit via your effects, you can return a card with \"Awaken\"-named effects from your Trash to the Hand."
    }
   ]
  },
@@ -577,7 +578,7 @@
       "do": "AWAKEN"
      }
     ],
-    "raw": "[LV3] (Either Attack Step) (Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
+    "raw": "You can put any number of cores from your Spirits onto this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -597,7 +598,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1. Then, you can draw a card."
+    "raw": "Your counter +1. Then, you can draw a card."
    },
    {
     "trigger": "SOUL_PLACED",
@@ -615,7 +616,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When the (Soul Core) is placed on this Spirit, you can refresh this Spirit."
    }
   ]
  },

@@ -315,8 +315,7 @@
      3,
      4,
      5
-    ],
-    "raw": "[LV4][LV5] Flash - True-Awaken (When Attacks) By sending a core from Spirits you control to this Ultimate, this Ultimate gains +3000 BP."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -347,8 +346,7 @@
        }
       ]
      }
-    ],
-    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, the opponent must block if possible. However, Ultimates don't have to block. If blocked by an opposing Spirit, send an opposing Life to their Reserve. utb"
+    ]
    }
   ]
  }

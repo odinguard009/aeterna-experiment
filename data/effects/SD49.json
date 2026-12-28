@@ -28,8 +28,7 @@
      1,
      2
     ],
-    "optional": true,
-    "raw": "[LV1][LV2] Horoscoping (When Attacks) You can reveal a card from your decktop. If it's a \"Galaxian\" family card, add it to your Hand. Otherwise, return it to your deckbottom. When you added it to the Hand, draw a card."
+    "optional": true
    },
    {
     "trigger": "STATIC",

@@ -1253,7 +1253,8 @@
      "name": [
       "The Flower Partner, Frau"
      ]
-    }
+    },
+    "raw": "When you're summoning \"The Flower Partner, Frau\" from the Hand/Removed Zone, fulfill two of its reduction symbols."
    }
   ]
  },
@@ -1521,7 +1522,8 @@
      {
       "do": "LIFE_BACK_TURN"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) During this turn, when your Life is reduced by the opponent, for each Life reduced, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -1538,7 +1540,7 @@
       "may": true
      }
     ],
-    "raw": "During OC [LV1][LV2] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit/Ultimate."
+    "raw": "You can heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "contractAdvent": {
@@ -1896,8 +1898,7 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "lifeFx": "by",
-    "raw": "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand."
+    "lifeFx": "by"
    },
    {
     "trigger": "SUMMONED",
@@ -1920,8 +1921,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
+    ]
    }
   ]
  },
@@ -2120,7 +2120,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Return an opposing 10000 BP or less Spirit to the Hand. Then, if you have six counters or more, refresh a \"The Zero Partner, Wiz\" you control, including those that are in pre-advent condition."
+    "raw": "Return an opposing 10000 BP or less Spirit to the Hand. Then, if you have six counters or more, refresh a \"The Zero Partner, Wiz\" you control, including those that are in pre-advent condition."
    }
   ]
  },
@@ -2270,7 +2270,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -2291,7 +2292,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "SUMMONED",
@@ -2318,7 +2320,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom. Add a Cost 4 or less “Silver Zero” family card revealed from deck by this Spirit's effect to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -2345,7 +2348,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal five cards from your decktop. Add a “Zero Contract” family card among them to the Hand. Return any remaining cards to the deckbottom. Add a Cost 4 or less “Silver Zero” family card revealed from deck by this Spirit's effect to the Hand."
    }
   ]
  },
@@ -4009,7 +4013,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand via your “Scarlet Flame” family effect, you can summon it. When you've done so, your counter +1."
    },
    {
     "trigger": "ATTACKS",
@@ -4020,7 +4025,7 @@
       "bpLe": 10000
      }
     ],
-    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
+    "raw": "Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": true,
@@ -4392,7 +4397,7 @@
       "do": "COMBINE_THIS"
      }
     ],
-    "raw": "[LV1] Flash - (Either Attack Step) You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
+    "raw": "You can brave this Spirit-condition Brave to any Spirit you control in the same state as that Spirit."
    }
   ]
  },
@@ -5170,7 +5175,7 @@
       "n": 2
      }
     ],
-    "raw": "[LV2] Flash - (Opposing Attack Step) (Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
+    "raw": "When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
    },
    {
     "trigger": "ACTIVATE",
@@ -5201,7 +5206,7 @@
       "do": "LIFE_LOCK_BATTLE"
      }
     ],
-    "raw": "[LV1][LV2] (Either Attack Step) When your Spirit with AFO/“King Contract” family attacks, send two cores from an opposing Grandwalker Nexus to the Void."
+    "raw": "(Once per Turn: Same Name) Including being in pre-advent condition, if you control any Blue Contract Spirit, by exhausting this Nexus, during this battle, your Life won't be reduced."
    }
   ]
  },
@@ -5379,8 +5384,7 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "lifeFx": "by",
-    "raw": "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand."
+    "lifeFx": "by"
    }
   ],
   "magic": {
@@ -5903,8 +5907,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) For each five counters you have, destroy an opposing Spirit/Ultimate that is not during Contract Advent."
+    ]
    }
   ]
  },
@@ -6064,8 +6067,7 @@
        "utHitsGe": 4
       }
      }
-    ],
-    "raw": "During Advent Quadruple Ultimate Trigger [LV3][LV4] (When Attacks) For each Ultimate Trigger hit, send two cores from the opposing Field to the Trash. Triple Hit When it hits thrice or more, look at the entire opposing Hand, and discard three Spirit cards among them. Quadruple Hit When it hits four times, during this turn, this Ultimate's symbol is fixed as four Ultimate symbols. qutb"
+    ]
    }
   ]
  },
@@ -6304,8 +6306,7 @@
       ],
       "type": "Spirit"
      }
-    },
-    "raw": "During Brave (When Attacks/Blocks) Once per turn, while braved to a \"Zero Contract\" family Spirit, if you have seven counters or more, this Spirit can refresh."
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -6415,8 +6416,7 @@
       "nexus": true,
       "may": true
      }
-    ],
-    "raw": "[LV1][LV2][LV3] Flash - Dragon Awaken Once per turn, you can send two cores from your Counter Area/Spirits to this Spirit. When you've done so, this Spirit can refresh, and you can destroy an opposing Spirit/Ultimate with the highest BP and an opposing Nexus."
+    ]
    },
    {
     "trigger": "OPP_KILLED",
@@ -7180,7 +7180,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1."
    },
    {
     "trigger": "OWN_DISCARD",
@@ -7200,7 +7201,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Then, once per turn, you can draw a card."
    },
    {
     "trigger": "START_ATTACK",
@@ -7230,7 +7232,7 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
+    "raw": "By discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash."
    }
   ],
   "mirage": {
@@ -8164,8 +8166,7 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Exhaust two opposing Spirits/Ultimates."
+    ]
    }
   ]
  },
@@ -8562,7 +8563,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
+    "raw": "Your counter +1. Then, put a core from the Void each to this Spirit and a \"Zero Contract\" family Spirit you control."
    }
   ]
  },
@@ -8645,7 +8646,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every White Brave Spirit you control: \"{{ua|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Ultimate/Nexus/Magic effects.\""
    },
    {
     "trigger": "STATIC",
@@ -8670,7 +8672,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every White Brave Spirit you control: \"{{ua|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ]
  },
@@ -8810,7 +8813,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -8834,7 +8838,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "Your counters +1. Then, for every three counters you have, return an opposing Spirit/Ultimate to the deckbottom."
    }
   ],
   "contractAdvent": {
@@ -9397,7 +9402,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -9429,7 +9435,7 @@
       "may": true
      }
     ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
+    "raw": "During Advent [LV1][LV2] (When Advents/Attacks) Your counter +1. Then, you can reveal two cards from your decktop. Add an \"Azure Wave\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -9448,7 +9454,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
+    "raw": "Once per turn, discard two cards from the opposing decktop, and this Spirit refreshes."
    }
   ],
   "contractAdvent": {
@@ -9563,7 +9569,8 @@
       "selfCost": true,
       "noBraveCost": true
      }
-    ]
+    ],
+    "raw": "Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
    },
    {
     "trigger": "ATTACKS",
@@ -9578,7 +9585,7 @@
       "n": 3
      }
     ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Discard three cards from the opposing decktop."
+    "raw": "Discard three cards from the opposing decktop."
    }
   ],
   "contractAdvent": {
@@ -10156,7 +10163,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV3][LV4][LV5] (When Summoned) Your counter +1. Then, draw a card from the deckbottom."
+    "raw": "Your counter +1. Then, draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -10175,7 +10182,7 @@
       "anyType": true
      }
     ],
-    "raw": "[LV5] (When Attacks) Return a \"Holies\" family Magic card from your Trash to the Hand."
+    "raw": "Return a \"Holies\" family Magic card from your Trash to the Hand."
    }
   ],
   "summonIf": {
@@ -10364,7 +10371,7 @@
       }
      }
     ],
-    "raw": "[LV3][LV4] (When Summoned) Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
+    "raw": "Your counter +1. Then, draw two cards, and discard two cards from your Hand. If you control any \"The ExtremePartner, Zetter\", including those that are in pre-advent condition, this effect discards -1 card."
    },
    {
     "trigger": "STATIC",
@@ -10378,7 +10385,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "When the opponent would use cards from their Hand/Removed Zone, they can't use it unless they pay one extra cost."
    }
   ],
   "summonIf": {
@@ -10480,7 +10488,8 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_NO_DISCARD"
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
    },
    {
     "trigger": "SUMMONED",
@@ -10509,7 +10518,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
    },
    {
     "trigger": "ATTACKS",
@@ -10538,7 +10548,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks) When Ultimate Trigger hits, you can draw two cards. When you've done so, discard cards from your Hand so that five or less cards left. utb"
    }
   ],
   "burst": {
@@ -11653,8 +11664,7 @@
       "n": 5000,
       "zeroBottom": true
      }
-    ],
-    "raw": "Type: Vision Flash - (It can be activated while on Field) █ By discarding this card, during this turn, give an opposing Spirit -5000 BP, and return it to the deckbottom if its BP is brought to 0."
+    ]
    }
   ]
  },
@@ -11757,8 +11767,7 @@
     ],
     "if": {
      "oppTurn": true
-    },
-    "raw": "Type: Vision Flash - (It can be activated while on Field) █ (Can't use in Your Turn) By discarding this card, during this battle, an opposing Spirit/Ultimate is fixed as having zero symbols."
+    }
    }
   ]
  },
@@ -12257,8 +12266,7 @@
        "type": "Ultimate"
       }
      }
-    ],
-    "raw": "Contract Pre-Advent/Ultimate [LV3][LV4] (When Attacks) The opponent can't activate Burst effects. Also, your counters +2, and put a core from the Void to any of your Ultimates."
+    ]
    }
   ]
  },
@@ -12500,8 +12508,7 @@
     ],
     "oc": true,
     "once": true,
-    "optional": true,
-    "raw": "During OC [LV1][LV2][LV3] (When Attacks) Once per turn, you can return two opposing exhausted Spirits/Ultimates to the deckbottom."
+    "optional": true
    }
   ]
  },
@@ -12944,8 +12951,7 @@
     "once": false,
     "if": {
      "hasNameAny": "PartnerBug Gataru"
-    },
-    "raw": "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -12971,8 +12977,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Heavy exhaust an opposing Spirit/Ultimate. Then, if you have 6 counters or more, refresh all your “Gataru”/“Grün∴Baum\"."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -12989,8 +12994,7 @@
      "family": [
       "Jade Thunder"
      ]
-    },
-    "raw": "[LV2] (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, the opponent can't activate Burst effects."
+    }
    }
   ]
  },
@@ -13172,8 +13176,7 @@
     "sameName": true,
     "if": {
      "attackStep": true
-    },
-    "raw": "[LV1][LV2][LV3] (Either Attack Step) (Once per Turn: Same Name) When your Spirit becomes LV2/LV3 via your effects, you can destroy an opposing 7000 BP or less Spirit."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -13195,8 +13198,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, if you have five counters or less, your counter +1."
+    ]
    }
   ]
  },
@@ -14524,7 +14526,8 @@
      {
       "do": "REVEALED_TO_HAND"
      }
-    ]
+    ],
+    "raw": "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -14569,7 +14572,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing exhausted Spirit to the Hand."
+    "raw": "You can return an opposing exhausted Spirit to the Hand."
    }
   ],
   "fxComplete": true,
@@ -14634,7 +14637,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
    },
    {
     "trigger": "SUMMONED",
@@ -14652,7 +14656,7 @@
       "n": 1
      }
     ],
-    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -14669,7 +14673,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -15027,8 +15032,7 @@
       "to": "deckBottom",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
+    ]
    }
   ]
  },
@@ -15411,7 +15415,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost. When you do, return your originally set Mirage to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "You can reveal four cards from your decktop. Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost. When you do, return your originally set Mirage to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -15431,7 +15435,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Purple/Green effects."
    }
   ]
  },
@@ -16046,7 +16051,8 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "STATIC",
@@ -16061,7 +16067,8 @@
     "match": {
      "type": "Spirit",
      "millsOpp": true
-    }
+    },
+    "raw": "The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -16080,7 +16087,8 @@
      {
       "do": "END_BATTLE_NOW"
      }
-    ]
+    ],
+    "raw": "You can immediately end the battle."
    }
   ]
  },
@@ -17054,7 +17062,7 @@
       }
      }
     ],
-    "raw": "[LV1] (When Summoned) Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
+    "raw": "Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -17076,7 +17084,7 @@
       }
      }
     ],
-    "raw": "During Brave (When Attacks) Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
+    "raw": "Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
    }
   ]
  },
@@ -18180,7 +18188,7 @@
       "ult": true
      }
     ],
-    "raw": "Type: Vision Flash - (It can be activated while on Field) █ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
+    "raw": "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
    }
   ],
   "magic": {
@@ -18260,8 +18268,7 @@
      }
     ],
     "zone": "field",
-    "optional": true,
-    "raw": "Type: Vision (It can be activated while on Field) █ When the opposing Life is reduced, by discarding this card, put a core from the Void to your Reserve."
+    "optional": true
    }
   ],
   "magic": {
@@ -19004,8 +19011,7 @@
      1,
      2
     ],
-    "caSrc": true,
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
+    "caSrc": true
    }
   ]
  },
@@ -19509,8 +19515,7 @@
      1,
      2,
      3
-    ],
-    "raw": "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
+    ]
    }
   ]
  },
@@ -19634,8 +19639,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -20783,7 +20787,8 @@
        "keyword": "~Curse"
       }
      }
-    }
+    },
+    "raw": "While there is any cards with \"Curse\"-named effects in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects."
    },
    {
     "trigger": "LEAVES",
@@ -20799,7 +20804,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -20853,7 +20858,8 @@
       "do": "SUMMON_THIS",
       "payN": 1
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your Spirits with \"Curse\"-named effects are destroyed by the opponent, you can summon this card from the Hand by paying one cost."
    },
    {
     "trigger": "SUMMONED",
@@ -20867,7 +20873,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    "raw": "Draw a card."
    },
    {
     "trigger": "LEAVES",
@@ -20883,7 +20889,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": true,
@@ -20997,7 +21003,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -21023,7 +21030,8 @@
       "rest": "trash",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter +1. Then, you can reveal three cards from your decktop. Add a \"Camus\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -21031,7 +21039,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -21039,7 +21048,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Cards can't be discarded from your deck via opposing effects, and cards in your Removed Zone are unaffected by opposing effects."
    }
   ]
  },
@@ -21196,8 +21206,7 @@
        "keyword": "~Curse"
       }
      }
-    ],
-    "raw": "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -21392,7 +21401,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them."
    },
    {
     "trigger": "ATTACKS",
@@ -21408,7 +21418,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    },
    {
     "trigger": "LEAVES",
@@ -23561,7 +23572,7 @@
       "n": "lv"
      }
     ],
-    "raw": "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "OPP_MILLED",
@@ -23582,7 +23593,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
    },
    {
     "trigger": "OPP_BANISHED",
@@ -23603,7 +23615,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
    }
   ]
  },
@@ -23783,7 +23796,7 @@
      1,
      2
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -23808,7 +23821,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+    "raw": "During OC [LV1][LV2] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when any card with Burst effects is discarded, destroy an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -24432,7 +24445,7 @@
       "with": "hand"
      }
     ],
-    "raw": "[LV1] (When Summoned) Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
+    "raw": "Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
    }
   ]
  },
@@ -24769,7 +24782,8 @@
     },
     "if": {
      "attackStep": true
-    }
+    },
+    "raw": "Neither player's Life can be reduced by the attacks of 5000 BP or less Spirits, 8000 BP or less Ultimates, and \"can't be blocked\" Spirits."
    },
    {
     "trigger": "STATIC",
@@ -24780,7 +24794,8 @@
     ],
     "if": {
      "handLe": 5
-    }
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
    }
   ]
  },
@@ -26320,7 +26335,8 @@
       "purple",
       "green"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/Green effects."
    },
    {
     "trigger": "STATIC",
@@ -26338,7 +26354,8 @@
       "yellow",
       "blue"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    },
    {
     "trigger": "STATIC",
@@ -26362,7 +26379,8 @@
       "yellow",
       "blue"
      ]
-    }
+    },
+    "raw": "Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
    }
   ],
   "fxComplete": true,
@@ -26603,7 +26621,8 @@
      {
       "do": "OPP_NO_HAND_MAGIC"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -28234,7 +28253,7 @@
       "n": 3
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw three cards."
+    "raw": "You can draw three cards."
    },
    {
     "trigger": "ATTACKS",
@@ -28247,7 +28266,7 @@
       "do": "DISCARD_ANY_CORES"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Discard any number of cards from your Hand, and for each card discarded, send a core from one opposing Spirit to the Trash."
+    "raw": "Discard any number of cards from your Hand, and for each card discarded, send a core from one opposing Spirit to the Trash."
    }
   ]
  },
@@ -28346,7 +28365,8 @@
     "color": "all",
     "if": {
      "anyLifeLe": 3
-    }
+    },
+    "raw": "While your Life or the opposing Life is at three or less, this card gains a (Six-Color Core) reduction symbol."
    }
   ]
  },
@@ -28599,7 +28619,7 @@
       "fullCost": true
      }
     ],
-    "raw": "[LV2] (When Destroyed) You can summon any number of \"Jade Thunder\"/\"Parasite\" family Spirit cards from your Hand/Removed Zone by paying their original costs."
+    "raw": "You can summon any number of \"Jade Thunder\"/\"Parasite\" family Spirit cards from your Hand/Removed Zone by paying their original costs."
    }
   ]
  },
@@ -31335,7 +31355,7 @@
       "n": 3
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Draw three cards, then discard three cards from your Hand."
+    "raw": "Draw three cards, then discard three cards from your Hand."
    }
   ],
   "burst": {
@@ -32675,7 +32695,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
+    "raw": "You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -32705,7 +32725,7 @@
       ]
      }
     ],
-    "raw": "[LV2] (When Attacks) Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
+    "raw": "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
    }
   ]
  },
@@ -33136,7 +33156,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -33168,7 +33188,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -33203,7 +33223,7 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+    "raw": "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
    }
   ]
  },
@@ -33322,7 +33342,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
+    "raw": "Your counter +1, and draw a card."
    },
    {
     "trigger": "STATIC",
@@ -33338,7 +33358,8 @@
     "oc": true,
     "if": {
      "selfAttacking": true
-    }
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
    },
    {
     "trigger": "STATIC",
@@ -33351,7 +33372,8 @@
     "oc": true,
     "if": {
      "selfAttacking": true
-    }
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
    }
   ]
  },
@@ -35300,8 +35322,7 @@
        }
       ]
      }
-    ],
-    "raw": "{{OC|Counter 5 or more}} During OC & During Advent [LV1][LV2] (When Attacks) (Once per turn: Same Name) By paying three costs, send the (Soul Core) from your Trash to this Spirit."
+    ]
    }
   ],
   "contractAdvent": {
@@ -36520,7 +36541,8 @@
       "n": 1,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -36539,7 +36561,8 @@
       "n": 1,
       "to": "subject"
      }
-    ]
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
    }
   ],
   "mirage": {
@@ -37059,7 +37082,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
+    "raw": "Reveal three cards from your decktop. Among them, besides any \"Jagd Doga ［Sleeves］\", add a “Sleeves\"/\"NZ” family card to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ACTIVATE",
@@ -37099,7 +37122,7 @@
       "total": 5000
      }
     ],
-    "raw": "[LV2] Flash - {{Funnel|5000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
    }
   ]
  },
@@ -37248,7 +37271,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
+    "raw": "Ignoring the \"BP+\" of Braves, you can destroy an opposing 15000 BP or less Spirit/Ultimate."
    },
    {
     "trigger": "ACTIVATE",
@@ -37288,7 +37311,7 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] Flash - {{Funnel|12000}} (Either Attack Step) Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
+    "raw": "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -37883,7 +37906,8 @@
       },
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -37916,7 +37940,8 @@
       },
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can reveal three cards from your decktop. Add an \"Eternal\"/\"Waltfeld“/”Lacus\" among them to the Hand. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -37928,7 +37953,7 @@
     "from": {
      "costLe": 5
     },
-    "raw": "[LV2] {{VPSa|Cost 5 or less}} This Spirit is unaffected by opposing originally Cost 5 or less effects."
+    "raw": "This Spirit is unaffected by opposing originally Cost 5 or less effects."
    },
    {
     "trigger": "STATIC",
@@ -37949,7 +37974,8 @@
       "Eternal Glacier",
       "Eternal Bonds"
      ]
-    }
+    },
+    "raw": "Your \"Eternal\" Nexuses are unaffected by opposing effects."
    }
   ]
  },
@@ -38209,7 +38235,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
    }
   ]
  },
@@ -38276,7 +38303,7 @@
       "pay": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "(Once per Turn: Same Name) You can reveal three cards from your decktop. By paying two costs, add a \"Guel\" among them to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "END_STEP",
@@ -38307,7 +38334,7 @@
       ]
      }
     ],
-    "raw": "During Brave [LV2] (Your End Step) By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
+    "raw": "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
    }
   ]
  },
@@ -38616,7 +38643,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV!][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
+    "raw": "You can reveal three cards from your decktop. Among them, add \"Darilbalde\"/ \"Schwarzette\"/ \"Duel\", one of each, to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "LEAVES",
@@ -38640,7 +38667,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
    }
   ]
  },
@@ -42303,8 +42331,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Attacks) By returning six Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, this Spirit's cost increases by +6. Then, destroy any number of opposing Spirits/Ultimates up to this Spirit's cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -42322,8 +42349,7 @@
     "optional": true,
     "if": {
      "advented": true
-    },
-    "raw": "During OC & During Advent [LV1][LV2] Quantum Burst (When Attacks) You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
+    }
    }
   ]
  },
@@ -42716,8 +42742,7 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -42743,8 +42768,7 @@
       "rest": "trash",
       "may": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
+    ]
    }
   ]
  },
@@ -45059,8 +45083,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to this Spirit."
+    ]
    }
   ]
  },
@@ -46104,7 +46127,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards."
+    "raw": "Your counter +1. Then you can reveal three cards from your decktop. Among them, add a \"Chemy\", or a \"Kamen\" & \"Creator\" family Spirit card, besides any \"Kamen Rider Majade\", to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -46119,7 +46142,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "When your \"Kamen\" & \"Creator\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of those Spirits remains on the Field, exhausted."
    }
   ]
  },

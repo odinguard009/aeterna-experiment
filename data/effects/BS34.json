@@ -200,8 +200,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -226,8 +225,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
+    ]
    }
   ]
  },
@@ -1160,8 +1158,7 @@
      2,
      3,
      4
-    ],
-    "raw": "[LV2][LV3][LV4] True-Consecutive Blade (When Attacks) By sending (Soul Core) from this Spirit to your Trash, target up to two opposing Spirits/Ultimates and battle them at once. When you've done so, for each battling opposing target that is depleted/destroyed during this battle, send an opposing Life to the Reserve."
+    ]
    }
   ]
  },

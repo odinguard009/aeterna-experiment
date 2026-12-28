@@ -33,7 +33,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
+    "raw": "You can reveal two cards from your decktop. Add either a Cost 3 or more \"Godzilla\", or every Cost 3 or more \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -63,7 +63,7 @@
       ]
      }
     ],
-    "raw": "[LV2] (When Attacks) Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
+    "raw": "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
    }
   ]
  },
@@ -298,7 +298,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -330,7 +330,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+    "raw": "Once per turn, you can reveal two cards from your decktop. Add either a \"Godzilla\", or every \"S.P\" among them to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -365,7 +365,7 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
+    "raw": "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
    }
   ]
  },
@@ -401,7 +401,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and draw a card."
+    "raw": "Your counter +1, and draw a card."
    },
    {
     "trigger": "STATIC",
@@ -417,7 +417,8 @@
     "oc": true,
     "if": {
      "selfAttacking": true
-    }
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
    },
    {
     "trigger": "STATIC",
@@ -430,7 +431,8 @@
     "oc": true,
     "if": {
      "selfAttacking": true
-    }
+    },
+    "raw": "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
    }
   ]
  },
@@ -1147,8 +1149,7 @@
        }
       ]
      }
-    ],
-    "raw": "{{OC|Counter 5 or more}} During OC & During Advent [LV1][LV2] (When Attacks) (Once per turn: Same Name) By paying three costs, send the (Soul Core) from your Trash to this Spirit."
+    ]
    }
   ],
   "contractAdvent": {
@@ -1693,7 +1694,8 @@
       "n": 1,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -1712,7 +1714,8 @@
       "n": 1,
       "to": "subject"
      }
-    ]
+    ],
+    "raw": "Once per turn, when your \"MechaGodzilla\"/\"Type-3 Kiryu\" attacks/blocks, put a core from the Void to that Spirit."
    }
   ],
   "mirage": {

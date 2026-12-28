@@ -823,8 +823,7 @@
       "pierce": "ultra"
      }
     ],
-    "braved": true,
-    "raw": "During Spirit/Ultimate Brave (When Attacks) Exhaust an opposing Spirit/Ultimate. This effect can only be prevented by Heavy Armor/Ultra Armor."
+    "braved": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -851,8 +850,7 @@
       "type": "Nexus",
       "coresGe": 4
      }
-    },
-    "raw": "During Nexus Brave Grand Field (Your Attack Step) (At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve. This effect doesn't stack."
+    }
    }
   ]
  },

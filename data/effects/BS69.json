@@ -517,7 +517,7 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "raw": "{{mirage|Cost 3 ( (Red Core) (Red Core))}} During Set For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000."
+    "raw": "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -526,7 +526,8 @@
     "to": "self",
     "kind": "bp",
     "n": 1000,
-    "perCounter": true
+    "perCounter": true,
+    "raw": "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000."
    },
    {
     "trigger": "ATTACKS",
@@ -541,7 +542,7 @@
       "n": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) You can draw two cards."
+    "raw": "You can draw two cards."
    }
   ]
  },
@@ -1815,7 +1816,8 @@
      ],
      "color": "white",
      "mono": true
-    }
+    },
+    "raw": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects."
    },
    {
     "trigger": "ACCEL",
@@ -1853,7 +1855,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can return two opposing Spirits/Ultimates to the deckbottom."
+    "raw": "You can return two opposing Spirits/Ultimates to the deckbottom."
    }
   ]
  },
@@ -2189,7 +2191,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
    },
    {
     "trigger": "ALLY_UNBLOCKED",
@@ -2204,7 +2207,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2242,7 +2246,8 @@
       "pay": true,
       "reduceAll": true
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -2280,7 +2285,8 @@
       "pay": true,
       "reduceAll": true
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
    }
   ]
  },
@@ -2876,7 +2882,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, send an opposing exhausted Cost 3 or less Spirit/Ultimate to the Removed Zone."
+    "raw": "By exhausting this Nexus, send an opposing exhausted Cost 3 or less Spirit/Ultimate to the Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -2899,7 +2905,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "Once per turn, when cards are put onto the opposing Removed Zone, you can reveal a card from your decktop. If the revealed card is a Green \"Devotee\"/\"Concluser\"/\"Grandwalker family card, add it to the Hand. Return any remaining cards to the deckbottom."
    }
   ],
   "trashTrigger": {

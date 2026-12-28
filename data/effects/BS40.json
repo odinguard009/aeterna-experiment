@@ -1327,8 +1327,7 @@
       "color": "red",
       "n": 3
      }
-    },
-    "raw": "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven (When Attacks) When your Field is Red symbols only & Three symbols or more, until the next (Opposing End Step), the opponent can't summon Cost 4 or less Spirit cards/Brave cards from their Hand."
+    }
    }
   ]
  },
@@ -1643,8 +1642,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By discarding a pre-Advent card beneath this Spirit, this Spirit gains +10000 BP, and target and attacks an opposing Spirit."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1687,8 +1685,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "During Advent [LV2][LV3] Flash - Twinkle Awaken (Your Attack Step) You can send the (Soul Core) from your Trash to this Spirit. When you've done so, destroy an opposing 20000 BP or less Spirit/Ultimate, and refresh this Spirit."
+    ]
    }
   ]
  },

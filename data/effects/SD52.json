@@ -86,8 +86,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV3] (Your Attack Step) This Spirit can't be blocked by opposing Spirits whose Cost is equal or inferior to this Spirit's."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -122,8 +121,7 @@
     ],
     "from": {
      "costLe": 4
-    },
-    "raw": "[LV2][LV3] PS Armor: Cost 4 or less This Spirit is unaffected by opposing Cost 4 or less effects."
+    }
    },
    {
     "trigger": "ATTACKS",

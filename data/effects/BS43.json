@@ -552,8 +552,7 @@
        }
       ]
      }
-    ],
-    "raw": "Flash - {{Advent|Green & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit."
+    ]
    }
   ]
  },
@@ -686,8 +685,7 @@
     ],
     "if": {
      "advented": true
-    },
-    "raw": "During Advent [LV2] (When Attacks) Return an opposing Spirit without Advent to the Hand."
+    }
    }
   ]
  },
@@ -1306,8 +1304,7 @@
     ],
     "lv": [
      1
-    ],
-    "raw": "[LV1] (When Summoned) Destroy an opposing exhausted Spirit, and draw a card."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1586,8 +1583,7 @@
       "n": 3
      },
      "oppBurstSet": true
-    },
-    "raw": "[LV1][LV2][LV3] Pyroxene Esoterica - Earth (When Attacks) When your Trash is White symbols only & Three symbols or more, by returning an opposing Burst to the deckbottom, refresh this Spirit."
+    }
    }
   ]
  },
@@ -2232,8 +2228,7 @@
     ],
     "if": {
      "selfAttacking": true
-    },
-    "raw": "During Advent [LV1][LV2][LV3] (Your Attack Step) When the opponent uses a Magic card/Accel, before the effect activates, by adding an \"Ancient Dragon\" family card from your Hand as a pre-advent card underneath this Spirit, negate that effect."
+    }
    }
   ]
  },
@@ -2298,8 +2293,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can either summon a \"Vanity Deity\" family Spirit card from your Hand without paying the cost, or stack it onto your \"Deified General\" family Spirit via Advent, ignoring the condition."
+    "optional": true
    },
    {
     "trigger": "STATIC",
@@ -2365,8 +2359,7 @@
     ],
     "if": {
      "attackStep": true
-    },
-    "raw": "[LV1][LV2][LV3] Flash - (Either Attack Step) You can add as many of your Spirits as pre-Advent cards underneath this Spirit. When you've done so, refresh this Spirit."
+    }
    }
   ]
  },
@@ -2434,8 +2427,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "[LV2][LV3] deh (When Attacks) When your Field and Removed Zone are White cards only & 4 cards or more, you can return an opposing Spirit/Nexus to the Hand. When you've done so, refresh this Spirit."
+    ]
    }
   ]
  },

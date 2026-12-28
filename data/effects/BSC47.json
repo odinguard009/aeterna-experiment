@@ -125,7 +125,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
+    "raw": "You can reveal five cards from your decktop. Among them, add a \"Chronos\", or a \"Chrownos\" family Rebirth card to the Hand, and send up to two \"Chrownos\" family cards to the Trash. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -136,7 +136,8 @@
     ],
     "if": {
      "handLe": 5
-    }
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
    }
   ]
  },

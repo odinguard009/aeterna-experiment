@@ -112,8 +112,7 @@
       },
       "mark": "topgun"
      }
-    ],
-    "raw": "Flash - {{TopG|Cost 1 ( (Blue Core))}} If you control no Spirits other than Braves, you can summon this card from the Hand as Cost 1 ( (Blue Core))."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -133,8 +132,7 @@
      1,
      2
     ],
-    "alsoBlocks": true,
-    "raw": "[LV1][LV2] (When Attacks/Blocks) At the end of battle, draw two cards, then discard a card from your Hand."
+    "alsoBlocks": true
    }
   ]
  },
@@ -550,8 +548,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] Bushido (Start of Your Attack Step) You can compare the BP of this Spirit and an opposing Spirit. Destroy the Spirits with the same or lower BP, and when only the opposing Spirit is destroyed, activate the following effect: █ Send an opposing Life to the Reserve."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -574,8 +571,7 @@
        ]
       }
      }
-    },
-    "raw": "[LV2][LV3] (When Attacks) If all Spirits you control have Top Gun/Bushido, when your turn ends, an extra pair of Attack Step and End Step occurs once and only once."
+    }
    }
   ]
  }

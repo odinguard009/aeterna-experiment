@@ -42,7 +42,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.282.0 | 2026-12-26 | 109 more complete BS60+ cards (3,901): symbols of another colour, Contract Advent, exact card names, Armor rules |
 | v0.281.0 | 2026-12-26 | Auto Build: a deck around one Key Card, built the way you like to play; two core-count bugs fixed |
 | v0.280.1 | 2026-12-26 | Smooth first loading, lobby music from the first moment, click sounds, camera before action, one button shape, CPU 1 vs CPU 2 |
-| v0.279.0 | 2026-12-26 | 124 more complete cards from BS60 on; card effects tested against the official card Q&A |
 | v0.277.0 | 2026-12-25 | All complete cards read against their text; about 200 corrected; new recorded music and effects |
 | v0.276.0 | 2026-12-25 | About 180 cards corrected after an audit; Active Effects with their text; tidier battle result; import in Settings |
 | v0.275.0 | 2026-12-25 | Original music with a climax for Key Cards, a sound for every battle animation, volumes and own files |

@@ -212,7 +212,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
+    "raw": "You can reveal three cards from your decktop. Among them, add a “Henshin!! Kamen Rider Drive\", and either a “Kamen” ＆ “Roaring Azure” family Spirit card, besides an exactly-named \"Kamen Rider Drive Type Speed\", or a \"Tridoron\" Brave card to your Hand. Remaining cards are discarded."
    },
    {
     "trigger": "ATTACKS",
@@ -224,7 +224,7 @@
       "do": "ULTRA_CLASH"
      }
     ],
-    "raw": "[LV2] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    "raw": "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -262,8 +262,7 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ],
-    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    ]
    }
   ]
  },
@@ -813,7 +812,8 @@
      "types": [
       "Spirit"
      ]
-    }
+    },
+    "raw": "While this card is in your Removed Zone, all your \"Armed Hibiki\" are unaffected by opposing Spirit effects."
    },
    {
     "trigger": "ACCEL",
@@ -1351,7 +1351,8 @@
     ],
     "if": {
      "selfFighting": true
-    }
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "STATIC",
@@ -1364,7 +1365,8 @@
     ],
     "if": {
      "selfFighting": true
-    }
+    },
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "ATTACKS",
@@ -1378,7 +1380,7 @@
       "do": "LIFE_LOCK_BATTLE"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "BLOCKS",
@@ -1391,7 +1393,8 @@
      {
       "do": "LIFE_LOCK_BATTLE"
      }
-    ]
+    ],
+    "raw": "During this battle, this Spirit can't be destroyed by the opponent, and your Life can't be reduced."
    },
    {
     "trigger": "STATIC",
@@ -1412,7 +1415,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "All your “Enemy” family Spirits are unaffected by opposing Spirit/Magic effects."
    }
   ]
  },
@@ -1444,7 +1448,8 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Yellow."
    },
    {
     "trigger": "SUMMONED",
@@ -1481,7 +1486,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
+    "raw": "Draw a card from the deckbottom. If you control any \"Build\"/\"Cross-Z\"/\"Rogue\"/\"Smash\" Spirit, instead, draw one card each from your decktop and deckbottom."
    }
   ]
  },
@@ -2723,7 +2728,7 @@
       "voidPerDepleted": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
+    "raw": "Send two cores each from every opposing Spirit to the Reserve, and for each Spirit depleted, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -2744,7 +2749,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "While your “Kamen”/\"Enemy\" family Spirit is attacking, the opponent can't activate Burst effects."
    }
   ]
  },

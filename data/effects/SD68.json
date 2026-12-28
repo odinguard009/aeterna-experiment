@@ -316,7 +316,8 @@
     "to": "self",
     "kind": "bp",
     "n": 1000,
-    "perCounter": true
+    "perCounter": true,
+    "raw": "For each of your counters, increase the limit of your \"BP Destruction effects\" by +1000."
    },
    {
     "trigger": "STATIC",
@@ -332,7 +333,8 @@
       "Ultimate"
      ],
      "color": "red"
-    }
+    },
+    "raw": "All your Red Spirits/Ultimates can't return from the Field to the Hand/Deck by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -350,7 +352,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "While your \"Astral Dragon\" family Spirit attacks, the opponent can't end the Attack Step by effects."
    }
   ]
  },

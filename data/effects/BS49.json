@@ -589,8 +589,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "[LV2] (Your Main Step) When you use a Flower Magic card, return an opposing Nexus to the Hand."
+    }
    }
   ]
  },

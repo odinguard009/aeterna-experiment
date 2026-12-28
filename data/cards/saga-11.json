@@ -983,8 +983,7 @@
       ],
       "mark": "sonic"
      }
-    ],
-    "raw": "Flash - Sound Speed (Either Attack Step) You can summon this card from the Hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexuses and sending the cores to the Void."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -4894,8 +4893,7 @@
       "do": "SUMMON_THIS",
       "soul": true
      }
-    ],
-    "raw": "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -4919,8 +4917,7 @@
      2,
      3
     ],
-    "alsoBlocks": true,
-    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
+    "alsoBlocks": true
    }
   ]
  },
@@ -15688,8 +15685,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) Discard an opposing Burst. Or, destroy two opposing 10000 BP or less Spirits/20000 BP or less Ultimates, and effects of the destroyed Spirits/Ultimates can't activate. Double Drive If there are \"Primal\"/\"God-King\" family Spirits braved to the left and right of this Brave, and you have three counters or more, send an opposing Life to the Reserve."
+    "braved": true
    }
   ]
  },
@@ -24871,8 +24867,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing Cost 5 or less Spirit to the Hand. When this effect returns two, discard a random card from the opposing Hand."
+    ]
    }
   ]
  },
@@ -25080,8 +25075,7 @@
       },
       "mark": "armed"
      }
-    ],
-    "raw": "Flash - {{Arm Int|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} (Opposing Attack Step) You can summon this card from the Hand at Cost 4 ( (Blue Core) (Blue Core) (Blue Core))."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -25101,8 +25095,7 @@
        "viaMark": "armed"
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 or less Spirit. Also, if summoned via Armed Intervention, destroy an opposing Cost 5 or less Spirit."
+    ]
    }
   ]
  },
@@ -26589,8 +26582,7 @@
     ],
     "from": {
      "costLe": 4
-    },
-    "raw": "[LV1][LV2] {{Barrage|Cost 4 or less}} This Nexus is unaffected by opposing Cost 4 or less effects."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -26613,8 +26605,7 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ],
-    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, destroy an opposing 4000 BP or less Spirit."
+    ]
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -26637,8 +26628,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (Your Main Step) Once per turn, when your \"Sleeves\" family Spirit is summoned, draw a card."
+    ]
    }
   ]
  },
@@ -27536,8 +27526,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -27558,8 +27547,7 @@
     ],
     "lv": [
      3
-    ],
-    "raw": "[LV3] Constellation Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, set this Spirit as Burst."
+    ]
    }
   ]
  },
@@ -28435,8 +28423,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) During this turn, give three opposing Spirits -10000 BP, and destroy them when they are brought to 0 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -28460,8 +28447,7 @@
      3
     ],
     "once": true,
-    "sameName": true,
-    "raw": "[LV3] Fever Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, draw three cards. This effect can only be used once per turn."
+    "sameName": true
    }
   ]
  },
@@ -29071,8 +29057,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, if you control any \"Nikaidou Yuzu\", return an opposing Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -29102,8 +29087,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Star Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, for each Spirit with Star Appeal written on them you control, send one core from any opposing Spirits to the Reserve."
+    ]
    }
   ]
  },
@@ -37173,8 +37157,7 @@
       },
       "mark": "topgun"
      }
-    ],
-    "raw": "Flash - {{TopG|Cost 1 ( (Blue Core))}} If you control no Spirits other than Braves, you can summon this card from the Hand as Cost 1 ( (Blue Core))."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -37194,8 +37177,7 @@
      1,
      2
     ],
-    "alsoBlocks": true,
-    "raw": "[LV1][LV2] (When Attacks/Blocks) At the end of battle, draw two cards, then discard a card from your Hand."
+    "alsoBlocks": true
    }
   ]
  },
@@ -39456,8 +39438,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] Bushido (Start of Your Attack Step) You can compare the BP of this Spirit and an opposing Spirit. Destroy the Spirits with the same or lower BP, and when only the opposing Spirit is destroyed, activate the following effect: █ Send an opposing Life to the Reserve."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -39480,8 +39461,7 @@
        ]
       }
      }
-    },
-    "raw": "[LV2][LV3] (When Attacks) If all Spirits you control have Top Gun/Bushido, when your turn ends, an extra pair of Attack Step and End Step occurs once and only once."
+    }
    }
   ]
  },
@@ -42007,8 +41987,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card, then discard a card from your Hand. When you discarded a \"Medal\"-named card, destroy an opposing Cost 5 or less Spirit."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -43183,8 +43162,7 @@
      {
       "do": "REVEALED_TO_FIELD"
      }
-    ],
-    "raw": "Type: Driver (While on the Field, the following effects are active) █ Once per turn, when your Cost 4 or more \"Zero-One\"-named Spirit attacks, put a core from the Void to your Trash."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -43346,8 +43324,7 @@
      {
       "do": "REVEALED_TO_FIELD"
      }
-    ],
-    "raw": "Type: Driver (While on the Field, the following effects are active) █ While your Hand has five or less cards, your Hand is unaffected by opposing effects."
+    ]
    },
    {
     "trigger": "STATIC",

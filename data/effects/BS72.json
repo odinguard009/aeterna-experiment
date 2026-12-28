@@ -338,8 +338,7 @@
      {
       "do": "SUMMON_THIS"
      }
-    ],
-    "raw": "(Can't Stack) When your \"Z\" manis, you can summon this card from the Hand."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -400,7 +399,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "The cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead."
    },
    {
     "trigger": "DESTROYED",
@@ -421,7 +421,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
+    "raw": "You can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses."
    }
   ]
  },
@@ -455,8 +455,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can send a core from your \"Contractor Nyx\" Grandwalker Nexus to the Void. When you've done so, discard a card from your Hand, and draw a card."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -663,7 +662,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
+    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1395,7 +1394,8 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SET_NO_DISCARD"
+    "flag": "SET_NO_DISCARD",
+    "raw": "This set card can't be discarded by the opponent."
    },
    {
     "trigger": "STATIC",
@@ -1409,7 +1409,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
    },
    {
     "trigger": "STATIC",
@@ -1423,7 +1424,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "This Spirit gains +5000 BP, and can block while exhausted."
    },
    {
     "trigger": "BLOCKS",
@@ -1439,7 +1441,7 @@
       "to": "self"
      }
     ],
-    "raw": "[LV2][LV3] (When Blocks) You can put a core from the Void to this Spirit."
+    "raw": "You can put a core from the Void to this Spirit."
    }
   ],
   "burst": {
@@ -2092,7 +2094,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
+    "raw": "You can reveal three cards from your decktop. Among them, you can pay one cost to summon a \"Devotee\"/\"Concluser\" & \"Machine Beast\" family Spirit card. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -2109,7 +2111,7 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "During Left/Right Brave (When Attacks/Blocks) Your counter +1. Then, put a core from the Void to any of your Spirit."
+    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirit."
    }
   ]
  },
@@ -2219,7 +2221,8 @@
     "braved": true,
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "The opponent can't end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
@@ -2232,7 +2235,8 @@
      "step": "ATTACK",
      "oppTurn": true
     },
-    "noStack": true
+    "noStack": true,
+    "raw": "During Nexus Brave Contract Field (Opposing Attack Step) (Can't Stack) Unless the opponent sends a core from their Reserve to the Trash, they can't attack."
    }
   ]
  },
@@ -2718,8 +2722,7 @@
     "onceKey": "seal",
     "if": {
      "hasNameAny": "Contractor Artemis"
-    },
-    "raw": "[LV2][LV3] Grand Leap (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -2760,8 +2763,7 @@
      2,
      3
     ],
-    "alsoBlocks": true,
-    "raw": "[LV2][LV3] Grand Leap (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} Then, +1 core each to every \"Artemis\" Grandwalker Nexus you control, and you can send an opposing Life to the Reserve."
+    "alsoBlocks": true
    }
   ]
  },
@@ -3163,8 +3165,7 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "alsoBlocks": true,
-    "raw": "During Right Brave with Spirit (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the deckbottom. Then, +1 core to one of your Grandwalker Nexuses."
+    "alsoBlocks": true
    },
    {
     "trigger": "STATIC",

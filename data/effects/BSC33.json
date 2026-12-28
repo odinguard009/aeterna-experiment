@@ -86,8 +86,7 @@
      2,
      3
     ],
-    "spiritOnly": true,
-    "raw": "[LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand."
+    "spiritOnly": true
    }
   ]
  },
@@ -112,8 +111,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Put one core from the Void to any Grandwalker Nexus with three or less cores you control."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -147,8 +145,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Grand Stage (When Attacks) By returning this Spirit to your Hand, pay one cost to summon a \"Grand Style\" family \"Lycia Auth\" from your Hand."
+    ]
    }
   ]
  },
@@ -196,8 +193,7 @@
     "optional": true,
     "once": true,
     "onceGame": true,
-    "onceKey": "kw-prayer-BSC33-039",
-    "raw": "[LV1][LV2][LV3] Charge Song (When Summoned) You can put two cores each from the Void to every \"Producer\"-named Grandwalker Nexus you control. This effect can only be used once per game."
+    "onceKey": "kw-prayer-BSC33-039"
    },
    {
     "trigger": "ATTACKS",
@@ -211,8 +207,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -10000 BP, and destroy it when its BP is brought to 0."
+    ]
    }
   ]
  },

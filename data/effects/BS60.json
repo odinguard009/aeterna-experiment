@@ -3482,8 +3482,7 @@
       "to": "anyNexus",
       "may": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -3505,8 +3504,7 @@
       "do": "SOUL_TRASH_TO",
       "self": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -3520,8 +3518,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Once per turn, this Spirit refreshes."
+    ]
    }
   ],
   "contractAdvent": {
@@ -5109,7 +5106,8 @@
     "caSrc": true,
     "if": {
      "attackStep": true
-    }
+    },
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Either Attack Step) All your \"Scarlet Flame\" family Spirit/Nexus/Magic's \"BP destruction effects\" can't be prevented by opposing White effects."
    },
    {
     "trigger": "ATTACKS",
@@ -5540,8 +5538,7 @@
       "n": 3,
       "may": true
      }
-    ],
-    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can discard random cards from the opposing Hand until only three cards left."
+    ]
    }
   ],
   "contractAdvent": {
@@ -5623,8 +5620,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) You can immediately use the Flash effect of a Yellow Magic card from your Hand. After that effect resolves, send an opposing Life to the Void."
+    ]
    }
   ],
   "contractAdvent": {

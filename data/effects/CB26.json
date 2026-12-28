@@ -748,7 +748,8 @@
     "colors": [
      "green"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "When summoning this card, the symbols of every \"NEXT\" family Spirit you control are also treated as Green."
    },
    {
     "trigger": "ATTACKS",
@@ -764,7 +765,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "You can put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -778,7 +780,8 @@
       "n": 2,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
    },
    {
     "trigger": "BLOCKS",
@@ -792,7 +795,8 @@
       "n": 2,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "The opponent exhausts two Spirits they control."
    }
   ]
  },
@@ -821,7 +825,7 @@
       "rest": "either"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
+    "raw": "You can reveal three cards from your decktop. Add a \"DRAGON KID\"/\"MAGICAL CAT\"/\"Kid's Amulet\" among them to your Hand. Return the remaining cards to only the decktop or the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -844,7 +848,8 @@
       "type": "Spirit",
       "bpLe": 0
      }
-    }
+    },
+    "raw": "While the opponent controls any 0 BP Spirit, all your \"Lara\"/MAGICAL CAT\" can't be returned to the Hand/Deck by opposing effects."
    }
   ]
  },
@@ -1008,7 +1013,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "You can reveal three cards from your decktop. Add a \"Mr. BLACK\"/\"HE IS THOMAS\"/\"Buddy System\" among them to your Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "BLOCKS",
@@ -1034,7 +1040,8 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
    },
    {
     "trigger": "DESTROYED",
@@ -1060,7 +1067,8 @@
      {
       "do": "NO_BURST_BY_THIS"
      }
-    ]
+    ],
+    "raw": "Once per turn, you can activate this Spirit's (When Summoned) effect. The opponent can't activate Burst effects via this effect."
    }
   ]
  },
@@ -1473,8 +1481,7 @@
       ]
      }
     ],
-    "lifeFx": "by",
-    "raw": "Contract Pre-Advent (When Attacks) (Once per turn: Same Name) When this Spirit reduces the opposing Life, you can summon a Cost 5 or less \"NEXT\" family card from your Hand, without paying the cost."
+    "lifeFx": "by"
    }
   ]
  },
@@ -1511,8 +1518,7 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ],
-    "raw": "Contract Pre-Advent (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack at the start of the step if possible."
+    ]
    },
    {
     "trigger": "STATIC",

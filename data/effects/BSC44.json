@@ -23,7 +23,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, if you control any \"Contractor Kukulkan\", your counter +1."
+    "raw": "Draw a card. Then, if you control any \"Contractor Kukulkan\", your counter +1."
    },
    {
     "trigger": "ACTIVATE",
@@ -49,7 +49,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Your Main Step) You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
+    "raw": "You can send the (Soul Core) from your Reserve/Trash to the Counter Area. When you've done so, you can put two cores from the Void to your Trash."
    }
   ]
  },
@@ -171,7 +171,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, your counter +1."
    },
    {
     "trigger": "SUMMONED",
@@ -200,7 +201,7 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+    "raw": "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone. When you've done so, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -220,7 +221,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "This Spirit is unaffected by opposing White/Blue effects."
    }
   ]
  },
@@ -248,7 +250,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "When this card is put onto the Removed Zone via switching in places/revealing by your \"Armored Beast\" family effect, you can return an opposing Spirit/Ultimate to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -274,7 +277,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Spirit/Ultimate to the Hand. If you have six counters or more, this effect returns +1 Spirit/Ultimate to the Hand."
+    "raw": "You can return an opposing Spirit/Ultimate to the Hand. If you have six counters or more, this effect returns +1 Spirit/Ultimate to the Hand."
    }
   ]
  },
@@ -379,7 +382,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "█ (Can't use in Main Step) Once per turn, you can send a core from any of your \"Aphrodite\" Grandwalker Nexuses to the Void. When you've done so, during this turn, give an opposing Spirit/Ultimate -5000 BP, and destroy it when it is brought to 0 BP."
    }
   ],
   "magic": {
@@ -457,7 +461,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "{{tk|Neo-Core Charge:|(Armored Beast/Devotee/Concluser & Cost 3 or more)}} ◆When your target Spirit is summoned, you can +1 core to this Nexus."
    },
    {
     "trigger": "SUMMONED",
@@ -481,7 +486,8 @@
        "costGe": 3
       }
      }
-    ]
+    ],
+    "raw": "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "ACTIVATE",
@@ -511,7 +517,8 @@
       },
       "asFamily": "Armored Beast"
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash (Once per turn, send two cores from this Nexus to the Void) This effect gains the \"Armored Beast\" family, and your counters +2. Then, you can switch a card from your Hand with an \"Armored Beast\" family card from your Removed Zone."
    },
    {
     "trigger": "STATIC",
@@ -526,7 +533,8 @@
        "Tezcatlipoca"
       ]
      }
-    }
+    },
+    "raw": "Contract Field [LV2] While you control only \"Tezcatlipoca\" as Nexuses, your Life can only be reduced by one per turn by opposing effects."
    }
   ]
  },

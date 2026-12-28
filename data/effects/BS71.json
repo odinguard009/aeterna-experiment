@@ -431,7 +431,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    },
    {
     "trigger": "CURSE_USED",
@@ -451,7 +451,7 @@
       "n": 2
      }
     ],
-    "raw": "[LV2] (Your Attack Step) When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
+    "raw": "When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
    }
   ]
  },
@@ -873,7 +873,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}} During Set (When Set) (Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "(Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -887,7 +887,7 @@
       "n": 3
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Banish three cards from the opposing Trash."
+    "raw": "Banish three cards from the opposing Trash."
    }
   ],
   "mirage": {
@@ -1075,7 +1075,10 @@
         {
          "do": "VOID_TO_CARD",
          "n": 1,
-         "to": "anySpirit"
+         "to": "anySpirit",
+         "match": {
+          "noUlt": true
+         }
         }
        ],
        [
@@ -1108,7 +1111,10 @@
         {
          "do": "VOID_TO_CARD",
          "n": 1,
-         "to": "anySpirit"
+         "to": "anySpirit",
+         "match": {
+          "noUlt": true
+         }
         }
        ],
        [
@@ -2199,7 +2205,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal four cards from your decktop. You can summon a Saga Brave card among them, without paying the cost. Return any remaining cards to only the decktop or deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -2224,7 +2231,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2431,7 +2439,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -2440,7 +2449,8 @@
     "nexusBrave": true,
     "if": {
      "handLe": 5
-    }
+    },
+    "raw": "While your Hand is five or less, your Hand is unaffected by opposing effects."
    }
   ]
  },
@@ -2900,8 +2910,7 @@
       "do": "COUNTER",
       "n": 1
      }
-    ],
-    "raw": "Type: Vision Flash - (It can be activated while on Field) █ (Once per Turn: Same Name) By discarding this card, your counter +1."
+    ]
    }
   ],
   "magic": {
@@ -3593,7 +3602,8 @@
      "family": [
       "Roaring Azure"
      ]
-    }
+    },
+    "raw": "When you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects."
    }
   ]
  },

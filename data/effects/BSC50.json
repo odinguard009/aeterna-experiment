@@ -239,7 +239,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "ACTIVATE",
@@ -269,7 +270,8 @@
      {
       "do": "SWAP_HAND_DECK"
      }
-    ]
+    ],
+    "raw": "If you control any \"Barone\", by exhausting this Spirit, swap a card from your Hand with a card from your decktop or deckbottom."
    }
   ]
  },
@@ -438,7 +440,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -452,7 +455,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "This Spirit's color and symbol are also treated as Purple/White."
    }
   ]
  },
@@ -642,7 +646,8 @@
       "Magic"
      ]
     },
-    "braved": true
+    "braved": true,
+    "raw": "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "LEAVES",
@@ -655,7 +660,8 @@
        "type": "Brave"
       }
      }
-    ]
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
    }
   ]
  },
@@ -822,7 +828,8 @@
      "type": "Brave"
     },
     "color": "red",
-    "n": 1
+    "n": 1,
+    "raw": "Give every \"Devotee\" family Brave card in your Hand/Removed Zone an extra (Red Core) reduction symbol."
    },
    {
     "trigger": "STATIC",
@@ -835,7 +842,8 @@
     "if": {
      "step": "DRAW",
      "oppTurn": false
-    }
+    },
+    "raw": "You draw +1 card."
    }
   ]
  },

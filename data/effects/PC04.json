@@ -26,8 +26,7 @@
        ]
       }
      }
-    ],
-    "raw": "{{Mirage|Cost 2 ((Blue Core))}} During Set (Opposing Turn) When the opposing Hand increases via an opposing effect, +1 core to one of your \"Ultraman\" Grandwalker Nexuses."
+    ]
    },
    {
     "trigger": "SUMMONED",
@@ -46,8 +45,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void each to two \"Ultraman\" Spirits you control."
+    ]
    }
   ]
  },
@@ -73,8 +71,7 @@
     ],
     "if": {
      "byOpp": true
-    },
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy any number of opposing Spirits up to a total of 12000 BP. For each Spirit destroyed by this effect, send a core, other than (Soul Core), from your Trash to this Spirit."
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -98,8 +95,7 @@
       }
      }
     ],
-    "spiritOnly": true,
-    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. When you've done so, during this battle, this Spirit gains +10000 BP. This \"target attack\" can only be prevented by Heavy Armor/Ultra Heavy Armor."
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

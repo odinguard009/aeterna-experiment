@@ -1360,8 +1360,7 @@
      4,
      5
     ],
-    "optional": true,
-    "raw": "[LV3][LV4][LV5] Great Unsheathe (When Summoned) You can summon up to two \"Exalted Sword\" family Brave cards that can brave with this Ultimate from your Hand, without paying the cost."
+    "optional": true
    },
    {
     "trigger": "STATIC",
@@ -1402,8 +1401,7 @@
     ],
     "if": {
      "selfBraved": true
-    },
-    "raw": "During Brave Ultimate Trigger [LV4][LV5] (When Brave Attacks) When Ultimate Trigger hits, for each Brave on this Ultimate, destroy an opposing Spirit. utb"
+    }
    }
   ]
  },

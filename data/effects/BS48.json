@@ -934,8 +934,7 @@
      "selfIs": {
       "type": "Ultimate"
      }
-    },
-    "raw": "During Ultimate Brave (When Attacks) When the opponent would activate their Burst, unless they pay three costs, they can't activate it."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -965,8 +964,7 @@
        ]
       }
      }
-    ],
-    "raw": "During Nexus Brave {{gs|1}} Flash - (Either Attack Step) (Send one core from this Nexus to the Void) Destroy an opposing Cost 3 or less Spirit/Ultimate."
+    ]
    }
   ]
  },
@@ -1323,8 +1321,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return up to three \"Creation\" family cards from your Hand/Removed Zone to the decktop. When this effect returned at least one card, destroy an opposing 15000 BP or less Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1345,8 +1342,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] Genesis (When Attacks) You can reveal cards from your decktop until you reveal a \"Creation\" family card (You can repeat this up to three times). Put one core from your Field/Red Grandwalker Nexuses to each of those cards to summon them. Discard any remaining cards."
+    "optional": true
    }
   ]
  },

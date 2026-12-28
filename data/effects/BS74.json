@@ -1396,7 +1396,7 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
+    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ATTACKS",
@@ -1421,7 +1421,7 @@
       ]
      }
     ],
-    "raw": "[LV2] {{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
    }
   ]
  },
@@ -1453,7 +1453,7 @@
       "payN": 1
      }
     ],
-    "raw": "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
    },
    {
     "trigger": "DESTROYED",
@@ -1476,7 +1476,7 @@
       "payN": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
+    "raw": "You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost."
    },
    {
     "trigger": "ATTACKS",
@@ -1501,7 +1501,7 @@
       ]
      }
     ],
-    "raw": "[LV2] {{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+    "raw": "By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
    }
   ],
   "manifest": {
@@ -1552,8 +1552,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can exhaust an opposing Spirit. Then, you can put a core from the Void to this Spirit. Then, when summoned from the deck, you can activate this Spirit's War Catalyze."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1573,8 +1572,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1596,8 +1594,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your (Soul Core), or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
+    ]
    }
   ]
  },
@@ -2349,7 +2346,8 @@
       },
       "may": true
      }
-    ]
+    ],
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -2363,7 +2361,8 @@
       "do": "REFRESH"
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -2579,7 +2578,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Turn) Besides drawing, when your Hand increases via your effects, the opponent can't activate any \"when Hand increases\" effects."
    },
    {
     "trigger": "STATIC",
@@ -3129,13 +3129,14 @@
       "rest": "either"
      }
     ],
-    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
+    "raw": "You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
    },
    {
     "trigger": "STATIC",
     "flag": "COST_DESTROY_PLUS",
     "n": 1,
-    "nexusBrave": true
+    "nexusBrave": true,
+    "raw": "Increase the limit of your \"Cost Destruction Effects\" by +1."
    }
   ]
  },

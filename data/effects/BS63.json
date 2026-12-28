@@ -208,7 +208,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
+    "raw": "Draw a card. Then, including being in pre-advent condition, if you control any Red Contract Spirit, send four cores from any opposing Grandwalker Nexuses to the Void."
    }
   ]
  },
@@ -1551,7 +1551,7 @@
       "to": "self"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
+    "raw": "Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -1569,7 +1569,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
+    "raw": "Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -1584,7 +1584,8 @@
       "Jade Thunder"
      ],
      "noUlt": true
-    }
+    },
+    "raw": "When you activates the (When Summoned/Advents) effect of a \"Jade Thunder\" family Spirit, the opponent can't activate Burst effects due to that effect."
    }
   ],
   "fxComplete": true
@@ -1656,7 +1657,7 @@
       "may": true
      }
     ],
-    "raw": "{{mirage|Cost 2 ( (White Core))}} During Set {{Load|1}} (When Set) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+    "raw": "Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
    },
    {
     "trigger": "SUMMONED",
@@ -1682,7 +1683,8 @@
       "from": "handOrSoul",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -1708,7 +1710,8 @@
       "from": "handOrSoul",
       "may": true
      }
-    ]
+    ],
+    "raw": "Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
    }
   ],
   "mirage": {
@@ -1746,8 +1749,7 @@
       },
       "may": true
      }
-    ],
-    "raw": "[LV1][LV2] {{Load|1}} (When Summoned) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1761,8 +1763,7 @@
       "kind": "spirit",
       "costLe": 3
      }
-    ],
-    "raw": "[LV2] (When Attacks) Return an opposing Cost 3 or less Spirit to the Hand."
+    ]
    }
   ]
  },
@@ -1902,7 +1903,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -1938,7 +1940,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -1967,7 +1970,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
    }
   ]
  },
@@ -2196,7 +2200,7 @@
       "n": 1
      }
     ],
-    "raw": "{{Mirage|Cost 2 ( (Yellow Core))}} During Set When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
+    "raw": "When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom."
    },
    {
     "trigger": "SUMMONED",
@@ -2214,7 +2218,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
+    "raw": "Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
    }
   ],
   "mirage": {
@@ -2315,7 +2319,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Once per turn, when “Azure Wave” family cards are discarded from your Hand by your Blue effect, destroy an opposing Spirit with a cost equal or inferior to one of the discarded cards'."
    },
    {
     "trigger": "ATTACKS",
@@ -2343,7 +2348,7 @@
       }
      }
     ],
-    "raw": "[LV2] (When Attacks) Draw two cards, then discard two cards from your Hand. When this effect discards any “Azure Wave” family card, your counter +2."
+    "raw": "Draw two cards, then discard two cards from your Hand. When this effect discards any “Azure Wave” family card, your counter +2."
    }
   ]
  },
@@ -2440,8 +2445,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2][LV3] Flash - (Your Turn) By exhausting this Spirit, summon one of your \"The PartnerLion Raon\" that is in Soul State/pre-advent condition, without paying the cost."
+    ]
    }
   ]
  },
@@ -2553,7 +2557,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] {{Load|1}} (When Deployed) You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1."
    },
    {
     "trigger": "ACTIVATE",
@@ -2583,7 +2587,7 @@
       }
      }
     ],
-    "raw": "[LV2] (Your Main Step) You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+    "raw": "You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
    }
   ]
  },
@@ -2756,7 +2760,7 @@
       }
      }
     ],
-    "raw": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}} During Set (When Set) Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
+    "raw": "Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
     "spiritOnly": true
    },
    {
@@ -2785,7 +2789,7 @@
       }
      }
     ],
-    "raw": "During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
+    "raw": "Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
    }
   ],
   "mirage": {
@@ -2825,8 +2829,7 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ],
-    "raw": "When this card is discarded by your Fast Draw, you can add it to your Hand."
+    ]
    }
   ],
   "magic": {
@@ -3415,8 +3418,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -3439,8 +3441,7 @@
      ],
      "color": "blue",
      "mono": true
-    },
-    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+    }
    }
   ]
  },

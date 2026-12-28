@@ -59,8 +59,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Draw a card, then discard a card from your Hand. When you discarded a \"Medal\"-named card, destroy an opposing Cost 5 or less Spirit."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -406,8 +405,7 @@
      {
       "do": "REVEALED_TO_FIELD"
      }
-    ],
-    "raw": "Type: Driver (While on the Field, the following effects are active) █ Once per turn, when your Cost 4 or more \"Zero-One\"-named Spirit attacks, put a core from the Void to your Trash."
+    ]
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -474,8 +472,7 @@
      {
       "do": "REVEALED_TO_FIELD"
      }
-    ],
-    "raw": "Type: Driver (While on the Field, the following effects are active) █ While your Hand has five or less cards, your Hand is unaffected by opposing effects."
+    ]
    },
    {
     "trigger": "STATIC",

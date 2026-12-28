@@ -53,8 +53,7 @@
      2
     ],
     "once": true,
-    "onceKey": "core",
-    "raw": "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Kyrios (Trans-Am)\" from your Trash, without paying the cost."
+    "onceKey": "core"
    },
    {
     "trigger": "ATTACKS",
@@ -75,8 +74,7 @@
      1,
      2
     ],
-    "optional": true,
-    "raw": "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Kyrios (Trans-Am)\" from your Trash, without paying the cost."
+    "optional": true
    }
   ]
  },

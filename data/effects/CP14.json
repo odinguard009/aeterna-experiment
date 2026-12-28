@@ -223,8 +223,7 @@
      4,
      5
     ],
-    "optional": true,
-    "raw": "Ultimate Unsheathe [LV3][LV4][LV5] (When Summoned) You can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7. When a Brave is summoned via this effect, draw a card."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -245,8 +244,7 @@
     ],
     "if": {
      "selfBraved": true
-    },
-    "raw": "When Braved [LV4][LV5] (When Brave Attacks) During this turn, all your Brave Ultimates gain +3000 BP."
+    }
    }
   ]
  },

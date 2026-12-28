@@ -5276,8 +5276,7 @@
     ],
     "lv": [
      2
-    ],
-    "raw": "[LV2] (When Attacks) For each \"God-King\"/\"Ten Crown\" family Spirit you control, this Spirit gains +5000 BP."
+    ]
    }
   ]
  },
@@ -9197,8 +9196,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life."
+    "optional": true
    },
    {
     "trigger": "OPP_EACH_STEP",
@@ -9477,7 +9475,7 @@
     "if": {
      "sealed": true
     },
-    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
+    "raw": "{{Seal|When Sealed}} [LV1][LV2] Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. When the blocking Spirit is destroyed, target the next opposing Spirit with lowest cost and make it block."
    },
    {
     "trigger": "OPP_BLOCKER_LOST",
@@ -13569,8 +13567,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -13593,8 +13590,7 @@
     "optional": true,
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -13629,8 +13625,7 @@
     "optional": true,
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    }
    }
   ]
  },
@@ -16624,8 +16619,7 @@
     "lv": [
      3,
      4
-    ],
-    "raw": "Ultimate Trigger [LV3][LV4] (When Attacks) When Ultimate Trigger hits, exhaust all opposing Spirits. After Ultimate Trigger, if your Life is at three or less, also, proceed to Cross Ultimate Trigger. Cross Ultimate Trigger When Cross Ultimate Trigger hits, for each opposing exhausted Spirit, this Ultimate gains an extra Ultimate symbol. xutb"
+    ]
    }
   ]
  },
@@ -17575,8 +17569,7 @@
     ],
     "lv": [
      1
-    ],
-    "raw": "[LV1] (When Summoned) Discard an opposing Burst."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -17597,8 +17590,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) This Spirit gains +5000 BP. Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, after the battle ends, this Spirit can continue to attack for once and only once more."
+    "braved": true
    }
   ]
  },
@@ -17660,8 +17652,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) The opponent can't activate their Bursts. Double Drive Also, while there are \"God-King\" family Spirits braved to the Left and Right of this Brave, the opponent can't use cards from their Hand."
+    "braved": true
    }
   ]
  },
@@ -17738,8 +17729,7 @@
       }
      }
     ],
-    "braved": true,
-    "raw": "When Braved on the Left/Right (When Attacks) Destroy an opposing 5000 BP or less Spirit. Double Drive While there are \"God-King\"/\"Ten Crown\" family Spirits braved to the Left and Right of this Brave, also, draw a card, and put a core from the Void to this Spirit."
+    "braved": true
    }
   ]
  },
@@ -18401,8 +18391,7 @@
     "once": false,
     "if": {
      "attackStep": true
-    },
-    "raw": "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -18420,8 +18409,7 @@
      3
     ],
     "once": true,
-    "alsoBlocks": true,
-    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
+    "alsoBlocks": true
    }
   ]
  },
@@ -19149,8 +19137,7 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "braved": true,
-    "raw": "When Braved on the Left/Right (When Destroyed) Separate the destroyed Spirit, and only that Spirit returns to your Hand."
+    "braved": true
    }
   ]
  },
@@ -20218,8 +20205,7 @@
        "utHitsGe": 3
       }
      }
-    ],
-    "raw": "Triple Ultimate Trigger [LV3][LV4] (When Attacks) For each Ultimate-Trigger hit, send two cores from any opposing Spirits/Ultimates to the Trash."
+    ]
    }
   ]
  },
@@ -20349,8 +20335,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -20432,8 +20417,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life."
+    "optional": true
    },
    {
     "trigger": "STATIC",
@@ -23972,8 +23956,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Brave Spirit attacks, you can draw a card. When you've done so, discard a card from your Hand."
+    }
    },
    {
     "trigger": "STATIC",
@@ -26637,8 +26620,7 @@
      2,
      3,
      4
-    ],
-    "raw": "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -26689,8 +26671,7 @@
     ],
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level."
+    }
    }
   ]
  },
@@ -26748,8 +26729,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    "optional": true
    },
    {
     "trigger": "STATIC",
@@ -26805,8 +26785,7 @@
     ],
     "if": {
      "sealed": true
-    },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
+    }
    }
   ]
  },
@@ -26865,8 +26844,7 @@
        "green": 3
       }
      }
-    ],
-    "raw": "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -26881,8 +26859,7 @@
      2
     ],
     "optional": true,
-    "alsoBlocks": true,
-    "raw": "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life."
+    "alsoBlocks": true
    },
    {
     "trigger": "ACTIVATE",
@@ -26922,8 +26899,7 @@
        }
       ]
      }
-    ],
-    "raw": "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4."
+    ]
    }
   ]
  },
@@ -27087,7 +27063,7 @@
     "if": {
      "sealed": true
     },
-    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life."
+    "raw": "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost."
    },
    {
     "trigger": "BLOCKS",
@@ -33417,8 +33393,7 @@
       "exhausted": true,
       "rest": "trash"
      }
-    ],
-    "raw": "[LV1][LV2] {{Friend|3/5/7}} (When Attacks) You can reveal a card from your decktop. If it's a Cost 3/5/7 \"Diva\" family Spirit card, you can summon it in exhausted state without paying the cost. Discard any remaining cards."
+    ]
    }
   ]
  },

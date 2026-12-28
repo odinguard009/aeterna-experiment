@@ -6,7 +6,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.291.0
 - **100 more complete cards from BS60 on: 4,541 in all.** Among them "Blood Crystal" cards that answer a Spirit destroyed or depleted by your effects, "Azure Wave" and "Armored Beast" cards, cards that work from the Hand, the Trash or a set Mirage, and more collaboration cards (Gundam, Evangelion, Kamen Rider, TIGER & BUNNY, Godzilla). Every printed sentence of a new card is tested both ways.
-- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: CB24-031 can also set "Giff" as your Mirage, not only summon it. No other complete card has this mistake.
+- **The new cards were read a second time against their Japanese text.** One was wrong and is fixed: CB24-031 can also set "Giff" as your Mirage, not only summon it. No other complete card has this mistake. The automatic text check then found two more (BS71-029 and CBX01-X02 could give their cores to an Ultimate); fixed before the release.
 - **A random sample of 100 older complete cards** found no wrong card. The search for one weak spot it showed found BS76-CP01, which could not return the Magic "Generator Flame"; it is fixed.
 - **Rules corrected on older cards:**
   - Nexuses that "can't be destroyed by opposing effects" through another card are really safe now (BSC49-081);

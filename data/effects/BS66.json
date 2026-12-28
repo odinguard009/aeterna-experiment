@@ -39,8 +39,7 @@
     "sameName": true,
     "if": {
      "attackStep": true
-    },
-    "raw": "[LV1][LV2][LV3] (Either Attack Step) (Once per Turn: Same Name) When your Spirit becomes LV2/LV3 via your effects, you can destroy an opposing 7000 BP or less Spirit."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -62,8 +61,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, if you have five counters or less, your counter +1."
+    ]
    }
   ]
  },
@@ -636,7 +634,8 @@
      {
       "do": "REVEALED_TO_HAND"
      }
-    ]
+    ],
+    "raw": "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -681,7 +680,7 @@
       "exhaustedOnly": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can return an opposing exhausted Spirit to the Hand."
+    "raw": "You can return an opposing exhausted Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -714,7 +713,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
    },
    {
     "trigger": "SUMMONED",
@@ -732,7 +732,7 @@
       "n": 1
      }
     ],
-    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -749,7 +749,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Your counter +1. Then, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -967,8 +968,7 @@
       "to": "deckBottom",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "During OC [LV1][LV2] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
+    ]
    }
   ]
  },
@@ -1151,7 +1151,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost. When you do, return your originally set Mirage to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "You can reveal four cards from your decktop. Among them, either add a White Nexus card to the Hand, or set an \"Armored Beast\" family Mirage card, without paying the cost. When you do, return your originally set Mirage to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -1171,7 +1171,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "This Spirit is unaffected by opposing Purple/Green effects."
    }
   ]
  },
@@ -1411,7 +1412,8 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "STATIC",
@@ -1426,7 +1428,8 @@
     "match": {
      "type": "Spirit",
      "millsOpp": true
-    }
+    },
+    "raw": "The number of cores on your Spirits with \"Opposing Deck Discarding/Banishing effects\" can't be brought to less than two due to opposing effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -1445,7 +1448,8 @@
      {
       "do": "END_BATTLE_NOW"
      }
-    ]
+    ],
+    "raw": "You can immediately end the battle."
    }
   ]
  },
@@ -1816,7 +1820,7 @@
       }
      }
     ],
-    "raw": "[LV1] (When Summoned) Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
+    "raw": "Your counter +1. Then, return a “Heat Contract” family Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1838,7 +1842,7 @@
       }
      }
     ],
-    "raw": "During Brave (When Attacks) Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
+    "raw": "Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. After this effect resolves, while braved to a \"Heat Contract\" family Spirit, activate this effect once and only once more."
    }
   ]
  },
@@ -2393,7 +2397,7 @@
       "ult": true
      }
     ],
-    "raw": "Type: Vision Flash - (It can be activated while on Field) █ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
+    "raw": "█ By discarding this card, during this battle, an opposing Spirit/Ultimate can't activate its effects."
    }
   ],
   "magic": {
@@ -2455,8 +2459,7 @@
      }
     ],
     "zone": "field",
-    "optional": true,
-    "raw": "Type: Vision (It can be activated while on Field) █ When the opposing Life is reduced, by discarding this card, put a core from the Void to your Reserve."
+    "optional": true
    }
   ],
   "magic": {
@@ -2829,8 +2832,7 @@
      1,
      2
     ],
-    "caSrc": true,
-    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] Wave Crush (When Attacks) Banish a card from the opposing decktop. For each 4 cost this Spirit has, this effect banishes +1 card. Also, this Spirit's symbol is fixed as zero."
+    "caSrc": true
    }
   ]
  },
@@ -3054,8 +3056,7 @@
      1,
      2,
      3
-    ],
-    "raw": "During OC [LV1][LV2][LV3] {{Fast Draw|X}} (When Attacks) Discard any number of facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, and for every three cards discarded, during this turn, all your \"Silver Zero\" family Spirits gain an extra White symbol."
+    ]
    }
   ]
  },
@@ -3102,8 +3103,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Draw three cards, then discard three cards from your Hand. Summon any number of Spirit cards with Crush/Wave Crush/XV Crush discarded by this effect, without paying the cost."
+    ]
    },
    {
     "trigger": "STATIC",

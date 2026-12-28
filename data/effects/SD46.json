@@ -105,8 +105,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -129,8 +128,7 @@
     "optional": true,
     "if": {
      "sealed": true
-    },
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -143,8 +141,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
+    ]
    }
   ]
  },

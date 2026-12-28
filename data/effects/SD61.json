@@ -121,7 +121,7 @@
       "do": "MIRAGE_SET"
      }
     ],
-    "raw": "{{Mirage|Cost 3 ((White Core)(White Core))}} During Set (Opposing Attack Step) Every \"Armed Machine\"/\"Mounted Warrior\" family Spirit you control gains +3000 BP."
+    "raw": "When this card is revealed from deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it, without paying the cost. When you do, return your set Mirage to the Hand."
    },
    {
     "trigger": "STATIC",

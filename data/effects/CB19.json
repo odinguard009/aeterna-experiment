@@ -26,8 +26,7 @@
     ],
     "once": true,
     "onceKey": "kw-gather",
-    "optional": true,
-    "raw": "[LV1][LV2] {{Assemble|1}} (When Summoned) You can reveal one card from your decktop. Among them, summon any number of \"Showa\" family cards without paying the cost. Return any remaining cards to the deckbottom. Assemble can only be used once per turn."
+    "optional": true
    }
   ]
  }

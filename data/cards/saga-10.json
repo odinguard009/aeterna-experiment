@@ -3945,8 +3945,7 @@
      "selfIs": {
       "type": "Ultimate"
      }
-    },
-    "raw": "During Ultimate Brave (When Attacks) When the opponent would activate their Burst, unless they pay three costs, they can't activate it."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -3976,8 +3975,7 @@
        ]
       }
      }
-    ],
-    "raw": "During Nexus Brave {{gs|1}} Flash - (Either Attack Step) (Send one core from this Nexus to the Void) Destroy an opposing Cost 3 or less Spirit/Ultimate."
+    ]
    }
   ]
  },
@@ -5164,8 +5162,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return up to three \"Creation\" family cards from your Hand/Removed Zone to the decktop. When this effect returned at least one card, destroy an opposing 15000 BP or less Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -5186,8 +5183,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV1][LV2][LV3] Genesis (When Attacks) You can reveal cards from your decktop until you reveal a \"Creation\" family card (You can repeat this up to three times). Put one core from your Field/Red Grandwalker Nexuses to each of those cards to summon them. Discard any remaining cards."
+    "optional": true
    }
   ]
  },
@@ -8628,8 +8624,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "[LV2] (Your Main Step) When you use a Flower Magic card, return an opposing Nexus to the Hand."
+    }
    }
   ]
  },
@@ -15581,8 +15576,7 @@
       "pierce": "ultra"
      }
     ],
-    "braved": true,
-    "raw": "During Spirit/Ultimate Brave (When Attacks) Exhaust an opposing Spirit/Ultimate. This effect can only be prevented by Heavy Armor/Ultra Armor."
+    "braved": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -15609,8 +15603,7 @@
       "type": "Nexus",
       "coresGe": 4
      }
-    },
-    "raw": "During Nexus Brave Grand Field (Your Attack Step) (At least four cores on this Nexus) When your \"Winged Beast\" family Spirit/Ultimate attacks, put one core from the Void to your Reserve. This effect doesn't stack."
+    }
    }
   ]
  },
@@ -23573,8 +23566,7 @@
       ]
      }
     ],
-    "braved": true,
-    "raw": "During Spirit/Ultimate Brave (When Attacks) During this turn, give an opposing Spirit -5000 BP, and, once per turn, refresh this Spirit/Ultimate. When this effect brings it to 0 BP, return it to the Hand."
+    "braved": true
    },
    {
     "trigger": "STATIC",
@@ -24511,7 +24503,7 @@
       "pickToHand": true
      }
     ],
-    "raw": "Core Charge: (Cost 3 or more) (Ultimate) ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -26530,8 +26522,7 @@
        ]
       }
      ]
-    },
-    "raw": "[LV1][LV2][LV3] Duet Part While (Soul Core) is on this Spirit, your \"Riolu Tida\" and \"Rias Urovorun\" can't be destroyed by opposing effects."
+    }
    }
   ]
  },
@@ -28700,8 +28691,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Love Me Zone (When Attacks/Blocks) All your \"Kamishiro Karen\"/\"Asuka Mirai\" are unaffected by opposing effects. Also, once per turn, you can refresh a \"Kamishiro Karen\" you control."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -28955,8 +28945,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] (When Attacks) The opponent can't end the Attack Step via effects. At the end of battle, by sending (Soul Core) from this Spirit to the Trash, send up to two opposing Lives to the Trash."
+    ]
    }
   ]
  },
@@ -29244,8 +29233,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Friendshipower (When Attacks) For every two \"Idol\" family Spirits you control, this Spirit gains an extra Yellow symbol. Also, if you control any \"Minato Mio\", discard an opposing Burst."
+    ]
    }
   ]
  },
@@ -29619,8 +29607,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -29647,8 +29634,7 @@
     "lv": [
      2
     ],
-    "optional": true,
-    "raw": "[LV2] Cast Off (When Attacks) By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider TheBee Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit"
+    "optional": true
    }
   ]
  },
@@ -34328,8 +34314,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] Hyper Clock Up (When Attacks/Blocks) This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -34342,8 +34327,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "When your \"Hyper Form\"-named Spirit attacks, you can activate this set card, ignoring the Burst condition."
+    ]
    }
   ]
  },
@@ -38049,8 +38033,7 @@
      2,
      3
     ],
-    "optional": true,
-    "raw": "[LV2][LV3] Time Vent (When Attacks) By banishing 11 \"Kamen\" family cards from your Trash, the opponent sends their own cores to the Void until they have a total of four cores left on their Grandwalker Nexuses/Field/Reserve/Trash. Neither player's effects can prevent this effect."
+    "optional": true
    }
   ]
  },
@@ -41221,8 +41204,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -41241,8 +41223,7 @@
     ],
     "if": {
      "advented": true
-    },
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing non-\"Supreme\" family Spirit/Ultimate."
+    }
    }
   ]
  },
