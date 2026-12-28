@@ -33,6 +33,7 @@ const S = {
   'win-chapter': `BS.switchView('view-howto');learnOpen(2)`, 'win-quiz': `BS.switchView('view-howto');quizPlay(1)`, 'win-history': `HISTORY.length=0;for(let i=0;i<4;i++)HISTORY.push({t:Date.now()-i*9e6,fmt:'standard',won:i%2===0,turns:9+i,you:'HeavenlyThunderContract',cpu:'The SixAbsoluteDeities Greedy'});historyDialog()`,
   'win-avatar': `BS.switchView('view-profile');avatarDialog()&&0`, 'win-newdeck': `${deck}BS.switchView('view-decks');dkAct('dk-new')`, 'win-testhand': `${deck}BS.switchView('view-deckbuilder');dbTestHand()`, 'win-import': `BS.switchView('view-deckbuilder');dbImport()`,
   'win-bug': `BS.switchView('view-lobby');BS.reportOpen()`,
+  'win-result-more': `${board}fill();BS.SETTINGS.anim='full';{const g=G(),A=g.p.player.spirits[0],B=g.p.opponent.spirits[0];g.meta={...g.meta,c10:true,fmt:'standard',you:'HeavenlyThunderContract',cpu:'The SixAbsoluteDeities Greedy'};bestNote({type:'strike',side:'player',uid:A.uid,foes:[B.uid],down:[B.uid],fall:false,life:3,bp:9000},u=>BS.CARDS[[A,B].find(x=>x.uid===u).id],5,g)}BS.win('player','The opposing Life reached 0')&&0`,
   'win-result': `${board}fill();BS.win('player','The opposing Life reached 0.')&&0`,
 };
 export const SCREENS = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, /** @type {any} */ (new Function(`return (${v.startsWith('(async') ? v : `(()=>{${v}})()`})`))]));

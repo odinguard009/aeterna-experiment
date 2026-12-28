@@ -765,6 +765,16 @@
 "#modal-actions":[382,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary":[346,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.cancel":[346,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+},
+"win-result-more": {
+">div.modal-box.wide":[390,548,0,296,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|14px 22px 16px|4px 0px 0px|0px|cut5||1"],
+"#modal-card-title":[1,1,22,49,"block|26.6px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|inset(50%)||1"],
+"#modal-card-desc":[346,329,22,-1,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc>div.rs-tile":[66,47,0,180,"flex|13.5px|600|rgb(169, 178, 193)|rgb(22, 26, 34)||6px 2px|1px|0px|||1"],
+"#modal-actions":[382,162,4,8,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions>button.modal-btn.primary":[346,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
+"#modal-actions>button.modal-btn":[170,44,18,6,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.rs-sec.rs-half":[170,36,18,6,"block|11px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||4px 6px|0px|4px|||0.85"]
 }
 },
 "768x1024": {
@@ -1606,6 +1616,16 @@
 "#modal-actions":[372,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary":[336,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.cancel":[336,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+},
+"win-result-more": {
+">div.modal-box.wide":[560,513,104,255,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+"#modal-card-title":[1,1,22,55,"block|26.6px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|inset(50%)||1"],
+"#modal-card-desc":[516,281,22,-1,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc>div.rs-tile":[98,57,0,169,"flex|13.5px|600|rgb(169, 178, 193)|rgb(22, 26, 34)||8px 4px|1px|0px|||1"],
+"#modal-actions":[552,162,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
+"#modal-actions>button.modal-btn":[255,44,18,6,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.rs-sec.rs-half":[255,36,18,6,"block|11px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||4px 6px|0px|4px|||0.85"]
 }
 },
 "1280x720": {
@@ -2449,6 +2469,16 @@
 "#modal-actions":[372,122,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
 "#modal-actions>button.modal-btn.primary":[336,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
 "#modal-actions>button.modal-btn.cancel":[336,44,18,8,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"]
+},
+"win-result-more": {
+">div.modal-box.wide":[560,513,360,103,"block|14px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)|img|20px 22px 18px|4px 0px 0px|0px|cut6||1"],
+"#modal-card-title":[1,1,22,55,"block|26.6px|900|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||0px|0px|0px|inset(50%)||1"],
+"#modal-card-desc":[516,281,22,-1,"block|13.5px|600|rgb(169, 178, 193)|rgba(0, 0, 0, 0)||0px|0px|0px|||1"],
+"#modal-card-desc>div.rs-tile":[98,57,0,169,"flex|13.5px|600|rgb(169, 178, 193)|rgb(22, 26, 34)||8px 4px|1px|0px|||1"],
+"#modal-actions":[552,162,4,14,"grid|14px|600|rgb(238, 241, 245)|rgb(22, 26, 34)||10px 18px 16px|0px|0px|||1"],
+"#modal-actions>button.modal-btn.primary":[516,44,18,10,"block|14px|800|rgb(4, 33, 27)|rgb(23, 184, 151)||8px 12px|0px|0px|cut4||1"],
+"#modal-actions>button.modal-btn":[255,44,18,6,"block|13px|800|rgb(238, 241, 245)|rgb(29, 34, 44)||8px 12px|0px|4px|||1"],
+"#modal-actions>button.modal-btn.rs-sec.rs-half":[255,36,18,6,"block|11px|600|rgb(238, 241, 245)|rgba(0, 0, 0, 0)||4px 6px|0px|4px|||0.85"]
 }
 }
 }

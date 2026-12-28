@@ -23503,7 +23503,7 @@ function sideIds(p) {                                    // every card of one si
 }
 function deckTileHTML(label, name, key, open) {
   const k = key && CARDS[key];
-  return `<${open ? `button type="button" data-a="rs-dk" data-v="${open}" title="Show the cards of this deck"` : 'div'} class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></${open ? 'button' : 'div'}>`;
+  return `<${open ? `button type="button" data-a="rs-dk" data-v="${open}" title="Show the cards of this deck"` : 'div'} class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${nameHTML(name || '—')}</b></span></${open ? 'button' : 'div'}>`;
 }
 /** The facts of the finished offline match for resultHTML; onlineResultData gives the same shape. */
 function resultData() {
