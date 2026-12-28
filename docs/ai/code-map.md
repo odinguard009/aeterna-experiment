@@ -275,7 +275,7 @@ SHIELD_KEYS, shieldKey, SHIELD_PATH, SHIELD_COL, SHIELD_IMG, shieldPaint, shield
 ## apps/web/src/13h-decks.js (201 lines, ~5.9k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
-## apps/web/src/13hb-autobuild.js (170 lines, ~6.3k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
+## apps/web/src/13hb-autobuild.js (171 lines, ~6.3k tokens) — AUTO BUILD (owner 2026-12-26): "choose one Key Card, the system builds the best deck for it, say yes or let it build again".
 AB_KEY, AB, AB_OPTS, AB_BARS, abLoad, abStore, openAutoBuild, abFresh, abNorm, abOff, AB_IDX, abIndex, abFind, abElse, AB_SIZE_KEY, abSize, abSizer, abIdeas, abTile, abSeg, abChip, abFamilies, abAsk, abChanged, abShow, renderAutoBuild, abPool, abSteps, abBuild, abUse, abSet, abAct
 
 ## apps/web/src/13i-online.js (646 lines, ~13.5k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)

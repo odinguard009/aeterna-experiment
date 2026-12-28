@@ -37,7 +37,8 @@ function abIndex(fmt) {
   AB_IDX = { v, L }; return L;
 }
 function abFind(q, fmt, max) {
-  const s = abNorm(q); if (!s) return null; const w = s.split(' '), sj = s.replace(/ /g, ''), a = [], b = [], c = [], L = abIndex(fmt);
+  const s = abNorm(q); if (!s) return null; if (s.length < 2 && q.trim().length > 2) return [];      // "zzzz" is not a search for "z"
+  const w = s.split(' '), sj = s.replace(/ /g, ''), a = [], b = [], c = [], L = abIndex(fmt);
   for (const x of L) if (x.n.startsWith(s) || x.i.startsWith(s) || x.i.replace(/ /g, '') === sj) a.push(x.id); else if (w.every(t => x.n.includes(t)) || (sj.length > 2 && x.j.includes(sj))) b.push(x.id); else if (w.every(t => x.n.includes(t) || x.f.includes(t))) c.push(x.id);
   let all = a.concat(b, c);
   if (!all.length && sj.length > 3) { const near = []; for (const x of L) { let n = 0; const W = x.n.split(' '); for (const t of w) { const m = t.length > 6 ? 2 : t.length > 3 ? 1 : 0; n += Math.min(99, ...W.map(y => { const d = abOff(t, y, m); return d > m ? 99 : d; })); if (n > 9) break; } if (n < 9) near.push([n, x.id]); } all = near.sort((p, r) => p[0] - r[0]).map(x => x[1]); }

@@ -2635,7 +2635,7 @@ body:has(#tmr-chip) #mclk-chip{right:76px}
 .ls-card.ls-braved{box-shadow:0 0 0 2px #e8b931,0 0 10px #e8b93188}
 .ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
-html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html.layout-pc #view-playmat .nx-tag{left:auto;right:12px;white-space:nowrap}
 html.layout-pc #view-playmat .nx-tag.cpu,html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){left:12px;right:auto}html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){transform:none}
 @container fr (max-width:700px){
 .mk .btool .r2{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(calc(108px*var(--t)),1fr));gap:6px!important;overflow:visible!important;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
@@ -2739,13 +2739,6 @@ html:not(.layout-pc) .set-imp .row>.btn{flex:1 1 44%;justify-content:center;whit
 button.rs-deck{color:inherit;font:inherit;cursor:pointer}button.rs-deck:hover,button.rs-deck:focus-visible{border-color:var(--you,#7ad0ff)}
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec:nth-child(4):last-child{grid-column:1/-1!important}
 .fx-list .fxtx .fx-line+.fx-line{margin-top:3px}
-:root{--slant:.268}
-html .mk .btn,html .mk .tag,html .mk .chip,html .mk .cbtn,html .mk .vc,html .mk .pm,html .mk .ibtn.sq,html .mk .kbd,html .mk .ov button,html .mk .seg,html .mk .in,html .mk select.in,html .mk .sw2,html .mk .opt,html .mk .sbox,html .mk .pchip,html .mk .drow,html .mk .dtabs button,html .mk .tabbar button,html .mk .nv[aria-current="page"],html .mk .bar,html .mk .split,html .mk .bugfab,html .mk .ddi,html .mk .pbar,
-html body .ae-ghost,html body .modal-btn.primary:not(.tall),html body .btn-nav-small,html body .db-chip,html body .db-row-btn,html body .opp-hand-pill,html body .db-topcount,html body .sel-badge,html body .stat-pill,html body #err-notice button,html body .sel,html body .db-search,html body #view-playmat .side-tog,html body #view-playmat .nx-tag,html body .ae-step{--ct:calc(var(--h,34)*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
-html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}html .mk .btn.sm{--h:34}html .mk .btn.lg{--h:52}html:not(.layout-pc) .mk .lob-ctl .ae-upl{--h:40}
-html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
-html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
-html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
 html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .band,html body .ae-phead,html body .pl-deck,html body .set-card,html body .set-menu{clip-path:none;border-radius:6px}
 html .mk h2.hd,html .mk .dtile b,html .mk .dbox b,.modal-btn,.pay-row .l{overflow-wrap:break-word;min-width:0}html.layout-pc .mk .dtile .row>b.grow{flex-basis:100%}html.layout-pc .mk .dtile>.row{flex-wrap:wrap}html.layout-pc .mk #dk-list.dgrid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 48px)/4)),1fr))}
 html.layout-pc .mk .hdcard:not(.ab-hd)>.grow{flex:1 1 240px}
@@ -2758,12 +2751,7 @@ html body .ae-phead{box-shadow:inset 0 0 0 1px var(--ae-line)}
 #view-playmat .ae-btn,#view-playmat .ae-btn>span{transform:none}#view-playmat .ae-tools .ae-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;--h:34}html.layout-mobile #view-playmat .ae-tools .ae-btn{--h:28}
 html #view-playmat .ae-tools .ae-btn.dng{padding-inline:14px;letter-spacing:.02em}#view-playmat .ae-tools .ae-btn>.s{line-height:0}
 html.layout-mobile #view-playmat .ae-tools .btn-nav-small.dng{padding-inline:13px}
-html .mk .seg button{--ct:calc(34*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}html .mk .seg button+button{margin-left:calc(-1*var(--ct))}
-html:not(.layout-pc) .mk .setgrid>div:first-child .opt{--h:46;border-radius:0;padding:0 22px;clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
 html:not(.layout-pc) .mk .setrow:not(.tgrow) .ctl .sws{justify-content:flex-start;gap:8px 12px}
-#view-playmat .step-chip{transform:skewX(-15deg)}#view-playmat .step-chip.active{transform:skewX(-15deg) scale(1.12)}
-#view-playmat .zone-box .zone-label,html.layout-pc #view-playmat .pc-hand-flank .zone-label{transform:skewX(-15deg)}#view-playmat .zone-label>span{transform:skewX(15deg)}
-.pfx-chip,#tmr-chip,#mclk-chip{transform:skewX(-15deg)}
 html:not(.layout-pc) #pl-sum .sbox:nth-child(2),html:not(.layout-pc) #pl-sum .sbox:nth-child(5){grid-column:1/-1}
 html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spacing:.07em}
 .ae-a-keycut .kc-art{transform:none}
@@ -2851,11 +2839,9 @@ html #action-modal:has(.fxo-list) #modal-actions{grid-template-columns:repeat(3,
 .cd-split .cd-scroll .cd-info>div,.cd-split .cd-scroll>div:not(.cd-info){font-size:calc(13px*var(--t))!important}
 html.layout-mobile .cd-split{gap:10px}html.layout-mobile .cd-split .cd-scroll{display:contents}html.layout-mobile .cd-split .cd-info{grid-column:1;grid-row:1;margin:0!important}html.layout-mobile .cd-split .art-thumb{grid-column:2;grid-row:1;position:static;width:clamp(96px,31vw,150px)}html.layout-mobile .cd-split .cd-scroll>div:not(.cd-info){grid-column:1/-1;line-height:1.45}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions,html #action-modal #modal-actions.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}html #action-modal #modal-actions .modal-btn:not(.cardbtn){min-height:38px;grid-column:auto;font-size:calc(12px*var(--t))}}
-html .mk :is(.btn:not(.pri,.yes),.tag,.chip,.cbtn,.vc,.pm,.ibtn.sq,.kbd,.seg,.seg button,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.dtabs button,.bar,.split,.pbar,.ddi,.toast,.bugfab,.drow,.kbd-row kbd,.pcol):not(#view-deckbuilder *){clip-path:none;border-radius:4px}
-html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}html .mk .seg:not(#view-deckbuilder *) button{margin:0;border-radius:0}html .mk .seg:not(#view-deckbuilder *){overflow:hidden}
-html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+html .mk :is(.in,.opt,.sw2):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.opt.on,.opt:hover,.in:focus,.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
-html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
+html body :is(#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
 html body .ae-ghost:not(#view-deckbuilder *){letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
 html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
 html .mk .card .set-card{padding-inline:0}.empty-note:not(#view-deckbuilder *,#view-playmat *){opacity:1;color:var(--ae-text2);font-size:calc(13px*var(--t))}
@@ -2872,7 +2858,8 @@ html:not(.layout-pc) .mk #dk-list .dk-add{display:flex;flex-direction:column;gap
 html:not(.layout-pc) .mk .howsteps .go{flex:0 0 100%}input[type=range]{color:inherit}
 html #action-modal #modal-actions:is(.cards,.vlist){display:flex;flex-wrap:wrap;gap:8px}
 html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex:1 1 100%;min-width:0}
-html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){flex:1 1 40%;min-width:0;position:sticky;bottom:0;z-index:2;background-color:var(--ae-panel2);box-shadow:inset 0 0 0 1px var(--ae-line2),0 0 0 8px var(--ae-panel2),0 16px 0 8px var(--ae-panel2)}
+html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){flex:1 1 40%;min-width:0;position:sticky;bottom:0;z-index:2;background-color:var(--ae-panel2)}
+html #action-modal #modal-actions:is(.cards,.vlist)::after{content:"";flex:1 0 100%;grid-column:1/-1;position:sticky;bottom:-24px;z-index:1;height:76px;margin:-60px -8px -16px;background:var(--ae-panel2);pointer-events:none}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex-basis:calc(50% - 4px)}html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn:nth-child(odd):has(+.modal-btn:not(.cardbtn)){flex-basis:100%}}
 .modal-box:has(#modal-actions>.modal-btn:nth-child(3)) .cd-scroll{max-height:clamp(200px,calc(100vh - 300px),620px)}html.layout-pc #action-modal .modal-box.wide{max-height:92vh}
 html.layout-pc .mk .lorebody>.row:last-child{padding-right:150px}
@@ -2905,6 +2892,21 @@ html .mk .pgrid .tile .ov button:active{filter:brightness(.85)}
 @media (hover:hover){.mk .pgrid .tile:hover .alt-badge{bottom:42px}}
 @container fr (max-width:700px){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{display:flex;opacity:1;transform:none;pointer-events:auto}}
 @media (hover:none){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{opacity:1;transform:none;pointer-events:auto}}
+:root{--slant:.105}
+html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.inline-next-btn):not(#_#_#_){
+--ct:calc(var(--h,40)*var(--slant)*1px);--ln:var(--bl,var(--line2,var(--ae-line2)));clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%);border-radius:0!important;border-width:0;outline-offset:-4px;
+box-shadow:inset 0 1px 0 var(--ln),inset 0 -1px 0 var(--ln);background-repeat:no-repeat;background-size:calc(2*var(--ct)) 200%;background-position:calc(-.5*var(--ct)) 50%,right calc(-.5*var(--ct)) top 50%;
+background-image:linear-gradient(to bottom right,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px)),linear-gradient(to top left,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px))}
+html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.colb,.nv,.tabbar button,.step-chip.active,.inline-next-btn,.btn-nav-small.dng,.fxo-yn button.on){--bl:#0000}
+html body :is(.chip.on,.chip[aria-pressed="true"],.cbtn.on,.cp-chip.on,#set-menu .opt.on,.btn:not(.pri,.yes,.dng):hover,.chip:hover,.modal-btn:not(.primary,.danger,.cardbtn):hover,.ae-ghost:hover,.dk-menu .opt:hover,.pay-btn:hover){--bl:var(--you)}
+html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body .ibtn{--h:38}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .inline-next-btn{--h:56}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
+html .mk .seg:not(#_#_){background:none;border:0;box-shadow:none;clip-path:none;overflow:visible;gap:2px;border-radius:0}html .mk .seg button:not(#_#_){margin:0;padding-inline:14px;text-align:center;justify-content:center}html .mk .seg button:not([aria-pressed="true"]):not(#_#_){background-color:var(--chip)}
+html .mk .pgrid .tile .ov{background:#0b0f16e6}
+#view-playmat .step-chip.step-chip{transform:none;font-style:normal}#view-playmat .step-chip.step-chip.active{transform:scale(1.12)}
+html .mk :is(.tag,.vc,.kbd,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.bar,.split,.pbar,.ddi,.toast,.drow,.kbd-row kbd,.pcol,.plate,.plate .lb):not(#set-menu .opt,.dk-menu .opt,#_#_),
+html body :is(.stat-pill,.opp-hand-pill,.nx-tag,.ls-stp,.av,.db-topcount,.sel-badge,.sel,.db-search,.pav,.pav>b,.pav>i,.zone-box .zone-label,.pc-hand-flank .zone-label,.ls-zone,.ls-tag,.ls-badge,.ae-turn,.ae-step,.ae-strip,.step-warn,.rv-ban):not(#_#_){clip-path:none;border-radius:4px}
+html .mk .sw2::after{border-radius:3px!important}html body .ae-turn:not(#_#_){border-radius:0}html .mk :is(.in,select.in):not(#_#_){border:0;box-shadow:inset 0 0 0 1px var(--line2)}html .mk .in:focus:not(#_#_){box-shadow:inset 0 0 0 1px var(--you)}
+#view-playmat :is(.zone-box,.pc-hand-flank) :is(.zone-label,.zone-label>span):not(#_){transform:none}html body :is(#tmr-chip,#mclk-chip,.pfx-chip){transform:none}
 </style>
 </head>
 <body>
@@ -18021,10 +18023,10 @@ function paintModal() {
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && (G || ON.frame) ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
-  /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first and slanted; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
+  /* one look for every dialog (mk-glue.css, "DIALOGS"): the one main button first; short second choices side by side, long ones one per line; a list of card options scrolls with its text */
   const A = $('modal-actions'), pri = vis.filter(b => /\bprimary\b/.test(b.cls || '') && !cid(b)).length, sec = vis.filter(b => !/\bprimary\b/.test(b.cls || '')).map(b => String(b.label || '').replace(IC_RE, '').trim().length).concat(c.peek && (G || ON.frame) ? [10] : []);
   A.classList.toggle('cards', used.size > 0); A.classList.toggle('many', pri > 1); A.classList.toggle('two', !used.size && pri < 2 && sec.length > 1 && Math.max(...sec) <= 19); A.classList.toggle('odd', sec.length % 2 === 1);
-  requestAnimationFrame(() => dqa('#modal-actions .modal-btn.primary').forEach(b => { const h = /** @type {HTMLElement} */ (b); h.classList.remove('tall'); h.style.setProperty('--h', String(h.offsetHeight)); h.classList.toggle('tall', h.offsetHeight > 52); }));      // the lean of the main button follows its height; one of several lines stays upright
+  requestAnimationFrame(() => dqa('#modal-actions .modal-btn:not(.cardbtn)').forEach(b => { const h = /** @type {HTMLElement} */ (b); if (h.offsetHeight) h.style.setProperty('--h', String(h.offsetHeight)); }));      // the lean follows the height, so a button of several lines leans like the others
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
     dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
@@ -21248,7 +21250,8 @@ function abIndex(fmt) {
   AB_IDX = { v, L }; return L;
 }
 function abFind(q, fmt, max) {
-  const s = abNorm(q); if (!s) return null; const w = s.split(' '), sj = s.replace(/ /g, ''), a = [], b = [], c = [], L = abIndex(fmt);
+  const s = abNorm(q); if (!s) return null; if (s.length < 2 && q.trim().length > 2) return [];      // "zzzz" is not a search for "z"
+  const w = s.split(' '), sj = s.replace(/ /g, ''), a = [], b = [], c = [], L = abIndex(fmt);
   for (const x of L) if (x.n.startsWith(s) || x.i.startsWith(s) || x.i.replace(/ /g, '') === sj) a.push(x.id); else if (w.every(t => x.n.includes(t)) || (sj.length > 2 && x.j.includes(sj))) b.push(x.id); else if (w.every(t => x.n.includes(t) || x.f.includes(t))) c.push(x.id);
   let all = a.concat(b, c);
   if (!all.length && sj.length > 3) { const near = []; for (const x of L) { let n = 0; const W = x.n.split(' '); for (const t of w) { const m = t.length > 6 ? 2 : t.length > 3 ? 1 : 0; n += Math.min(99, ...W.map(y => { const d = abOff(t, y, m); return d > m ? 99 : d; })); if (n > 9) break; } if (n < 9) near.push([n, x.id]); } all = near.sort((p, r) => p[0] - r[0]).map(x => x[1]); }
@@ -26415,10 +26418,10 @@ function toggleFullscreen() {
     const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; b.style.visibility = w && G ? '' : 'hidden'; if (!w) return;      // an online board has no local effect list
     const r = w.getBoundingClientRect(), vr = view.getBoundingClientRect();
     b.style.right = 'auto'; b.style.bottom = 'auto';
-    const cap = w.querySelector('.row-header-badge'); b.style.height = b.style.minHeight = '';
+    const cap = w.querySelector('.row-header-badge'); b.style.height = b.style.minHeight = ''; b.style.removeProperty('--h');
     if (!isPC() && cap && cap.getBoundingClientRect().height) {      // phone, upright: in the caption strip, left of the Burst / Soul button, so it covers no card and your Field keeps its full width (owner 2026-12-25)
       const g = w.closest('.half-field').querySelector('.side-tog'), gr = g && g.getBoundingClientRect(), on = gr && gr.width, c = /** @type {HTMLElement|null} */ (w.querySelector('[data-a="field"]'));
-      const strip = c ? c.offsetTop : 40; if (strip < 36) b.style.height = b.style.minHeight = Math.max(14, strip - 5) + 'px';      // a short screen has only the caption line; the touch area stays larger
+      const strip = c ? c.offsetTop : 40; if (strip < 36) { b.style.height = b.style.minHeight = Math.max(14, strip - 5) + 'px'; b.style.setProperty('--h', String(Math.max(14, strip - 5))); }      // a short screen has only the caption line; the touch area stays larger
       b.style.left = (on ? gr.left : r.right) - vr.left - b.offsetWidth - 4 + 'px'; b.style.top = (on ? gr.top + (gr.height - b.offsetHeight) / 2 : r.top + 2) - vr.top + 'px'; return;
     }
     b.style.left = Math.max(0, r.right - vr.left - b.offsetWidth - 2) + 'px';   b.style.top = Math.max(0, r.bottom - vr.top - b.offsetHeight - 6) + 'px';

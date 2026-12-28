@@ -387,10 +387,10 @@ function toggleFullscreen() {
     const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; b.style.visibility = w && G ? '' : 'hidden'; if (!w) return;      // an online board has no local effect list
     const r = w.getBoundingClientRect(), vr = view.getBoundingClientRect();
     b.style.right = 'auto'; b.style.bottom = 'auto';
-    const cap = w.querySelector('.row-header-badge'); b.style.height = b.style.minHeight = '';
+    const cap = w.querySelector('.row-header-badge'); b.style.height = b.style.minHeight = ''; b.style.removeProperty('--h');
     if (!isPC() && cap && cap.getBoundingClientRect().height) {      // phone, upright: in the caption strip, left of the Burst / Soul button, so it covers no card and your Field keeps its full width (owner 2026-12-25)
       const g = w.closest('.half-field').querySelector('.side-tog'), gr = g && g.getBoundingClientRect(), on = gr && gr.width, c = /** @type {HTMLElement|null} */ (w.querySelector('[data-a="field"]'));
-      const strip = c ? c.offsetTop : 40; if (strip < 36) b.style.height = b.style.minHeight = Math.max(14, strip - 5) + 'px';      // a short screen has only the caption line; the touch area stays larger
+      const strip = c ? c.offsetTop : 40; if (strip < 36) { b.style.height = b.style.minHeight = Math.max(14, strip - 5) + 'px'; b.style.setProperty('--h', String(Math.max(14, strip - 5))); }      // a short screen has only the caption line; the touch area stays larger
       b.style.left = (on ? gr.left : r.right) - vr.left - b.offsetWidth - 4 + 'px'; b.style.top = (on ? gr.top + (gr.height - b.offsetHeight) / 2 : r.top + 2) - vr.top + 'px'; return;
     }
     b.style.left = Math.max(0, r.right - vr.left - b.offsetWidth - 2) + 'px';   b.style.top = Math.max(0, r.bottom - vr.top - b.offsetHeight - 6) + 'px';

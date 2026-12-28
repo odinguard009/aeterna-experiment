@@ -12,15 +12,15 @@ let rec;
 async function record() {
   const E = loadEngine({ sim: false, format: 'standard' }), got = {};
   for (const seed of [4, 7, 11, 12, 13]) {
-    if (Object.keys(got).length >= 8) break;
+    if (Object.keys(got).length >= 9) break;
     let view = null, over = false;
     const H = newRoomHost(E, { send: (m, key) => {
       if (key !== 'player') return; if (m.t === 'view') { view = m; return; } if (m.t === 'over') over = true; if (m.t !== 'decide') return;
-      const d = m.d, id = d.kind !== 'choice' ? d.kind : 'choice: ' + (d.title.includes('Coin') ? 'coin' : d.title.includes('Hand') ? 'hand' : d.title.includes('Flash') ? 'flash' : (d.cards || []).length ? 'cards' : 'question');
+      const d = m.d, id = d.kind !== 'choice' ? d.kind : 'choice: ' + (d.title.includes('Coin') ? 'coin' : d.title.includes('Hand') ? 'hand' : d.title.includes('Flash') ? 'flash' : d.confirmFx ? 'confirm-live' : (d.cards || []).length ? 'cards' : 'question');
       if (!got[id]) got[id] = JSON.parse(JSON.stringify({ view, m }));
     } });
     H.register('player'); assert.equal(H.start({ seed, deck: 'std01', deckB: 'std03' }).ok, true);
-    for (let i = 0; i < 20000 && !over && Object.keys(got).length < 8; i++) { const o = H.pending(); if (!o) { await new Promise(r => setTimeout(r, 1)); continue; } if (o.d.kind === 'action' || o.d.kind === 'payment') H.answerCPU(o.seat); else H.answer(o.seat, firstAnswer(o.seat, o.d)); }
+    for (let i = 0; i < 20000 && !over && Object.keys(got).length < 9; i++) { const o = H.pending(); if (!o) { await new Promise(r => setTimeout(r, 1)); continue; } if (o.d.kind === 'action' || o.d.kind === 'payment') H.answerCPU(o.seat); else H.answer(o.seat, firstAnswer(o.seat, o.d)); }
     H.stop();
   }
   const any = got.action; got.info = { view: any.view, m: { t: 'decide', d: { kind: 'info', title: 'Revealed Cards', html: 'Your opponent looked at the top three cards of the deck and put them back in any order.' } } };      // the one kind this match does not ask; written by hand
@@ -69,8 +69,8 @@ test('OD-03 a card choice shows the cards themselves; View Field puts the dialog
   const r = await p.evaluate(() => { const o = [], q = s => document.querySelector(s), st = () => [document.querySelectorAll('#modal-actions .cardbtn').length > 0, !!q('#action-modal.peeking'), !!q('#peek-bar.active')]; o.push(st()); q('#modal-actions [data-peek]').click(); o.push(st()); q('#peek-btns [data-peekfn="back"]').click(); o.push(st()); q('#modal-actions [data-peek]').click(); onlineDropAsk(); o.push([!!MODAL, !!q('#peek-bar.active')]); return o; });
   assert.deepEqual(r, [[true, false, false], [true, true, true], [true, false, false], [false, false]]); await ctx.close();
 });
-test('OD-04 the check sees a fault: a slanted second button and a button out of sight', async () => {
-  const { ctx, p } = await open(VIEWPORTS[1]); await p.addStyleTag({ content: '#modal-actions .modal-btn.cancel{position:static!important;margin-top:900px!important;clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%)!important}' });
+test('OD-04 the check sees a fault: a card row that leans and a button out of sight', async () => {
+  const { ctx, p } = await open(VIEWPORTS[1]); await p.addStyleTag({ content: '#modal-actions .modal-btn.cancel{position:static!important;margin-top:900px!important}#modal-actions .cardbtn{clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%)!important}' });
   await show(p, rec.got['choice: flash']); await p.evaluate(() => modalPress(0)); const got = new Set((await p.evaluate(measure)).map(f => f.rule)); for (const r of ['LEAN', 'REACH']) assert.ok(got.has(r), r + ' in ' + [...got].join()); await ctx.close();
 });
 test('OD-05 the online board has the same quiet life as the local one: the layer of the playmat light, the light on the sleeve, the canvas switch and the weather; it ends with the match', async () => {

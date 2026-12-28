@@ -792,7 +792,7 @@ body:has(#tmr-chip) #mclk-chip{right:76px}
 .ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
 /* Fixed field slots (2026-11-12): an empty kept slot (13-render.js fieldSlots) shows a faint dashed card outline; the PC hand tag sits at the right edge of the Nexus row so it never covers a slot; the phone row starts at the left so a new card never moves the others. Revert with the "battle field: fixed card slots" commit. */
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
-html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html.layout-pc #view-playmat .nx-tag{left:auto;right:12px;white-space:nowrap}
 html.layout-pc #view-playmat .nx-tag.cpu,html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){left:12px;right:auto} html.layout-pc #view-playmat .opp-hand-pill:not(.nx-tag){transform:none}   /* owner 2026-12-27: the CPU's hand tag mirrors yours. Revert: delete this line and the .cpu line of fitNxTags */
 /* owner 2026-11-15 (PF8 g): the phone row is centred again while it fits (auto margins, styles.css .field-row); it scrolls from the left once it overflows */
 /* PF9 item 4: columns follow the text size (2 at 360 px or larger text, 3 at 410 px), the label starts at the left edge when it still overflows (safe center). Revert: repeat(3,minmax(0,1fr)) and justify-content:center. */
@@ -927,15 +927,6 @@ button.rs-deck{color:inherit;font:inherit;cursor:pointer}button.rs-deck:hover,bu
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec:nth-child(4):last-child{grid-column:1/-1!important}
 .fx-list .fxtx .fx-line+.fx-line{margin-top:3px}
 
-/* ONE SLANT (owner 2026-12-26): every slanted control leans 15 degrees, whatever its height (before: 10 to 35). A clip-path cannot read the height of its element, so each
-   control names it once in --h (px); buttons of a dialog, which can hold several lines, get the real height from modal() (10-modals.js). Revert: delete this block. */
-:root{--slant:.268}
-html .mk .btn,html .mk .tag,html .mk .chip,html .mk .cbtn,html .mk .vc,html .mk .pm,html .mk .ibtn.sq,html .mk .kbd,html .mk .ov button,html .mk .seg,html .mk .in,html .mk select.in,html .mk .sw2,html .mk .opt,html .mk .sbox,html .mk .pchip,html .mk .drow,html .mk .dtabs button,html .mk .tabbar button,html .mk .nv[aria-current="page"],html .mk .bar,html .mk .split,html .mk .bugfab,html .mk .ddi,html .mk .pbar,
-html body .ae-ghost,html body .modal-btn.primary:not(.tall),html body .btn-nav-small,html body .db-chip,html body .db-row-btn,html body .opp-hand-pill,html body .db-topcount,html body .sel-badge,html body .stat-pill,html body #err-notice button,html body .sel,html body .db-search,html body #view-playmat .side-tog,html body #view-playmat .nx-tag,html body .ae-step{--ct:calc(var(--h,34)*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
-html .mk .btn,html body .ae-ghost,html body .modal-btn,html body .sel{--h:40}html .mk .btn.sm{--h:34}html .mk .btn.lg{--h:52}html:not(.layout-pc) .mk .lob-ctl .ae-upl{--h:40}
-html .mk .tag,html .mk .vc,html body #view-playmat .nx-tag{--h:21}html .mk .chip,html .mk .cbtn,html .mk .pm,html body #fe-btn{--h:32}html .mk .bar,html .mk .split,html .mk .pbar{--h:6}
-html .mk .in,html .mk select.in{--h:38}html .mk .sw2{--h:28}html .mk .opt{--h:56}html .mk .sbox{--h:48}html .mk .pchip{--h:36}html.layout-pc .mk .pchip{--h:44}html .mk .drow{--h:50}html:not(.layout-pc) .mk .drow{--h:56}
-html .mk .tabbar button{--h:57}html .mk .nv[aria-current="page"]{--h:62}html .mk .bugfab{--h:30}html body .stat-pill{--h:22}html body #view-playmat .side-tog{--h:24}html.layout-mobile body #view-playmat .side-tog{--h:32}html.layout-mobile .mk #db-size-btn{--h:44}
 /* ONE PANEL SHAPE (owner 2026-12-28, second review): every panel is a rectangle with the same small corner; short panels with two cut corners read as parallelograms. The Deck Builder keeps its own (frozen look). */
 html .mk .card:not(#view-deckbuilder *)::before,html .mk .card:not(#view-deckbuilder *)::after,html .mk .pop:not(#view-deckbuilder *),html .mk .peek,html .mk .toast,html .mk .band,html body .ae-phead,html body .pl-deck,html body .set-card,html body .set-menu{clip-path:none;border-radius:6px}
 /* a long name breaks inside its panel; nothing makes a page wider than the screen */
@@ -951,13 +942,7 @@ html body .ae-phead{box-shadow:inset 0 0 0 1px var(--ae-line)}   /* the side bar
 #view-playmat .ae-btn,#view-playmat .ae-btn>span{transform:none}#view-playmat .ae-tools .ae-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;--h:34}html.layout-mobile #view-playmat .ae-tools .ae-btn{--h:28}
 html #view-playmat .ae-tools .ae-btn.dng{padding-inline:14px;letter-spacing:.02em}#view-playmat .ae-tools .ae-btn>.s{line-height:0}
 html.layout-mobile #view-playmat .ae-tools .btn-nav-small.dng{padding-inline:13px}
-/* the halves of a segmented control and the Settings tabs lean like the other buttons */
-html .mk .seg button{--ct:calc(34*var(--slant)*1px);clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}html .mk .seg button+button{margin-left:calc(-1*var(--ct))}
-html:not(.layout-pc) .mk .setgrid>div:first-child .opt{--h:46;border-radius:0;padding:0 22px;clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%)}
 html:not(.layout-pc) .mk .setrow:not(.tgrow) .ctl .sws{justify-content:flex-start;gap:8px 12px}
-#view-playmat .step-chip{transform:skewX(-15deg)}#view-playmat .step-chip.active{transform:skewX(-15deg) scale(1.12)}
-#view-playmat .zone-box .zone-label,html.layout-pc #view-playmat .pc-hand-flank .zone-label{transform:skewX(-15deg)}#view-playmat .zone-label>span{transform:skewX(15deg)}
-.pfx-chip,#tmr-chip,#mclk-chip{transform:skewX(-15deg)}
 /* phone: the opponent line of the match summary has the full width, so it is not cut */
 html:not(.layout-pc) #pl-sum .sbox:nth-child(2),html:not(.layout-pc) #pl-sum .sbox:nth-child(5){grid-column:1/-1}
 html.layout-pc #view-playmat .zone-box .zone-label{padding-inline:8px;letter-spacing:.07em}
@@ -1061,13 +1046,10 @@ html #action-modal:has(.fxo-list) #modal-actions{grid-template-columns:repeat(3,
 .cd-split .cd-scroll .cd-info>div,.cd-split .cd-scroll>div:not(.cd-info){font-size:calc(13px*var(--t))!important}
 html.layout-mobile .cd-split{gap:10px}html.layout-mobile .cd-split .cd-scroll{display:contents}html.layout-mobile .cd-split .cd-info{grid-column:1;grid-row:1;margin:0!important}html.layout-mobile .cd-split .art-thumb{grid-column:2;grid-row:1;position:static;width:clamp(96px,31vw,150px)}html.layout-mobile .cd-split .cd-scroll>div:not(.cd-info){grid-column:1/-1;line-height:1.45}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions,html #action-modal #modal-actions.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}html #action-modal #modal-actions .modal-btn:not(.cardbtn){min-height:38px;grid-column:auto;font-size:calc(12px*var(--t))}}
-/* PAGES (owner 2026-12-28): the same rule as in the dialogs: only main buttons (.pri, .yes) and the page tabs lean; every other button, field, tag, option and inner box is a rectangle with
-   a thin outline. The Deck Builder keeps its own look (frozen), the battle board its slanted counters. Revert: delete this block. */
-html .mk :is(.btn:not(.pri,.yes),.tag,.chip,.cbtn,.vc,.pm,.ibtn.sq,.kbd,.seg,.seg button,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.dtabs button,.bar,.split,.pbar,.ddi,.toast,.bugfab,.drow,.kbd-row kbd,.pcol):not(#view-deckbuilder *){clip-path:none;border-radius:4px}
-html .mk .sw2:not(#view-deckbuilder *)::after{clip-path:none;border-radius:3px}html .mk .seg:not(#view-deckbuilder *) button{margin:0;border-radius:0}html .mk .seg:not(#view-deckbuilder *){overflow:hidden}
-html .mk :is(.btn:not(.pri,.yes,.dng),.chip,.cbtn,.in,.opt,.seg,.sw2,.pm,.bugfab):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.chip.on,.opt.on,.opt:hover,.in:focus,.cbtn.on,.chip[aria-pressed="true"],.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
+/* PAGES (owner 2026-12-28): fields, tags, options and inner boxes are rectangles with a thin outline. Revert: delete this block. */
+html .mk :is(.in,.opt,.sw2):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--line2)}html .mk :is(.opt.on,.opt:hover,.in:focus,.sw2[aria-pressed="true"]):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
 html .mk :is(.dbox,.arto):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px transparent}html .mk :is(.dbox.on,.arto.on):not(#view-deckbuilder *){box-shadow:inset 0 0 0 1px var(--you)}
-html body :is(.ae-ghost:not(.primary),#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
+html body :is(#onl-friend-code,#onl-code,#onl-time,.set-acts .sel,.set-acts .db-search,.set-acts input):not(#view-deckbuilder *){clip-path:none;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2,#ffffff2e)}
 html body .ae-ghost:not(#view-deckbuilder *){letter-spacing:.03em;text-transform:capitalize;font-size:calc(13px*var(--t))}
 /* the same side space in every panel (it was 6 to 40 px, room for the cut corners that are gone) */
 html .mk .card:is(.hdcard,.stepc,.readybox,.dtile,.news,.qb,.set-body,.flat:not(.row),.tile2):not(#view-deckbuilder *){padding-inline:16px}html.layout-pc .mk .card:is(.hdcard,.stepc,.readybox,.news,.set-body):not(#view-deckbuilder *){padding-inline:22px}html:not(.layout-pc) .mk #view-home .card.tile2,html:not(.layout-pc) .mk .card.tile2{padding-inline:12px}
@@ -1088,7 +1070,9 @@ html:not(.layout-pc) .mk .howsteps .go{flex:0 0 100%}input[type=range]{color:inh
 /* Card lists: the rows scroll with the dialog, Cancel / None / Pass / View Field stay in sight at the bottom in one row. */
 html #action-modal #modal-actions:is(.cards,.vlist){display:flex;flex-wrap:wrap;gap:8px}
 html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex:1 1 100%;min-width:0}
-html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){flex:1 1 40%;min-width:0;position:sticky;bottom:0;z-index:2;background-color:var(--ae-panel2);box-shadow:inset 0 0 0 1px var(--ae-line2),0 0 0 8px var(--ae-panel2),0 16px 0 8px var(--ae-panel2)}
+html #action-modal #modal-actions:is(.cards,.vlist) .modal-btn:not(.cardbtn){flex:1 1 40%;min-width:0;position:sticky;bottom:0;z-index:2;background-color:var(--ae-panel2)}
+/* the ground under those buttons: no card text shows between them */
+html #action-modal #modal-actions:is(.cards,.vlist)::after{content:"";flex:1 0 100%;grid-column:1/-1;position:sticky;bottom:-24px;z-index:1;height:76px;margin:-60px -8px -16px;background:var(--ae-panel2);pointer-events:none}
 @media (max-height:560px) and (orientation:landscape){html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn{flex-basis:calc(50% - 4px)}html #action-modal #modal-actions:is(.cards,.vlist) .cardbtn:nth-child(odd):has(+.modal-btn:not(.cardbtn)){flex-basis:100%}}
 .modal-box:has(#modal-actions>.modal-btn:nth-child(3)) .cd-scroll{max-height:clamp(200px,calc(100vh - 300px),620px)}html.layout-pc #action-modal .modal-box.wide{max-height:92vh}
 html.layout-pc .mk .lorebody>.row:last-child{padding-right:150px}   /* the Report Bug button keeps its corner */
@@ -1124,3 +1108,28 @@ html .mk .pgrid .tile .ov button:active{filter:brightness(.85)}
 @media (hover:hover){.mk .pgrid .tile:hover .alt-badge{bottom:42px}}
 @container fr (max-width:700px){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{display:flex;opacity:1;transform:none;pointer-events:auto}}
 @media (hover:none){.mk .pgrid .tile .alt-badge{bottom:42px}html .mk .pgrid .tile .ov{opacity:1;transform:none;pointer-events:auto}}
+
+/* ONE BUTTON SHAPE (owner 2026-12-28, third review: a mix of rectangles and parallelograms is tiring to look at): every button, on every page and in every dialog, is the same
+   parallelogram with a small lean (6 degrees) and a thin outline; everything that is no button (cards, panels, rows, fields, tags, counters, switches) is a rectangle.
+   A clip-path cannot read the height of its element, so --h names it (px); 10-modals.js gives the real height of a dialog button. --bl is the colour of the outline, drawn as two
+   lines above and below (shadow) and two leaning lines (gradients). A new button: use one of these classes, or add its class to both lists. Revert: this block and its commit. */
+:root{--slant:.105}
+html body :is(.btn,.chip:not(select),.cbtn,.pm,.ibtn,.ov button,.seg button,.dtabs button,.tabbar button,.nv,.bugfab,#set-menu .opt,.dk-menu .opt,.ae-ghost,.modal-btn:not(.cardbtn),.btn-nav-small,.db-chip,.db-row-btn,#err-notice button,.side-tog,.step-chip,.pay-btn,.fxo-yn button,#fe-btn,.cp-min,.cp-chip,.pfx-chip,.inline-next-btn):not(#_#_#_){
+  --ct:calc(var(--h,40)*var(--slant)*1px);--ln:var(--bl,var(--line2,var(--ae-line2)));clip-path:polygon(var(--ct) 0,100% 0,calc(100% - var(--ct)) 100%,0 100%);border-radius:0!important;border-width:0;outline-offset:-4px;
+  box-shadow:inset 0 1px 0 var(--ln),inset 0 -1px 0 var(--ln);background-repeat:no-repeat;background-size:calc(2*var(--ct)) 200%;background-position:calc(-.5*var(--ct)) 50%,right calc(-.5*var(--ct)) top 50%;
+  background-image:linear-gradient(to bottom right,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px)),linear-gradient(to top left,#0000 calc(50% - .4px),var(--ln) 50% calc(50% + 1px),#0000 calc(50% + 1.6px))}
+/* the filled ones need no outline; chosen and pointed-at ones have it in your colour */
+html body :is(.btn:is(.pri,.yes,.dng),.modal-btn:is(.primary,.danger),.seg button[aria-pressed="true"],.dtabs button[aria-selected="true"],.ov button,.colb,.nv,.tabbar button,.step-chip.active,.inline-next-btn,.btn-nav-small.dng,.fxo-yn button.on){--bl:#0000}
+html body :is(.chip.on,.chip[aria-pressed="true"],.cbtn.on,.cp-chip.on,#set-menu .opt.on,.btn:not(.pri,.yes,.dng):hover,.chip:hover,.modal-btn:not(.primary,.danger,.cardbtn):hover,.ae-ghost:hover,.dk-menu .opt:hover,.pay-btn:hover){--bl:var(--you)}
+/* heights */
+html body :is(.btn.sm,.seg button,.ov button,.chip,.cbtn,.pm,.dtabs button,.ibtn.sq,.btn-nav-small,#fe-btn){--h:34}html body .btn.lg{--h:52}html body .ibtn{--h:38}html body :is(.cp-chip,.step-chip,.bugfab,.pfx-chip){--h:28}html body :is(.cp-min,.side-tog){--h:26}html.layout-mobile body .side-tog{--h:32}html body .tabbar button{--h:57}html body .nv{--h:62}html body .modal-btn{--h:44}html.layout-mobile .mk #db-size-btn{--h:44}html body .inline-next-btn{--h:56}html:not(.layout-pc) .mk #db-dfmt button{--h:28}html[data-ts="larger"] .modal-btns .modal-btn{--h:47}
+/* a segmented control is a row of buttons */
+html .mk .seg:not(#_#_){background:none;border:0;box-shadow:none;clip-path:none;overflow:visible;gap:2px;border-radius:0}html .mk .seg button:not(#_#_){margin:0;padding-inline:14px;text-align:center;justify-content:center}html .mk .seg button:not([aria-pressed="true"]):not(#_#_){background-color:var(--chip)}
+html .mk .pgrid .tile .ov{background:#0b0f16e6}
+/* the step pills and NEXT: upright letters, the shape of the other buttons */
+#view-playmat .step-chip.step-chip{transform:none;font-style:normal}#view-playmat .step-chip.step-chip.active{transform:scale(1.12)}
+/* no button, no lean */
+html .mk :is(.tag,.vc,.kbd,.in,.sw2,.sw2::after,.opt,.sbox,.dbox,.arto,.flv,.pchip,.bar,.split,.pbar,.ddi,.toast,.drow,.kbd-row kbd,.pcol,.plate,.plate .lb):not(#set-menu .opt,.dk-menu .opt,#_#_),
+html body :is(.stat-pill,.opp-hand-pill,.nx-tag,.ls-stp,.av,.db-topcount,.sel-badge,.sel,.db-search,.pav,.pav>b,.pav>i,.zone-box .zone-label,.pc-hand-flank .zone-label,.ls-zone,.ls-tag,.ls-badge,.ae-turn,.ae-step,.ae-strip,.step-warn,.rv-ban):not(#_#_){clip-path:none;border-radius:4px}
+html .mk .sw2::after{border-radius:3px!important}html body .ae-turn:not(#_#_){border-radius:0}html .mk :is(.in,select.in):not(#_#_){border:0;box-shadow:inset 0 0 0 1px var(--line2)}html .mk .in:focus:not(#_#_){box-shadow:inset 0 0 0 1px var(--you)}
+#view-playmat :is(.zone-box,.pc-hand-flank) :is(.zone-label,.zone-label>span):not(#_){transform:none}html body :is(#tmr-chip,#mclk-chip,.pfx-chip){transform:none}
